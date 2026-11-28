@@ -234,11 +234,14 @@ namespace NekoLib.Inspection
 
         /// <summary>
         /// Captures the newest operation window and invokes state providers in
-        /// registration order under one shared completion budget. The budget
-        /// bounds caller completion but does not cancel provider code.
+        /// registration order under one shared wait budget. The budget starts
+        /// after copying operations and sorting registrations. On expiry,
+        /// remaining providers receive timeout markers. An outstanding callback
+        /// can continue running while the caller receives the partial snapshot.
         /// </summary>
         /// <param name="maxOperations">Maximum newest operations to include; zero is valid.</param>
-        /// <param name="timeout">Shared non-negative provider completion budget.</param>
+        /// <param name="timeout">Non-negative total time budget for provider waits. Zero skips all callbacks.
+        /// Snapshot preparation, finalization, and scheduling can extend the elapsed time of the call.</param>
         /// <returns>A detached snapshot with timeout, null, and failure markers for provider outcomes.</returns>
         /// <exception cref="ArgumentOutOfRangeException">A limit or timeout is negative.</exception>
         public InspectionSnapshot CaptureSnapshot(int maxOperations, TimeSpan timeout)

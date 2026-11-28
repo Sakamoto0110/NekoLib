@@ -127,8 +127,8 @@ namespace NekoLib.Observability.RuntimeTests.LongRunningRecovery.Faults
                            "operations still appear in the same snapshot, and the provider reports normally once disarmed";
 
                 case FaultKinds.InspectionProviderTimesOut:
-                    return "the slow provider's slot carries a timed-out marker within the budget, the rest of the " +
-                           "snapshot is complete, and the capture returns inside its timeout";
+                    return "the snapshot retains earlier results, marks the slow and skipped providers as timed out, " +
+                           "and a fresh capture admits the skipped provider";
 
                 case FaultKinds.InspectionGlobalTeardown:
                     return "disposing the global runtime restores the process-wide slot to the null recorder, " +

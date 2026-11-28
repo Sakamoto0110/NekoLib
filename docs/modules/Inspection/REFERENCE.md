@@ -119,12 +119,10 @@ copied by a capture may finish after its handle or runtime is disposed.
 `CaptureSnapshot(maxOperations, timeout)` implements the
 `IInspectionSnapshotSource` boundary used by Diagnostics:
 
-1. it copies the newest requested operation window first, in sequence order;
-2. it copies current provider registrations;
-3. it invokes providers sequentially in registration order under one shared
-   completion budget;
-4. it records `CapturedUtc` after provider processing finishes or the budget is
-   exhausted.
+1. Copy the newest requested operation window in sequence order.
+2. Copy the current provider registrations and sort them by registration order.
+3. Start the shared wait budget and visit providers in that order.
+4. Record `CapturedUtc` after provider processing finishes or the budget expires.
 
 Negative limits or timeouts throw. Zero operations and a zero timeout are
 valid. Provider outcomes are isolated into values:
@@ -138,11 +136,12 @@ valid. Provider outcomes are isolated into values:
 Once a provider wait times out, the capture skips all later callbacks and
 records the timeout marker for each remaining provider key.
 
-The implementation measures the provider budget after copying operations and
-registrations and sorting providers. The .NET 9 qualification recorded 212 ms
-for the entire call with a 200 ms budget. The XML contract describes a bound on
-caller completion; that end-to-end guarantee remains open under
-[`INSP-010`](../../release-notes-2.0.0.md#an-inspection-capture-exceeded-the-requested-budget).
+The caller chooses the wait budget for each capture. The clock starts after
+copying operations and sorting the copied provider registrations. With a 200 ms
+budget, if the first provider consumes 150 ms, the next provider has at most
+the remaining 50 ms of requested wait. A zero budget skips every callback.
+Snapshot preparation, result construction, and scheduling can extend the
+elapsed time of the whole call beyond 200 ms.
 An already running provider can continue after the caller's wait expires.
 Each provider registration has at most one outstanding budgeted invocation;
 overlapping or repeated captures share that in-flight task instead of starting

@@ -85,7 +85,7 @@ interface required by each producer or consumer.
 | `ITelemetrySink` | Export or aggregate completed operations from the supplied pipeline. | The supplied pipeline dispatches inline and in registration order; return promptly, avoid recursive production through the same pipeline, and redact before persistence or transport. |
 | `ITelemetrySnapshotSource` | Expose a read-only completed-operation window. | Return a non-null newest window in completion order; this capability is not implied by `ITelemetry`. |
 | `IInspectionRecorder` | Supply an alternate opt-in recorder and registration owner. | Never evaluate lazy payloads while disabled; return caller-owned unregistration handles; keep callbacks bounded and document concurrency. `RegisterAction` remains experimental. |
-| `IInspectionSnapshotSource` | Give bounded evidence consumers a read-only Inspection view. | Return a non-null snapshot, allow partial state, and treat the timeout as a caller completion budget rather than delegate cancellation. Do not expose action invocation. |
+| `IInspectionSnapshotSource` | Give evidence consumers a read-only Inspection view. | Return a non-null snapshot, allow partial state, and share one wait budget across state providers. |
 
 For most applications the narrower sink/provider seams are preferable to
 reimplementing a whole capability. The supplied behavior and ownership rules
@@ -211,8 +211,10 @@ timeout, or UI marshalling.
 
 An `IInspectionSnapshotSource` is deliberately read-only and exposes no action
 invocation. It returns a non-null snapshot, may return partial state, and treats
-the timeout as a caller completion budget rather than cancellation of provider
-code. A custom source owns input validation, provider ordering, markers or
+the timeout as one budget for waiting on all state providers. A running provider
+can outlive the wait. Copying state, assembling the result, and scheduling can
+extend the elapsed time of the call beyond the requested budget.
+A custom source owns input validation, provider ordering, markers or
 error representation, synchronization, and failure isolation. Persistence and
 transport consumers must be prepared for shallow, mutable, sensitive values.
 
@@ -269,9 +271,8 @@ abandonment, or disposal.
 
 `IInspectionSnapshotSource` is the separate read-only consumer surface. It has
 no action invocation. `maxOperations` bounds the newest retained operation
-window; a concrete provider may return partial state when its shared provider
-budget expires. A timeout is a completion budget, not cancellation of a
-third-party delegate.
+window. The source may return partial state when the shared wait budget
+expires. An admitted third-party callback can continue after the call returns.
 
 `InspectionSnapshot` defensively copies and wraps its outer operations and
 state collections. `InspectionOperation.Payload` and snapshot state values stay

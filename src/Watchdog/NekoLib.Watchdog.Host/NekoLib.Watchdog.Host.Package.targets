@@ -49,12 +49,17 @@
           SkipUnchangedFiles="true" />
   </Target>
 
+  <Target Name="_NekoLibGetWatchdogHostPublishDestination"
+          Condition="'$(PublishDir)' != ''">
+    <PropertyGroup>
+      <_NekoLibWatchdogHostPublishDestination>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(PublishDir)', 'NekoLib.Watchdog.Host'))</_NekoLibWatchdogHostPublishDestination>
+    </PropertyGroup>
+  </Target>
+
   <Target Name="_NekoLibDeployWatchdogHostToPublishOutput"
+          DependsOnTargets="_NekoLibGetWatchdogHostPublishDestination"
           AfterTargets="Publish"
           Condition="'$(NekoLibWatchdogHostDeploy)' == 'true' and '$(DesignTimeBuild)' != 'true' and '$(IsCrossTargetingBuild)' != 'true' and '$(PublishDir)' != ''">
-    <PropertyGroup>
-      <_NekoLibWatchdogHostPublishDestination>$(PublishDir)NekoLib.Watchdog.Host\</_NekoLibWatchdogHostPublishDestination>
-    </PropertyGroup>
     <ItemGroup>
       <_NekoLibWatchdogHostPublishPayload Remove="@(_NekoLibWatchdogHostPublishPayload)" />
       <_NekoLibWatchdogHostPublishPayload Include="$(_NekoLibWatchdogHostToolsPath)**\*" />
@@ -76,20 +81,17 @@
   </Target>
 
   <Target Name="_NekoLibRemoveDisabledWatchdogHostFromPublishOutput"
+          DependsOnTargets="_NekoLibGetWatchdogHostPublishDestination"
           AfterTargets="Publish"
           Condition="'$(NekoLibWatchdogHostDeploy)' != 'true' and '$(DesignTimeBuild)' != 'true' and '$(IsCrossTargetingBuild)' != 'true' and '$(PublishDir)' != ''">
-    <PropertyGroup>
-      <_NekoLibWatchdogHostDisabledPublishDestination>$(PublishDir)NekoLib.Watchdog.Host\</_NekoLibWatchdogHostDisabledPublishDestination>
-    </PropertyGroup>
-    <RemoveDir Directories="$(_NekoLibWatchdogHostDisabledPublishDestination)" />
+    <RemoveDir Directories="$(_NekoLibWatchdogHostPublishDestination)" />
   </Target>
 
   <Target Name="_NekoLibCleanWatchdogHostBuildOutput"
+          DependsOnTargets="_NekoLibGetWatchdogHostPublishDestination"
           AfterTargets="Clean"
           Condition="'$(DesignTimeBuild)' != 'true' and '$(IsCrossTargetingBuild)' != 'true'">
-    <PropertyGroup>
-      <_NekoLibWatchdogHostCleanDestination>$(TargetDir)NekoLib.Watchdog.Host\</_NekoLibWatchdogHostCleanDestination>
-    </PropertyGroup>
-    <RemoveDir Directories="$(_NekoLibWatchdogHostCleanDestination)" />
+    <RemoveDir Directories="$(TargetDir)NekoLib.Watchdog.Host\" Condition="'$(TargetDir)' != ''" />
+    <RemoveDir Directories="$(_NekoLibWatchdogHostPublishDestination)" Condition="'$(PublishDir)' != ''" />
   </Target>
 </Project>

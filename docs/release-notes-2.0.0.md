@@ -63,8 +63,26 @@ covers dictionary inputs, nulls and join types.
   `CrashRootDirectory` to write the text report. `DumpWriter` defaults to null.
   To request a Windows minidump, apply `UseMiniDump()` to the options before
   constructing the handler.
-- **Inspection.** Once a provider times out, `CaptureSnapshot` skips the
-  remaining callbacks and records a timeout marker for each remaining provider.
+
+<a id="an-inspection-capture-exceeded-the-requested-budget"></a>
+
+### Inspection snapshot timing
+
+`IInspectionSnapshotSource.CaptureSnapshot` and `InspectionRuntime.CaptureSnapshot`
+use the caller's timeout as one wait budget shared across all state providers.
+On expiry, the capture preserves earlier results and marks the unfinished and
+skipped providers as timed out. A running callback can continue.
+The 1.x XML described a bound on caller completion. Callers that require a
+deadline for the entire operation must enforce it independently. [Budgeted snapshots](modules/Inspection/REFERENCE.md#budgeted-snapshots)
+
+<a id="clean-leaves-a-published-watchdoghost-in-a-custom-directory"></a>
+
+### Watchdog.Host cleanup
+
+On both target families, `dotnet clean` now removes
+the sidecar from the build output and the configured publish directory. When
+publishing with `-o`, pass the same directory to the clean invocation with
+`-p:PublishDir=...`. The package preserves files beside the sidecar directory.
 
 See the [coordinated family changelog](../CHANGELOG.md#unreleased) for the
 release summary.
@@ -80,14 +98,6 @@ A same-user echo request exceeded its three-second response timeout during the W
 ### Legacy Watchdog shutdown exceeded two test deadlines
 
 On WinForms `net481`, cleanup after a fatal worker failure and automatic stop in same-executable mode each exceeded the 15-second exit deadline. The desktop recovery suite passed 23 of 24 cases and the automatic bootstrap suite passed 143 of 144. Applications that need to know when a process has exited must observe process exit separately. The 60-second deadline on `RequestStopAsync()` covers acceptance of a request. Its acceptance and queue-expiry cases both passed under load. Follow-up needs to locate the delay in the two legacy shutdown paths. [Watchdog control contract](modules/Watchdog/REFERENCE.md#control-contract)
-
-### Clean leaves a published Watchdog.Host in a custom directory
-
-For sidecar deployments on both supported target families, `Clean` removed the helper from the build output and left the previously published helper in an explicitly configured `PublishDir`. Reusing that directory can carry the helper into a later deployment. Packaging from a fresh publish directory avoids carrying over that previous file. The cleanup boundary for custom publish directories remains open under `WDGHOST-005`.
-
-### An Inspection capture exceeded the requested budget
-
-A .NET 9 run measured 212 ms from capture invocation to return with a 200 ms provider budget. The workload passed its three-second test guard. Consumers should allow for a difference between the configured provider budget and the observed end-to-end latency. Closing `INSP-010` requires specifying which interval the budget covers and measuring that interval in the regression.
 
 ### Cleanup of a partially written native dump remains unverified
 

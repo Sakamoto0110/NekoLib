@@ -64,11 +64,18 @@ Build and publish copy the selected payload to the package-owned directory:
 
 With deployment enabled, build and publish each replace their own copy of
 that child directory. With deployment disabled, the corresponding build or
-publish target removes its copy. `Clean` removes the child under `TargetDir`.
-Qualification on both target families found that a copy previously published
-to a custom `PublishDir` remained there after `Clean`. The broader cleanup
-criterion remains open under [`WDGHOST-005`](../../release-notes-2.0.0.md#clean-leaves-a-published-watchdoghost-in-a-custom-directory). The
-package never owns the parent output directory, application settings,
+publish target removes its copy. `Clean` removes the Host child under both
+`TargetDir` and the `PublishDir` evaluated for that invocation. If you set
+`PublishDir` persistently in the project, an ordinary clean uses it. If you
+selected the directory with `dotnet publish -o`, pass the same directory to
+`dotnet clean`. Use an absolute path when running from a different directory.
+
+```powershell
+dotnet publish App.csproj -c Release -o C:\staging\app
+dotnet clean App.csproj -c Release -p:PublishDir=C:\staging\app
+```
+
+The package never owns the parent output directory, application settings,
 credentials, target executable, working directory, runtime installation,
 installer, updater, signing policy, or filesystem ACLs, and it must never delete
 outside its fixed child directory.

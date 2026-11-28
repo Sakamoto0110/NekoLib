@@ -421,11 +421,13 @@ namespace NekoLib.Observability.RuntimeTests.LongRunningRecovery.Workload
 
                     ScenarioStateProvider healthy = ScenarioStateProvider.Healthy("budget-healthy");
                     ScenarioStateProvider slow = ScenarioStateProvider.Slow("budget-slow", TimeSpan.FromMilliseconds(700));
+                    ScenarioStateProvider last = ScenarioStateProvider.Healthy("budget-last");
 
                     int baseline = runtime.GetDiagnostics().ProviderCount;
 
                     using (runtime.RegisterStateProvider("scenario", healthy.Key, healthy.Snapshot))
                     using (runtime.RegisterStateProvider("scenario", slow.Key, slow.Snapshot))
+                    using (runtime.RegisterStateProvider("scenario", last.Key, last.Snapshot))
                     {
                         for (int i = 0; i < 25; i++)
                             runtime.Record("scenario", "beside-a-slow-provider");
@@ -439,6 +441,9 @@ namespace NekoLib.Observability.RuntimeTests.LongRunningRecovery.Workload
 
                         check.Equal(ProviderMarkers.TimedOut, snapshot.State["scenario::budget-slow"] as string,
                             "the slow provider's marker");
+                        check.Equal(ProviderMarkers.TimedOut, snapshot.State["scenario::budget-last"] as string,
+                            "the skipped provider's marker");
+                        check.Equal(0L, last.Calls, "calls to the skipped provider");
 
                         object healthyValue = snapshot.State["scenario::budget-healthy"];
                         check.That(healthyValue is string &&
@@ -449,8 +454,7 @@ namespace NekoLib.Observability.RuntimeTests.LongRunningRecovery.Workload
                             "operations were lost from a snapshot containing a slow provider");
 
                         check.That(clock.Elapsed < TimeSpan.FromSeconds(3),
-                            "the capture took " + clock.ElapsedMilliseconds +
-                            "ms against a 200ms budget, so the budget was not honoured");
+                            "the capture exceeded the scenario's three-second liveness guard");
 
                         check.Note("a 700ms provider against a 200ms budget returned a timed-out marker and the " +
                                    "capture finished in " + clock.ElapsedMilliseconds + "ms");
@@ -459,6 +463,7 @@ namespace NekoLib.Observability.RuntimeTests.LongRunningRecovery.Workload
                         slow.Armed = false;
                         InspectionSnapshot recovered = runtime.CaptureSnapshot(
                             int.MaxValue, TimeSpan.FromSeconds(5));
+                        check.Equal(1L, last.Calls, "calls to the last provider with a fresh capture budget");
 
                         check.That(!string.Equals(recovered.State["scenario::budget-slow"] as string,
                                        ProviderMarkers.TimedOut, StringComparison.Ordinal),

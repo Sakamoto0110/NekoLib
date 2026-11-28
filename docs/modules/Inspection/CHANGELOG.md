@@ -26,13 +26,13 @@ duplicating package hashes or release provenance.
 
 ## Unreleased
 
-**Packages:** `NekoLib.Inspection`
+**Packages:** `NekoLib.Inspection`, `NekoLib.Core`
 
-**Compatibility class:** bug fix, targeting `2.0.0`
+**Compatibility class:** bug fix and documented timing contract change, targeting `2.0.0`
 
 **Consumer impact:** Once a provider times out, `CaptureSnapshot` skips all remaining callbacks and records a timeout marker for each remaining provider. See [INSP-ISSUE-001](ISSUES.md#insp-issue-001) for the affected 1.x behavior.
 
-**Migration:** none
+**Migration:** Treat the timeout passed to `CaptureSnapshot` as one shared allowance for provider waits. The previous XML also described a deadline for returning to the caller. Consumers that require an end-to-end deadline must enforce it at the call boundary. [Budgeted snapshots](REFERENCE.md#budgeted-snapshots)
 
 ## 1.1.0
 

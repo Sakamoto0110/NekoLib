@@ -503,6 +503,36 @@ function Get-ConsumerBuildProperties {
     )
 }
 
+function Assert-WatchdogHostClean {
+    param([string]$ProjectPath, [string]$BuildDirectory, [string]$PublishDirectory)
+
+    $properties = @(Get-ConsumerBuildProperties -ProjectPath $ProjectPath)
+    Invoke-DotNet -Arguments (@(
+        "publish", $ProjectPath, "-c", $Configuration, "--no-build", "--no-restore", "-o", $PublishDirectory
+    ) + $properties)
+
+    foreach ($directory in $BuildDirectory, $PublishDirectory) {
+        $hostExecutable = Join-Path $directory "NekoLib.Watchdog.Host\NekoLib.Watchdog.Host.exe"
+        if (-not (Test-Path -LiteralPath $hostExecutable -PathType Leaf)) {
+            throw "Missing deployed Watchdog Host before Clean: $hostExecutable"
+        }
+        [System.IO.File]::WriteAllText((Join-Path $directory "consumer-owned.txt"), "preserve")
+    }
+
+    Invoke-DotNet -Arguments (@(
+        "clean", $ProjectPath, "-c", $Configuration, "-p:PublishDir=$PublishDirectory"
+    ) + $properties)
+
+    foreach ($directory in $BuildDirectory, $PublishDirectory) {
+        if (Test-Path -LiteralPath (Join-Path $directory "NekoLib.Watchdog.Host")) {
+            throw "Clean retained the Watchdog Host sidecar under $directory."
+        }
+        if ([System.IO.File]::ReadAllText((Join-Path $directory "consumer-owned.txt")) -ne "preserve") {
+            throw "Clean changed a consumer-owned file under $directory."
+        }
+    }
+}
+
 $previousFeed = $env:NEKOLIB_LOCAL_FEED
 $previousCache = $env:NEKOLIB_PACKAGE_CACHE
 $env:NEKOLIB_LOCAL_FEED = $combinedFeed
@@ -881,16 +911,10 @@ try {
         throw "The Host package did not restore the sidecar after deployment was re-enabled."
     }
 
-    Invoke-DotNet -Arguments (@(
-        "clean",
-        $winForms9Project,
-        "-c",
-        $Configuration
-    ) + $winForms9BuildProperties)
-
-    if (Test-Path -LiteralPath $net9HostOutput) {
-        throw "dotnet clean did not remove the Watchdog Host sidecar."
-    }
+    Assert-WatchdogHostClean -ProjectPath (Join-Path $consumerRoot "WinForms481\WinForms481.csproj") `
+        -BuildDirectory (Split-Path -Parent $net481HostOutput) -PublishDirectory (Join-Path $publishRoot "net481")
+    Assert-WatchdogHostClean -ProjectPath $winForms9Project `
+        -BuildDirectory (Split-Path -Parent $net9HostOutput) -PublishDirectory $net9PublishOutput
 }
 finally {
     $env:NEKOLIB_LOCAL_FEED = $previousFeed

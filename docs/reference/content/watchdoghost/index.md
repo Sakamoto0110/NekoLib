@@ -47,7 +47,7 @@ Set `NekoLibWatchdogHostDeploy` to `false` to stop deployment. For a modern cons
 
 The Host and `NekoLib.Watchdog` speak an internal protocol. Upgrade both together and rebuild, or bootstrap fails with an explicit protocol-mismatch error.
 
-**Known limit in 2.0.0.** `Clean` removes the Host from the build output, but a copy previously published to a custom `PublishDir` stays there. Package from a fresh publish directory so an old helper is not carried into a later deployment. See the [known issue](../../../release-notes-2.0.0.md#clean-leaves-a-published-watchdoghost-in-a-custom-directory).
+`Clean` removes the Host child directory from build output and from the configured publish directory. If you used `dotnet publish -o`, pass that same directory to `dotnet clean -p:PublishDir=...`. Files beside the published Host directory are preserved.
 
 ## Read next
 

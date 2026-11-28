@@ -12,11 +12,13 @@ namespace NekoLib.Core.Inspection
     {
         /// <summary>Captures a bounded best-effort view of operations and state.</summary>
         /// <param name="maxOperations">Maximum number of newest operations requested.</param>
-        /// <param name="timeout">Shared caller completion budget for state providers.</param>
+        /// <param name="timeout">One budget shared across waits for state providers in this capture.</param>
         /// <returns>A non-null snapshot, which may contain partial state.</returns>
         /// <remarks>
-        /// The timeout bounds caller completion; it is not cancellation of
-        /// third-party provider code. Concrete implementations define validation of
+        /// A provider wait can use only the remaining budget. A callback already
+        /// running can continue after the wait expires. Snapshot preparation,
+        /// finalization, and scheduling can extend the elapsed time of the call.
+        /// Concrete implementations define validation of
         /// negative inputs and their provider ordering and failure markers.
         /// </remarks>
         InspectionSnapshot CaptureSnapshot(int maxOperations, TimeSpan timeout);

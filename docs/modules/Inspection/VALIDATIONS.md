@@ -369,3 +369,35 @@ the freeze holds; and `INSP-VALREQ-016` has never been executed.
 **Gaps:** Provider code remains cooperative and cannot be cancelled by the snapshot timeout. This focused result covers the source test assemblies.
 
 **Supersedes:** the narrower callback coverage in `INSP-VALEVID-20261127-001` for the updated source
+
+## INSP-VALEVID-20261128-001
+
+**Requirement IDs:** `INSP-VALREQ-005`, `INSP-VALREQ-010`
+
+**Version:** `2.0.0-local.gates.202611281426` for package consumption and XML/API comparisons
+
+**Commit:** working tree based on `91c797489035acba263f6e0dddff51e69029c2ce`
+
+**Tree state:** local changes to the public XML comments, qualification criteria and regressions
+
+**Environment:** Windows x64, Release
+
+**Targets:** `net481` and `net9.0`
+
+**Command or scenario:** `NekoLib.Inspection.Tests.Unit`, the E3-OBS sustained smoke and shortened recovery rehearsal, and a package-only consumer with a blocked provider followed by a counted callback
+
+**Execution:** automated
+
+**Evidence level:** automated-runtime
+
+**Result:** PASS
+
+**Artifacts:** local `artifacts/watchdog-host-clean-20261128-141730/` contains the unit log, `inspection-archives.json`, `inspection-consumer-<TFM>.log`, and `scenarios.json` pointing to each E3-OBS result and its adjacent event and resource records.
+
+**Observed:** All 42 Inspection unit tests passed per target. Two individually admissible waits exceeded one shared budget when combined. The package consumer retained the earlier healthy result, marked the blocked and skipped providers as timed out, and counted zero invocations of the skipped callback. After releasing the blocker, a fresh capture invoked that callback once. With a 200 ms wait budget, whole-call times were 197 ms on `net481` and 220 ms on `net9.0`. All four Core/Inspection package XML entries matched the approved contract and all four packaged API surfaces matched the existing signatures.
+
+The sustained runs both completed the 15-minute window (904 seconds each). The Inspection phase passed 1,242 checks on `net481` and 1,278 on `net9.0`. The shortened recovery runs passed 21 Inspection checks each, including the timed-out provider and the fresh capture. All four runs reported zero unexpected failures and successful cleanup.
+
+**Gaps:** Local prerelease packages and source-based E3-OBS workers. The shortened recovery run exercises the changed fault and is below the nominal recovery rehearsal duration. Stable package qualification is separate.
+
+**Supersedes:** the interpretation of the 200 ms measurement as a whole-call deadline for 2.0. Earlier measured latencies remain valid for their original candidates.

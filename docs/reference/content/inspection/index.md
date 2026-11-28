@@ -29,7 +29,7 @@ var snapshot = inspection.CaptureSnapshot(
 Console.WriteLine(snapshot.Operations[0].Operation); // Opened
 ```
 
-**Changed in 2.0.** Providers share one budget per snapshot. Once a provider wait times out, `CaptureSnapshot` skips the remaining callbacks and records a timeout marker for each remaining provider. A qualification run measured 212 ms end to end against a 200 ms budget, so allow for latency beyond the configured budget. See the [2.0.0 release notes](../../../release-notes-2.0.0.md#an-inspection-capture-exceeded-the-requested-budget).
+**Changed in 2.0.** `CaptureSnapshot` shares the caller's wait budget across all state providers. A timed-out provider can continue running. Later callbacks are skipped and receive timeout markers. Preparation, finalization, and scheduling can extend the whole call beyond the budget. [Upgrade guidance](../../../release-notes-2.0.0.md#inspection-snapshot-timing)
 
 Concrete action registration and invocation remain experimental under `NEKOEXP0001`. The marker is release signaling, not access control.
 

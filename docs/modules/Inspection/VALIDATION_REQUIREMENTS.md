@@ -114,7 +114,7 @@ Telemetry checks are not Inspection evidence.
 
 **Targets:** both focused test targets
 
-**Acceptance criteria:** The suite proves that negative limits or timeouts throw with their parameter names while zero operations and a zero timeout are valid, that a null provider result, a throwing provider, and a provider exceeding or skipped after the shared budget each yield their documented marker, that the shared budget skips later providers once exhausted, that repeated or overlapping captures share one outstanding invocation per registration, that a failure arriving after a caller timed out is still observed rather than lost, that a later capture can start fresh work once the task completes, and that operations are copied before providers run so the capture is not one atomic instant.
+**Acceptance criteria:** Negative limits or timeouts throw with their parameter names. Zero operations and a zero timeout are valid. A provider that returns null, throws, exceeds the remaining budget or is skipped after expiry receives its documented marker. Two callbacks that each fit within the requested timeout must share the original budget. Skipped callbacks must have zero invocations. Repeated or overlapping captures share one outstanding invocation per registration, late failures are observed, and a later capture can start fresh work after completion. Operations are copied before the providers run.
 
 **Required evidence level:** automated-runtime
 
@@ -204,7 +204,7 @@ Telemetry checks are not Inspection evidence.
 
 **Targets:** a sustained scenario run on each supported target
 
-**Acceptance criteria:** A sustained run holds bounded retention exactly at capacity under continuous recording, isolates a throwing provider into its marker while healthy providers stay in the same snapshot, marks a slow provider as timed out with the capture still returning inside its budget, restores the process-wide slot to the null recorder on teardown and admits a fresh installation afterwards, and ends with provider and registration counts back to baseline and with threads and handles inside a bounded allowance. Duration, workload, concurrency, operations, faults, expected and actual recovery, resource measurements, acceptance criteria, and cleanup are recorded, and no unmeasured threshold is invented.
+**Acceptance criteria:** A sustained run holds bounded retention at capacity under continuous recording and isolates a throwing provider into its marker. For the shared provider-wait budget, retain earlier results, mark a slow provider and each skipped provider as timed out, and verify that later callbacks were never invoked by that capture. A new capture has a fresh budget. Record the requested budget and total call duration separately. On teardown, restore the process-wide slot to the null recorder, admit a fresh installation, and verify that provider and registration counts return to baseline and that threads and handles stay within the scenario's bounded allowance. Record duration, workload, concurrency, operations, faults, recovery, resource measurements, acceptance criteria, and cleanup.
 
 **Required evidence level:** automated-runtime
 

@@ -122,6 +122,7 @@ namespace NekoLib.Observability.RuntimeTests.LongRunningRecovery.Workload
                     ScenarioStateProvider empty = ScenarioStateProvider.ReturnsNull("null");
                     ScenarioStateProvider throws = ScenarioStateProvider.Throws("throws");
                     ScenarioStateProvider slow = ScenarioStateProvider.Slow("slow", TimeSpan.FromMilliseconds(600));
+                    ScenarioStateProvider last = ScenarioStateProvider.Healthy("last");
 
                     using (InspectionRuntime runtime = new InspectionRuntime(
                         new InspectionOptions { Capacity = 32 }))
@@ -129,6 +130,7 @@ namespace NekoLib.Observability.RuntimeTests.LongRunningRecovery.Workload
                     using (runtime.RegisterStateProvider("scenario", empty.Key, empty.Snapshot))
                     using (runtime.RegisterStateProvider("scenario", throws.Key, throws.Snapshot))
                     using (runtime.RegisterStateProvider("scenario", slow.Key, slow.Snapshot))
+                    using (runtime.RegisterStateProvider("scenario", last.Key, last.Snapshot))
                     {
                         runtime.Record("scenario", "before-the-snapshot");
 
@@ -137,7 +139,7 @@ namespace NekoLib.Observability.RuntimeTests.LongRunningRecovery.Workload
                             int.MaxValue, TimeSpan.FromMilliseconds(200));
                         clock.Stop();
 
-                        check.Equal(4, snapshot.State.Count, "state slots in the snapshot");
+                        check.Equal(5, snapshot.State.Count, "state slots in the snapshot");
 
                         object healthyValue = snapshot.State["scenario::healthy"];
                         check.That(healthyValue is string && ((string)healthyValue).StartsWith("healthy", StringComparison.Ordinal),
@@ -153,12 +155,11 @@ namespace NekoLib.Observability.RuntimeTests.LongRunningRecovery.Workload
                         check.Equal(ProviderMarkers.TimedOut, snapshot.State["scenario::slow"] as string,
                             "the marker for a provider that exceeded the budget");
 
-                        // The budget is what makes a snapshot safe to take from a
-                        // consumer thread, so the capture has to respect it even
-                        // though one provider ignores it.
+                        check.Equal(ProviderMarkers.TimedOut, snapshot.State["scenario::last"] as string,
+                            "the marker for a provider skipped after the shared budget expired");
+                        check.Equal(0L, last.Calls, "calls to the skipped provider");
                         check.That(clock.Elapsed < TimeSpan.FromSeconds(3),
-                            "the capture took " + clock.ElapsedMilliseconds +
-                            "ms against a 200ms budget with one 600ms provider");
+                            "the capture exceeded the scenario's three-second liveness guard");
 
                         check.Equal(1, snapshot.Operations.Count, "operations alongside the misbehaving providers");
 
@@ -171,7 +172,8 @@ namespace NekoLib.Observability.RuntimeTests.LongRunningRecovery.Workload
                         // isolates failures the same way but has no timeout, so
                         // the slow provider is genuinely waited for.
                         IReadOnlyDictionary<string, object> state = runtime.CaptureState();
-                        check.Equal(4, state.Count, "slots from CaptureState");
+                        check.Equal(5, state.Count, "slots from CaptureState");
+                        check.Equal(1L, last.Calls, "calls to the last provider during the unbudgeted read");
                         check.Equal(ProviderMarkers.Null, state["scenario::null"] as string,
                             "CaptureState marker for null");
                         check.That(ProviderMarkers.IsThrown(state["scenario::throws"]),

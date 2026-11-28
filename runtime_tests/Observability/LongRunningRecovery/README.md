@@ -124,7 +124,7 @@ dispatched at its planned monotonic offset from the campaign start:
 | `log-flush-blocked` | `Flush(timeout)` returns `false` inside its bound rather than hanging; writing continues; `Flush` returns `true` once released |
 | `telemetry-sink-throws` | the pipeline keeps recording, bounded retention is unaffected, the next operation records normally |
 | `inspection-provider-throws` | the failing slot carries a thrown marker; healthy providers and operations stay in the same snapshot |
-| `inspection-provider-times-out` | the slow slot carries a timed-out marker and the capture returns inside its budget |
+| `inspection-provider-times-out` | the capture retains earlier results, marks the slow and skipped providers as timed out, and admits the skipped provider on a fresh capture. Whole-call duration is recorded separately. |
 | `inspection-global-teardown` | disposal restores the process-wide slot to the null recorder; recording through it is inert; a fresh `EnableGlobal` succeeds |
 
 `--no-global-inspection` drops the last kind. That changes the schedule and

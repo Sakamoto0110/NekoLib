@@ -260,6 +260,32 @@ namespace NekoLib.Inspection.Tests.Unit
         }
 
         [Fact]
+        public void CaptureSnapshot_SecondProviderGetsOnlyTheRemainingBudget()
+        {
+            using var runtime = new InspectionRuntime();
+            var release = new TaskCompletionSource<bool>();
+            object WaitForProvider()
+            {
+                release.Task.Wait(TimeSpan.FromMilliseconds(1250));
+                return "completed";
+            }
+
+            using var first = runtime.RegisterStateProvider("Module", "first", WaitForProvider);
+            using var second = runtime.RegisterStateProvider("Module", "second", WaitForProvider);
+            try
+            {
+                // Each wait fits on its own. Together they exceed one capture's budget.
+                var snapshot = runtime.CaptureSnapshot(0, TimeSpan.FromSeconds(2));
+                Assert.Equal("completed", snapshot.State["Module::first"]);
+                Assert.Equal("<snapshot timed out>", snapshot.State["Module::second"]);
+            }
+            finally
+            {
+                release.SetResult(true);
+            }
+        }
+
+        [Fact]
         public void CaptureSnapshot_SharedBudgetExpires_SkipsLaterProviders()
         {
             var skippedInvocations = 0;

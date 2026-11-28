@@ -20,6 +20,7 @@ See the [upcoming 2.0.0 release notes](docs/release-notes-2.0.0.md) for
 the removed signatures and upgrade steps. The [known issues and qualification limits](docs/release-notes-2.0.0.md#known-issues-and-qualification-limits) describe the open runtime and deployment findings for this candidate.
 
 - `NekoLib.Watchdog` adds `RequestStopAsync()` with a 60-second acceptance deadline and a request-specific receipt. An expired stop cannot execute later. See the [control contract](docs/modules/Watchdog/REFERENCE.md#control-contract).
+- `NekoLib.Watchdog.Host` now removes its sidecar from both the build output and the configured publish directory on `Clean`. When publishing with `-o`, pass the same directory to `dotnet clean -p:PublishDir=...`.
 - `NekoLib.Data` removes four QueryBuilder overloads deprecated since `1.1.0`:
   dictionary-based `InsertInto` and `Update`, condition-template `Where`, and
   string-typed `Join`. Migrate to `Value`, `Set`, structured `Where` or
@@ -48,7 +49,9 @@ the removed signatures and upgrade steps. The [known issues and qualification li
   native Windows dump.
 - `NekoLib.Inspection` fixes shared snapshot budgeting. After a provider times
   out, the capture marks all remaining providers as timed out and skips their
-  callbacks. See the [Inspection issue](docs/modules/Inspection/ISSUES.md#insp-issue-001).
+  callbacks. The 2.0 Core and Inspection XML specifies one budget for provider
+  waits. Callers requiring an end-to-end deadline must enforce it separately.
+  [Inspection snapshot timing](docs/release-notes-2.0.0.md#inspection-snapshot-timing) · [Prior behavior](docs/modules/Inspection/ISSUES.md#insp-issue-001)
 
 ## 1.4.0 — compatible minor released 2026-11-24
 

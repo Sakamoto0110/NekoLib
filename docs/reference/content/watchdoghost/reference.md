@@ -18,4 +18,4 @@ Find the runtime, architecture and deployment directory for .NET Framework 4.8.1
 
 ## Upgrade the application
 
-Keep both packages in sync and account for existing files in a custom publish directory. [Version compatibility and cleanup](index.md#keep-versions-aligned)
+Keep both packages in sync and clean the deployed sidecar from a custom publish directory. [Version compatibility and cleanup](index.md#keep-versions-aligned)

@@ -327,3 +327,33 @@ The executed records follow.
 **Gaps:** This completes the paused public scope of record 003. Native window-message responsiveness does not certify every dispatcher/worker or business progress. Missing-window and pre-activation targets, x86, cross-user/elevation, restricted-token, mixed-runtime, human visual acceptance, nominal-duration soak and live external-provider coverage remain outside this campaign.
 
 **Supersedes:** `WDGHOST-VALEVID-20261124-003` only for its paused public-repeat limitation; source/package identity and all other exclusions remain unchanged
+
+## WDGHOST-VALEVID-20261128-001
+
+**Requirement IDs:** `WDGHOST-VALREQ-005`
+
+**Version:** `2.0.0-local.gates.202611281426`
+
+**Commit:** working tree based on `91c797489035acba263f6e0dddff51e69029c2ce`
+
+**Tree state:** local Host targets and consumer regression changes
+
+**Environment:** Windows x64, Release, package-only consumers with isolated NuGet caches
+
+**Targets:** `net481` and `net9.0-windows`
+
+**Command or scenario:** `Assert-WatchdogHostClean` from `eng/test-local-packages.ps1` against the previous 2.0.0 candidate and the corrected local package. An additional consumer set a relative `PublishDir` in its project and ran ordinary `dotnet clean` twice.
+
+**Execution:** automated
+
+**Evidence level:** automated-runtime
+
+**Result:** PASS
+
+**Artifacts:** local `artifacts/watchdog-host-clean-20261128-141730/` contains `baseline.json`, `combined.json`, `project-layout-combined.json`, and `multi-target-clean-result.txt`. Corrected Host package SHA-256: `F83882153040F85C677A305E094DAB86BBFB7F85EF60A848298C90733DFBE49C`.
+
+**Observed:** The baseline left the published sidecar on both targets. The corrected package removed both deployed copies for an absolute command-line destination and a project-configured relative destination containing spaces. One clean of the multi-target project also removed all four copies together. Consumer-owned sibling files survived. A repeated publish cleared stale payload files, opting out cleared both copies, and re-enabling restored them.
+
+**Gaps:** Local prerelease evidence. The definitive stable archive still requires its release qualification.
+
+**Supersedes:** the failed custom publish-directory observation on `91c7974` for the corrected package only.

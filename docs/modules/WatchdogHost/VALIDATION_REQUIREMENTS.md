@@ -115,7 +115,7 @@ deliberate classification from the contract review, not an omission.
 
 **Targets:** `net481` and `net9.0-windows` consumers, build and publish
 
-**Acceptance criteria:** Build and publish each populate the owned directory; a stale file placed in it before a rebuild is removed; `NekoLibWatchdogHostDeploy=false` removes the directory from both build and publish output; re-enabling restores it; and `dotnet clean` removes it. Nothing outside the owned child directory is ever removed.
+**Acceptance criteria:** Build and publish each populate the owned directory. A rebuild removes stale files from it. Setting `NekoLibWatchdogHostDeploy=false` removes the directory from build and publish output, and re-enabling deployment restores it. On each target, publish to an explicit custom directory and run `dotnet clean` with the same `PublishDir`. Both the build and published sidecar directories must disappear. The package may delete files only within its own child directory at each destination. Verify that consumer-owned sentinel files beside both directories survive.
 
 **Required evidence level:** automated-runtime
 
