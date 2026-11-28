@@ -244,7 +244,7 @@ cycles.
 | | |
 |---|---|
 | Core technical reference | [`docs/modules/Core/REFERENCE.md`](docs/modules/Core/REFERENCE.md) |
-| HTML API reference by module, framework and subject | [Build and preview the reference](https://github.com/Sakamoto0110/NekoLib/blob/master/docs/reference/README.md) |
+| HTML API reference by module, framework and subject | [Browse the 2.0.0 API reference](https://sakamoto0110.github.io/NekoLib/2.0.0/) · [Build it locally](https://github.com/Sakamoto0110/NekoLib/blob/master/docs/reference/README.md) |
 | Navigation technical reference | [`docs/modules/Navigation/REFERENCE.md`](docs/modules/Navigation/REFERENCE.md) |
 | Inspection technical reference | [`docs/modules/Inspection/REFERENCE.md`](docs/modules/Inspection/REFERENCE.md) |
 | Pipes technical reference | [`docs/modules/Pipes/REFERENCE.md`](docs/modules/Pipes/REFERENCE.md) |

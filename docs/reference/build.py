@@ -867,7 +867,8 @@ def main():
     if versions != {cfg['version']}:
         raise SystemExit(f'Expected every package at {cfg["version"]}, found {sorted(versions)}')
 
-    revision = git('rev-parse', '--short', 'HEAD') or 'master'
+    commit = git('rev-parse', 'HEAD')
+    revision = commit[:7] or 'master'
     dirty = bool(git('status', '--porcelain', '--', 'docs', 'src'))
     site_links = {}
     for module in selected:
@@ -912,12 +913,10 @@ def main():
         'generated': started.isoformat(timespec='seconds'),
         'profile': cfg['profile'],
         'label': cfg['releaseLabel'],
-        'docfx': {'path': docfx, 'version': cfg['docfxVersion']},
-        'packageDirectory': repo_path(cfg['packageDirectory']).relative_to(REPO).as_posix()
-        if REPO in repo_path(cfg['packageDirectory']).resolve().parents else str(repo_path(cfg['packageDirectory'])),
-        'documentation': {'revision': revision, 'dirty': dirty, 'commit': git('rev-parse', 'HEAD')},
+        'docfx': {'version': cfg['docfxVersion']},
+        'documentation': {'revision': revision, 'dirty': dirty, 'commit': commit},
         'packages': family,
-        'views': [{k: v for k, v in view.items() if k not in ('path', 'output', 'topics', 'title', 'targetLabel')} for view in views],
+        'views': [{k: v for k, v in view.items() if k not in ('path', 'output', 'xrefSources', 'topics', 'title', 'targetLabel')} for view in views],
         'catalog': catalogs,
         'publicApi': api,
     }

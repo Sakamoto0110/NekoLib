@@ -19,6 +19,8 @@ python docs/reference/serve.py --open
 
 The build writes `artifacts/docs/reference/2.0.0/index.html`. The preview serves it at `http://127.0.0.1:8090/2.0.0/`. Every link is relative, so the site also works under a project subpath. Module landing pages search their embedded catalog when opened directly from disk. DocFX's own search needs HTTP.
 
+The [public 2.0.0 reference](https://sakamoto0110.github.io/NekoLib/2.0.0/) is served from the root of the `gh-pages` branch. Each version has its own directory. To update it, build and verify the HTML, then copy that version's generated directory to the branch. The root `.nojekyll` file lets Pages serve the generated files directly. NuGet publication uses a separate release workflow.
+
 | Option | Use |
 |---|---|
 | `--packages <folder>` | Build from another package folder. The default is set in [config/site.json](config/site.json). |
