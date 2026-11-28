@@ -36,7 +36,7 @@ dotnet tool install docfx --version 2.81.0 --tool-path artifacts/docs/reference/
 
 ## Package inputs
 
-The default profile reads the local review packages from `artifacts/docs/reference/review-current/packages/`. On a fresh checkout, pass `--packages` with a folder containing the 16 coordinated 2.0.0 packages. For the publication review, use the exact archives built from the approved release commit. The build checks package versions and records the archive and file hashes, the source revision declared in each `.nuspec`, and the documentation revision in `provenance.json`. A candidate packed with working-tree XML changes can declare its base commit. The archive hashes identify the bytes used for the reference.
+The release profile reads the 16 signed 2.0.0 packages from `artifacts/release-qualification-8f31843/publication/signed/feed/`. On a fresh checkout, download the 16 NekoLib 2.0.0 archives from NuGet.org into one directory and pass its path with `--packages`. The build checks the package versions and records the archive and file hashes, source revisions from the package metadata, and documentation revision in `provenance.json`.
 
 DocFX resolves references from the folder of the documented assembly. The build places the package's NekoLib dependencies for the same target, and their NuGet dependencies from the global packages folder, beside each input. When DocFX still reports a framework assembly it cannot resolve, the build copies the reference assembly from .NET Framework 4.8.1 or the .NET 9 Windows Desktop reference pack. Do not add a `references` list to the DocFX metadata configuration: it replaces DocFX's default framework set and the compilation loses `System.Object`.
 

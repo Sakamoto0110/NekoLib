@@ -1,10 +1,10 @@
 {
   "profile": "release",
   "version": "2.0.0",
-  "releaseLabel": "2.0.0 candidate",
-  "appFooter": "{title} 2.0.0 candidate · Package base {commit}",
+  "releaseLabel": "2.0.0",
+  "appFooter": "{title} 2.0.0 · Package base {commit}",
   "layout": "family",
-  "packageDirectory": "artifacts/docs/reference/review-current/packages",
+  "packageDirectory": "artifacts/release-qualification-8f31843/publication/signed/feed",
   "output": "artifacts/docs/reference/2.0.0",
   "work": "artifacts/docs/reference/_work/2.0.0",
   "repository": "https://github.com/Sakamoto0110/NekoLib",

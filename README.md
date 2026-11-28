@@ -6,6 +6,21 @@ Runtime libraries support **.NET Framework 4.8.1** and **.NET 9**, with Windows-
 
 Already using 1.x? The [2.0 migration guide](https://github.com/Sakamoto0110/NekoLib/blob/master/docs/modules/Data/migrations/querybuilder-structured-api.md) maps each removed QueryBuilder call to its replacement.
 
+## DungeonMarketplace
+
+DungeonMarketplace is a separately versioned Windows x64 WPF kiosk that consumes the published NekoLib NuGet packages. A customer can choose supplies from 16 Spring channels or collect a specific item from one of 25 Locker doors. The application uses NekoLib for page navigation, serial communication, database access, telemetry and Watchdog supervision. It records stock and wallet transactions locally in Access and synchronizes them to SQL Server. [Native WPF screenshot from the 2.0.0 consumer](docs/assets/dungeonmarketplace-supervision-2.0.jpg)
+
+The consumer repository contains the 1.4.0 baseline at `38612cb` and the 2.0.0 migration at `c764245` on `migration/nekolib-2.0`. Its README gives the build and first-run commands. Reviewers can also open `docs/Nekolib-2.0-walkthrough/FINAL-REPORT.md` in that checkout for the resolved packages, runtime checks and five test cases that failed on both baselines.
+
+| What to try | Requirements for this consumer |
+| --- | --- |
+| Open the kiosk and browse | Windows x64, .NET 9 Desktop Runtime x64 and ACE 16 x64. Provision the demo under the local Windows account with a SQL Server development instance on port 1433. Browsing a provisioned catalog works with the controllers disconnected. |
+| Import catalog items | Internet access to the D&D 5e SRD API and a demo Superuser account. |
+| Try the two boards on their own, without a serial driver | NekoPcbEmulator and its bundled TestClient support loopback TCP (default) and Windows named pipes (`--pipe`). Both modes run without com0com. |
+| Test a withdrawal through virtual serial ports in consumer build 19 | The **NekoPcbEmulator 1.2.1** release simulates both boards. **com0com** supplies the two virtual null-modem pairs. Spring uses COM6 in the kiosk and COM5 in the emulator. Locker uses COM3 in the kiosk and COM4 in the emulator. [Emulator release](https://github.com/Sakamoto0110/NekoPcbEmulator/releases/tag/v1.2.1) · [com0com](https://sourceforge.net/projects/com0com/) |
+
+In the compact demo distribution, run `Start-Emulator.cmd` first and then `Start.cmd` from the same package. An empty installation needs an allocated product and stock before a customer can make a withdrawal. The recorded hardware evidence uses the emulator.
+
 ## Quickstart: open a catalog page in WinForms
 
 On Windows with the .NET 9 SDK, create a WinForms app and install the 2.0.0 adapter from NuGet.org. The example uses the native controls from the WinForms template.
