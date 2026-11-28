@@ -25,7 +25,13 @@
 `System.IO.Ports` on `net9.0` and `Microsoft.Bcl.AsyncInterfaces` on `net481`.
 
 ```csharp
-var protocol  = new ProtocolRaw(new SerialConfig { PortName = "COM3", BaudRate = 9600 });
+var protocol = new ProtocolRaw(new SerialConfig
+{
+    PortName = "COM3",
+    BaudRate = 9600,
+    DataBits = 8,
+    StopBits = System.IO.Ports.StopBits.One
+});
 using var transport = new SerialCommTransport();
 var engine    = new HardwareEngine(transport, protocol) { Log = (level, msg) => log.Write(level, msg) };
 
@@ -63,8 +69,9 @@ to it. That is the cost of one `SerialConfig` shape for every transport.
 
 `HardwareEngine.SendAsync` serializes complete transactions: configure, resolve
 the endpoint, open if needed, build, write, read, parse. Concurrent calls queue
-on an internal gate, and the gate is released on every path including failure and
-cancellation.
+on a gate owned by that engine instance. Two engines sharing a transport have
+separate gates. The receive budget begins at the read step. Queueing, opening
+the connection and writing the command can add to the elapsed time.
 
 The receive step is always `ReadAll(timeout, 50, ct)`. **The 50 ms quiet period
 is fixed and not configurable through the engine.** It starts only after the
@@ -98,7 +105,8 @@ var engine = new HardwareEngine(transport, protocol)
 };
 ```
 
-The engine then closes the transport after any operation that received no bytes.
+The engine attempts to close the transport when `ReadAll` returns `null`.
+A custom transport returning an empty array takes the normal parsing path.
 The next `SendAsync` reopens, and opening clears the receive buffer —
 `StreamCommTransport` clears its own buffer, and `SerialCommTransport` discards
 the port's input buffer — so the next operation starts clean.
@@ -164,8 +172,9 @@ while an operation is in flight.
 ## The failure model
 
 `SendAsync` is deliberately fail-soft: a device fault must not take down an
-unattended shell. Every non-cancellation failure raised *inside* the transaction
-becomes a response rather than an exception.
+unattended shell. Exceptions from configuring, opening, writing, reading or
+parsing normally produce a failed response. An application log delegate that
+throws can itself fault the call, including while the engine reports an error.
 
 ```csharp
 var response = await engine.SendAsync(op, 2000);
@@ -220,10 +229,10 @@ receive-pump implementation.
 
 ### Reads
 
-`ReadLine`, `ReadExact`, and `ReadAll` **return null on timeout** — that is the
-normal way a silent device is expected to report, and the signatures are
-annotated for it. `ReadExact` never returns a partial buffer; it returns the
-complete requested length or `null`.
+`ReadLine` returns `null` if no complete line arrives by the deadline.
+`ReadExact` returns the requested length or `null`. `ReadAll` returns the bytes
+collected before its quiet period or overall deadline expires. A silent device
+yields `null`; a partial frame can yield a nonempty result.
 
 Two behaviours belong to the stream transports specifically:
 

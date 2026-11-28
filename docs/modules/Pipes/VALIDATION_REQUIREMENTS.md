@@ -152,7 +152,7 @@ that happen to exist; several are `NOT_RUN` in
 
 **Required evidence level:** automated-runtime
 
-**Rationale:** The wire is produced by Newtonsoft.Json on one target and System.Text.Json on the other. Member naming and value shapes agree by construction in source, but the two serializers are independent implementations and no executed run has paired them. Same-target scenarios cannot close this by design, since each scenario run uses one binary in every role.
+**Rationale:** Newtonsoft.Json and System.Text.Json implement the wire contract independently. Each same-target scenario uses one serializer in every role. Pairing separate processes in both directions exercises the JSON that the other implementation actually receives.
 
 ## PIPE-VALREQ-008
 

@@ -24,15 +24,15 @@
 
 **Indexing:** include
 
-**Reference date:** 2026-11-27
+**Reference date:** 2026-11-28
 
 The [Data technical reference](../REFERENCE.md) owns the current contract.
 See the [upcoming 2.0.0 release notes](../../../release-notes-2.0.0.md) and
 the [family changelog](../../../../CHANGELOG.md#unreleased) for the upgrade's
 impact on other packages.
 
-`1.1.0` introduced structured calls and explicitly trusted SQL fragments,
-with warning-only deprecations for four replaced overloads throughout `1.x`.
+`1.1.0` introduced structured calls and explicitly trusted SQL fragments.
+From that release onward, the four replaced overloads produced compiler warnings.
 The `2.0.0` source removes those overloads on both targets. Update source
 callers as shown below and rebuild consuming binaries before upgrading.
 The before-migration examples show the removed `1.x` API.
@@ -73,6 +73,10 @@ var update = new QueryBuilder()
     .Where("Id", QueryOperator.Equal, id);
 ```
 
+With a non-null `id`, both UPDATE examples produce
+`UPDATE Inventory SET Quantity = @p2 WHERE Id = @p1`. The builder binds the
+row ID to `@p1` and the new quantity to `@p2`.
+
 Repeated `Value` or `Set` calls for the same column retain only the last value,
 matching the former dictionary assignment behavior. Repeated `Build()` calls
 remain idempotent.
@@ -109,6 +113,15 @@ builder
 `Equal` with a null value emits `IS NULL`; `NotEqual` emits `IS NOT NULL`.
 Other operators reject null instead of emitting a meaningless comparison.
 
+Check nullable inputs before replacing a template with a structured comparison.
+For example, a legacy `Where("ArchivedAt = @p1", date)` with a null date binds
+one SQL NULL. Under ordinary SQL null semantics that predicate matches no rows.
+`Where("ArchivedAt", QueryOperator.Equal, date)` with the same C# null emits
+`ArchivedAt IS NULL` and selects rows with no archive date. On an UPDATE or
+DELETE this changes which rows are affected. To preserve the old predicate
+exactly, use `WhereTrusted("ArchivedAt = @p1", date)` with the original
+parameter. Use the structured form when matching null columns is intentional.
+
 When a structured predicate cannot represent the required SQL, make the trust
 boundary explicit:
 
@@ -126,7 +139,10 @@ contain untrusted input.
 
 ## Joins
 
-Use `JoinOn` for structured column comparisons:
+Use `JoinOn` for structured column comparisons. For example, replace
+`Join("Warehouses w", "w.Id = Inventory.WarehouseId", "LEFT")` with the call
+below. Passing `QueryJoinType.Left` keeps inventory rows with no matching
+warehouse in the result. Omitting it would select an inner join.
 
 ```csharp
 builder.JoinOn(
@@ -182,7 +198,9 @@ bind an UPDATE assignment before a predicate even when the predicate received
 the lower placeholder number.
 
 The structured parameter identities introduced here now also carry optional
-type-adaptation intent. Promotion, provider adaptation, schema discovery,
+type-adaptation intent. A structured comparison records the column on its
+logical parameter. A trusted condition binds its values without inferring
+column names from the SQL text. Promotion, provider adaptation, schema discovery,
 decay/loss policy, and the observational hook are documented separately in the
 [Data type-adaptation migration guide](data-type-adaptation.md). Existing calls
 without configuration retain their exact supplied values unless the consumer

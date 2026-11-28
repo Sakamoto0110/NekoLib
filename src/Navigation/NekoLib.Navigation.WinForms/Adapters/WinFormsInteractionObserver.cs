@@ -22,6 +22,7 @@ namespace NekoLib.Navigation.WinForms.Adapters
         /// <inheritdoc />
         public event Action? InteractionDetected;
 
+        /// <inheritdoc />
         event Action? IInteractionObserverService.InteractionDetected
         {
             add { if (value != null) InteractionDetected += value; }

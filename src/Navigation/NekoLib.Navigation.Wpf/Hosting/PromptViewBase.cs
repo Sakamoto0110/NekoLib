@@ -33,9 +33,11 @@ namespace NekoLib.Navigation.Wpf.Hosting
             VerticalAlignment = VerticalAlignment.Center;
         }
 
+        /// <inheritdoc />
         void IPromptView<TResult>.BindCompletion(Action<TResult?> completionCallback)
             => _completionCallback = completionCallback;
 
+        /// <inheritdoc />
         Task IPromptView.OnShownAsync(object? payload) => OnShownAsync(payload);
 
         /// <summary>Override to react to the prompt becoming visible.</summary>

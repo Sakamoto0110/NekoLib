@@ -42,13 +42,19 @@ namespace NekoLib.Navigation.Wpf.Defaults
             Content = _message;
         }
 
-        /// <inheritdoc />
+        /// <inheritdoc cref="IPageOverlay.OnOverlayOpenedAsync"/>
+        /// <param name="payload">
+        /// Pass a string to display it as the loading message, or another object to display its
+        /// <see cref="object.ToString()"/> result. If the payload or its string result is
+        /// <see langword="null"/>, the mask displays <c>Loading...</c>.
+        /// </param>
         public Task OnOverlayOpenedAsync(object? payload)
         {
             _message.Text = payload?.ToString() ?? "Loading...";
             return Task.CompletedTask;
         }
 
+        /// <inheritdoc />
         Task IPageOverlay.OnOverlayOpenedAsync(object? payload)
             => OnOverlayOpenedAsync(payload);
 

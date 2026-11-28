@@ -34,7 +34,13 @@ Three pieces compose: a **transport** owns the connection and the bytes, a
 orchestrates one serialized transaction across the two.
 
 ```csharp
-var protocol  = new ProtocolRaw(new SerialConfig { PortName = "COM3", BaudRate = 9600 });
+var protocol = new ProtocolRaw(new SerialConfig
+{
+    PortName = "COM3",
+    BaudRate = 9600,
+    DataBits = 8,
+    StopBits = System.IO.Ports.StopBits.One
+});
 using var transport = new SerialCommTransport();
 var engine    = new HardwareEngine(transport, protocol);
 

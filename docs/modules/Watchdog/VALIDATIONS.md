@@ -34,7 +34,6 @@ Requirements with no executed evidence at this baseline:
 
 | Requirement | Status | Why |
 |---|---|---|
-| `WDG-VALREQ-009` | NOT_RUN | No cross-user or cross-elevation denial probe has ever been attempted for the Watchdog endpoints. Present evidence is same-user success plus source inspection of the Pipes per-target protection. |
 | `WDG-VALREQ-011` | NOT_RUN | Every executed run used the developer account. No run has started a runtime under a restricted standard-user token, which is what `WDG-FINDING-001` needs to resolve. |
 | `WDG-VALREQ-012` | NOT_RUN | No interactive hotkey registration, conflict, or window-activation probe has been executed. The F1-WDOG review and the crash-recovery scenario both record this exclusion explicitly. |
 | `WDG-VALREQ-013` | NOT_RUN | No `net481`/`net9.0-windows` runtime-to-controller pairing has been run. Every executed run used one target family in both roles. |
@@ -474,3 +473,33 @@ The executed records follow.
 **Gaps:** One complete load run per ordering on the final build. An intermediate probe exhausted its 25-second observation window for cleanup. The final probe recorded the client receipt separately and allowed 105 seconds to observe the executor finishing. The scheduling gate forces the late callback. These are source-level measurements. The previously built candidate packages require separate qualification.
 
 **Supersedes:** none
+
+## WDG-VALEVID-20261128-002
+
+**Requirement IDs:** `WDG-VALREQ-009`
+
+**Version:** local 2.0.0 candidate
+
+**Commit:** `a58377f1d4483c6ee730613a85d226d02c3d86db`
+
+**Tree state:** clean source baseline for the candidate package payloads
+
+**Environment:** one Windows VM, two distinct authenticated OS accounts
+
+**Targets:** `net481` and `net9.0-windows`
+
+**Command or scenario:** An operator switched accounts between the two scripts. The server script started the endpoints and checked same-user access. The peer script tested those same endpoint names from the second account and distinguished an access denial from a connection timeout.
+
+**Execution:** manual
+
+**Evidence level:** automated-runtime
+
+**Result:** PASS
+
+**Artifacts:** `session.json`, `NekoLib-peer-result.json` and `verification.json` under `artifacts/release-qualification-2.0.0/vm-authenticated-peer/3997b8451e844bcf84cd6511269b2601/`. The independent decision is in the authenticated-VM addendum to `artifacts/release-qualification-2.0.0/stable-report.md`.
+
+**Observed:** The second account received access denied on all four Watchdog endpoints (RPC and events on each target). The server and peer receipts identify the same VM and run and distinct account identities. The joint probe also checked four Pipes endpoints.
+
+**Gaps:** The VM run used the candidate identified above. The independent review for `b418aa6` carried this observation forward after checking the endpoint construction and access-control code. The run did not vary elevation within one account.
+
+**Supersedes:** the earlier NOT_RUN designation for `WDG-VALREQ-009`

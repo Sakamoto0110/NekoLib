@@ -43,11 +43,13 @@ namespace NekoLib.Navigation.WinForms.Hosting
             ParentChanged += OnParentChanged;
         }
 
+        /// <inheritdoc />
         void IPopoverView.BindCompletion(Action<bool> completionCallback)
         {
             _completionCallback = completionCallback;
         }
 
+        /// <inheritdoc />
         Task IPopoverView.OnShownAsync(object? payload) => OnShownAsync(payload);
 
         /// <summary>

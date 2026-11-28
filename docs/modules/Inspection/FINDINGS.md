@@ -65,7 +65,7 @@ or action freeze.
 
 **Observation:** A state provider that blocks permanently degrades its own slot for the lifetime of the process and holds a thread-pool thread indefinitely. The single-flight cache returns the same never-completing task to every later capture, so that provider's slot reports `<snapshot timed out>` forever and no fresh invocation is ever attempted.
 
-**Evidence:** Each registration caches its in-flight task and starts a replacement only once the previous one has completed. A task that never completes therefore never releases the slot. The timeout bounds caller completion and explicitly does not cancel the delegate, so the blocked work is never abandoned by the runtime.
+**Evidence:** Each registration caches its in-flight task and starts a replacement only once the previous one has completed. A task that never completes therefore never releases the slot. A capture can stop waiting while the delegate continues to occupy that slot. See [budgeted snapshots](REFERENCE.md#budgeted-snapshots).
 
 **Hypothesis:** This is the deliberate cost of not starting unbounded duplicate work against a slow provider, and for a merely slow provider it is the right trade. For a permanently blocked one it converts a transient timeout into a permanent evidence hole plus one leaked pool thread — and the leak is invisible in diagnostics, because the registry still counts the provider as healthy. No run has ever exercised a permanently blocked provider; the scenario's timeout fault uses a provider that eventually returns.
 

@@ -1,0 +1,9 @@
+
+#navbar .nav-link[href$="/reference.html"]::after {
+  content: "WIP" / "Work in progress";
+  margin-inline-start: 0.4em;
+  color: var(--neko-secondary);
+  font-size: 0.65em;
+  letter-spacing: 0.05em;
+  vertical-align: super;
+}

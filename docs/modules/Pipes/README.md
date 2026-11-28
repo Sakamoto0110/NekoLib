@@ -41,6 +41,10 @@ is bounded and best effort:** each subscriber has a capped queue, and a full
 queue either drops the event or disconnects that subscriber, by configured
 policy.
 
+If a reply times out, the server may already have performed the operation.
+Before retrying a command with side effects, check its outcome or make repeated
+requests safe in the application protocol. [RPC timeouts and errors](REFERENCE.md#rpc-cancellation-and-errors)
+
 Start with the [technical reference](REFERENCE.md) for the complete lifecycle,
 framing, error, metrics, and security contract. Use the
 [module manifest](MANIFEST.md) for packages, targets, API baselines, tests,

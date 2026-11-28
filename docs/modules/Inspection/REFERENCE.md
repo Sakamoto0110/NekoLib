@@ -138,7 +138,12 @@ valid. Provider outcomes are isolated into values:
 Once a provider wait times out, the capture skips all later callbacks and
 records the timeout marker for each remaining provider key.
 
-The timeout bounds caller completion only. It cannot cancel application code.
+The implementation measures the provider budget after copying operations and
+registrations and sorting providers. The .NET 9 qualification recorded 212 ms
+for the entire call with a 200 ms budget. The XML contract describes a bound on
+caller completion; that end-to-end guarantee remains open under
+[`INSP-010`](../../release-notes-2.0.0.md#an-inspection-capture-exceeded-the-requested-budget).
+An already running provider can continue after the caller's wait expires.
 Each provider registration has at most one outstanding budgeted invocation;
 overlapping or repeated captures share that in-flight task instead of starting
 unbounded duplicate work. A provider exception that arrives after a caller has
@@ -266,8 +271,8 @@ the accepted manifests are specific to this package and are protected
 deliberately: they carry the `InternalsVisibleTo("NekoLib.Inspection.Tests.Unit")`
 friend declaration, and they carry a per-target `TargetFrameworkAttribute`
 because this project does not suppress its generation the way the sibling
-capability packages do. Those two lines are the only difference between the two
-manifests. One asymmetry matters when validating documentation: the project
+capability packages do. Only the target framework attribute differs between
+the two manifests. The friend declaration is identical in both. The project
 suppresses `CS1591` on `net481` only, so an ordinary `net481` build cannot
 detect a missing XML comment and `net9.0` is the target that reports one.
 

@@ -62,8 +62,12 @@ Build and publish copy the selected payload to the package-owned directory:
 <application output>/NekoLib.Watchdog.Host/
 ```
 
-The target removes and replaces that complete child directory on each build or
-publish, removes it when deployment is disabled, and removes it on clean. The
+With deployment enabled, build and publish each replace their own copy of
+that child directory. With deployment disabled, the corresponding build or
+publish target removes its copy. `Clean` removes the child under `TargetDir`.
+Qualification on both target families found that a copy previously published
+to a custom `PublishDir` remained there after `Clean`. The broader cleanup
+criterion remains open under [`WDGHOST-005`](../../release-notes-2.0.0.md#clean-leaves-a-published-watchdoghost-in-a-custom-directory). The
 package never owns the parent output directory, application settings,
 credentials, target executable, working directory, runtime installation,
 installer, updater, signing policy, or filesystem ACLs, and it must never delete

@@ -57,11 +57,10 @@ target-specific:
 
 The wire is JSON on both targets. Shared multi-target handlers either use
 conditional compilation for DOM-specific operations or restrict themselves to
-neutral operations such as `ToString()`. Same-target tests do not prove
-cross-target wire compatibility; a separate-process `net481`/`net9.0` matrix
-remains an open evidence gap recorded in
-[`VALIDATION_REQUIREMENTS.md`](VALIDATION_REQUIREMENTS.md) and
-[`VALIDATIONS.md`](VALIDATIONS.md).
+neutral operations such as `ToString()`. The local 2.0 package probes paired a
+`net481` client with a .NET 9 server and reversed the roles. Both directions
+passed RPC and event checks under `PlatformDefault` and `CurrentUserOnly`.
+[Mixed-runtime evidence](VALIDATIONS.md#pipe-valevid-20261128-002)
 
 The project declares `NET481` and `NET9`; it does not declare `NEKOLIB`. It is
 in `NekoLib.sln`, is packable as `NekoLib.Pipes`, and ships XML member
@@ -181,11 +180,12 @@ keep-alive; concurrency comes from issuing concurrent calls.
 
 `ConnectTimeout` bounds only connection establishment. `RequestTimeout` starts
 after connection and bounds request write plus response read. The caller token
-applies to both phases. Timeout or caller cancellation surfaces as
-`OperationCanceledException`; the library does not convert it to a
-`PipeMessage`. On `net481`, the blocking connect and framing workers are raced
-against cancellation, observed if abandoned, and unblocked when the owned
-stream closes.
+applies to both phases. Awaiting a cancelled request throws
+`OperationCanceledException`. On `net481`, a connection deadline can also
+surface as `TimeoutException` when the underlying timed `Connect` finishes
+before cancellation is observed. On that target the client races the blocking
+connect and framing workers against cancellation, observes abandoned tasks,
+and closes the owned stream to unblock them.
 
 The server's `ClientIdleTimeout` measures inactivity while waiting for the next
 request. It is paused during handler execution and response writing, so it does
@@ -214,7 +214,8 @@ return other string codes; this is not a closed enum.
 | handler throws | `Ok=false`, `PipeErrorCodes.Exception`, message `The handler failed.` |
 | handler response exceeds the server cap | `Ok=false`, `PipeErrorCodes.ResponseTooLarge` |
 | clean EOF before a response frame | `Ok=false`, `PipeErrorCodes.ConnectionClosed` |
-| caller cancellation, connect timeout, or request timeout | `OperationCanceledException` |
+| caller cancellation or request timeout | `OperationCanceledException` |
+| connection timeout | `OperationCanceledException`; on `net481`, the underlying timed connect can also throw `TimeoutException` |
 | connect, serialization, write, parse, or truncated-frame failure | exception propagates |
 | response ID mismatch or type other than `res` | `InvalidOperationException` |
 | malformed or oversized incoming request | server closes the connection; no correlated response is fabricated |
@@ -239,9 +240,10 @@ the discriminator `req`, `res`, or `evt`. A response copies the request's `Id`
 and `Name`. `Error` appears on unsuccessful envelopes and carries `Code` and
 `Message`.
 
-The two targets therefore agree on member names and value shapes by
-construction. That is a source-level property, not executed evidence: no
-`net481` to `net9.0` separate-process probe has been run.
+The mixed-runtime probe round-tripped an object in `Data`, matched request and
+response IDs across the two processes, received `NotFound` for an unmapped
+operation, and received an event with a populated payload. Custom payload
+shapes still need a compatible JSON representation on both sides.
 
 No serializer depth, schema, or duplicate-ID policy is configured beyond the
 serializer defaults, and request IDs correlate responses without being retained
@@ -408,7 +410,10 @@ authentication or authorization framework.
   `net9.0` it is `PipeOptions.CurrentUserOnly`.
 
 The policy is captured at construction, applies to both the RPC and the event
-endpoint, and is exposed as `PipeServer.AccessPolicy`.
+endpoint, and is exposed as `PipeServer.AccessPolicy`. On a Windows VM, a
+second authenticated account was denied access to both `CurrentUserOnly`
+endpoints on each target. The run varied account identity only. [Cross-account
+evidence](VALIDATIONS.md#pipe-valevid-20261128-001)
 
 Neither option protects against a hostile process already running as the same
 user. Pipe names are identifiers, not credentials. The application owns pipe
@@ -444,6 +449,11 @@ compatibility, non-Windows behavior, long-duration resource stability, or
 throughput. The
 [long-running and recovery scenario](../../../runtime_tests/Pipes/LongRunningRecovery/README.md)
 adds real separate-process coverage, one target per run.
+
+The local 2.0 qualification also recorded a three-second echo deadline exceeded
+by a WPF consumer on `net481` and by a WinForms replay on the same package
+bytes. A later WPF attempt passed. The measurements did not isolate the delay.
+[Release observation](../../release-notes-2.0.0.md#a-local-pipes-echo-exceeded-the-consumers-reply-deadline)
 
 [`VALIDATION_REQUIREMENTS.md`](VALIDATION_REQUIREMENTS.md) owns the evidence
 contract for this boundary and [`VALIDATIONS.md`](VALIDATIONS.md) records what

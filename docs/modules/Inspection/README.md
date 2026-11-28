@@ -26,6 +26,10 @@ pull-based state providers; a reader captures both through the read-only
 `IInspectionSnapshotSource`. `NekoLib.Diagnostics` is the shipped reader — it
 folds a budgeted snapshot into a crash bundle.
 
+In 2.0, providers share one budget for a snapshot. When a provider wait times
+out, the capture skips the remaining callbacks and records a timeout marker
+for each remaining provider. [Budgeted snapshots](REFERENCE.md#budgeted-snapshots)
+
 It is **opt-in and off by default**. A composition root either constructs an
 `InspectionRuntime` it owns, or installs one process-wide runtime through
 `EnableGlobal()` so modules can push through the Core provider slot without a

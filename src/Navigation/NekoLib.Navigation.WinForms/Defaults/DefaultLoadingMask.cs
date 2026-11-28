@@ -42,13 +42,19 @@ namespace NekoLib.Navigation.WinForms.Defaults
             Controls.Add(_lblMessage);
         }
 
-        /// <inheritdoc />
+        /// <inheritdoc cref="IPageOverlay.OnOverlayOpenedAsync"/>
+        /// <param name="payload">
+        /// Pass a string to display it as the loading message, or another object to display its
+        /// <see cref="object.ToString()"/> result. If the payload or its string result is
+        /// <see langword="null"/>, the mask displays <c>Loading...</c>.
+        /// </param>
         public Task OnOverlayOpenedAsync(object? payload)
         {
             _lblMessage.Text = payload?.ToString() ?? "Loading...";
             return Task.CompletedTask;
         }
 
+        /// <inheritdoc />
         Task IPageOverlay.OnOverlayOpenedAsync(object? payload)
             => OnOverlayOpenedAsync(payload);
 

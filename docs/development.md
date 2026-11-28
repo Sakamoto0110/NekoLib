@@ -65,6 +65,37 @@ executables; never treat a compiled scenario as executed runtime evidence.
 `artifacts/`. Create local packages only through `eng/pack-local.ps1` with a new
 immutable version. `-AllowDirty` is limited to disposable validation builds.
 
+### Find declarations missing XML documentation
+
+Run the coverage check from PowerShell with Python and the repository's .NET
+build prerequisites installed. The default builds each packable managed library
+in Release for each of its declared frameworks. It checks authored public and
+protected types, methods (including explicit constructors and operators),
+properties (including indexers), and events. Explicit implementations of visible
+interface members are included. Fields, constants, and enum values are opt-in.
+
+```powershell
+.\eng\check-xml-docs.ps1
+.\eng\check-xml-docs.ps1 -PackageId NekoLib.Data -TargetFramework net481 -Kind Property
+.\eng\check-xml-docs.ps1 -PackageId NekoLib.Navigation -Visibility All -Kind All -Json
+```
+
+`-PackageId`, `-TargetFramework`, and `-Kind` accept comma-separated PowerShell
+lists. Choose `Type`, `Method`, `Property`, `Event`, `Field`, or `All` for the
+member kinds. `-Visibility All` also inspects internal and private declarations.
+Synthesized members, individual accessors, and intermediate build sources are
+outside the scope of this check.
+
+Each gap has a repository-relative source path, line, package, target framework,
+and compiler XML member ID. `missing` means the target's XML has no entry for
+the ID. `empty` means the entry contains neither text nor a documentation
+reference. An explicit `<inheritdoc/>` counts as documentation. The check measures
+presence only. It does not assess prose accuracy, resolve inherited prose, or
+require an entry for each parameter. Counts are per package and target, so a
+shared declaration can appear twice. `-Json` emits the same findings and per-target
+totals. Exit codes are `0` for complete coverage in the selection, `1` for gaps,
+and `2` for a failed scan (for example, an unknown package or missing XML file).
+
 ## Compatibility and project configuration
 
 - Preserve both target families unless an accepted public boundary explicitly

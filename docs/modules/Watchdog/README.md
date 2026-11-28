@@ -84,6 +84,11 @@ payloads, RID selection, and launch protocol belong to `NekoLib.Watchdog.Host`.
 Upgrade Host and the managed library together in that mode. SameExecutable
 uses the application's own executable for both process roles.
 
+In 2.0, `WatchdogController.RequestStopAsync()` returns a receipt for a single
+stop request. The supervisor has 60 seconds to accept it. With `Accepted`,
+cleanup can still be running. With `Expired`, the queued request cannot stop
+the target later. [All four receipt outcomes](REFERENCE.md#control-contract)
+
 Start with the [technical reference](REFERENCE.md) for the complete
 composition, configuration, lifecycle, control, evidence, and security contract.
 Use the [module manifest](MANIFEST.md) for packages, targets, API baselines,

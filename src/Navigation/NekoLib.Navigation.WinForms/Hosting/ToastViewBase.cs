@@ -51,11 +51,13 @@ namespace NekoLib.Navigation.WinForms.Hosting
         /// </summary>
         protected virtual int AnchorInset => 20;
 
+        /// <inheritdoc />
         void IToastView.BindDismiss(Action dismissCallback)
         {
             _dismissCallback = dismissCallback;
         }
 
+        /// <inheritdoc />
         void IToastView.OnShown(object? payload)
         {
             OnShown(payload);
@@ -123,6 +125,7 @@ namespace NekoLib.Navigation.WinForms.Hosting
         /// <summary>
         /// Override to react to the toast becoming visible (e.g. apply payload to labels).
         /// </summary>
+        /// <remarks>After this method returns, the base class calls <see cref="ApplyDefaultAnchor"/> to position the toast.</remarks>
         protected virtual void OnShown(object? payload) { }
 
         /// <summary>

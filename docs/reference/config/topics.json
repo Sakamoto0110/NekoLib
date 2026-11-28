@@ -1,0 +1,329 @@
+{
+  "NekoLib.Core": [
+    {
+      "title": "Write logs",
+      "description": "Send entries to a logger or supply a sink to consume them.",
+      "symbols": [
+        "NekoLib.Core.Logging.ILogger",
+        "NekoLib.Core.Logging.ILogSink",
+        "NekoLib.Core.Logging.LogEntry"
+      ]
+    },
+    {
+      "title": "Measure an operation",
+      "description": "Track an operation from its first checkpoint to its terminal outcome.",
+      "symbols": [
+        "NekoLib.Core.Telemetry.ITelemetry",
+        "NekoLib.Core.Telemetry.ITelemetryOperation",
+        "NekoLib.Core.Telemetry.ITelemetrySink"
+      ]
+    },
+    {
+      "title": "Inspect process state",
+      "description": "Record activity and read a bounded snapshot.",
+      "symbols": [
+        "NekoLib.Core.Inspection.IInspectionRecorder",
+        "NekoLib.Core.Inspection.IInspectionSnapshotSource",
+        "NekoLib.Core.Inspection.InspectionSnapshot"
+      ]
+    }
+  ],
+  "NekoLib.Data": [
+    {
+      "title": "Build a query",
+      "description": "Compose predicates, joins and assignments before executing SQL.",
+      "symbols": [
+        "NekoLib.Data.Query.QueryBuilder",
+        "NekoLib.Data.Query.QueryOperator",
+        "NekoLib.Data.Query.QueryJoinType"
+      ]
+    },
+    {
+      "title": "Execute commands and manage sessions",
+      "description": "Connect a provider, open a session and control its lifetime.",
+      "symbols": [
+        "NekoLib.Data.Gateway.DatabaseGateway",
+        "NekoLib.Data.Query.QueryExecutionContext",
+        "NekoLib.Data.DbSession"
+      ]
+    },
+    {
+      "title": "Map and stream results",
+      "description": "Select a result shape and use streaming where the target supports it.",
+      "symbols": [
+        "NekoLib.Data.Mapping.DataMapper",
+        "NekoLib.Data.Gateway.IDtoQueryGateway",
+        "NekoLib.Data.Gateway.IDqlStreamingGateway"
+      ]
+    },
+    {
+      "title": "Work with database providers",
+      "description": "Choose the connection factory and SQL dialect for the database.",
+      "symbols": [
+        "NekoLib.Data.Connection.IDbConnectionFactory",
+        "NekoLib.Data.Query.IDbQueryTranslator",
+        "NekoLib.Data.Query.SqliteQueryTranslator",
+        "NekoLib.Data.Query.SqlServerQueryTranslator"
+      ]
+    }
+  ],
+  "NekoLib.Devices": [
+    {
+      "title": "Connect a transport",
+      "description": "Select a serial port, TCP connection or named pipe.",
+      "symbols": [
+        "NekoLib.Devices.Core.Transport.ICommTransport",
+        "NekoLib.Devices.Core.Transport.SerialCommTransport",
+        "NekoLib.Devices.Core.Transport.TcpCommTransport",
+        "NekoLib.Devices.Core.Transport.NamedPipeCommTransport"
+      ]
+    },
+    {
+      "title": "Send and interpret a transaction",
+      "description": "Pair a protocol with an engine and inspect the resulting device response.",
+      "symbols": [
+        "NekoLib.Devices.Core.Engine.HardwareEngine",
+        "NekoLib.Devices.Core.Abstractions.IHardwareProtocol",
+        "NekoLib.Devices.Core.Abstractions.HardwareOperation",
+        "NekoLib.Devices.Core.Abstractions.HardwareResponse"
+      ]
+    }
+  ],
+  "NekoLib.Diagnostics": [
+    {
+      "title": "Install crash handling",
+      "description": "Choose the evidence directory and configure the incident handler.",
+      "symbols": [
+        "NekoLib.Diagnostics.CrashHandler",
+        "NekoLib.Diagnostics.CrashHandlerOptions"
+      ]
+    },
+    {
+      "title": "Observe bundle outcomes",
+      "description": "Handle successful writes and failures in the evidence pipeline.",
+      "symbols": [
+        "NekoLib.Diagnostics.CrashBundleWrittenEventArgs",
+        "NekoLib.Diagnostics.CrashBundleFailedEventArgs"
+      ]
+    }
+  ],
+  "NekoLib.Diagnostics.Windows": [
+    {
+      "title": "Hook Windows exceptions and enable dumps",
+      "description": "Wire up the UI exception hooks and control operating-system crash dialogs.",
+      "symbols": [
+        "NekoLib.Diagnostics.Windows.WindowsCrash",
+        "NekoLib.Diagnostics.Windows.CrashSuppressor"
+      ]
+    }
+  ],
+  "NekoLib.Http": [
+    {
+      "title": "Declare endpoints and routes",
+      "description": "Register a typed endpoint and build its relative URI.",
+      "symbols": [
+        "NekoLib.Http.HttpEndpoint",
+        "NekoLib.Http.HttpApiCatalog",
+        "NekoLib.Http.RelativeUriBuilder"
+      ]
+    },
+    {
+      "title": "Send a request and read the response",
+      "description": "Configure the client, deserialize the response and handle size limits.",
+      "symbols": [
+        "NekoLib.Http.HttpApiClient",
+        "NekoLib.Http.HttpApiClientOptions",
+        "NekoLib.Http.Serialization.JsonHttpBodySerializer",
+        "NekoLib.Http.HttpResponseContentTooLargeException"
+      ]
+    }
+  ],
+  "NekoLib.Inspection": [
+    {
+      "title": "Record activity",
+      "description": "Configure the runtime and record an operation in its bounded window.",
+      "symbols": [
+        "NekoLib.Inspection.InspectionOptions",
+        "NekoLib.Inspection.InspectionRuntime.Record(System.String,System.String,System.Func{System.Object})"
+      ]
+    },
+    {
+      "title": "Capture a snapshot",
+      "description": "Read the captured operations and inspect runtime diagnostics.",
+      "symbols": [
+        "NekoLib.Inspection.InspectionRuntime.CaptureSnapshot(System.Int32,System.TimeSpan)",
+        "NekoLib.Inspection.InspectionRuntimeDiagnostics"
+      ]
+    }
+  ],
+  "NekoLib.Logging": [
+    {
+      "title": "Configure a logger",
+      "description": "Set the severity threshold, sinks and recent-entry capacity.",
+      "symbols": [
+        "NekoLib.Logging.Logger",
+        "NekoLib.Logging.LoggerOptions"
+      ]
+    },
+    {
+      "title": "Write to a sink",
+      "description": "Choose debugger output or a rolling file with a retention limit.",
+      "symbols": [
+        "NekoLib.Logging.Sinks.DebugLogSink",
+        "NekoLib.Logging.Sinks.RollingFileLogSink",
+        "NekoLib.Logging.Sinks.RollingFileLogSinkOptions"
+      ]
+    }
+  ],
+  "NekoLib.Mvvm": [
+    {
+      "title": "Notify property changes",
+      "description": "Use the base view model to notify bindings when a value changes.",
+      "symbols": [
+        "NekoLib.Mvvm.ViewModelBase"
+      ]
+    },
+    {
+      "title": "Bind commands",
+      "description": "Define a command with or without a parameter and tell the UI when availability changes.",
+      "symbols": [
+        "NekoLib.Mvvm.RelayCommand",
+        "NekoLib.Mvvm.RelayCommand`1",
+        "NekoLib.Mvvm.RelayCommand.RaiseCanExecuteChanged"
+      ]
+    }
+  ],
+  "NekoLib.Navigation": [
+    {
+      "title": "Configure the host and register pages",
+      "description": "Mount a context and configure which pages the application can open.",
+      "symbols": [
+        "NekoLib.Navigation.Bootstrap.PageNavBootstrap",
+        "NekoLib.Navigation.Runtime.Registry.PageRegistry",
+        "NekoLib.Navigation.Contracts.Platform.IPlatformAdapter"
+      ]
+    },
+    {
+      "title": "Navigate and manage history",
+      "description": "Switch pages, inspect the navigation result and follow history entries.",
+      "symbols": [
+        "NekoLib.Navigation.NavigationService",
+        "NekoLib.Navigation.Metadata.NavigationResult",
+        "NekoLib.Navigation.Runtime.History.NavigationHistory"
+      ]
+    },
+    {
+      "title": "Control access with guards",
+      "description": "Evaluate a navigation request against authentication and permission rules.",
+      "symbols": [
+        "NekoLib.Navigation.Contracts.Guards.IGuard",
+        "NekoLib.Navigation.Contracts.Guards.GuardContext",
+        "NekoLib.Navigation.Runtime.Guards.RequireAuthenticatedGuard",
+        "NekoLib.Navigation.Runtime.Guards.RequirePermissionGuard"
+      ]
+    },
+    {
+      "title": "Manage sessions and idle behavior",
+      "description": "Work with the navigation session, observe interaction and configure idle handling.",
+      "symbols": [
+        "NekoLib.Navigation.Runtime.Session.NavigationSession",
+        "NekoLib.Navigation.Bootstrap.PageNavBootstrap.UseIdleTimeout(System.TimeSpan)",
+        "NekoLib.Navigation.Bootstrap.PageNavBootstrap.UseSessionTimeout(System.TimeSpan)",
+        "NekoLib.Navigation.NavigationService.NotifyUserInteraction",
+        "NekoLib.Navigation.Contracts.Runtime.IInteractionObserverService",
+        "NekoLib.Navigation.Contracts.Platform.ITimerAdapter"
+      ]
+    },
+    {
+      "title": "Show dialogs, prompts, popovers and toasts",
+      "description": "Choose a service for the interaction and handle its result or dismissal.",
+      "symbols": [
+        "NekoLib.Navigation.Contracts.Runtime.IDialogService",
+        "NekoLib.Navigation.Contracts.Runtime.IPromptService",
+        "NekoLib.Navigation.Contracts.Pages.IPromptDraftState",
+        "NekoLib.Navigation.Contracts.Runtime.IPopoverService",
+        "NekoLib.Navigation.Contracts.Runtime.IToastService"
+      ]
+    }
+  ],
+  "NekoLib.Navigation.WinForms": [
+    {
+      "title": "Host pages in WinForms",
+      "description": "Connect a Windows Forms host to the runtime and handle input.",
+      "symbols": [
+        "NekoLib.Navigation.WinForms.Adapters.WinFormsPlatformAdapter",
+        "NekoLib.Navigation.WinForms.Hosting.WinFormsLayeredPageHostBase",
+        "NekoLib.Navigation.WinForms.Adapters.WinFormsInteractionObserver"
+      ]
+    }
+  ],
+  "NekoLib.Navigation.Wpf": [
+    {
+      "title": "Host pages in WPF",
+      "description": "Connect a WPF host to the runtime and handle routed input.",
+      "symbols": [
+        "NekoLib.Navigation.Wpf.Adapters.WpfPlatformAdapter",
+        "NekoLib.Navigation.Wpf.Hosting.WpfLayeredPageHostBase",
+        "NekoLib.Navigation.Wpf.Adapters.WpfInteractionObserver"
+      ]
+    }
+  ],
+  "NekoLib.Pipes": [
+    {
+      "title": "Serve and call an operation",
+      "description": "Map a handler, send a request and inspect its reply.",
+      "symbols": [
+        "NekoLib.Pipes.PipeServer",
+        "NekoLib.Pipes.PipeClient",
+        "NekoLib.Pipes.PipeMessage"
+      ]
+    },
+    {
+      "title": "Choose access policy and observe events",
+      "description": "Configure server access, subscribe to events and collect transport metrics.",
+      "symbols": [
+        "NekoLib.Pipes.PipeAccessPolicy",
+        "NekoLib.Pipes.PipeEventHub",
+        "NekoLib.Pipes.PipeEventClient",
+        "NekoLib.Pipes.SimplePipeMetrics"
+      ]
+    }
+  ],
+  "NekoLib.Telemetry": [
+    {
+      "title": "Start and complete an operation",
+      "description": "Configure the bounded window and start recording checkpoints and outcomes.",
+      "symbols": [
+        "NekoLib.Telemetry.TelemetryPipelineOptions",
+        "NekoLib.Telemetry.TelemetryPipeline.StartOperation(System.String,System.String,System.String,System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.Object})"
+      ]
+    },
+    {
+      "title": "Read completed operations",
+      "description": "Inspect recent measurements after an operation completes.",
+      "symbols": [
+        "NekoLib.Telemetry.TelemetryPipeline.GetRecentOperations(System.Int32)"
+      ]
+    }
+  ],
+  "NekoLib.Watchdog": [
+    {
+      "title": "Start supervision",
+      "description": "Select a hosting mode and configure startup for a desktop application.",
+      "symbols": [
+        "NekoLib.Watchdog.WatchdogAutoBootstrap",
+        "NekoLib.Watchdog.WatchdogBootstrap",
+        "NekoLib.Watchdog.WatchdogHostingMode"
+      ]
+    },
+    {
+      "title": "Control the supervisor",
+      "description": "Request a stop, inspect its receipt and query supervisor state.",
+      "symbols": [
+        "NekoLib.Watchdog.WatchdogController",
+        "NekoLib.Watchdog.WatchdogController.RequestStopAsync",
+        "NekoLib.Watchdog.WatchdogStopResult"
+      ]
+    }
+  ]
+}

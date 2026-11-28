@@ -20,27 +20,25 @@
 
 **Indexing:** include
 
-This directory is the module-first entry point. A boundary becomes canonical
-here only after its structural migration is reviewed. During the transition,
-unmigrated boundaries continue to use the technical references registered in
-the [global documentation index](../README.md).
+Start with a module's introduction for installation and typical use. Its technical reference defines the contract. The manifest lists packages, supported targets, API baselines and validation records.
 
-| Boundary | Status | Entry point |
-|---|---|---|
-| Mvvm | Populated module-first boundary | [`Mvvm/MANIFEST.md`](Mvvm/MANIFEST.md) |
-| Core | Populated module-first boundary | [`Core/MANIFEST.md`](Core/MANIFEST.md) |
-| Data | Populated module-first boundary | [`Data/MANIFEST.md`](Data/MANIFEST.md) |
-| Devices | Populated module-first boundary | [`Devices/MANIFEST.md`](Devices/MANIFEST.md) |
-| Diagnostics / Windows | Populated module-first boundary | [`Diagnostics/MANIFEST.md`](Diagnostics/MANIFEST.md) |
-| Hosting | Not migrated; unshipped | Current project/source evidence |
-| Http | Populated module-first boundary | [`Http/MANIFEST.md`](Http/MANIFEST.md) |
-| Inspection | Populated module-first boundary | [`Inspection/MANIFEST.md`](Inspection/MANIFEST.md) |
-| Logging | Populated module-first boundary | [`Logging/MANIFEST.md`](Logging/MANIFEST.md) |
-| Navigation / WinForms / Wpf | Populated module-first boundary | [`Navigation/MANIFEST.md`](Navigation/MANIFEST.md) |
-| Pipes | Populated module-first boundary | [`Pipes/MANIFEST.md`](Pipes/MANIFEST.md) |
-| Telemetry | Populated module-first boundary | [`Telemetry/MANIFEST.md`](Telemetry/MANIFEST.md) |
-| Watchdog | Populated module-first boundary | [`Watchdog/MANIFEST.md`](Watchdog/MANIFEST.md) |
-| Watchdog Host | Populated module-first boundary | [`WatchdogHost/MANIFEST.md`](WatchdogHost/MANIFEST.md) |
+| Module | Getting started | Technical reference | Manifest |
+|---|---|---|---|
+| Core | [Share logging, telemetry and inspection contracts](Core/README.md) | [Reference](Core/REFERENCE.md) | [Manifest](Core/MANIFEST.md) |
+| Data | [Build queries and manage database sessions](Data/README.md) | [Reference](Data/REFERENCE.md) | [Manifest](Data/MANIFEST.md) |
+| Devices | [Communicate with devices over serial, TCP or named pipes](Devices/README.md) | [Reference](Devices/REFERENCE.md) | [Manifest](Devices/MANIFEST.md) |
+| Diagnostics | [Collect crash evidence and configure Windows exception hooks](Diagnostics/README.md) | [Reference](Diagnostics/REFERENCE.md) | [Manifest](Diagnostics/MANIFEST.md) |
+| Http | [Call HTTP endpoints through an application-owned client](Http/README.md) | [Reference](Http/REFERENCE.md) | [Manifest](Http/MANIFEST.md) |
+| Inspection | [Capture in-process operations and provider state](Inspection/README.md) | [Reference](Inspection/REFERENCE.md) | [Manifest](Inspection/MANIFEST.md) |
+| Logging | [Write application logs and retain recent entries](Logging/README.md) | [Reference](Logging/REFERENCE.md) | [Manifest](Logging/MANIFEST.md) |
+| Mvvm | [Bind view-model properties and commands](Mvvm/README.md) | [Reference](Mvvm/REFERENCE.md) | [Manifest](Mvvm/MANIFEST.md) |
+| Navigation | [Host pages, guards, sessions and overlays in WinForms or WPF](Navigation/README.md) | [Reference](Navigation/REFERENCE.md) | [Manifest](Navigation/MANIFEST.md) |
+| Pipes | [Exchange requests and events between local processes](Pipes/README.md) | [Reference](Pipes/REFERENCE.md) | [Manifest](Pipes/MANIFEST.md) |
+| Telemetry | [Measure operations and checkpoints](Telemetry/README.md) | [Reference](Telemetry/REFERENCE.md) | [Manifest](Telemetry/MANIFEST.md) |
+| Watchdog | [Supervise a desktop application and request a stop](Watchdog/README.md) | [Reference](Watchdog/REFERENCE.md) | [Manifest](Watchdog/MANIFEST.md) |
+| WatchdogHost | [Deploy the optional Watchdog sidecar](WatchdogHost/README.md) | [Reference](WatchdogHost/REFERENCE.md) | [Manifest](WatchdogHost/MANIFEST.md) |
+
+The Hosting project is unshipped. See the [global documentation index](../README.md) for family-wide release records and development guidance.
 
 Payments remains a proposal, not an active module. Logging, Telemetry, and
 Inspection remain separate capabilities; this index does not create an

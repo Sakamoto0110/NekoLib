@@ -47,9 +47,11 @@ namespace NekoLib.Navigation.Wpf.Hosting
             MouseLeftButtonDown += OnViewClicked;
         }
 
+        /// <inheritdoc />
         void IToastView.BindDismiss(Action dismissCallback)
             => _dismissCallback = dismissCallback;
 
+        /// <inheritdoc />
         void IToastView.OnShown(object? payload) => OnShown(payload);
 
         /// <summary>Override to react to the toast becoming visible.</summary>

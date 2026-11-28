@@ -43,11 +43,13 @@ namespace NekoLib.Navigation.WinForms.Hosting
             ParentChanged += OnParentChanged;
         }
 
+        /// <inheritdoc />
         void IDialogView.BindCompletion(Action<bool> completionCallback)
         {
             _completionCallback = completionCallback;
         }
 
+        /// <inheritdoc />
         Task IDialogView.OnShownAsync(object? payload) => OnShownAsync(payload);
 
         /// <summary>

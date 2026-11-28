@@ -188,11 +188,17 @@ var update = new QueryBuilder()
 
 The builder parameterizes values. Table names, column names, projections,
 ordering, grouping, and explicitly trusted fragments remain trusted SQL; the
-module does not quote or validate caller-controlled identifiers. Empty `IN` and
-`NOT IN`, statement reuse, subquery parameter isolation, and unconstrained
-updates and deletes follow the fail-closed rules enforced by the builder.
-`AllowAllRowsUpdate()` and `AllowAllRowsDelete()` both default to disabled,
-apply only to the current statement, and are cleared on builder reuse. See the
+module does not quote or validate caller-controlled identifiers.
+
+An empty `WhereIn` emits `1 = 0` and matches no rows. An empty `WhereNotIn`
+emits `1 = 1` and excludes no rows. As the only predicate on an UPDATE or
+DELETE, the latter allows the statement to affect every row. If an empty
+exclusion list should skip a write, check the list before issuing the command.
+
+`Build()` requires a predicate for UPDATE and DELETE by default. It checks
+that a predicate exists, without evaluating which rows it will match.
+`AllowAllRowsUpdate()` and `AllowAllRowsDelete()` opt into a statement with
+no predicate and are cleared when the builder starts a new statement. See the
 [structured QueryBuilder migration guide](migrations/querybuilder-structured-api.md)
 for replacements, collection-based migration and the completed deprecation window.
 
@@ -493,7 +499,7 @@ await database.Delete(
     cancellationToken);
 ```
 
-An unconstrained delete fails during `Build()` unless the caller opts in at the
+A delete with no predicate fails during `Build()` unless the caller opts in at the
 statement site with `AllowAllRowsDelete()`. The raw string overloads remain for
 provider-specific SQL and compatibility; because their SQL is supplied rather
 than generated, their event lifecycle begins at `OnSqlDispatch`.
@@ -595,7 +601,7 @@ The implementation seams and their consumer obligations are:
 | `IDbConnectionFactory` | A factory for the chosen provider, tenant, credential-refresh, or connection-creation policy. | The context disposes it only under `ContextOwned`; returned connections transfer to gateway/session ownership. Configure factory state before concurrent calls and make `Create()` safe for the composition's intended concurrency. | Each call returns a new closed `DbConnection`; creation has no cancellation token and must not open, retain, or later dispose the returned connection. Creation failure propagates; provider configuration, retry, credentials, and pooling remain external. |
 | `IDbQueryTranslator` | A synchronous translator from provider-neutral `QueryModel` to `DatabaseQuery`. | The context retains but does not dispose it. Treat it as immutable/thread-safe after composition because concurrent builder operations may call it. | Preserve logical parameter identity, provenance, occurrence order, and `CommandPolicy`; return provider SQL without opening connections or executing. Translation failure stops before dispatch. Dialect correctness and raw-SQL paths remain consumer/provider responsibilities. |
 | `DbParameterSpec` and raw dictionaries | Explicit value and optional provider-neutral type/size/precision/scale/direction metadata keyed by logical placeholder name. | The caller owns the dictionary/specification and must not mutate it while an operation binds it; Data creates and disposes the physical parameters with the command. | Binding validates metadata, maps null to `DBNull`, and applies named or occurrence-ordered positional rules. Raw binding bypasses translation and schema adaptation; placeholder correctness, SQL trust, and provider-specific compatibility remain with the caller. |
-| `QueryBuilder` structured APIs | Trusted identifiers plus values supplied through `Value`, `Set`, structured `Where`, collection/range predicates, subqueries, and `JoinOn`. | One mutable builder belongs to its composing call chain; start a new statement to reuse it and do not mutate it concurrently. | Values become logical parameters; identifiers remain trusted SQL. Build-time validation fails closed for invalid state, empty collections, and unconstrained DML. The gateway owns cancellation only after execution begins. |
+| `QueryBuilder` structured APIs | Trusted identifiers plus values supplied through `Value`, `Set`, structured `Where`, collection/range predicates, subqueries, and `JoinOn`. | One mutable builder belongs to its composing call chain; start a new statement to reuse it and do not mutate it concurrently. | Values become logical parameters. UPDATE and DELETE require a predicate or the corresponding all-rows opt-in. Used alone, empty `WhereIn` matches no rows and empty `WhereNotIn` matches all rows. The gateway owns cancellation only after execution begins. |
 | `QueryBuilder` trusted APIs | SQL fragments through `WhereTrusted`, `JoinTrusted`, raw projections/grouping/ordering. | Same builder lifecycle as structured APIs. | Only recognized placeholders are parameterized; the fragment's grammar and identifiers are not validated or escaped. The consumer owns injection prevention and provider dialect correctness. |
 | `TypeValueConverter` in `TypePromotionRule` | An exact input-to-semantic conversion, registered on a logical builder value. | The rule is consumer-owned immutable configuration and should be registered before concurrent use; Data invokes it synchronously and does not dispose it. | The converter receives one non-null value and returns the declared target representation. Exceptions/overflow fail locally; promotion and loss policy still gate selection; no SQL, provider object, cancellation token, or ambient service is supplied. |
 | `TypeValueConverter` in `TypeDecayRule` | An exact semantic-to-provider representation candidate, normally attached to one builder value or registered as a known-profile automatic fallback. | Configure ordered candidates before concurrent use. Each candidate converts from the original semantic value. | Strict decay rejects fallback; potentially lossy decay needs the exact logical rule plus global loss opt-in. Data never dispatches one candidate and retries the mutation with another. |

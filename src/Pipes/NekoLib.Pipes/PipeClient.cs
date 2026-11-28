@@ -65,7 +65,10 @@ namespace NekoLib.Pipes
         /// </returns>
         /// <exception cref="ArgumentException"><paramref name="name"/> is blank.</exception>
         /// <exception cref="OperationCanceledException">
-        /// The caller token, connection timeout, or request timeout ends the operation.
+        /// The caller token or a deadline cancels the connection or request.
+        /// </exception>
+        /// <exception cref="TimeoutException">
+        /// On .NET Framework, the underlying timed connect expires before cancellation is observed.
         /// </exception>
         /// <exception cref="InvalidOperationException">
         /// The request exceeds the configured frame limit, or the response has a

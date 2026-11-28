@@ -39,9 +39,11 @@ namespace NekoLib.Navigation.Wpf.Hosting
             // Do NOT override alignments here — popover keeps designer placement.
         }
 
+        /// <inheritdoc />
         void IPopoverView.BindCompletion(Action<bool> completionCallback)
             => _completionCallback = completionCallback;
 
+        /// <inheritdoc />
         Task IPopoverView.OnShownAsync(object? payload) => OnShownAsync(payload);
 
         /// <summary>

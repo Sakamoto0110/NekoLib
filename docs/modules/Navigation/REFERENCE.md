@@ -122,13 +122,13 @@ thread** (`IEventDispatcherAdapter.BeginInvoke`) and **serializes** mutation on 
   spent waiting for UI dispatch and the navigation gate.
 - All lifecycle methods run on the UI thread. Never `ConfigureAwait(false)`
   inside the runtime's UI path.
-- Guards run **inside** the gate, bounded by a 30 s timeout
-  (`GuardEvaluationTimeoutMs`) — a hung guard denies the navigation and releases
-  the gate instead of deadlocking every future navigation.
+- Guards run **inside** the gate. Once `EvaluateAsync` returns a task, the
+  runtime waits up to 30 seconds for it (`GuardEvaluationTimeoutMs`). A timeout
+  denies navigation and releases the gate.
 - Navigation events and the internal diagnostics hub invoke subscribers inline.
   Exceptions are isolated per subscriber, but latency is not: subscribers must
-  be fast and non-blocking. In particular, the 30 s guard timeout starts when
-  `EvaluateAsync` is invoked, after `Navigating` subscribers return.
+  be fast and non-blocking. Time spent in `Navigating` subscribers and in the
+  synchronous part of `EvaluateAsync` precedes the guard timer.
 - Dialog/Prompt/Popover calls marshal to the UI thread but deliberately do
   **not** take the gate: a modal awaits user input, and holding the gate would
   freeze navigation.
@@ -147,7 +147,7 @@ Internal NavigationStarted diagnostic (API request received)
 → Registry lookup (unregistered type ⇒ NavigationFailed + throw)
 → resolve descriptor-effective NavigationArgs
 → Navigating(from, toType, effectiveArgs) (processing signal; subscriber-safe)
-→ Guard evaluation (30s cap; deny/redirect: depth ≤ 8, cycle detection)
+→ Guard evaluation (30 s wait for the returned task; redirects: depth ≤ 8, cycle detection)
 → Capture FROM state early (IPageStateful.CaptureState)
 → Resolve TO instance (reuse-policy caches)
 → [LoadBeforeShow only] load now (with loading mask)
@@ -366,9 +366,11 @@ page throws at bootstrap.
 The `UseIdleTimeout(int)` overload also accepts milliseconds for existing
 bootstrap code.
 
-`Start()` begins the timer immediately, so an unattended boot also lands on the
-idle page. The platform `IInteractionObserverService` renews the interval for
-activity within its observation scope. For a user-operated control outside that
+With a positive idle timeout and the required platform services, `Start()`
+arms the inactivity timer at bootstrap. An unattended application can therefore
+reach its configured Idle page when the interval expires. The platform
+`IInteractionObserverService` renews the interval for activity within its
+observation scope. For a user-operated control outside that
 scope, call `NavigationService.NotifyUserInteraction()` in the input handler
 before requesting navigation. A programmatic page switch preserves the current
 deadline.
@@ -386,6 +388,11 @@ transition also closes open popovers with `false` and waits for prompt results
 before presenting the idle page.
 
 An explicit `Session.SignOut()` also closes prompts and keeps the current page.
+It does not run the automatic transition's popover cleanup. Neither sign-out
+path explicitly closes dialogs or dismisses toasts. Reset and shutdown tear
+down all four surfaces. Applications that display session-specific data or
+confirmations should account for these differences when implementing logout.
+
 Direct navigation to the configured Idle page releases the prompt's modal block
 and completes its pending result before presenting Idle. `GoIdleAsync()`
 preserves authentication, roles, and permissions. A text prompt completes with
@@ -421,9 +428,9 @@ PageNavBootstrap.Use<WinFormsPlatformAdapter>(host)
     .Start();
 ```
 
-In this configuration, the session ends at the inactivity deadline or eight
-hours after sign-in, whichever comes first. Input can renew the inactivity
-interval. Page switches, input, and direct `GoIdleAsync()` preserve the sign-in
+With these settings, two minutes of inactivity or eight hours from sign-in
+trigger an expiry request. Input can renew the inactivity interval.
+Page switches, input, and direct `GoIdleAsync()` preserve the sign-in
 deadline. Expiration uses the automatic sign-out and Idle transition, including
 prompt cancellation and draft removal. The expiry request enters the navigation
 queue and verifies the sign-in again before ending the session. A replacement
@@ -697,10 +704,10 @@ queueing against a disappearing runtime. Dialog, prompt, and popover admission
 ends once the service has registered ownership of the surface, so shutdown can
 close a still-pending modal without waiting for user completion.
 
-Guard evaluation has a fixed 30-second admission bound, but `IGuard` itself has
-no cancellation parameter. A timeout denies the attempt and releases the
-navigation gate; it cannot forcibly stop the guard's application-owned task, so
-guard implementations must bound and clean up their own work.
+The 30-second guard timer starts after `IGuard.EvaluateAsync` returns its
+task. A guard that blocks before returning can hold the navigation gate past
+that interval. Once the timer expires, the runtime denies the attempt. The
+guard still owns its task and must bound and clean up its own work.
 
 `IBackgroundLoadable` likewise has no cancellation parameter. Reset, rollback,
 page replacement, and shutdown cancel the runtime wrapper's interest: they

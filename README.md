@@ -1,83 +1,101 @@
 # NekoLib
 
-A family of focused, dual-target C# libraries for desktop and embedded
-applications — built for **PDV/DM-class software**: kiosk and point-of-sale
-shells that run unattended for days, on hardware that ranges from current
-machines to boxes still pinned to .NET Framework.
+NekoLib is a family of C# libraries for Windows kiosks, point-of-sale systems and dispensing terminals. A WinForms or WPF shell can keep its pages in one window, return to an idle screen when an operator walks away, and use Watchdog to recover an unattended application. Each feature has its own NuGet package. Applications can also use Data, Devices or Pipes independently.
 
-Every shipped module supports **.NET Framework 4.8.1** and a **.NET 9.0** target
-side by side; UI and Win32 modules use `net9.0-windows`. The dependency graph is
-shallow rather than dependency-free: reference the feature package you need and
-NuGet brings its documented foundations transitively.
+Runtime libraries support **.NET Framework 4.8.1** and **.NET 9**, with Windows-specific targets for desktop integrations. Start with the adapter for your UI: `NekoLib.Navigation.WinForms` or `NekoLib.Navigation.Wpf`. Either brings in Navigation and Core. Keep all NekoLib references in an application on the same family version. [Published releases](https://github.com/Sakamoto0110/NekoLib/releases)
+
+Already using 1.x? The [2.0 migration guide](https://github.com/Sakamoto0110/NekoLib/blob/master/docs/modules/Data/migrations/querybuilder-structured-api.md) maps each removed QueryBuilder call to its replacement.
+
+## Quickstart: open a catalog page in WinForms
+
+On Windows with the .NET 9 SDK, create an app using the published 1.4.0 package. The example uses the native controls from the WinForms template.
+
+```powershell
+dotnet new winforms -n TerminalQuickstart -f net9.0
+cd TerminalQuickstart
+dotnet add package NekoLib.Navigation.WinForms --version 1.4.0
+```
+
+Replace `Form1.cs` with the following code. Keep the generated `Program.cs` and `Form1.Designer.cs`.
+
+```csharp
+using NekoLib.Navigation;
+using NekoLib.Navigation.Bootstrap;
+using NekoLib.Navigation.WinForms.Adapters;
+using NekoLib.Navigation.WinForms.Hosting;
+
+namespace TerminalQuickstart;
+
+public partial class Form1 : Form
+{
+    public Form1()
+    {
+        InitializeComponent();
+        Text = "Terminal";
+        var host = new Panel { Dock = DockStyle.Fill };
+        Controls.Add(host);
+
+        Shown += async (_, _) =>
+        {
+            PageNavBootstrap.Use<WinFormsPlatformAdapter>(host)
+                .SetIdle<WelcomePage>()
+                .ConfigurePages(pages => pages.Page<CatalogPage>().Named("Catalog"))
+                .Start();
+            await NavigationService.GoIdleAsync();
+        };
+
+        FormClosing += CloseNavigation;
+    }
+
+    private async void CloseNavigation(object? sender, FormClosingEventArgs e)
+    {
+        e.Cancel = true;
+        Enabled = false;
+        await NavigationService.Shutdown();
+        FormClosing -= CloseNavigation;
+        BeginInvoke(new Action(Close));
+    }
+}
+
+public sealed class WelcomePage : PageView
+{
+    public WelcomePage()
+    {
+        var open = new Button { Text = "Open catalog", AutoSize = true };
+        open.Click += async (_, _) => await NavigationService.SwitchPage<CatalogPage>();
+        Controls.Add(open);
+    }
+}
+
+public sealed class CatalogPage : PageView
+{
+    public CatalogPage() =>
+        Controls.Add(new Label { Text = "Catalog ready", AutoSize = true });
+}
+```
+
+Run `dotnet run`. The **Terminal** window opens on the welcome page. Click **Open catalog** and **Catalog ready** appears in the same window. The application selects its initial page with `GoIdleAsync()` and awaits shutdown before the form closes. For WPF, the equivalent host is a panel such as a `Grid`. [WinForms and WPF bootstrap examples](https://github.com/Sakamoto0110/NekoLib/blob/master/docs/modules/Navigation/REFERENCE.md)
 
 ## Upgrading to 2.0
 
-The 2.0 API removes four deprecated `QueryBuilder` overloads. Applications
-and libraries that call them need to migrate those calls and rebuild. The
-[2.0.0 release notes](https://github.com/Sakamoto0110/NekoLib/blob/master/docs/release-notes-2.0.0.md)
-list each replacement, describe the known runtime and deployment issues, and
-record the release status. For installation, choose a
-[published family version](https://github.com/Sakamoto0110/NekoLib/releases).
+**Start the source migration on 1.x.** NekoLib.Data 2.0 removes four `QueryBuilder` overloads deprecated since 1.1.0. Their replacements are available on both sides of the upgrade.
 
-## Who this is for
+| If the application uses | Change the call to |
+|---|---|
+| `InsertInto(table, values)` with a dictionary | `InsertInto(table)`, then `Value(column, value)` for each entry |
+| `Update(table, values)` with a dictionary | `Update(table)`, then `Set(column, value)` for each entry. Preserve the update predicate. |
+| `Where(condition, values)` with a SQL template | A structured `Where` comparison, or `WhereTrusted` for a trusted SQL template |
+| `Join(table, onExpression, type)` with string arguments | `JoinOn` for column comparisons, or `JoinTrusted` for a trusted ON expression |
 
-The design assumptions come from unattended retail/dispensing terminals:
+After migrating the calls, upgrade the package references together and rebuild every application or library that used a removed member. Existing compiled callers also need that rebuild. [QueryBuilder migration guide](https://github.com/Sakamoto0110/NekoLib/blob/master/docs/modules/Data/migrations/querybuilder-structured-api.md)
 
-- **The app never closes.** Page lifecycle is deterministic and leaks are treated
-  as bugs, not as something the next restart will clean up.
-- **Nobody is watching it.** Configured idle handling signs the session out and
-  returns to its idle page. A popover can remain visible across that transition.
-  Crash reports can preserve evidence for later inspection.
-- **The hardware is mixed.** net481 and net9.0 are peers — neither is a
-  second-class target, and nothing is allowed to compile on only one of them by
-  accident.
-- **Touch-first, single-window.** Navigation swaps pages inside one host panel
-  rather than opening windows.
+**Navigation timeouts are a separate choice.** The 1.x call `UseIdleTimeout(300_000)` still expresses five minutes of inactivity. In 2.0, `UseIdleTimeout(TimeSpan.FromMinutes(5))` expresses the same interval. Adding `UseSessionTimeout(TimeSpan.FromMinutes(30))` sets a maximum lifetime from sign-in, even during continuous use. See the versioned notes for release status, session behavior and qualification limits. [2.0.0 release notes](https://github.com/Sakamoto0110/NekoLib/blob/master/docs/release-notes-2.0.0.md)
 
-If you are building a normal multi-window desktop app most of this still works,
-but the tradeoffs were not made with you in mind.
-
-## Navigation is the core
-
-`NekoLib.Navigation` is the module everything else orbits. It is a page
-lifecycle runtime for a single-window shell: page registration, a deterministic
-navigation order, history, guards, session, idle behavior, and four overlay
-primitives — with WinForms and WPF adapters keeping application pages
-framework-native.
-
-```csharp
-PageNavBootstrap
-    .Use<WinFormsPlatformAdapter>(mainPanel)
-    .RegisterPagesFromAssembly(typeof(IdlePage).Assembly)
-    .ConfigurePages(cfg =>
-    {
-        cfg.Page<IdlePage>().AsIdle().StrongSingleton();
-        cfg.Page<AdminPage>().StrongSingleton();
-    })
-    .UseIdleTimeout(10_000)
-    .Start();
-```
-
-`Start()` mounts the static facade, so view-models navigate directly:
-
-```csharp
-NavigationService.Session.SignIn(roles: new[] { "admin" });
-await NavigationService.SwitchPage<AdminPage>();
-```
-
-Guards are declared on the page and evaluated before navigation:
-
-```csharp
-[RequireRole("admin")]
-public sealed class AdminPage : PageView { }
-```
-
-**→ Full technical reference:
-[`docs/modules/Navigation/REFERENCE.md`](docs/modules/Navigation/REFERENCE.md)**
-— lifecycle order, guards, reuse policies, load modes, overlays, platform
-adapters, logging, telemetry, Inspection, and the stability-sensitive components.
+**Tutorials (work in progress).** The walkthrough will follow the same demo app from 1.x to 2.0. For upgrade steps you can use today, see the [2.0.0 migration checklist](https://github.com/Sakamoto0110/NekoLib/blob/master/docs/release-notes-2.0.0.md).
 
 ## Optional modules
+
+The [module documentation index](https://github.com/Sakamoto0110/NekoLib/blob/master/docs/modules/README.md) links each package family to its getting-started page, technical reference and validation records.
 
 Pick what you need. Navigation requires `NekoLib.Core`; the other modules are
 optional unless one of their documented dependents brings them transitively.
@@ -98,120 +116,11 @@ optional unless one of their documented dependents brings them transitively.
 | [`NekoLib.Devices`](docs/modules/Devices/REFERENCE.md) | Hardware protocol abstraction over serial ports, TCP streams, named pipes, and test doubles. |
 | [`NekoLib.Inspection`](docs/modules/Inspection/REFERENCE.md) | Opt-in passive in-process inspection: a bounded operation buffer, ordered pull-based state providers, budgeted snapshots, and owner diagnostics. Actions remain explicitly experimental and are not authorization. Broad module instrumentation remains frozen. |
 
-Ordinary logging does not require Diagnostics or Inspection:
+### Operating an unattended terminal
 
-```csharp
-var fileSink = new RollingFileLogSink(new RollingFileLogSinkOptions
-{
-    FilePath = Path.Combine(AppContext.BaseDirectory, "logs", "app.log"),
-    MaximumFileBytes = 2 * 1024 * 1024,
-    RetainedFileCount = 4
-});
-using var logger = new Logger(LogLevel.Info, fileSink);
-logger.Info("Application started", category: "Startup");
-```
-
-Telemetry and Inspection are separate opt-in capabilities. Navigation accepts
-each Core contract independently:
-
-```csharp
-var telemetry = new TelemetryPipeline();
-using var inspection = InspectionRuntime.EnableGlobal();
-
-PageNavBootstrap
-    .Use<WinFormsPlatformAdapter>(mainPanel)
-    .UseLogging(logger)
-    .UseTelemetry(telemetry)
-    .UseInspection()
-    // page registration/configuration
-    .Start();
-```
-
-`InspectionProvider.Current` lives in Core and defaults to
-`NullInspection.Instance`. Only one global runtime may be active. Disposing it
-restores the NO-OP and clears operations and state providers. The experimental
-action registry is also cleared. The overload
-`UseInspection(IInspectionRecorder)` accepts an explicit non-global recorder.
-Diagnostics sees only `IInspectionSnapshotSource`, so it cannot invoke
-registered actions. See the
-[Inspection reference](docs/modules/Inspection/REFERENCE.md) for identity,
-ordering, budget, lifecycle, and experimental-boundary contracts.
-
-Navigation telemetry creates one correlated `Navigation/page_switch` operation.
-It owns the page-switch start and synchronous lifecycle-completed `page_ready`
-boundaries; an application guard may report the intermediate authentication
-checkpoint through `NavigationArgs.WithTiming(...)`. This yields total,
-time-to-authenticated, and post-auth-to-ready measurements without claiming pure
-HTTP or first-paint timings.
-
-At the composition root, the same independent implementations can be supplied
-to incident capture without creating feature-module dependencies:
-
-```csharp
-var crashes = new CrashHandler(new CrashHandlerOptions
-{
-    CrashRootDirectory = Path.Combine(AppContext.BaseDirectory, "crash"),
-    Logger = logger,
-    TelemetrySnapshotSource = telemetry,
-    InspectionSnapshotSource = inspection,
-    EvidenceCollectionTimeout = TimeSpan.FromMilliseconds(250)
-});
-crashes.Install();
-```
-
-`ExternalNotifier` is a generic composition callback: when supplied, Diagnostics
-invokes it after the artifact stage completes or fails and isolates callback
-failures. The application decides whether that callback notifies Watchdog or
-another local
-integration; Diagnostics does not inspect Watchdog environment state. Leave it
-null when no notification is required. Subscribe to `CrashBundleFailed` to learn
-that incident evidence was lost, because `CrashDetected` and the notifier fire
-either way. Option values are captured when the handler is constructed. WinForms
-applications call `WindowsCrash.HookWinForms()` explicitly before creating any
-window; repeated calls are safe and retain one process-lifetime hook. WPF
-applications call `WindowsCrash.HookWpf(dispatcher)` and dispose the returned
-lease on the dispatcher's owning thread.
-
-**→ Full technical reference:
-[`docs/modules/Diagnostics/REFERENCE.md`](docs/modules/Diagnostics/REFERENCE.md)**
-— handler lifecycle, evidence budgets and bounds, redaction boundary, bundle
-layout, and the Windows crash adapter.
-
-## Module entry points and limits
-
-The root module map below owns targets and project dependencies. This table is
-the compact operational reference for modules that do not need a dedicated
-technical manual.
-
-| Module | Main public entry points | Important boundary | Focused validation |
-|---|---|---|---|
-| [Core](docs/modules/Core/REFERENCE.md) | `ILogger`, `ITelemetry`, `IInspectionRecorder`, snapshot contracts, null objects | Contracts only; no concrete pipeline or feature-module knowledge | `NekoLib.Core.Tests.Unit` |
-| [Logging](docs/modules/Logging/REFERENCE.md) | `Logger`, `LoggerOptions`, `DebugLogSink`, `RollingFileLogSink` | Synchronous ordered writes; callers own sink composition, and `DisposeSinks` defaults to transferring sink disposal to the logger | `NekoLib.Logging.Tests.Unit` |
-| [Telemetry](docs/modules/Telemetry/REFERENCE.md) | `TelemetryPipeline`, `TelemetryPipelineOptions` | Bounded in-memory completed operations; no persistence in v1; the caller owns one explicit terminal and sink dispatch is synchronous | `NekoLib.Telemetry.Tests.Unit` |
-| [Inspection](docs/modules/Inspection/REFERENCE.md) | `InspectionRuntime`, `InspectionOptions`, `InspectionProvider` | Explicit opt-in; passive bounded evidence; at most one global runtime; actions experimental; broad module rollout frozen | `NekoLib.Inspection.Tests.Unit` |
-| [Diagnostics](docs/modules/Diagnostics/REFERENCE.md) | `CrashHandler`, `CrashHandlerOptions`, `CrashDumpWriter` | Incident evidence consumer; options are captured at construction, disposal is terminal and releases the process hooks, bundles may be partial, and a failed bundle raises `CrashBundleFailed` | `NekoLib.Diagnostics.Tests.Unit` |
-| [Diagnostics.Windows](docs/modules/Diagnostics/REFERENCE.md#nekolibdiagnosticswindows) | `WindowsCrash`, `CrashSuppressor` | Explicit WinForms process hook and scoped WPF dispatcher hook | build directly plus `NekoLib.Diagnostics.Tests.Unit` |
-| [HTTP](docs/modules/Http/REFERENCE.md) | `HttpEndpoint`, `HttpApiCatalog`, `RelativeUriBuilder`, `HttpApiClient` | Consumer owns `HttpClient`, authentication and policy; non-success protocol evidence is preserved and response buffering is bounded | `NekoLib.Http.Tests.Unit` |
-| [Data](docs/modules/Data/REFERENCE.md) | `QueryBuilder`, `DatabaseGateway`, `QueryExecutionContext`, `DbSession` | Raw identifiers/clauses remain a caller trust boundary; OleDb binding is positional | `NekoLib.Data.Tests.Unit` |
-| [Mvvm](docs/modules/Mvvm/REFERENCE.md) | `ViewModelBase`, `RelayCommand`, `RelayCommand<T>` | Binding helpers only; no application host or navigation dependency; coercion needs an exact runtime type match and `Execute` does not consult `CanExecute` | `NekoLib.Mvvm.Tests.Unit` |
-| [Pipes](docs/modules/Pipes/REFERENCE.md) | `PipeServer`, `PipeClient`, `PipeEventHub`, `PipeEventClient`, `IPipeMetrics` | Local cooperative-process transport, not an authorization boundary; current-user access is opt-in; event delivery is bounded/best-effort; stateful shutdown is terminal and awaitable | `NekoLib.Pipes.Tests.Unit` |
-| [Watchdog](docs/modules/Watchdog/REFERENCE.md) | `WatchdogAutoBootstrap`, `WatchdogBootstrap`, `WatchdogController`, `WatchdogRuntime`, `WatchdogOptions` | Opt-in same-executable desktop startup, compatible manual sidecar and advanced runtime; configuration is captured, shutdown is terminal, evidence is bounded/best-effort, and current-user RPC/events do not protect against a hostile same-user process | `NekoLib.Watchdog.Tests.Unit` |
-| [Devices](docs/modules/Devices/REFERENCE.md) | `HardwareEngine`, `ICommTransport`, serial/TCP/named-pipe transports, `ProtocolRaw` | Transport-neutral byte streams; a timed-out operation leaves an indeterminate receive state unless `CloseTransportOnNoResponse` is enabled; real COM-port behavior still needs explicit runtime validation | `NekoLib.Devices.Tests.Unit` |
-
-Navigation and its adapters use their
-[dedicated technical reference](docs/modules/Navigation/REFERENCE.md).
-Pipes returns stable protocol errors to clients and reports handler exception
-details only to the configured local metrics/diagnostics surface.
-Run a focused suite with:
-
-```powershell
-dotnet test tests/NekoLib.<Module>.Tests/Unit/NekoLib.<Module>.Tests.Unit.csproj
-```
-
-Adapters and projects without a dedicated test assembly are built directly and
-covered through their owning module's tests. The complete validation taxonomy
-and package/runtime exceptions are documented in
-[`tests/README.md`](tests/README.md).
+- **Restrict a page to an operator role.** Mark the page with `[RequireRole("admin")]`. The application authenticates the operator and supplies their roles to the Navigation session. Navigation evaluates the guard before entering the page. [Guards and session](docs/modules/Navigation/REFERENCE.md#guards-and-session)
+- **Keep evidence from a crash.** Configure a crash directory and supply the logger, telemetry or Inspection sources you want in the incident bundle. Windows minidumps are opt-in. WinForms and WPF have separate hooks for exceptions raised on the UI thread. [Diagnostics reference](docs/modules/Diagnostics/REFERENCE.md)
+- **Recover a stalled desktop app.** Opt in to Watchdog automatic startup to supervise the application using a second instance of its executable. A separate sidecar is available for deployments that use the Host package. [Watchdog setup](#automatic-watchdog-startup)
 
 ## Compatibility
 
@@ -220,7 +129,7 @@ and package/runtime exceptions are documented in
 | Targets | `net481` and `net9.0` (`net9.0-windows` for the UI and Win32 modules) |
 | Language | C# `latest`; **no `record`** in types shared across targets — net481 lacks `IsExternalInit` |
 | Nullable | Configured per project; preserve the setting declared by the affected `*.csproj` |
-| Tooling | Visual Studio 2022 or the `dotnet` CLI. Builds and validation are manual; GitHub Actions is used only for manually dispatched NuGet.org trusted publication |
+| Tooling | Build locally with Visual Studio or the .NET CLI. Windows CI builds and tests the solution on pushes and pull requests. NuGet publication requires a separate manual dispatch. |
 | Platform | `net481` and every `-windows` target build on Windows only |
 
 Public API stability, coordinated SemVer, deprecation, compatibility baselines,
@@ -248,62 +157,7 @@ preserve source provenance, immutable package hashes, validation results and
 evidence boundaries; publication uses a manually dispatched trusted-publishing
 workflow. Align every NekoLib reference to the same family version.
 
-The [desktop integration contract](docs/desktop-readiness-1.2.0.md) describes
-the 1.2 additions and compatibility decisions. The
-[modal binding correction](docs/desktop-readiness-1.2.1.md) records the desktop
-readiness patch. The [1.2.1 release record](docs/stable-release-1.2.1.md)
-contains the final four-way package/recovery matrix, publication and independent
-public-download evidence. The
-[1.1.0 record](docs/stable-release-1.1.0.md) preserves the preceding compatible
-minor; `1.0.0` remains the
-[first stable family baseline](docs/stable-release-1.0.0.md).
-
-Use the packaging entry point instead of packing individual projects:
-
-```powershell
-$packageVersion = Read-Host "Enter a new immutable package version"
-.\eng\pack-local.ps1 -PackageVersion $packageVersion
-```
-
-The command requires a clean Git worktree, builds and tests the solution,
-publishes the Watchdog Host payloads, packs the whole family, validates package
-structure, matching XML API documentation for every managed target assembly,
-and cross-TFM compatibility, restores clean PackageReference-only consumers,
-and finally copies the verified artifacts to
-`artifacts/local-feed/`. Main packages and `.snupkg` symbol packages are
-retained. Package versions are immutable: after publishing any version, choose
-a different version for changed bits.
-
-Use `-AllowDirty` only for a disposable validation version; a package produced
-from uncommitted sources cannot carry exact Git/Source Link provenance.
-
-Install the public stable packages directly from NuGet.org:
-
-```powershell
-dotnet add package NekoLib.Navigation.WinForms
-```
-
-For unpublished validation versions, register the generated local folder as a
-source on a consumer machine:
-
-```powershell
-dotnet nuget add source C:\path\to\NekoLib\artifacts\local-feed --name NekoLibLocal
-$packageVersion = Read-Host "Enter the locally packed version"
-dotnet add package NekoLib.Navigation.WinForms --version $packageVersion
-```
-
-The same verified package family can also be pushed under a distinct version to
-an authenticated private NuGet v3 feed; no package or consumer project changes
-are required.
-
-Project references become NuGet dependencies, so an application normally
-references only its top-level modules. For example,
-`NekoLib.Navigation.WinForms` brings Navigation and Core transitively.
-
-The package-consumer probes live under `tests/NekoLib.PackageConsumers/` and
-cover single- and multi-target WinForms plus WPF without any `ProjectReference`.
-They are not part of `NekoLib.sln`, because a normal source build must not
-require packages to have been produced first.
+For local 2.0 qualification, build the coordinated package family with `eng/pack-local.ps1` and install the exact candidate version from the resulting local feed. Package consumers under `tests/NekoLib.PackageConsumers/` exercise restore and deployment independently of the source projects. [Build and verification](docs/development.md#build-and-verification) · [Package and runtime checks](tests/README.md)
 
 ### Automatic Watchdog startup
 
@@ -390,6 +244,7 @@ cycles.
 | | |
 |---|---|
 | Core technical reference | [`docs/modules/Core/REFERENCE.md`](docs/modules/Core/REFERENCE.md) |
+| HTML API reference by module, framework and subject | [Build and preview the reference](https://github.com/Sakamoto0110/NekoLib/blob/master/docs/reference/README.md) |
 | Navigation technical reference | [`docs/modules/Navigation/REFERENCE.md`](docs/modules/Navigation/REFERENCE.md) |
 | Inspection technical reference | [`docs/modules/Inspection/REFERENCE.md`](docs/modules/Inspection/REFERENCE.md) |
 | Pipes technical reference | [`docs/modules/Pipes/REFERENCE.md`](docs/modules/Pipes/REFERENCE.md) |

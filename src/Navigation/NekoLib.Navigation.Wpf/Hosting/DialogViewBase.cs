@@ -35,9 +35,11 @@ namespace NekoLib.Navigation.Wpf.Hosting
             VerticalAlignment = VerticalAlignment.Center;
         }
 
+        /// <inheritdoc />
         void IDialogView.BindCompletion(Action<bool> completionCallback)
             => _completionCallback = completionCallback;
 
+        /// <inheritdoc />
         Task IDialogView.OnShownAsync(object? payload) => OnShownAsync(payload);
 
         /// <summary>Override to react to the dialog becoming visible (apply payload, focus).</summary>

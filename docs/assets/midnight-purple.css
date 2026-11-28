@@ -1,0 +1,48 @@
+/* Shared color tokens for the reference and the print edition. */
+:root,
+[data-bs-theme="dark"] {
+  color-scheme: dark;
+  --neko-background: #151322;
+  --neko-surface: #211c33;
+  --neko-raised: #302744;
+  --neko-hover-surface: #392f50;
+  --neko-divider: #453a5c;
+  --neko-control-edge: #9d94b2;
+  --neko-accent: #a68ad8;
+  --neko-accent-hover: #baa0eb;
+  --neko-accent-pressed: #8b70bd;
+  --neko-text: #e4ddf4;
+  --neko-secondary: #9d94b2;
+  --neko-disabled: #69617d;
+  --neko-on-accent: #151322;
+}
+
+[data-bs-theme="light"] {
+  color-scheme: light;
+  --neko-background: #faf9fc;
+  --neko-surface: #ffffff;
+  --neko-raised: #f1edf6;
+  --neko-hover-surface: #e9e2f3;
+  --neko-divider: #d6cfe0;
+  --neko-control-edge: #756a86;
+  --neko-accent: #594478;
+  --neko-accent-hover: #453a5c;
+  --neko-accent-pressed: #392f50;
+  --neko-text: #211c33;
+  --neko-secondary: #574f65;
+  --neko-disabled: #756e80;
+  --neko-on-accent: #ffffff;
+}
+
+@media print {
+  :root,
+  [data-bs-theme] {
+    color-scheme: light;
+    --neko-background: #ffffff;
+    --neko-surface: #ffffff;
+    --neko-raised: #f4f1f6;
+    --neko-text: #211c33;
+    --neko-secondary: #453a5c;
+    --neko-accent: #453a5c;
+  }
+}

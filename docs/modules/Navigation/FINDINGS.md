@@ -67,3 +67,19 @@
 **Disposition:** Preserve the current typed contract and document the shim. No public-API change is accepted or scheduled.
 
 **Outcome link:** [`REFERENCE.md#design-time-authoring`](REFERENCE.md#design-time-authoring)
+
+## NAV-FINDING-004
+
+**Status:** open
+
+**Confidence:** medium
+
+**Observation:** Explicit sign-out closes prompts but does not explicitly dismiss popovers. Explicit sign-out and automatic expiry both omit dialog and toast dismissal. An application may have displayed session-specific content or left a confirmation pending on one of those surfaces.
+
+**Evidence:** [NavigationRuntime](../../../src/Navigation/NekoLib.Navigation/Runtime/Core/NavigationRuntime.cs) subscribes `ClosePromptsOnSignOut` to the session event. `TryBeginIdleTimeoutAsync` additionally closes popovers. The reset and shutdown paths perform the full surface cleanup. [NAV-ISSUE-003](ISSUES.md#nav-issue-003) covers the automatic popover path.
+
+**Hypothesis:** An open surface or pending confirmation might remain visible or actionable across an account change. Native focus loss or a toast's own timer can dismiss it independently.
+
+**Disposition:** Verify explicit sign-out with an open popover and both sign-out paths with an open dialog or toast. Use synthetic content, check visibility and input immediately after sign-out, and check whether a second account can settle the previous account's confirmation.
+
+**Outcome link:** [Idle system](REFERENCE.md#idle-system)

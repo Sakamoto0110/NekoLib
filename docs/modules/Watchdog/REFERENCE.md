@@ -599,9 +599,9 @@ Termination is two-stage. `TryKill` requests `CloseMainWindow()` and waits
 `Environment.SystemDirectory\taskkill.exe` path with `/PID <id> /T /F`, waits
 `ForceKillTimeoutMs`, and disposes the helper process. Resolving the absolute
 path is deliberate: the forced path never honors an alternate `taskkill` from
-the process search path. Because the graceful request is issued
-unconditionally, a target with no main window always spends the full
-`GracefulKillTimeoutMs` before the forced path runs. `/T` terminates the
+the process search path. Watchdog waits for exit even when `CloseMainWindow()`
+returns false. If a windowless target exits during that wait, the supervisor
+can finish early without forcing termination. `/T` terminates the
 target's process tree, not only the target. The initially attached application
 is an exception to the `/T` mechanism: `EnsureStarted` launches the Host as that
 application's descendant, so `/T` would kill the supervisor too. On that first
@@ -888,10 +888,11 @@ not. Confirmed defects live in [`ISSUES.md`](ISSUES.md) and unverified
 observations in [`FINDINGS.md`](FINDINGS.md); neither is scheduled work until it
 is promoted to [`TODO.md`](../../../TODO.md).
 
-Two limits are worth stating here, because they bound how far this document's
-claims have been demonstrated. The `CurrentUserOnly` boundary has never been
-observed denying a cross-user or cross-elevation peer; present evidence is
-same-user success plus the Pipes implementation. Global hotkey registration
+In the [local 2.0 VM run](VALIDATIONS.md#wdg-valevid-20261128-002), Watchdog
+denied a second authenticated Windows account access to its RPC and event
+endpoints on both targets. This observation was carried forward from a local
+candidate with unchanged endpoint protection. Access across elevation levels
+within one account remains unverified. Global hotkey registration
 and window activation have not been exercised. The 1.2.1 desktop package
 campaign executes actual forced termination after graceful-close vetoes,
 checks descendant cleanup and supervisor survival, and observes the absolute

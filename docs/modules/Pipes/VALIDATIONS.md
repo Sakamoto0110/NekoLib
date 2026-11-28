@@ -26,15 +26,13 @@ result. Build, test, protocol, runtime, package, and release claims are kept
 separate, and a run that did not exercise a requirement's boundary or evidence
 level does not satisfy it.
 
-The module review that produced this registry on 2026-08-28 executed nothing
-itself. Every record below predates it.
+The initial registry reviewed evidence available on 2026-08-28. Later records
+identify the candidate and artifacts used in each subsequent campaign.
 
 Requirements with no executed evidence at this baseline:
 
 | Requirement | Status | Why |
 |---|---|---|
-| `PIPE-VALREQ-006` | NOT_RUN | No cross-user or cross-elevation denial probe has ever been attempted. Present evidence is same-user success plus source inspection of the `net481` ACL and the `net9.0` pipe option, which cannot demonstrate denial. |
-| `PIPE-VALREQ-007` | NOT_RUN | No `net481`/`net9.0` separate-process pairing has been run. The [F1-PIPE migration](migrations/f1.md) recorded this as a gate before the first stable release; `1.0.0` shipped on 2026-08-21 without it, so the gap outlived its stated gate and is carried here rather than being treated as closed. |
 | `PIPE-VALREQ-008` | NOT_RUN | Admission saturation is listed as uncovered by the runtime scenario and has no focused test. |
 | `PIPE-VALREQ-010` | NOT_RUN | No nominal-window smoke, rehearsal, soak, or campaign run exists. The best available run records itself as below the specified window. |
 | `PIPE-VALREQ-011` | NOT_RUN | No Linux or macOS execution has been performed, and no non-Windows claim is currently made. |
@@ -209,3 +207,63 @@ The executed records follow.
 **Gaps:** Pipes was validated as one of the 15 managed packages: each contained two package-owned target assemblies with both matching XML files, and isolated `PackageReference` restores extracted the same pairs from the package rather than from repository build output. The record is a family-level result; it carries no Pipes-specific behavioral, protocol, or security claim, and it is a local immutable candidate rather than a public release.
 
 **Supersedes:** `PIPE-VALEVID-20260821-001` for XML-documentation delivery only; the 1.0.0 release provenance record stands.
+
+## PIPE-VALEVID-20261128-001
+
+**Requirement IDs:** `PIPE-VALREQ-006`
+
+**Version:** local 2.0.0 candidate
+
+**Commit:** `a58377f1d4483c6ee730613a85d226d02c3d86db`
+
+**Tree state:** clean source baseline for the candidate packages
+
+**Environment:** Windows, same-user controls and a VM with two authenticated accounts
+
+**Targets:** `net481` and `net9.0` Pipes assets
+
+**Command or scenario:** The same-user package probes exercised both access policies. In the VM, the operator started the endpoints in one account and ran the peer script from the other. The script distinguishes access denial from timeout.
+
+**Execution:** manual
+
+**Evidence level:** automated-runtime
+
+**Result:** PASS
+
+**Artifacts:** `artifacts/release-qualification-2.0.0/probes/results.json` and the `session.json`, `NekoLib-peer-result.json` and `verification.json` receipts in `artifacts/release-qualification-2.0.0/vm-authenticated-peer/3997b8451e844bcf84cd6511269b2601/`. The VM addendum in `artifacts/release-qualification-2.0.0/stable-report.md` records the independent decision.
+
+**Observed:** Both policies admitted the same-user client. With `CurrentUserOnly`, the second account received access denied on all four Pipes endpoints: RPC and events on each target. The two receipts identify the same VM and run, distinct accounts and matching endpoints.
+
+**Gaps:** The VM used this candidate's binaries. The review in `artifacts/release-qualification-b418aa6/judge/preliminary.md` carried the result forward for unchanged endpoint protection. The VM did not test different elevation levels within a single account.
+
+**Supersedes:** the NOT_RUN designation for `PIPE-VALREQ-006`
+
+## PIPE-VALEVID-20261128-002
+
+**Requirement IDs:** `PIPE-VALREQ-007`
+
+**Version:** local 2.0.0 candidate
+
+**Commit:** `b418aa69184b1006f006f13f114f3951c1597db7`
+
+**Tree state:** clean source baseline for the candidate packages
+
+**Environment:** Windows, separate client and server processes using locally restored packages
+
+**Targets:** `net481` client with .NET 9 server, and .NET 9 client with `net481` server
+
+**Command or scenario:** Run the package probe in both directions with each access policy. Echo a populated payload, compare client and server IDs, call an unmapped operation and publish an event to a subscriber.
+
+**Execution:** automated
+
+**Evidence level:** automated-runtime
+
+**Result:** PASS
+
+**Artifacts:** `Program.cs`, `results.json` and `restore-receipt.json` in `artifacts/release-qualification-b418aa6/probes/`; the independent decision is in `artifacts/release-qualification-b418aa6/judge/final.md`.
+
+**Observed:** All four direction/policy combinations exited successfully and recorded matching IDs. The probe checked the response envelope and data, the `NotFound` error and a populated event payload.
+
+**Gaps:** These results apply to the tested payloads and package bytes. Separate same-user desktop consumers exceeded their echo deadline on these bytes. [Release observation](../../release-notes-2.0.0.md#a-local-pipes-echo-exceeded-the-consumers-reply-deadline)
+
+**Supersedes:** the NOT_RUN designation for `PIPE-VALREQ-007`

@@ -12,6 +12,7 @@ namespace NekoLib.Navigation.WinForms.Adapters
         /// <inheritdoc />
         public event Action? Tick;
 
+        /// <inheritdoc />
         event Action? ITimerAdapter.Tick
         {
             add { if (value != null) Tick += value; }

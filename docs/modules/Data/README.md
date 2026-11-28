@@ -36,6 +36,13 @@ narrower capability interfaces, and dispose the context only after every
 gateway and session has finished. Streaming is a real `net9.0` surface and is
 absent from the `net481` assembly.
 
+When upgrading to 2.0, migrate dictionary-based inserts and updates, condition
+templates and string-based joins before rebuilding affected callers. The
+replacements are available from 1.1.0 onward. Check nullable predicates during
+the migration: structured equality with a C# null matches rows whose column is
+SQL NULL. Keep the original template with `WhereTrusted` if you need its
+original comparison behavior. [QueryBuilder migration examples](migrations/querybuilder-structured-api.md)
+
 Start with the [technical reference](REFERENCE.md) for ownership, trusted SQL,
 extension, mapping, adaptation, cancellation, and provider contracts. Use the
 [module manifest](MANIFEST.md) for the project, package, API baselines, evidence

@@ -42,11 +42,13 @@ namespace NekoLib.Navigation.WinForms.Hosting
             ParentChanged += OnParentChanged;
         }
 
+        /// <inheritdoc />
         void IPromptView<TResult>.BindCompletion(Action<TResult?> completionCallback)
         {
             _completionCallback = completionCallback;
         }
 
+        /// <inheritdoc />
         Task IPromptView.OnShownAsync(object? payload) => OnShownAsync(payload);
 
         /// <summary>

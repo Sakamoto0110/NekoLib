@@ -25,6 +25,7 @@ namespace NekoLib.Navigation.Wpf.Adapters
         /// <inheritdoc />
         public event Action? InteractionDetected;
 
+        /// <inheritdoc />
         event Action? IInteractionObserverService.InteractionDetected
         {
             add { if (value != null) InteractionDetected += value; }

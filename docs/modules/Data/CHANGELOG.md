@@ -51,8 +51,9 @@ package hashes or treating local candidates as public releases.
 
 - Canonical `Value`, `Set`, structured `Where`, and `JoinOn` APIs separate
   parameterized values from caller-trusted identifiers and SQL fragments.
-- Builder reuse, subquery parameter isolation, empty-collection predicates, and
-  unconstrained update/delete guards retain fail-closed behavior.
+- Builder reuse resets statement state and subqueries retain isolated parameters.
+  Empty `WhereIn` matches no rows; empty `WhereNotIn` excludes none. UPDATE
+  and DELETE require a predicate or an explicit all-rows opt-in.
 - Write promotion, provider decay, exact loss authorization, schema discovery,
   DTO temporal materialization, and value-free adaptation evidence are explicit
   policies rather than provider-call retries or implicit conversions.

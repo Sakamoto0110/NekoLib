@@ -1,0 +1,289 @@
+{
+  "modules": [
+    {
+      "id": "core",
+      "title": "NekoLib.Core",
+      "summary": "Implement the logging, telemetry and inspection contracts shared by NekoLib's feature packages on .NET Framework 4.8.1 and .NET 9.",
+      "contract": "docs/modules/Core/REFERENCE.md",
+      "packages": [{"id": "NekoLib.Core", "namespace": "NekoLib.Core", "description": "Shared contracts, read-only models and null objects."}],
+      "targets": [
+        {"slug": "net9", "tfm": "net9.0", "label": ".NET 9", "noscript": "Browse .NET 9 API"},
+        {"slug": "net481", "tfm": "net481", "label": ".NET Framework 4.8.1", "noscript": "Browse .NET Framework API"}
+      ],
+      "commonTypes": ["NekoLib.Core.Logging.ILogger", "NekoLib.Core.Telemetry.ITelemetry", "NekoLib.Core.Inspection.IInspectionRecorder", "NekoLib.Core.Inspection.InspectionProvider"],
+      "placeholder": "e.g. ITelemetrySink.Write",
+      "noscriptPage": "api/NekoLib.Core.html",
+      "content": "content/core",
+      "guides": [
+        {"href": "index.html", "title": "Getting started with Core", "text": "Implement a custom telemetry sink and see what Core leaves to the composition root."},
+        {"contract": true, "title": "Core technical reference", "text": "Ownership, completion, snapshot, callback, mutability and extension contracts."}
+      ]
+    },
+    {
+      "id": "data",
+      "title": "NekoLib.Data",
+      "summary": "Build SQL queries, execute commands, and manage database sessions across .NET Framework 4.8.1 and .NET 9.",
+      "contract": "docs/modules/Data/REFERENCE.md",
+      "packages": [{"id": "NekoLib.Data", "namespace": "NekoLib.Data", "description": "Query construction, gateway, sessions and mapping."}],
+      "targets": [
+        {"slug": "net9", "tfm": "net9.0", "label": ".NET 9", "noscript": "Browse .NET 9 API"},
+        {"slug": "net481", "tfm": "net481", "label": ".NET Framework 4.8.1", "noscript": "Browse .NET Framework API"}
+      ],
+      "commonTypes": ["NekoLib.Data.Query.QueryBuilder", "NekoLib.Data.Gateway.DatabaseGateway", "NekoLib.Data.Query.QueryExecutionContext", "NekoLib.Data.DbSession"],
+      "placeholder": "e.g. QueryBuilder.JoinOn",
+      "noscriptPage": "api/NekoLib.Data.html",
+      "content": "content/data",
+      "articles": [
+        {
+          "file": "migration.md",
+          "toc": "Migrating from 1.x",
+          "source": "docs/modules/Data/migrations/querybuilder-structured-api.md",
+          "title": "QueryBuilder migration from 1.x",
+          "dropParagraphsStartingWith": ["The [Data technical reference]"]
+        }
+      ],
+      "guides": [
+        {"href": "migration.html", "title": "Migrate QueryBuilder from 1.x → 2.0", "text": "Compare inserts, updates, nullable predicates and joins with the calls they replace."},
+        {"href": "index.html", "title": "Getting started with Data", "text": "Compose a gateway and build a parameterized update."},
+        {"contract": true, "title": "Data technical reference", "text": "Ownership, trusted SQL, mapping, type adaptation, cancellation and provider contracts.", "profiles": ["release"]}
+      ],
+      "supplements": [
+        {
+          "file": "WhereIn.md",
+          "uid": "NekoLib.Data.Query.QueryBuilder.WhereIn(System.String,System.Collections.Generic.IEnumerable{System.Object})",
+          "property": "remarks",
+          "source": "docs/modules/Data/REFERENCE.md",
+          "pattern": "(?ms)^An empty `WhereIn`.*?(?=\\n\\n)"
+        },
+        {
+          "file": "WhereNotIn.md",
+          "uid": "NekoLib.Data.Query.QueryBuilder.WhereNotIn(System.String,System.Collections.Generic.IEnumerable{System.Object})",
+          "property": "remarks",
+          "source": "docs/modules/Data/REFERENCE.md",
+          "pattern": "(?ms)^An empty `WhereIn`.*?(?=\\n\\n)"
+        }
+      ],
+      "checks": [{"nameContains": "StreamRaw(", "onlyTargets": ["net9"]}]
+    },
+    {
+      "id": "devices",
+      "title": "NekoLib.Devices",
+      "summary": "Drive serial, TCP and named-pipe devices through one serialized transaction engine on .NET Framework 4.8.1 and .NET 9.",
+      "contract": "docs/modules/Devices/REFERENCE.md",
+      "packages": [{"id": "NekoLib.Devices", "namespace": "NekoLib.Devices.Core.Engine", "description": "Transports, protocols and the hardware engine."}],
+      "targets": [
+        {"slug": "net9", "tfm": "net9.0", "label": ".NET 9", "noscript": "Browse .NET 9 API"},
+        {"slug": "net481", "tfm": "net481", "label": ".NET Framework 4.8.1", "noscript": "Browse .NET Framework API"}
+      ],
+      "commonTypes": ["NekoLib.Devices.Core.Engine.HardwareEngine", "NekoLib.Devices.Core.Transport.ICommTransport", "NekoLib.Devices.Core.Abstractions.IHardwareProtocol", "NekoLib.Devices.Core.Transport.SerialCommTransport"],
+      "placeholder": "e.g. HardwareEngine.SendAsync",
+      "noscriptPage": "api/NekoLib.Devices.Core.Engine.html",
+      "content": "content/devices",
+      "guides": [
+        {"href": "index.html", "title": "Getting started with Devices", "text": "Send one command over a serial port and decide who owns the transport."},
+        {"contract": true, "title": "Devices technical reference", "text": "Ownership, operation boundaries, encoding, failure model and disposal."}
+      ]
+    },
+    {
+      "id": "diagnostics",
+      "title": "NekoLib.Diagnostics",
+      "summary": "Collect crash evidence, write redacted bundles and hook WinForms and WPF exceptions with an opt-in Windows adapter.",
+      "contract": "docs/modules/Diagnostics/REFERENCE.md",
+      "packages": [
+        {"id": "NekoLib.Diagnostics", "namespace": "NekoLib.Diagnostics", "description": "Cross-platform crash handling, contributors and evidence bundles."},
+        {"id": "NekoLib.Diagnostics.Windows", "namespace": "NekoLib.Diagnostics.Windows", "description": "WinForms and WPF exception hooks, minidumps and error-dialog suppression."}
+      ],
+      "targets": [
+        {"slug": "net9", "tfm": "net9.0", "label": ".NET 9", "noscript": "Browse .NET 9 API", "packages": ["NekoLib.Diagnostics"]},
+        {"slug": "net9-windows", "tfm": "net9.0-windows", "label": ".NET 9 (Windows)", "placeholder": "e.g. WindowsCrash.HookWpf", "noscript": "Browse .NET 9 Windows adapter", "packages": ["NekoLib.Diagnostics.Windows"], "noscriptPage": "api/NekoLib.Diagnostics.Windows.html", "xrefFrom": ["net9"]},
+        {"slug": "net481", "tfm": "net481", "label": ".NET Framework 4.8.1", "noscript": "Browse .NET Framework API", "packages": ["NekoLib.Diagnostics", "NekoLib.Diagnostics.Windows"]}
+      ],
+      "commonTypes": ["NekoLib.Diagnostics.CrashHandler", "NekoLib.Diagnostics.CrashHandlerOptions", "NekoLib.Diagnostics.Windows.WindowsCrash", "NekoLib.Diagnostics.Windows.CrashSuppressor"],
+      "placeholder": "e.g. CrashHandler.Install",
+      "noscriptPage": "api/NekoLib.Diagnostics.html",
+      "content": "content/diagnostics",
+      "guides": [
+        {"href": "index.html", "title": "Getting started with Diagnostics", "text": "Write a crash bundle, then add Windows hooks and an opt-in minidump."},
+        {"contract": true, "title": "Diagnostics technical reference", "text": "Incident lifecycle, evidence budgets, bundle layout and security boundaries."}
+      ]
+    },
+    {
+      "id": "http",
+      "title": "NekoLib.Http",
+      "summary": "Declare typed HTTP endpoints and send them through an HttpClient your application owns, on .NET Framework 4.8.1 and .NET 9.",
+      "contract": "docs/modules/Http/REFERENCE.md",
+      "packages": [{"id": "NekoLib.Http", "namespace": "NekoLib.Http", "description": "Endpoint catalog, client and serialization."}],
+      "targets": [
+        {"slug": "net9", "tfm": "net9.0", "label": ".NET 9", "noscript": "Browse .NET 9 API"},
+        {"slug": "net481", "tfm": "net481", "label": ".NET Framework 4.8.1", "noscript": "Browse .NET Framework API"}
+      ],
+      "commonTypes": ["NekoLib.Http.HttpApiClient", "NekoLib.Http.HttpApiCatalog", "NekoLib.Http.HttpEndpoint", "NekoLib.Http.RelativeUriBuilder"],
+      "placeholder": "e.g. HttpApiClient.SendAsync",
+      "noscriptPage": "api/NekoLib.Http.html",
+      "content": "content/http",
+      "guides": [
+        {"href": "index.html", "title": "Getting started with Http", "text": "Declare an endpoint catalog and send a typed request."},
+        {"contract": true, "title": "Http technical reference", "text": "Identity, URI, ownership, response bound, encoding and target contracts."}
+      ]
+    },
+    {
+      "id": "inspection",
+      "title": "NekoLib.Inspection",
+      "summary": "Record bounded in-process operations and capture provider state on demand, on .NET Framework 4.8.1 and .NET 9.",
+      "contract": "docs/modules/Inspection/REFERENCE.md",
+      "packages": [{"id": "NekoLib.Inspection", "namespace": "NekoLib.Inspection", "description": "Passive in-process inspection runtime."}],
+      "targets": [
+        {"slug": "net9", "tfm": "net9.0", "label": ".NET 9", "noscript": "Browse .NET 9 API"},
+        {"slug": "net481", "tfm": "net481", "label": ".NET Framework 4.8.1", "noscript": "Browse .NET Framework API"}
+      ],
+      "commonTypes": ["NekoLib.Inspection.InspectionRuntime", "NekoLib.Inspection.InspectionOptions", "NekoLib.Inspection.InspectionRuntimeDiagnostics"],
+      "placeholder": "e.g. InspectionRuntime.CaptureSnapshot",
+      "noscriptPage": "api/NekoLib.Inspection.html",
+      "content": "content/inspection",
+      "guides": [
+        {"href": "index.html", "title": "Getting started with Inspection", "text": "Construct a runtime, capture a budgeted snapshot and see what changed in 2.0."},
+        {"contract": true, "title": "Inspection technical reference", "text": "Identity, ordering, budget, lifecycle and the experimental boundary."}
+      ]
+    },
+    {
+      "id": "logging",
+      "title": "NekoLib.Logging",
+      "summary": "Write ordered, severity-filtered entries to a bounded in-memory window and rolling files, on .NET Framework 4.8.1 and .NET 9.",
+      "contract": "docs/modules/Logging/REFERENCE.md",
+      "packages": [{"id": "NekoLib.Logging", "namespace": "NekoLib.Logging", "description": "Synchronous logging pipeline and its sinks."}],
+      "targets": [
+        {"slug": "net9", "tfm": "net9.0", "label": ".NET 9", "noscript": "Browse .NET 9 API"},
+        {"slug": "net481", "tfm": "net481", "label": ".NET Framework 4.8.1", "noscript": "Browse .NET Framework API"}
+      ],
+      "commonTypes": ["NekoLib.Logging.Logger", "NekoLib.Logging.LoggerOptions", "NekoLib.Logging.Sinks.RollingFileLogSink", "NekoLib.Logging.Sinks.DebugLogSink"],
+      "placeholder": "e.g. Logger.Flush",
+      "noscriptPage": "api/NekoLib.Logging.html",
+      "content": "content/logging",
+      "guides": [
+        {"href": "index.html", "title": "Getting started with Logging", "text": "Compose a logger with a rolling file and decide who owns its lifetime."},
+        {"contract": true, "title": "Logging technical reference", "text": "Delivery, flush and disposal contracts."}
+      ]
+    },
+    {
+      "id": "mvvm",
+      "title": "NekoLib.Mvvm",
+      "summary": "Bind view-model properties and commands in WinForms and WPF with a small set of helpers for .NET Framework 4.8.1 and .NET 9.",
+      "contract": "docs/modules/Mvvm/REFERENCE.md",
+      "packages": [{"id": "NekoLib.Mvvm", "namespace": "NekoLib.Mvvm", "description": "ViewModelBase and relay commands."}],
+      "targets": [
+        {"slug": "net9", "tfm": "net9.0", "label": ".NET 9", "noscript": "Browse .NET 9 API"},
+        {"slug": "net481", "tfm": "net481", "label": ".NET Framework 4.8.1", "noscript": "Browse .NET Framework API"}
+      ],
+      "commonTypes": ["NekoLib.Mvvm.ViewModelBase", "NekoLib.Mvvm.RelayCommand", "NekoLib.Mvvm.RelayCommand`1"],
+      "placeholder": "e.g. ViewModelBase.SetProperty",
+      "noscriptPage": "api/NekoLib.Mvvm.html",
+      "content": "content/mvvm",
+      "guides": [
+        {"href": "index.html", "title": "Getting started with Mvvm", "text": "Bind a property and a command."},
+        {"contract": true, "title": "Mvvm technical reference", "text": "Coercion, notification, threading, exception and nullability contracts."}
+      ]
+    },
+    {
+      "id": "navigation",
+      "title": "NekoLib.Navigation",
+      "summary": "Host pages, guards, sessions, idle timeouts and overlays in single-window WinForms and WPF applications.",
+      "contract": "docs/modules/Navigation/REFERENCE.md",
+      "packages": [
+        {"id": "NekoLib.Navigation", "namespace": "NekoLib.Navigation", "description": "Page lifecycle, history, guards, sessions, idle behavior and overlays."},
+        {"id": "NekoLib.Navigation.WinForms", "namespace": "NekoLib.Navigation.WinForms.Adapters", "description": "WinForms host, view bases, interaction adapters and toolkit."},
+        {"id": "NekoLib.Navigation.Wpf", "namespace": "NekoLib.Navigation.Wpf.Adapters", "description": "WPF host, view bases, interaction adapters and toolkit."}
+      ],
+      "targets": [
+        {"slug": "net9", "tfm": "net9.0", "label": ".NET 9", "noscript": "Browse .NET 9 API", "packages": ["NekoLib.Navigation"]},
+        {"slug": "net9-windows", "tfm": "net9.0-windows", "label": ".NET 9 (Windows)", "noscript": "Browse .NET 9 WinForms and WPF adapters", "packages": ["NekoLib.Navigation.WinForms", "NekoLib.Navigation.Wpf"], "noscriptPage": "api/NekoLib.Navigation.WinForms.Adapters.html", "xrefFrom": ["net9"]},
+        {"slug": "net481", "tfm": "net481", "label": ".NET Framework 4.8.1", "noscript": "Browse .NET Framework API", "packages": ["NekoLib.Navigation", "NekoLib.Navigation.WinForms", "NekoLib.Navigation.Wpf"]}
+      ],
+      "commonTypes": ["NekoLib.Navigation.NavigationService", "NekoLib.Navigation.Bootstrap.PageNavBootstrap", "NekoLib.Navigation.WinForms.Adapters.WinFormsPlatformAdapter", "NekoLib.Navigation.Wpf.Adapters.WpfPlatformAdapter"],
+      "placeholder": "e.g. NavigationService.SwitchPage",
+      "noscriptPage": "api/NekoLib.Navigation.html",
+      "content": "content/navigation",
+      "guides": [
+        {"href": "index.html", "title": "Getting started with Navigation", "text": "Bootstrap a WinForms or WPF host and configure idle and session timeouts."},
+        {"contract": true, "title": "Navigation technical reference", "text": "Lifecycle order, guards, sessions, overlays and the extension contract."},
+        {"contract": true, "anchor": "idle-system", "title": "Idle and session behavior", "text": "Inactivity timeout, absolute session lifetime and what sign-out closes."}
+      ]
+    },
+    {
+      "id": "pipes",
+      "title": "NekoLib.Pipes",
+      "summary": "Exchange JSON requests and best-effort events between processes on one Windows machine over named pipes.",
+      "contract": "docs/modules/Pipes/REFERENCE.md",
+      "packages": [{"id": "NekoLib.Pipes", "namespace": "NekoLib.Pipes", "description": "Named-pipe RPC and event channels."}],
+      "targets": [
+        {"slug": "net9", "tfm": "net9.0", "label": ".NET 9", "noscript": "Browse .NET 9 API"},
+        {"slug": "net481", "tfm": "net481", "label": ".NET Framework 4.8.1", "noscript": "Browse .NET Framework API"}
+      ],
+      "commonTypes": ["NekoLib.Pipes.PipeServer", "NekoLib.Pipes.PipeClient", "NekoLib.Pipes.PipeEventClient", "NekoLib.Pipes.PipeServerOptions"],
+      "placeholder": "e.g. PipeServer.Map",
+      "noscriptPage": "api/NekoLib.Pipes.html",
+      "content": "content/pipes",
+      "guides": [
+        {"href": "index.html", "title": "Getting started with Pipes", "text": "Serve and call one operation, and know what a timeout leaves undecided."},
+        {"contract": true, "title": "Pipes technical reference", "text": "Lifecycle, framing, errors, metrics and security."}
+      ]
+    },
+    {
+      "id": "telemetry",
+      "title": "NekoLib.Telemetry",
+      "summary": "Measure operations with checkpoints, outcomes and measurements kept in a bounded in-memory window.",
+      "contract": "docs/modules/Telemetry/REFERENCE.md",
+      "packages": [{"id": "NekoLib.Telemetry", "namespace": "NekoLib.Telemetry", "description": "Synchronous telemetry pipeline."}],
+      "targets": [
+        {"slug": "net9", "tfm": "net9.0", "label": ".NET 9", "noscript": "Browse .NET 9 API"},
+        {"slug": "net481", "tfm": "net481", "label": ".NET Framework 4.8.1", "noscript": "Browse .NET Framework API"}
+      ],
+      "commonTypes": ["NekoLib.Telemetry.TelemetryPipeline", "NekoLib.Telemetry.TelemetryPipelineOptions"],
+      "placeholder": "e.g. TelemetryPipeline.StartOperation",
+      "noscriptPage": "api/NekoLib.Telemetry.html",
+      "content": "content/telemetry",
+      "guides": [
+        {"href": "index.html", "title": "Getting started with Telemetry", "text": "Measure one operation with a checkpoint, an outcome and measurements."},
+        {"contract": true, "title": "Telemetry technical reference", "text": "Lifecycle, time and dispatch contracts."}
+      ]
+    },
+    {
+      "id": "watchdog",
+      "title": "NekoLib.Watchdog",
+      "summary": "Keep one unattended Windows application running, recover it after a crash and request a stop.",
+      "contract": "docs/modules/Watchdog/REFERENCE.md",
+      "packages": [{"id": "NekoLib.Watchdog", "namespace": "NekoLib.Watchdog", "description": "Supervisor, automatic startup and control channel."}],
+      "targets": [
+        {"slug": "net9-windows", "tfm": "net9.0-windows", "label": ".NET 9 (Windows)", "noscript": "Browse .NET 9 API"},
+        {"slug": "net481", "tfm": "net481", "label": ".NET Framework 4.8.1", "noscript": "Browse .NET Framework API"}
+      ],
+      "commonTypes": ["NekoLib.Watchdog.WatchdogController", "NekoLib.Watchdog.WatchdogAutoBootstrap", "NekoLib.Watchdog.WatchdogBootstrap", "NekoLib.Watchdog.WatchdogStopResult"],
+      "placeholder": "e.g. WatchdogController.RequestStopAsync",
+      "noscriptPage": "api/NekoLib.Watchdog.html",
+      "content": "content/watchdog",
+      "guides": [
+        {"href": "index.html", "title": "Getting started with Watchdog", "text": "Enable automatic startup, control the supervisor and request a stop."},
+        {"contract": true, "anchor": "control-contract", "title": "Control contract", "text": "Failures, threading, completion guarantees and the four stop-receipt outcomes."},
+        {"contract": true, "title": "Watchdog technical reference", "text": "Composition, configuration, lifecycle, evidence and security."},
+        {"url": "../watchdoghost/index.html", "title": "Deploy the optional sidecar", "text": "NekoLib.Watchdog.Host payloads, MSBuild properties and version alignment."}
+      ]
+    },
+    {
+      "id": "watchdoghost",
+      "title": "NekoLib.Watchdog.Host",
+      "summary": "Deploy the optional Watchdog sidecar next to your executable. Same-executable supervision needs only NekoLib.Watchdog.",
+      "contract": "docs/modules/WatchdogHost/REFERENCE.md",
+      "api": false,
+      "packageSection": true,
+      "packages": [{"id": "NekoLib.Watchdog.Host", "description": "Deployment package with the sidecar executable and its MSBuild targets.", "tfms": ["net481", "net9.0-windows"]}],
+      "targets": [
+        {"slug": "deploy", "tfm": "net481", "label": "Sidecar deployment", "noscript": ""}
+      ],
+      "content": "content/watchdoghost",
+      "guides": [
+        {"href": "index.html", "title": "Deploy the Watchdog sidecar", "text": "Reference the package, choose the payload architecture and keep versions aligned."},
+        {"contract": true, "title": "Watchdog.Host technical reference", "text": "Payload layout, consumer properties, protocol v1, exit codes and fatal evidence."},
+        {"url": "../watchdog/index.html", "title": "NekoLib.Watchdog", "text": "Same-executable supervision, controls and stop requests."}
+      ]
+    }
+  ]
+}

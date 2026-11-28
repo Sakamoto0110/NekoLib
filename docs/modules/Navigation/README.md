@@ -32,6 +32,11 @@ Applications normally reference `NekoLib.Navigation.WinForms` or
 process-wide `NavigationService` facade. Always await
 `NavigationService.Shutdown()` before mounting a fresh context.
 
+In 2.0, use `UseIdleTimeout(TimeSpan)` to end a session after inactivity and
+`UseSessionTimeout(TimeSpan)` to set a maximum lifetime from sign-in even while
+the operator is active. Calling `GoIdleAsync()` directly closes open prompts
+and preserves authentication. [Idle and session behavior](REFERENCE.md#idle-system)
+
 Navigation owns view lifetime and navigation coordination; it is not a general
 UI framework, dependency-injection container, authentication provider, or
 multi-window router. Start with the [technical reference](REFERENCE.md) for the

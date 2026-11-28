@@ -1,0 +1,12 @@
+{
+  "extends": "site.json",
+  "profile": "control",
+  "packageDirectory": "artifacts/packages/2.0.0/a65d9395140c4752aac71bfa3d9bdb72",
+  "releaseLabel": "2.0 preview",
+  "appFooter": "{title} 2.0 · Local reference preview",
+  "layout": "single",
+  "noindex": true,
+  "output": "artifacts/docs/reference/_control/site",
+  "work": "artifacts/docs/reference/_control/work",
+  "only": ["data"]
+}
