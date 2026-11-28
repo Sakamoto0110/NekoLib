@@ -24,11 +24,11 @@ The [coordinated family changelog](../../../CHANGELOG.md) remains the release
 summary. This file records Core-specific consumer impact without duplicating
 package hashes or release provenance.
 
-## Unreleased
+## 2.0.0
 
 **Packages:** `NekoLib.Core`
 
-**Compatibility class:** documented timing contract change, targeting `2.0.0`
+**Compatibility class:** documented timing contract change
 
 **Consumer impact:** `IInspectionSnapshotSource.CaptureSnapshot` shares the supplied wait budget across state providers. Whole-call latency also includes snapshot preparation, finalization, and scheduling.
 

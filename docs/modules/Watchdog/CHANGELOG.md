@@ -24,11 +24,11 @@ The [coordinated family changelog](../../../CHANGELOG.md) remains the release
 summary. This file records Watchdog-specific consumer impact without duplicating
 package hashes or release provenance.
 
-## Unreleased
+## 2.0.0
 
 **Packages:** `NekoLib.Watchdog`, `NekoLib.Pipes`, `NekoLib.Watchdog.Host`
 
-**Compatibility class:** additive, targeting 2.0.0
+**Compatibility class:** additive
 
 **Consumer impact:** `WatchdogController.RequestStopAsync()` provides a 60-second deadline to accept a stop and returns a typed outcome. A request that expires while queued cannot terminate the target later.
 

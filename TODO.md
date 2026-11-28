@@ -70,16 +70,16 @@ The [documentation delivery plan](docs/documentation-delivery-2.0.md) defines th
 | Runnable demos and migration | Preserve the original app using only 1.x packages and deliver the same app migrated to 2.0.0. Record exact versions, restore and launch commands, shared input and expected output. | Run the same scenario in both apps and publish the actual diff. Show where the four removed overloads affect this app. Identify optional adoption separately, including the absolute session limit. Compare five minutes of idle time expressed as `300_000` and `TimeSpan.FromMinutes(5)`. |
 | Module references and XML | Check changed public contracts against the delivered assemblies. Cover Navigation idle versus session expiry, prompt and popover lifetime, Watchdog stop acceptance versus process exit, and Diagnostics dump defaults. | Compare examples, units, defaults and return values with packaged APIs and focused regression evidence. Keep confirmed defects in module issue records and unresolved observations in findings or validation records. |
 | NuGet | Reuse the root README embedded in all 16 main packages. Check that installation examples use consistent family versions and that primary links work when opened outside GitHub. | Inspect each final archive for the approved README and verify the quickstart with a clean restore from the candidate feed. |
-| Release and provenance | Keep [versioned release notes](docs/release-notes-2.0.0.md) as the migration and limitations record, the [changelog](CHANGELOG.md) as the family summary, and a short GitHub Release pointing to the tagged notes. | Reconcile the five observations recorded for `b418aa6` with subsequent evidence and identify the owner's reported remaining failure. Record the independent verdict, approved commit and hashes for the actual candidate. Add public-download evidence after distribution. |
+| Release and provenance | Keep [versioned release notes](docs/release-notes-2.0.0.md) as the migration and limitations record, the [changelog](CHANGELOG.md) as the family summary, and a short GitHub Release pointing to the versioned notes. | The [published release](https://github.com/Sakamoto0110/NekoLib/releases/tag/v2.0.0) identifies the approved commit and artifacts. The release notes summarize qualification of the signed downloads. |
 | External review | Prepare a short Codex for Open Source handoff using the README, paired demos, one concrete regression, public evidence and work planned for 2.x. | Follow every link as an external reader. Use the tested commit or release tag for claims about delivered behavior. |
 
 #### Delivery order
 
-The NekoLib 2.0.0 release is scheduled for November 28, 2026. The release-day documentation includes the GitHub README, release notes, module references, migration guides, and XML documentation shipped with the managed packages. Tutorial chapters follow during the week as their demo scenarios are verified.
+NekoLib 2.0.0 was published on November 28, 2026. The release-day documentation includes the GitHub README, release notes, module references, migration guides, and XML documentation shipped with the managed packages. Tutorial chapters follow during the week as their demo scenarios are verified.
 
 The 1.x demo is in development. Start the GitHub README, its standalone quickstart and the module reference checks now. When the chosen scenario runs on 1.x, record its commit, package versions, inputs and expected output. Migrate that baseline to 2.0, run the same scenario, then write the walkthrough from the actual diff and link both demos from the README.
 
-Before requesting publication, verify links and anchors, run `eng/verify-docs.ps1`, and check the packed documentation against the approved baseline. Fill in the public release date, tag and distribution links after publication. A successful CI run covers the build and test results for its commit; package qualification has its own evidence.
+For subsequent documentation changes, verify links and anchors and run `eng/verify-docs.ps1`. A successful CI run covers the build and test results for its commit; package qualification has its own evidence.
 
 ### Other promoted work
 
@@ -92,7 +92,7 @@ delivered policy, public evidence and remaining boundaries.
 the integrated scope, published evidence and remaining boundaries.
 
 `NEKOMKT-F026` implementation and local validation completed on 2026-11-27
-for the unreleased `2.0.0` family. The owner extended the original Join scope
+for the `2.0.0` family. The owner extended the original Join scope
 to all four QueryBuilder overloads deprecated since `1.1.0`. The
 [completion history](docs/modules/Data/HISTORY.md)
 preserves the decision and scope. The
@@ -100,8 +100,7 @@ preserves the decision and scope. The
 records solution tests, API review, disposable packages and four package-only
 desktop consumers. Expanded regression qualification completed on 2026-11-28
 with all eight legacy-call compiler checks and the complete 168-case
-recovery/bootstrap matrix. Public release qualification and publication remain
-pending.
+recovery/bootstrap matrix. The same matrix passed against the signed public packages. [2.0.0 release notes](docs/release-notes-2.0.0.md#known-issues-and-qualification-limits)
 
 `NEKOMKT-F009` completed on 2026-08-28. Its five-family documentation campaign,
 package-delivery correction, immutable package evidence, consumer validation,

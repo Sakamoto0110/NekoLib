@@ -51,7 +51,7 @@ WindowsCrash.HookWinForms();                    // before creating any window
 
 WinForms consumers call `WindowsCrash.HookWinForms()` before creating a window. WPF consumers call `WindowsCrash.HookWpf(dispatcher)` on the owning thread and dispose the returned lease there. By default the hook reports the exception and leaves it unhandled. See [WindowsCrash](xref:NekoLib.Diagnostics.Windows.WindowsCrash) and [CrashSuppressor](xref:NekoLib.Diagnostics.Windows.CrashSuppressor).
 
-The 2.0.0 qualification inspected twelve real dump files. Whether a partially written dump is removed when the native writer fails mid-write remains unverified, so do not treat a file's presence as proof that the dump is complete. See the [known issue](../../../release-notes-2.0.0.md#cleanup-of-a-partially-written-native-dump-remains-unverified).
+During 2.0.0 qualification on both target frameworks, a full destination interrupted the native writer after it started writing. The partial file was removed before `DumpWritten=false` was reported. [Partial native dump cleanup](../../../release-notes-2.0.0.md#partial-native-dump-cleanup)
 <!-- /targets -->
 
 <!-- targets: net9 -->

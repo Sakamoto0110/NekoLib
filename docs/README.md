@@ -208,7 +208,7 @@ reference commit.
 | [`docs/modules/Navigation/README.md`](modules/Navigation/README.md) | reference | current | Concise consumer introduction, package route, bootstrap entry point, and boundary non-goals |
 | [`docs/modules/Navigation/REFERENCE.md`](modules/Navigation/REFERENCE.md) | reference | current | Navigation family package, lifecycle, ownership, concurrency, cancellation, platform, extension, security, diagnostics, and validation contract |
 | [`docs/modules/Navigation/HISTORY.md`](modules/Navigation/HISTORY.md) | reference | current | Append-only chronology from the initial lifecycle audit through stable API and XML-package qualification |
-| [`docs/modules/Navigation/CHANGELOG.md`](modules/Navigation/CHANGELOG.md) | reference | current | Navigation-specific 1.0.0 migration impact and unreleased XML-documentation delivery |
+| [`docs/modules/Navigation/CHANGELOG.md`](modules/Navigation/CHANGELOG.md) | reference | current | Navigation changes by release, including 2.0.0 timeout and overlay behavior |
 | [`docs/modules/Navigation/ISSUES.md`](modules/Navigation/ISSUES.md) | reference | current | Confirmed Navigation defects, evidence, workarounds, and promotion state |
 | [`docs/modules/Navigation/FINDINGS.md`](modules/Navigation/FINDINGS.md) | reference | current | Non-normative guard ergonomics, resource-trend, and design-time observations with dispositions |
 | [`docs/modules/Navigation/VALIDATION_REQUIREMENTS.md`](modules/Navigation/VALIDATION_REQUIREMENTS.md) | reference | current | Risk-derived build, API, regression, native UI, recovery, designer, package, observation, and XML-documentation qualification requirements |

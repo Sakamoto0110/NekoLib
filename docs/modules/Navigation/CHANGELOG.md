@@ -24,11 +24,11 @@ The [coordinated family changelog](../../../CHANGELOG.md) remains the release
 summary. This file records Navigation-specific consumer impact without
 duplicating package hashes or release provenance.
 
-## Unreleased
+## 2.0.0
 
 **Packages:** `NekoLib.Navigation`
 
-**Compatibility class:** additive API and diagnostic message changes, targeting `2.0.0`
+**Compatibility class:** additive API and diagnostic message changes
 
 **Consumer impact:** Errors for accessing an unmounted context or attempting a second bootstrap now name the lifecycle calls. Mount with `PageNavBootstrap.Start()` and await `NavigationService.Shutdown()` before mounting a new context.
 

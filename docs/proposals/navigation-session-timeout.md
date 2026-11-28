@@ -32,6 +32,6 @@
 
 **Accepted scope:** `PageNavBootstrap.UseSessionTimeout(TimeSpan)` opts in to a positive maximum lifetime. Each successful `NavigationSession.SignIn` starts a fresh deadline. Interaction, page navigation, and direct `GoIdleAsync()` preserve it. Expiration signs out through the existing session-end path and navigates to the resolved Idle page. The Idle page must be configured when this policy is enabled. The inactivity and absolute deadlines remain independent.
 
-**Promotion target:** The owner accepted the bounded implementation on 2026-11-28. Local qualification is complete for the unreleased 2.0.0 family. [Qualification record](../modules/Navigation/VALIDATIONS.md#nav-valevid-20261128-001)
+**Promotion target:** The owner accepted the bounded implementation on 2026-11-28. The policy shipped in 2.0.0 after local qualification. [Qualification record](../modules/Navigation/VALIDATIONS.md#nav-valevid-20261128-001)
 
 **Source:** [Current Navigation idle behavior](../modules/Navigation/REFERENCE.md#idle-system)

@@ -29,11 +29,11 @@ the payload layout, the MSBuild properties and their outcomes, the launch
 protocol, the exit codes, and the fatal-evidence path. A change to any of those
 belongs here.
 
-## Unreleased
+## 2.0.0
 
 **Packages:** `NekoLib.Watchdog.Host`
 
-**Compatibility class:** behavioral correction, targeting `2.0.0`
+**Compatibility class:** behavioral correction
 
 **Consumer impact:** On both target families, `Clean` also removes the package-owned sidecar from the configured publish directory.
 

@@ -97,7 +97,7 @@ probes.
 
 ## 2.0 regression coverage
 
-The unreleased major includes focused regressions for each changed contract:
+The 2.0.0 release includes focused regressions for each changed contract:
 
 | Contract | Regression coverage | Entry point |
 |---|---|---|

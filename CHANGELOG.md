@@ -14,10 +14,14 @@ remain under `docs/history/`.
 
 ## Unreleased
 
-**Target release:** `2.0.0`
+No pending entries. The changes previously tracked here shipped in [2.0.0](#200).
 
-See the [upcoming 2.0.0 release notes](docs/release-notes-2.0.0.md) for
-the removed signatures and upgrade steps. The [known issues and qualification limits](docs/release-notes-2.0.0.md#known-issues-and-qualification-limits) describe the open runtime and deployment findings for this candidate.
+## 2.0.0
+
+**Released:** 2026-11-28. [GitHub release](https://github.com/Sakamoto0110/NekoLib/releases/tag/v2.0.0) · [NuGet](https://www.nuget.org/packages/NekoLib.Core/2.0.0)
+
+See the [2.0.0 release notes](docs/release-notes-2.0.0.md) for
+the removed signatures and upgrade steps. The [known issues and qualification limits](docs/release-notes-2.0.0.md#known-issues-and-qualification-limits) summarize earlier timing observations and the coverage of the published release.
 
 - `NekoLib.Watchdog` adds `RequestStopAsync()` with a 60-second acceptance deadline and a request-specific receipt. An expired stop cannot execute later. See the [control contract](docs/modules/Watchdog/REFERENCE.md#control-contract).
 - `NekoLib.Watchdog.Host` now removes its sidecar from both the build output and the configured publish directory on `Clean`. When publishing with `-o`, pass the same directory to `dotnet clean -p:PublishDir=...`.

@@ -332,11 +332,11 @@ qualification. UI message responsiveness is distinct from the existing process
 heartbeat and from business-operation or all-worker health. Align the complete
 family; optional Sidecar requires a direct same-version Host reference.
 
-## Upcoming major family
+## 2.0.0 major release
 
 The owner opened the `2.0.0` API window on 2026-11-27 and authorized removal of
-four QueryBuilder overloads deprecated in `1.1.0`. The working Data manifests
-now accept those four removals on both targets. Existing `1.x` package bytes
+four QueryBuilder overloads deprecated in `1.1.0`. The released Data manifests
+record those four removals on both targets. Existing `1.x` package bytes
 retain their release-specific contracts.
 
 Source callers migrate to `Value`, `Set`, structured `Where` or `WhereTrusted`,
@@ -345,8 +345,7 @@ require source migration and a rebuild. The
 [migration guide](modules/Data/migrations/querybuilder-structured-api.md) owns
 the exact signatures and examples.
 
-The [family changelog](../CHANGELOG.md#unreleased) records the unreleased
-`2.0.0` scope. The [roadmap](../ROADMAP.md#nav-multi-host-2--independently-addressable-navigation-hosts)
+The [family changelog](../CHANGELOG.md#200) records the `2.0.0` scope. The [release notes](release-notes-2.0.0.md) link the published packages and describe qualification limits. The [roadmap](../ROADMAP.md#nav-multi-host-2--independently-addressable-navigation-hosts)
 places Navigation multi-host in the `3.0` window.
 Public release qualification and publication remain separate from local
 implementation and disposable package validation.

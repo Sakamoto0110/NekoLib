@@ -20,15 +20,15 @@
 
 **Affected package:** `NekoLib.Data`
 
-**Affected release:** `1.1.0` introduction, `2.0.0` removal (unreleased)
+**Affected release:** `1.1.0` introduction, `2.0.0` removal
 
 **Indexing:** include
 
 **Reference date:** 2026-11-28
 
 The [Data technical reference](../REFERENCE.md) owns the current contract.
-See the [upcoming 2.0.0 release notes](../../../release-notes-2.0.0.md) and
-the [family changelog](../../../../CHANGELOG.md#unreleased) for the upgrade's
+See the [2.0.0 release notes](../../../release-notes-2.0.0.md) and
+the [family changelog](../../../../CHANGELOG.md#200) for the upgrade's
 impact on other packages.
 
 `1.1.0` introduced structured calls and explicitly trusted SQL fragments.
@@ -175,7 +175,7 @@ outer join values. Provider-specific join types outside that enum require the ga
 ## Completed compatibility window
 
 These overloads emitted warning-only deprecations starting in the released
-`1.1.0` family. They are removed from the upcoming `2.0.0` family:
+`1.1.0` family. They are removed from the `2.0.0` family:
 
 | Deprecated overload | Canonical replacement |
 |---|---|
@@ -186,8 +186,7 @@ These overloads emitted warning-only deprecations starting in the released
 
 The warning-only window spanned the released `1.x` minors before this major.
 An existing binary compiled against a removed member also needs a source
-migration and rebuild. The coordinated `2.0.0` family stays unreleased until
-its release qualification and publication complete.
+migration and rebuild. Upgrade all NekoLib package references together.
 
 ## Provider binding boundary
 

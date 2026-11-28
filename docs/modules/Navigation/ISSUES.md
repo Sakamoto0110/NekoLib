@@ -38,9 +38,9 @@
 
 **Intended fix:** Align the public error text with `PageNavBootstrap.Start()` and the awaited-shutdown contract without changing the exception type or facade lifecycle.
 
-**Fix release:** planned for 2.0.0, unreleased
+**Fix release:** 2.0.0
 
-**Roadmap:** tracked in the [family changelog](../../../CHANGELOG.md#unreleased).
+**Roadmap:** tracked in the [family changelog](../../../CHANGELOG.md#200).
 
 ## NAV-ISSUE-002
 
@@ -62,7 +62,7 @@
 
 **Verification:** `IdleDeadline_OnlyUserInputRenewsItAndInvalidatesStaleTicks` and `IdleDeadline_UserInputWhileTimeoutWaitsForNavigationGateCancelsSignOut` passed on `net481` and `net9.0-windows`. The package-only WinForms probe selected Dashboard just before the old deadline. The renewed deadline expired 20,019 ms after the sidebar click on `net481` and 20,017 ms on `net9.0-windows`. Local evidence is under `artifacts/navigation-idle-regressions/` in `final-unit.log` and both `consumer-*.log` files. [Validation requirement](VALIDATION_REQUIREMENTS.md#nav-valreq-003)
 
-**Fix release:** planned for 2.0.0, unreleased.
+**Fix release:** 2.0.0.
 
 **Roadmap:** Local candidate validation is recorded above. [2.0.0 release notes](../../release-notes-2.0.0.md#other-consumer-visible-changes)
 
@@ -86,7 +86,7 @@
 
 **Verification:** `AutomaticIdle_DetachesAndCancelsPreviousSessionPopoverBeforePresentingIdle` passed on `net481` and `net9.0-windows`. The package-only WinForms probe confirmed the old popover was gone at the first signed-out Idle presentation, returned `false`, and did not return after the next sign-in on either target. Local evidence is under `artifacts/navigation-idle-regressions/` in `final-unit.log` and both `consumer-*.log` files. [Validation requirement](VALIDATION_REQUIREMENTS.md#nav-valreq-003)
 
-**Fix release:** planned for 2.0.0, unreleased.
+**Fix release:** 2.0.0.
 
 **Roadmap:** Local candidate validation is recorded above. [2.0.0 release notes](../../release-notes-2.0.0.md#other-consumer-visible-changes)
 
@@ -110,6 +110,6 @@
 
 **Verification:** `AutomaticSignOut_CancelsPromptBeforeIdleIsPresented`, `NavigateToIdle_CancelsPromptBeforePresentationAndPreservesSession`, `ExplicitSignOut_CancelsPromptAndKeepsTheCurrentPage`, and `IdlePromptDraft_RefillsTheNextPromptOnlyOnItsOriginPageAndSession` passed on `net481` and `net9.0-windows`. Package-only WinForms probes on both targets confirmed clean Idle presentation, draft restoration on the next opening, confirmation through the new result, and draft removal on automatic sign-out. Local evidence is under `artifacts/navigation-idle-prompt-draft/` in `final-unit.log` and both `consumer-*.log` files. [Validation requirement](VALIDATION_REQUIREMENTS.md#nav-valreq-003)
 
-**Fix release:** planned for 2.0.0, unreleased.
+**Fix release:** 2.0.0.
 
 **Roadmap:** Local candidate validation is recorded above. [2.0.0 release notes](../../release-notes-2.0.0.md#other-consumer-visible-changes)

@@ -24,11 +24,11 @@ The [coordinated family changelog](../../../CHANGELOG.md) remains the release
 summary. This file records Diagnostics-specific consumer impact without
 duplicating package hashes or release provenance.
 
-## Unreleased
+## 2.0.0
 
 **Packages:** `NekoLib.Diagnostics`, `NekoLib.Diagnostics.Windows`
 
-**Compatibility class:** documentation-only, targeting `2.0.0`
+**Compatibility class:** documentation-only
 
 **Consumer impact:** The documentation clarifies the existing defaults. Folder writing is enabled and requires a configured `CrashRootDirectory` for the text report. `DumpWriter` defaults to null.
 

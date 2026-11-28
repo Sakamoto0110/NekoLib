@@ -10,10 +10,11 @@ NekoLib.Watchdog keeps one unattended Windows application running. It attaches t
 
 ## Enable automatic startup
 
-For a C# WinForms or WPF executable, install `NekoLib.Watchdog` and enable automatic startup in the executable's project file. Set `NekoLibFamilyVersion` to the exact family version in use. For a local 2.0 candidate, use the full candidate package version for every NekoLib reference.
+For a C# WinForms or WPF executable, install `NekoLib.Watchdog` and enable automatic startup in the executable's project file. Set `NekoLibFamilyVersion` once in the project or in a shared `Directory.Build.props` and use that version for all NekoLib references.
 
 ```xml
 <PropertyGroup>
+  <NekoLibFamilyVersion>2.0.0</NekoLibFamilyVersion>
   <NekoLibWatchdogAutoBootstrap>true</NekoLibWatchdogAutoBootstrap>
 </PropertyGroup>
 <ItemGroup>
@@ -48,7 +49,7 @@ public static class WatchdogSettings
 
 **New in 2.0.** `WatchdogController.RequestStopAsync()` returns a [WatchdogStopResult](xref:NekoLib.Watchdog.WatchdogStopResult) receipt for a single stop request. The supervisor has 60 seconds to accept it. That deadline covers acceptance, not process exit: with `Accepted`, cleanup can still be running. With `Expired`, the queued request cannot stop the target later. Applications that need to know when the process has exited must observe the exit separately.
 
-Control is not authorized. Endpoints are `CurrentUserOnly`, which stops other users but not a hostile process running as the same user. The 2.0.0 qualification also recorded two legacy WinForms `net481` shutdown paths that exceeded a 15-second exit deadline. See the [known issue](../../../release-notes-2.0.0.md#legacy-watchdog-shutdown-exceeded-two-test-deadlines).
+Control is not authorized. Endpoints are `CurrentUserOnly`, which stops other users but not a hostile process running as the same user. Two legacy WinForms `net481` shutdown paths exceeded a 15-second test deadline on an earlier candidate. Both paths passed in the published 2.0.0 recovery matrix. [Qualification details](../../../release-notes-2.0.0.md#legacy-watchdog-shutdown-exceeded-two-test-deadlines).
 
 ## Read next
 

@@ -50,6 +50,6 @@ historical
 
 **Intended fix:** Treat the first timed-out wait as budget exhaustion for the rest of that capture. Record a timeout marker for every remaining provider.
 
-**Fix release:** planned for 2.0.0, unreleased
+**Fix release:** 2.0.0
 
 **Roadmap:** Fix implemented for [`INSP-VALREQ-005`](VALIDATION_REQUIREMENTS.md#insp-valreq-005).

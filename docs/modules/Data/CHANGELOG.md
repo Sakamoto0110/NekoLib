@@ -24,11 +24,11 @@ The [coordinated family changelog](../../../CHANGELOG.md) remains the release
 summary. This file records Data-specific consumer impact without duplicating
 package hashes or treating local candidates as public releases.
 
-## Unreleased
+## 2.0.0
 
 **Packages:** `NekoLib.Data`
 
-**Compatibility class:** breaking, targeting `2.0.0`
+**Compatibility class:** breaking
 
 **Consumer impact:** Four QueryBuilder overloads deprecated in `1.1.0` are removed on both targets. Migrate source callers and rebuild every binary that references a removed member.
 

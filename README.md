@@ -8,12 +8,12 @@ Already using 1.x? The [2.0 migration guide](https://github.com/Sakamoto0110/Nek
 
 ## Quickstart: open a catalog page in WinForms
 
-On Windows with the .NET 9 SDK, create an app using the published 1.4.0 package. The example uses the native controls from the WinForms template.
+On Windows with the .NET 9 SDK, create a WinForms app and install the 2.0.0 adapter from NuGet.org. The example uses the native controls from the WinForms template.
 
 ```powershell
 dotnet new winforms -n TerminalQuickstart -f net9.0
 cd TerminalQuickstart
-dotnet add package NekoLib.Navigation.WinForms --version 1.4.0
+dotnet add package NekoLib.Navigation.WinForms --version 2.0.0
 ```
 
 Replace `Form1.cs` with the following code. Keep the generated `Program.cs` and `Form1.Designer.cs`.
@@ -157,18 +157,17 @@ preserve source provenance, immutable package hashes, validation results and
 evidence boundaries; publication uses a manually dispatched trusted-publishing
 workflow. Align every NekoLib reference to the same family version.
 
-For local 2.0 qualification, build the coordinated package family with `eng/pack-local.ps1` and install the exact candidate version from the resulting local feed. Package consumers under `tests/NekoLib.PackageConsumers/` exercise restore and deployment independently of the source projects. [Build and verification](docs/development.md#build-and-verification) · [Package and runtime checks](tests/README.md)
+To test the published release in your own app, install version `2.0.0` from NuGet.org. The [2.0.0 release](https://github.com/Sakamoto0110/NekoLib/releases/tag/v2.0.0) lists the tagged source and downloadable artifacts. Repository package tests use `tests/NekoLib.PackageConsumers/` to exercise restore and deployment independently of the source projects. [Build and verification](docs/development.md#build-and-verification) · [Package and runtime checks](tests/README.md)
 
 ### Automatic Watchdog startup
 
 For a C# WinForms or WPF executable, reference `NekoLib.Watchdog` directly and
-enable automatic startup in the application project. Set the MSBuild property
-`NekoLibFamilyVersion` in your project or `Directory.Build.props` to the exact
-family version you consume (for example, `1.4.0` for that release). For local
-2.0 qualification use the exact 2.0 candidate version from your feed.
+enable automatic startup in the application project. Define `NekoLibFamilyVersion` once, either in the
+project as shown below or centrally in `Directory.Build.props`.
 
 ```xml
 <PropertyGroup>
+  <NekoLibFamilyVersion>2.0.0</NekoLibFamilyVersion>
   <NekoLibWatchdogAutoBootstrap>true</NekoLibWatchdogAutoBootstrap>
   <NekoLibWatchdogHostingMode>SameExecutable</NekoLibWatchdogHostingMode>
 </PropertyGroup>

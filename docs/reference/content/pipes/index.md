@@ -43,7 +43,7 @@ finally
 
 Each `SendAsync` opens and closes its own connection, so the client needs no disposal. Pipes is not an authorization boundary: `CurrentUserOnly` is opt-in and does not defend against a hostile process running as the same user. If a reply times out, the server may already have performed the operation. Before retrying a command with side effects, check its outcome or make the request safe to repeat.
 
-During 2.0.0 qualification a local echo exceeded a three-second reply deadline. See the [known issue](../../../release-notes-2.0.0.md#a-local-pipes-echo-exceeded-the-consumers-reply-deadline).
+An early 2.0.0 candidate exceeded a three-second local echo deadline. The echo passed on the published build. [Qualification details](../../../release-notes-2.0.0.md#a-local-pipes-echo-exceeded-the-consumers-reply-deadline).
 
 ## Read next
 
