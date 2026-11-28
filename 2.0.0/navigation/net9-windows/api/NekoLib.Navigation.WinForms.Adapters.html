@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>Namespace NekoLib.Navigation.WinForms.Adapters | NekoLib.Navigation &#183; .NET 9 (Windows) </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Namespace NekoLib.Navigation.WinForms.Adapters | NekoLib.Navigation &#183; .NET 9 (Windows) ">
+      
+      
+      <link rel="icon" href="../assets/neko-purple-light.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../assets/neko-purple-light.png" alt="NekoLib.Navigation &#183; .NET 9 (Windows)">
+            NekoLib.Navigation &#183; .NET 9 (Windows)
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="NekoLib.Navigation.WinForms.Adapters">
+
+  <h1 id="NekoLib_Navigation_WinForms_Adapters" data-uid="NekoLib.Navigation.WinForms.Adapters" class="text-break">Namespace NekoLib.Navigation.WinForms.Adapters</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="markdown level0 remarks"></div>
+
+    <h3 id="classes">
+Classes
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.WinForms.Adapters.WinFormsEventDispatcherAdapter.html">WinFormsEventDispatcherAdapter</a></dt>
+      <dd><p>Marshals callbacks onto the WinForms UI thread that owns the host control.</p>
+<p>
+Construct it on that thread — <code>PageNavBootstrap.Start()</code> does, because it
+requires the native host and runs on the UI thread. The constructing thread is
+what the adapter treats as the UI thread while the host has no window handle.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.WinForms.Adapters.WinFormsEventSubscriptionAdapter.html">WinFormsEventSubscriptionAdapter</a></dt>
+      <dd><p>Attaches delegates to named public WinForms or application events by reflection.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.WinForms.Adapters.WinFormsFocusObserverAdapter.html">WinFormsFocusObserverAdapter</a></dt>
+      <dd><p>WinForms <a class="xref" href="../../../navigation/net9/api/NekoLib.Navigation.Contracts.Platform.IFocusObserverAdapter.html">IFocusObserverAdapter</a>. Observes both <code>Leave</code> on
+the tracked control and <code>Form.Deactivate</code> on its owner form, so a
+popover dismisses both when the user clicks a sibling control AND when the
+whole app loses focus.</p>
+<p>
+<code>Leave</code> is the subtree-scoped counterpart of <code>LostFocus</code>: moving
+focus between the tracked control's own children does not raise it, but
+focus leaving the control entirely does. <code>LostFocus</code> is per-control and
+does not bubble in WinForms, so it never fired for a container surface —
+focusing such a surface forwards focus to its first selectable child, which
+means the container itself never holds the focus it would have to lose.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.WinForms.Adapters.WinFormsInteractionBlocker.html">WinFormsInteractionBlocker</a></dt>
+      <dd><p>Blocks user interaction by disabling every control beneath a root control.
+Holds tracked background views disabled across Enabled-binding refreshes.
+Restores captured state and current binding values on unblock, preserving
+each tracked Enabled binding and its original data-source update mode.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.WinForms.Adapters.WinFormsInteractionObserver.html">WinFormsInteractionObserver</a></dt>
+      <dd><p>Observes mouse, keyboard, control-tree, and form activity beneath one
+WinForms root and reports it through the idle interaction contract.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.WinForms.Adapters.WinFormsPlatformAdapter.html">WinFormsPlatformAdapter</a></dt>
+      <dd><p>Composes Navigation services for a WinForms <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.control">Control</a> root.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.WinForms.Adapters.WinFormsTimerAdapter.html">WinFormsTimerAdapter</a></dt>
+      <dd><p>Wraps a WinForms UI timer for Navigation idle-timeout composition.</p>
+</dd>
+    </dl>
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Navigation 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

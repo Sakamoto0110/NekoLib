@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>Namespace NekoLib.Data.Query | NekoLib.Data &#183; .NET Framework 4.8.1 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Namespace NekoLib.Data.Query | NekoLib.Data &#183; .NET Framework 4.8.1 ">
+      
+      
+      <link rel="icon" href="../assets/neko-purple-light.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../assets/neko-purple-light.png" alt="NekoLib.Data &#183; .NET Framework 4.8.1">
+            NekoLib.Data &#183; .NET Framework 4.8.1
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="NekoLib.Data.Query">
+
+  <h1 id="NekoLib_Data_Query" data-uid="NekoLib.Data.Query" class="text-break">Namespace NekoLib.Data.Query</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="markdown level0 remarks"></div>
+
+    <h3 id="classes">
+Classes
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.Query.AccessQueryTranslator.html">AccessQueryTranslator</a></dt>
+      <dd><p>Translates <a class="xref" href="NekoLib.Data.Query.QueryModel.html">QueryModel</a> for Access/OleDb and applies row
+limits with <code>SELECT DISTINCT TOP n</code> or <code>SELECT TOP n</code>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.Query.DatabaseQuery.html">DatabaseQuery</a></dt>
+      <dd><p>Represents provider-specific SQL translated and ready for execution by
+<a class="xref" href="NekoLib.Data.Gateway.DatabaseGateway.html">DatabaseGateway</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.Query.DbQueryEventArgs.html">DbQueryEventArgs</a></dt>
+      <dd><p>Describes one synchronous query lifecycle notification.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.Query.DbQueryFailureEventArgs.html">DbQueryFailureEventArgs</a></dt>
+      <dd><p>Describes failed query execution or cleanup.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.Query.DbQueryObserverFailure.html">DbQueryObserverFailure</a></dt>
+      <dd><p>Describes a query observer that failed while receiving a synchronous
+notification. SQL and command results are intentionally excluded.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.Query.DbQueryStreamTerminalEventArgs.html">DbQueryStreamTerminalEventArgs</a></dt>
+      <dd><p>Describes the terminal state reported after stream cleanup.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.Query.DbQuerySuccessEventArgs.html">DbQuerySuccessEventArgs</a></dt>
+      <dd><p>Describes successful query execution.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.Query.LogicalParameter.html">LogicalParameter</a></dt>
+      <dd><p>Immutable provider-neutral identity, provenance, and adaptation intent
+for one logical query parameter.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.Query.LogicalParameterOptions.html">LogicalParameterOptions</a></dt>
+      <dd><p>Configures neutral metadata for one logical query parameter.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+      <dd><p>Builds provider-neutral SELECT, INSERT, UPDATE, and DELETE statements and
+produces a <a class="xref" href="NekoLib.Data.Query.QueryModel.html">QueryModel</a> for an <a class="xref" href="NekoLib.Data.Query.IDbQueryTranslator.html">IDbQueryTranslator</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.Query.QueryExecutionContext.html">QueryExecutionContext</a></dt>
+      <dd><p>Owns connection and translation policy plus ordered query-lifecycle
+notifications for one gateway context.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.Query.QueryModel.html">QueryModel</a></dt>
+      <dd><p>Provider-neutral SQL model produced by <a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a>.
+Contains base SQL, parameters, and translation metadata.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.Query.SqlServerQueryTranslator.html">SqlServerQueryTranslator</a></dt>
+      <dd><p>Translates <a class="xref" href="NekoLib.Data.Query.QueryModel.html">QueryModel</a> for SQL Server and applies row
+limits with <code>SELECT DISTINCT TOP (n)</code> or <code>SELECT TOP (n)</code>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.Query.SqliteQueryTranslator.html">SqliteQueryTranslator</a></dt>
+      <dd><p>Translates <a class="xref" href="NekoLib.Data.Query.QueryModel.html">QueryModel</a> for SQLite and applies row limits
+with <code>LIMIT n</code>.</p>
+</dd>
+    </dl>
+    <h3 id="interfaces">
+Interfaces
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.Query.IDbQueryTranslator.html">IDbQueryTranslator</a></dt>
+      <dd><p>Translates a <a class="xref" href="NekoLib.Data.Query.QueryModel.html">QueryModel</a> into provider-specific
+<a class="xref" href="NekoLib.Data.Query.DatabaseQuery.html">DatabaseQuery</a> instances.</p>
+</dd>
+    </dl>
+    <h3 id="enums">
+Enums
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.Query.DbQueryEventType.html">DbQueryEventType</a></dt>
+      <dd><p>Identifies synchronous query lifecycle notifications.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.Query.DbQueryStreamOutcome.html">DbQueryStreamOutcome</a></dt>
+      <dd><p>Identifies the terminal outcome of one started stream enumeration.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.Query.QueryJoinType.html">QueryJoinType</a></dt>
+      <dd><p>Defines the provider-neutral join type used by a structured join.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.Query.QueryOperator.html">QueryOperator</a></dt>
+      <dd><p>Defines the provider-neutral comparison used by a structured predicate.</p>
+</dd>
+    </dl>
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Data 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

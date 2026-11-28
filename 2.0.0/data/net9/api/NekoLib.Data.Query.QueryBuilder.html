@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>Class QueryBuilder | NekoLib.Data &#183; .NET 9 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class QueryBuilder | NekoLib.Data &#183; .NET 9 ">
+      
+      <meta name="description" content="Builds provider-neutral SELECT, INSERT, UPDATE, and DELETE statements and produces a  for an .">
+      <link rel="icon" href="../assets/neko-purple-light.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../assets/neko-purple-light.png" alt="NekoLib.Data &#183; .NET 9">
+            NekoLib.Data &#183; .NET 9
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="NekoLib.Data.Query.QueryBuilder">
+
+
+
+  <h1 id="NekoLib_Data_Query_QueryBuilder" data-uid="NekoLib.Data.Query.QueryBuilder" class="text-break">
+Class QueryBuilder  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">NekoLib</span>.<a class="xref" href="NekoLib.Data.html">Data</a>.<a class="xref" href="NekoLib.Data.Query.html">Query</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>NekoLib.Data.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Builds provider-neutral SELECT, INSERT, UPDATE, and DELETE statements and
+produces a <a class="xref" href="NekoLib.Data.Query.QueryModel.html">QueryModel</a> for an <a class="xref" href="NekoLib.Data.Query.IDbQueryTranslator.html">IDbQueryTranslator</a>.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class QueryBuilder</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">QueryBuilder</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="NekoLib_Data_Query_QueryBuilder_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>Only values supplied through supported condition placeholders or value
+collections are parameterized. Table names, column names, projections,
+joins, grouping, ordering, and raw condition text are trusted SQL
+fragments. Applications must not pass untrusted input to those fragments.</p>
+</div>
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder__ctor_" data-uid="NekoLib.Data.Query.QueryBuilder.#ctor*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder__ctor" data-uid="NekoLib.Data.Query.QueryBuilder.#ctor">
+  QueryBuilder()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_Parameters_" data-uid="NekoLib.Data.Query.QueryBuilder.Parameters*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_Parameters" data-uid="NekoLib.Data.Query.QueryBuilder.Parameters">
+  Parameters
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the values parameterized by the current statement.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyDictionary&lt;string, object?&gt; Parameters { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2">IReadOnlyDictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_AllowAllRowsDelete_" data-uid="NekoLib.Data.Query.QueryBuilder.AllowAllRowsDelete*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_AllowAllRowsDelete" data-uid="NekoLib.Data.Query.QueryBuilder.AllowAllRowsDelete">
+  AllowAllRowsDelete()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Explicitly allows the current DELETE statement to affect every row.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder AllowAllRowsDelete()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="NekoLib_Data_Query_QueryBuilder_AllowAllRowsDelete_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The default is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>. This opt-in applies only to
+the current DELETE state and is cleared whenever another statement
+is started, including another <a class="xref" href="NekoLib.Data.Query.QueryBuilder.html#NekoLib_Data_Query_QueryBuilder_DeleteFrom_System_String_">DeleteFrom(string)</a> call.</p>
+</div>
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_AllowAllRowsUpdate_" data-uid="NekoLib.Data.Query.QueryBuilder.AllowAllRowsUpdate*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_AllowAllRowsUpdate" data-uid="NekoLib.Data.Query.QueryBuilder.AllowAllRowsUpdate">
+  AllowAllRowsUpdate()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Explicitly allows the current UPDATE statement to affect every row.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder AllowAllRowsUpdate()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="NekoLib_Data_Query_QueryBuilder_AllowAllRowsUpdate_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>This opt-in applies only to the current UPDATE state and is cleared
+when <a class="xref" href="NekoLib.Data.Query.QueryBuilder.html#NekoLib_Data_Query_QueryBuilder_Update_System_String_">Update(string)</a> is called again.</p>
+</div>
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_Build_" data-uid="NekoLib.Data.Query.QueryBuilder.Build*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_Build" data-uid="NekoLib.Data.Query.QueryBuilder.Build">
+  Build()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Builds an immutable provider-neutral model of the active statement.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryModel Build()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryModel.html">QueryModel</a></dt>
+    <dd><p>The SQL, logical parameters, row limit, and command policy.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_CommandTimeout_" data-uid="NekoLib.Data.Query.QueryBuilder.CommandTimeout*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_CommandTimeout_System_Int32_" data-uid="NekoLib.Data.Query.QueryBuilder.CommandTimeout(System.Int32)">
+  CommandTimeout(int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Overrides the context command timeout for the current statement.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder CommandTimeout(int seconds)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>seconds</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_Count_" data-uid="NekoLib.Data.Query.QueryBuilder.Count*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_Count" data-uid="NekoLib.Data.Query.QueryBuilder.Count">
+  Count()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Starts a COUNT(*) SELECT statement.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder Count()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_Count_" data-uid="NekoLib.Data.Query.QueryBuilder.Count*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_Count_System_String_" data-uid="NekoLib.Data.Query.QueryBuilder.Count(System.String)">
+  Count(string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Starts a COUNT SELECT statement for a trusted column fragment.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder Count(string Column)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Column</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_DeleteFrom_" data-uid="NekoLib.Data.Query.QueryBuilder.DeleteFrom*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_DeleteFrom_System_String_" data-uid="NekoLib.Data.Query.QueryBuilder.DeleteFrom(System.String)">
+  DeleteFrom(string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Starts a DELETE statement for a trusted table name.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder DeleteFrom(string Table)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Table</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="NekoLib_Data_Query_QueryBuilder_DeleteFrom_System_String__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>DELETE is fail-closed: <a class="xref" href="NekoLib.Data.Query.QueryBuilder.html#NekoLib_Data_Query_QueryBuilder_Build">Build()</a> requires at least one
+predicate unless <a class="xref" href="NekoLib.Data.Query.QueryBuilder.html#NekoLib_Data_Query_QueryBuilder_AllowAllRowsDelete">AllowAllRowsDelete()</a> is called explicitly.</p>
+</div>
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_Distinct_" data-uid="NekoLib.Data.Query.QueryBuilder.Distinct*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_Distinct" data-uid="NekoLib.Data.Query.QueryBuilder.Distinct">
+  Distinct()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Applies DISTINCT to the active SELECT projection.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder Distinct()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_DistinctCount_" data-uid="NekoLib.Data.Query.QueryBuilder.DistinctCount*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_DistinctCount_System_String_" data-uid="NekoLib.Data.Query.QueryBuilder.DistinctCount(System.String)">
+  DistinctCount(string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Starts a COUNT(DISTINCT ...) SELECT statement for a trusted column fragment.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder DistinctCount(string Column)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Column</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_From_" data-uid="NekoLib.Data.Query.QueryBuilder.From*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_From_System_String_" data-uid="NekoLib.Data.Query.QueryBuilder.From(System.String)">
+  From(string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets the trusted table or table-expression fragment for a SELECT statement.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder From(string Table)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Table</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_GroupBy_" data-uid="NekoLib.Data.Query.QueryBuilder.GroupBy*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_GroupBy_System_String___" data-uid="NekoLib.Data.Query.QueryBuilder.GroupBy(System.String[])">
+  GroupBy(params string[])
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds trusted GROUP BY fragments to the active SELECT statement.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder GroupBy(params string[] Columns)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Columns</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_InsertInto_" data-uid="NekoLib.Data.Query.QueryBuilder.InsertInto*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_InsertInto_System_String_" data-uid="NekoLib.Data.Query.QueryBuilder.InsertInto(System.String)">
+  InsertInto(string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Starts an INSERT statement for a trusted table fragment.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder InsertInto(string Table)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Table</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_JoinOn_" data-uid="NekoLib.Data.Query.QueryBuilder.JoinOn*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_JoinOn_System_String_System_String_NekoLib_Data_Query_QueryOperator_System_String_NekoLib_Data_Query_QueryJoinType_" data-uid="NekoLib.Data.Query.QueryBuilder.JoinOn(System.String,System.String,NekoLib.Data.Query.QueryOperator,System.String,NekoLib.Data.Query.QueryJoinType)">
+  JoinOn(string, string, QueryOperator, string, QueryJoinType)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds a structured join using trusted table and column fragments.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder JoinOn(string Table, string LeftColumn, QueryOperator Operator, string RightColumn, QueryJoinType Type = QueryJoinType.Inner)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Table</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>LeftColumn</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>Operator</code> <a class="xref" href="NekoLib.Data.Query.QueryOperator.html">QueryOperator</a></dt>
+    <dd></dd>
+    <dt><code>RightColumn</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>Type</code> <a class="xref" href="NekoLib.Data.Query.QueryJoinType.html">QueryJoinType</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_JoinOn_" data-uid="NekoLib.Data.Query.QueryBuilder.JoinOn*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_JoinOn_System_String_System_String_System_String_NekoLib_Data_Query_QueryJoinType_" data-uid="NekoLib.Data.Query.QueryBuilder.JoinOn(System.String,System.String,System.String,NekoLib.Data.Query.QueryJoinType)">
+  JoinOn(string, string, string, QueryJoinType)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds a structured equality join using trusted table and column fragments.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder JoinOn(string Table, string LeftColumn, string RightColumn, QueryJoinType Type = QueryJoinType.Inner)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Table</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>LeftColumn</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>RightColumn</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>Type</code> <a class="xref" href="NekoLib.Data.Query.QueryJoinType.html">QueryJoinType</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_JoinTrusted_" data-uid="NekoLib.Data.Query.QueryBuilder.JoinTrusted*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_JoinTrusted_System_String_System_String_NekoLib_Data_Query_QueryJoinType_" data-uid="NekoLib.Data.Query.QueryBuilder.JoinTrusted(System.String,System.String,NekoLib.Data.Query.QueryJoinType)">
+  JoinTrusted(string, string, QueryJoinType)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds a join from an explicitly trusted ON-expression.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder JoinTrusted(string Table, string OnExpression, QueryJoinType Type = QueryJoinType.Inner)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Table</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>OnExpression</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>Type</code> <a class="xref" href="NekoLib.Data.Query.QueryJoinType.html">QueryJoinType</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="NekoLib_Data_Query_QueryBuilder_JoinTrusted_System_String_System_String_NekoLib_Data_Query_QueryJoinType__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The table and ON-expression are emitted as SQL fragments. Do not pass
+untrusted input to this method.</p>
+</div>
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_OrderBy_" data-uid="NekoLib.Data.Query.QueryBuilder.OrderBy*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_OrderBy_System_String___" data-uid="NekoLib.Data.Query.QueryBuilder.OrderBy(System.String[])">
+  OrderBy(params string[])
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds trusted ORDER BY fragments to the active SELECT statement.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder OrderBy(params string[] Columns)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Columns</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_Select_" data-uid="NekoLib.Data.Query.QueryBuilder.Select*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_Select_System_String___" data-uid="NekoLib.Data.Query.QueryBuilder.Select(System.String[])">
+  Select(params string[])
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Starts a SELECT statement with trusted projection fragments.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder Select(params string[] Columns)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Columns</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_SelectDistinct_" data-uid="NekoLib.Data.Query.QueryBuilder.SelectDistinct*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_SelectDistinct_System_String___" data-uid="NekoLib.Data.Query.QueryBuilder.SelectDistinct(System.String[])">
+  SelectDistinct(params string[])
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Starts a DISTINCT SELECT statement with trusted projection fragments.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder SelectDistinct(params string[] Columns)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Columns</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_Set_" data-uid="NekoLib.Data.Query.QueryBuilder.Set*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_Set_System_String_System_Object_" data-uid="NekoLib.Data.Query.QueryBuilder.Set(System.String,System.Object)">
+  Set(string, object?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds a trusted column and parameterized value to the active UPDATE statement.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder Set(string Column, object? Value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Column</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>Value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_Set_" data-uid="NekoLib.Data.Query.QueryBuilder.Set*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_Set_System_String_System_Object_System_Action_NekoLib_Data_Query_LogicalParameterOptions__" data-uid="NekoLib.Data.Query.QueryBuilder.Set(System.String,System.Object,System.Action{NekoLib.Data.Query.LogicalParameterOptions})">
+  Set(string, object?, Action&lt;LogicalParameterOptions&gt;?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds an UPDATE assignment and neutral adaptation intent for its
+logical parameter.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder Set(string Column, object? Value, Action&lt;LogicalParameterOptions&gt;? Configure)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Column</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>Value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+    <dt><code>Configure</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="NekoLib.Data.Query.LogicalParameterOptions.html">LogicalParameterOptions</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_Top_" data-uid="NekoLib.Data.Query.QueryBuilder.Top*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_Top_System_Int32_" data-uid="NekoLib.Data.Query.QueryBuilder.Top(System.Int32)">
+  Top(int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets the provider-neutral row limit for the current SELECT statement.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder Top(int N)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>N</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_Update_" data-uid="NekoLib.Data.Query.QueryBuilder.Update*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_Update_System_String_" data-uid="NekoLib.Data.Query.QueryBuilder.Update(System.String)">
+  Update(string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Starts an UPDATE statement for a trusted table fragment.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder Update(string Table)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Table</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_Value_" data-uid="NekoLib.Data.Query.QueryBuilder.Value*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_Value_System_String_System_Object_" data-uid="NekoLib.Data.Query.QueryBuilder.Value(System.String,System.Object)">
+  Value(string, object?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds a trusted column and parameterized value to the active INSERT statement.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder Value(string Column, object? Value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Column</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>Value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_Value_" data-uid="NekoLib.Data.Query.QueryBuilder.Value*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_Value_System_String_System_Object_System_Action_NekoLib_Data_Query_LogicalParameterOptions__" data-uid="NekoLib.Data.Query.QueryBuilder.Value(System.String,System.Object,System.Action{NekoLib.Data.Query.LogicalParameterOptions})">
+  Value(string, object?, Action&lt;LogicalParameterOptions&gt;?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds an INSERT value and neutral adaptation intent for its logical
+parameter.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder Value(string Column, object? Value, Action&lt;LogicalParameterOptions&gt;? Configure)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Column</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>Value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+    <dt><code>Configure</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="NekoLib.Data.Query.LogicalParameterOptions.html">LogicalParameterOptions</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_Where_" data-uid="NekoLib.Data.Query.QueryBuilder.Where*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_Where_System_String_NekoLib_Data_Query_QueryOperator_System_Object_" data-uid="NekoLib.Data.Query.QueryBuilder.Where(System.String,NekoLib.Data.Query.QueryOperator,System.Object)">
+  Where(string, QueryOperator, object?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds a structured predicate for a trusted column fragment and a
+parameterized value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder Where(string Column, QueryOperator Operator, object? Value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Column</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>Operator</code> <a class="xref" href="NekoLib.Data.Query.QueryOperator.html">QueryOperator</a></dt>
+    <dd></dd>
+    <dt><code>Value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="NekoLib_Data_Query_QueryBuilder_Where_System_String_NekoLib_Data_Query_QueryOperator_System_Object__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Equality and inequality comparisons against <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>
+emit <code>IS NULL</code> and <code>IS NOT NULL</code>, respectively. Other null
+comparisons are rejected.</p>
+</div>
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_Where_" data-uid="NekoLib.Data.Query.QueryBuilder.Where*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_Where_System_String_NekoLib_Data_Query_QueryOperator_System_Object_System_Action_NekoLib_Data_Query_LogicalParameterOptions__" data-uid="NekoLib.Data.Query.QueryBuilder.Where(System.String,NekoLib.Data.Query.QueryOperator,System.Object,System.Action{NekoLib.Data.Query.LogicalParameterOptions})">
+  Where(string, QueryOperator, object?, Action&lt;LogicalParameterOptions&gt;?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds a structured predicate and neutral adaptation intent for its
+logical parameter.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder Where(string Column, QueryOperator Operator, object? Value, Action&lt;LogicalParameterOptions&gt;? Configure)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Column</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>Operator</code> <a class="xref" href="NekoLib.Data.Query.QueryOperator.html">QueryOperator</a></dt>
+    <dd></dd>
+    <dt><code>Value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+    <dt><code>Configure</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="NekoLib.Data.Query.LogicalParameterOptions.html">LogicalParameterOptions</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_WhereBetween_" data-uid="NekoLib.Data.Query.QueryBuilder.WhereBetween*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_WhereBetween_System_String_System_Object_System_Object_" data-uid="NekoLib.Data.Query.QueryBuilder.WhereBetween(System.String,System.Object,System.Object)">
+  WhereBetween(string, object, object)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds a BETWEEN predicate for a trusted column fragment and parameterized values.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder WhereBetween(string Column, object Start, object End)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Column</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>Start</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+    <dt><code>End</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_WhereExists_" data-uid="NekoLib.Data.Query.QueryBuilder.WhereExists*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_WhereExists_NekoLib_Data_Query_QueryBuilder_" data-uid="NekoLib.Data.Query.QueryBuilder.WhereExists(NekoLib.Data.Query.QueryBuilder)">
+  WhereExists(QueryBuilder)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds an <code>EXISTS</code> predicate from a built SELECT subquery.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder WhereExists(QueryBuilder SubQuery)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>SubQuery</code> <a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd><p>The provider-neutral SELECT subquery.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd><p>This builder.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_WhereIn_" data-uid="NekoLib.Data.Query.QueryBuilder.WhereIn*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_WhereIn_System_String_System_Collections_Generic_IEnumerable_System_Object__" data-uid="NekoLib.Data.Query.QueryBuilder.WhereIn(System.String,System.Collections.Generic.IEnumerable{System.Object})">
+  WhereIn(string, IEnumerable&lt;object&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds an IN predicate for a trusted column fragment and parameterized values.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder WhereIn(string Column, IEnumerable&lt;object&gt; Values)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Column</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>Values</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="NekoLib_Data_Query_QueryBuilder_WhereIn_System_String_System_Collections_Generic_IEnumerable_System_Object___remarks">Remarks</h4>
+  <div class="markdown level1 remarks">
+<p>An empty <code>WhereIn</code> emits <code>1 = 0</code> and matches no rows. An empty <code>WhereNotIn</code>
+emits <code>1 = 1</code> and excludes no rows. As the only predicate on an UPDATE or
+DELETE, the latter allows the statement to affect every row. If an empty
+exclusion list should skip a write, check the list before issuing the command.</p>
+</div>
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_WhereLike_" data-uid="NekoLib.Data.Query.QueryBuilder.WhereLike*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_WhereLike_System_String_System_String_" data-uid="NekoLib.Data.Query.QueryBuilder.WhereLike(System.String,System.String)">
+  WhereLike(string, string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds a LIKE predicate for a trusted column fragment and a parameterized pattern.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder WhereLike(string Column, string Pattern)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Column</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>Pattern</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_WhereNotExists_" data-uid="NekoLib.Data.Query.QueryBuilder.WhereNotExists*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_WhereNotExists_NekoLib_Data_Query_QueryBuilder_" data-uid="NekoLib.Data.Query.QueryBuilder.WhereNotExists(NekoLib.Data.Query.QueryBuilder)">
+  WhereNotExists(QueryBuilder)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds a <code>NOT EXISTS</code> predicate from a built SELECT subquery.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder WhereNotExists(QueryBuilder SubQuery)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>SubQuery</code> <a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd><p>The provider-neutral SELECT subquery.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd><p>This builder.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_WhereNotIn_" data-uid="NekoLib.Data.Query.QueryBuilder.WhereNotIn*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_WhereNotIn_System_String_System_Collections_Generic_IEnumerable_System_Object__" data-uid="NekoLib.Data.Query.QueryBuilder.WhereNotIn(System.String,System.Collections.Generic.IEnumerable{System.Object})">
+  WhereNotIn(string, IEnumerable&lt;object&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds a NOT IN predicate for a trusted column fragment and parameterized values.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder WhereNotIn(string Column, IEnumerable&lt;object&gt; Values)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Column</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>Values</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="NekoLib_Data_Query_QueryBuilder_WhereNotIn_System_String_System_Collections_Generic_IEnumerable_System_Object___remarks">Remarks</h4>
+  <div class="markdown level1 remarks">
+<p>An empty <code>WhereIn</code> emits <code>1 = 0</code> and matches no rows. An empty <code>WhereNotIn</code>
+emits <code>1 = 1</code> and excludes no rows. As the only predicate on an UPDATE or
+DELETE, the latter allows the statement to affect every row. If an empty
+exclusion list should skip a write, check the list before issuing the command.</p>
+</div>
+
+
+
+
+  <a id="NekoLib_Data_Query_QueryBuilder_WhereTrusted_" data-uid="NekoLib.Data.Query.QueryBuilder.WhereTrusted*"></a>
+
+  <h3 id="NekoLib_Data_Query_QueryBuilder_WhereTrusted_System_String_System_Object___" data-uid="NekoLib.Data.Query.QueryBuilder.WhereTrusted(System.String,System.Object[])">
+  WhereTrusted(string, params object[])
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds an explicitly trusted condition template and parameterizes only
+canonical <code>@p1</code>, <code>@p2</code>, ... placeholders outside literals
+and comments.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueryBuilder WhereTrusted(string Condition, params object[] Values)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Condition</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>Values</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="NekoLib_Data_Query_QueryBuilder_WhereTrusted_System_String_System_Object____remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The condition is emitted as a SQL fragment. Do not pass untrusted input
+to the condition template.</p>
+</div>
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Data 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

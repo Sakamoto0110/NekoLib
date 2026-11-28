@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>Interface IEventDispatcherAdapter | NekoLib.Navigation &#183; .NET 9 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Interface IEventDispatcherAdapter | NekoLib.Navigation &#183; .NET 9 ">
+      
+      <meta name="description" content="Dispatches actions onto the UI thread. If already on UI thread, Invoke MUST execute inline. Must be safe to call multiple times.">
+      <link rel="icon" href="../assets/neko-purple-light.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../assets/neko-purple-light.png" alt="NekoLib.Navigation &#183; .NET 9">
+            NekoLib.Navigation &#183; .NET 9
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="NekoLib.Navigation.Contracts.Platform.IEventDispatcherAdapter">
+
+
+
+  <h1 id="NekoLib_Navigation_Contracts_Platform_IEventDispatcherAdapter" data-uid="NekoLib.Navigation.Contracts.Platform.IEventDispatcherAdapter" class="text-break">
+Interface IEventDispatcherAdapter  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">NekoLib</span>.<a class="xref" href="NekoLib.Navigation.html">Navigation</a>.<span class="xref">Contracts</span>.<a class="xref" href="NekoLib.Navigation.Contracts.Platform.html">Platform</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>NekoLib.Navigation.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Dispatches actions onto the UI thread.
+If already on UI thread, Invoke MUST execute inline.
+Must be safe to call multiple times.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public interface IEventDispatcherAdapter</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 id="NekoLib_Navigation_Contracts_Platform_IEventDispatcherAdapter_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>
+<b>UI-thread identity must be decided, not inferred.</b> An implementation has
+to answer "am I on the UI thread?" truthfully at every moment of the host's
+life, including before the host is realized and after it is torn down. A
+platform helper that only works once the host exists is not enough:
+<code>Control.InvokeRequired</code> answers <code>false</code> on every thread while the
+WinForms host has no window handle (NAV-006). Capture the owning thread
+instead.
+</p>
+<p>
+<b>Unreachable UI thread.</b> When there is no way to reach the UI thread —
+no message queue yet, or one that is already gone — the rule is: execute the
+action inline when the caller *is* the UI thread, and throw
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a> otherwise. Never run the action on the
+calling thread as a substitute, because it would execute page lifecycle and
+view mutation off the UI thread. Callers may react to that exception: the
+runtime's teardown path reports dispatch failure without running UI cleanup
+on a worker. Await shutdown on the owning thread before destroying the host
+or stopping its message loop. Already accepted asynchronous posts require a
+live message loop until completion; this interface cannot acknowledge a post
+abandoned by the native framework during shutdown.
+</p>
+</div>
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="NekoLib_Navigation_Contracts_Platform_IEventDispatcherAdapter_BeginInvoke_" data-uid="NekoLib.Navigation.Contracts.Platform.IEventDispatcherAdapter.BeginInvoke*"></a>
+
+  <h3 id="NekoLib_Navigation_Contracts_Platform_IEventDispatcherAdapter_BeginInvoke_System_Action_" data-uid="NekoLib.Navigation.Contracts.Platform.IEventDispatcherAdapter.BeginInvoke(System.Action)">
+  BeginInvoke(Action)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes the action asynchronously on the UI thread.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">void BeginInvoke(Action action)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>action</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action">Action</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_Contracts_Platform_IEventDispatcherAdapter_Invoke_" data-uid="NekoLib.Navigation.Contracts.Platform.IEventDispatcherAdapter.Invoke*"></a>
+
+  <h3 id="NekoLib_Navigation_Contracts_Platform_IEventDispatcherAdapter_Invoke_System_Action_" data-uid="NekoLib.Navigation.Contracts.Platform.IEventDispatcherAdapter.Invoke(System.Action)">
+  Invoke(Action)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes the action synchronously on the UI thread.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">void Invoke(Action action)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>action</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action">Action</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Navigation 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

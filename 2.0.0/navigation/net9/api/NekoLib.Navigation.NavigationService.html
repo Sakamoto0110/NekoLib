@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>Class NavigationService | NekoLib.Navigation &#183; .NET 9 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class NavigationService | NekoLib.Navigation &#183; .NET 9 ">
+      
+      <meta name="description" content="Static facade over the active navigation context created by . This is the intended application-facing entrypoint for view-models and code-behind after bootstrap has completed.">
+      <link rel="icon" href="../assets/neko-purple-light.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../assets/neko-purple-light.png" alt="NekoLib.Navigation &#183; .NET 9">
+            NekoLib.Navigation &#183; .NET 9
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="NekoLib.Navigation.NavigationService">
+
+
+
+  <h1 id="NekoLib_Navigation_NavigationService" data-uid="NekoLib.Navigation.NavigationService" class="text-break">
+Class NavigationService  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">NekoLib</span>.<a class="xref" href="NekoLib.Navigation.html">Navigation</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>NekoLib.Navigation.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Static facade over the active navigation context created by
+<a class="xref" href="NekoLib.Navigation.Bootstrap.PageNavBootstrap.html#NekoLib_Navigation_Bootstrap_PageNavBootstrap_Start">Start()</a>. This is the intended
+application-facing entrypoint for view-models and code-behind after
+bootstrap has completed.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class NavigationService</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">NavigationService</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="NekoLib_Navigation_NavigationService_CanGoBack_" data-uid="NekoLib.Navigation.NavigationService.CanGoBack*"></a>
+
+  <h3 id="NekoLib_Navigation_NavigationService_CanGoBack" data-uid="NekoLib.Navigation.NavigationService.CanGoBack">
+  CanGoBack
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True when there is at least one entry on the back-stack.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool CanGoBack { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>No context is currently mounted.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="NekoLib_Navigation_NavigationService_Current_" data-uid="NekoLib.Navigation.NavigationService.Current*"></a>
+
+  <h3 id="NekoLib_Navigation_NavigationService_Current" data-uid="NekoLib.Navigation.NavigationService.Current">
+  Current
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the current page, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> before mounting or after teardown.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IPageView? Current { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Navigation.Contracts.Pages.IPageView.html">IPageView</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_NavigationService_Events_" data-uid="NekoLib.Navigation.NavigationService.Events*"></a>
+
+  <h3 id="NekoLib_Navigation_NavigationService_Events" data-uid="NekoLib.Navigation.NavigationService.Events">
+  Events
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Navigation diagnostics hub (NavigationLogged / GuardDenied). Use this
+instead of holding a reference to the NavigationContext just to subscribe.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static NavigationEventHub Events { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Navigation.Diagnostics.NavigationEventHub.html">NavigationEventHub</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>No context is currently mounted.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="NekoLib_Navigation_NavigationService_History_" data-uid="NekoLib.Navigation.NavigationService.History*"></a>
+
+  <h3 id="NekoLib_Navigation_NavigationService_History" data-uid="NekoLib.Navigation.NavigationService.History">
+  History
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Back/forward stacks for the active context.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static NavigationHistory History { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Navigation.Runtime.History.NavigationHistory.html">NavigationHistory</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>No context is currently mounted.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="NekoLib_Navigation_NavigationService_Session_" data-uid="NekoLib.Navigation.NavigationService.Session*"></a>
+
+  <h3 id="NekoLib_Navigation_NavigationService_Session" data-uid="NekoLib.Navigation.NavigationService.Session">
+  Session
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The framework-owned mutable session. Use
+<code>NavigationService.Session.SignIn(&quot;admin&quot;)</code> / <code>SignOut()</code> from
+view-models; role/auth guards see the change immediately on the next
+navigation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static NavigationSession Session { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Navigation.Runtime.Session.NavigationSession.html">NavigationSession</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>No context is currently mounted.</p>
+</dd>
+  </dl>
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="NekoLib_Navigation_NavigationService_DismissCurrentToast_" data-uid="NekoLib.Navigation.NavigationService.DismissCurrentToast*"></a>
+
+  <h3 id="NekoLib_Navigation_NavigationService_DismissCurrentToast" data-uid="NekoLib.Navigation.NavigationService.DismissCurrentToast">
+  DismissCurrentToast()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Dismiss the current toast, if one is visible.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void DismissCurrentToast()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_NavigationService_GoBackAsync_" data-uid="NekoLib.Navigation.NavigationService.GoBackAsync*"></a>
+
+  <h3 id="NekoLib_Navigation_NavigationService_GoBackAsync" data-uid="NekoLib.Navigation.NavigationService.GoBackAsync">
+  GoBackAsync()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Navigate to the most recent back-stack entry, if any.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;bool&gt; GoBackAsync()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_NavigationService_GoIdleAsync_" data-uid="NekoLib.Navigation.NavigationService.GoIdleAsync*"></a>
+
+  <h3 id="NekoLib_Navigation_NavigationService_GoIdleAsync" data-uid="NekoLib.Navigation.NavigationService.GoIdleAsync">
+  GoIdleAsync()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Navigate to the configured idle page if one can be resolved.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task GoIdleAsync()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_NavigationService_NotifyUserInteraction_" data-uid="NekoLib.Navigation.NavigationService.NotifyUserInteraction*"></a>
+
+  <h3 id="NekoLib_Navigation_NavigationService_NotifyUserInteraction" data-uid="NekoLib.Navigation.NavigationService.NotifyUserInteraction">
+  NotifyUserInteraction()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Renews the active idle timeout for user input outside the observed host,
+such as a sidebar click. Call from the input handler before requesting
+navigation. Does nothing when idle observation is inactive.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void NotifyUserInteraction()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_NavigationService_ResetAsync_" data-uid="NekoLib.Navigation.NavigationService.ResetAsync*"></a>
+
+  <h3 id="NekoLib_Navigation_NavigationService_ResetAsync" data-uid="NekoLib.Navigation.NavigationService.ResetAsync">
+  ResetAsync()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Tears down every page (current, cached, overlays), clears history, and
+leaves the runtime ready to navigate again. The context, session and
+adapter stay alive; use <a class="xref" href="NekoLib.Navigation.NavigationService.html#NekoLib_Navigation_NavigationService_Shutdown">Shutdown()</a> if you want a full
+teardown.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task ResetAsync()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_NavigationService_ShowDialogAsync_" data-uid="NekoLib.Navigation.NavigationService.ShowDialogAsync*"></a>
+
+  <h3 id="NekoLib_Navigation_NavigationService_ShowDialogAsync__1_System_Object_" data-uid="NekoLib.Navigation.NavigationService.ShowDialogAsync``1(System.Object)">
+  ShowDialogAsync&lt;TDialog&gt;(object?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Show a modal binary dialog and await its confirm/cancel result.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;bool&gt; ShowDialogAsync&lt;TDialog&gt;(object? payload = null) where TDialog : class, IDialogView</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>payload</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TDialog</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_NavigationService_ShowPopoverAsync_" data-uid="NekoLib.Navigation.NavigationService.ShowPopoverAsync*"></a>
+
+  <h3 id="NekoLib_Navigation_NavigationService_ShowPopoverAsync__1_System_Object_" data-uid="NekoLib.Navigation.NavigationService.ShowPopoverAsync``1(System.Object)">
+  ShowPopoverAsync&lt;TPopover&gt;(object?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Show a non-blocking popover and await its completion result.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;bool&gt; ShowPopoverAsync&lt;TPopover&gt;(object? payload = null) where TPopover : class, IPopoverView</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>payload</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TPopover</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_NavigationService_ShowPromptAsync_" data-uid="NekoLib.Navigation.NavigationService.ShowPromptAsync*"></a>
+
+  <h3 id="NekoLib_Navigation_NavigationService_ShowPromptAsync__2_System_Object_" data-uid="NekoLib.Navigation.NavigationService.ShowPromptAsync``2(System.Object)">
+  ShowPromptAsync&lt;TPrompt, TResult&gt;(object?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Show a modal prompt and await its typed result.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;TResult?&gt; ShowPromptAsync&lt;TPrompt, TResult&gt;(object? payload = null) where TPrompt : class, IPromptView&lt;TResult&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>payload</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;TResult&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TPrompt</code></dt>
+    <dd></dd>
+    <dt><code>TResult</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_NavigationService_ShowToast_" data-uid="NekoLib.Navigation.NavigationService.ShowToast*"></a>
+
+  <h3 id="NekoLib_Navigation_NavigationService_ShowToast__1_System_Object_System_Int32_" data-uid="NekoLib.Navigation.NavigationService.ShowToast``1(System.Object,System.Int32)">
+  ShowToast&lt;TToast&gt;(object?, int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Show a non-blocking toast surface.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void ShowToast&lt;TToast&gt;(object? payload = null, int durationMs = 3000) where TToast : class, IToastView</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>payload</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+    <dt><code>durationMs</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TToast</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_NavigationService_Shutdown_" data-uid="NekoLib.Navigation.NavigationService.Shutdown*"></a>
+
+  <h3 id="NekoLib_Navigation_NavigationService_Shutdown" data-uid="NekoLib.Navigation.NavigationService.Shutdown">
+  Shutdown()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Stops admission, waits for admitted operations, tears down the runtime,
+releases composition lifetimes, and clears every static subscriber.
+Concurrent callers receive the same task.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task Shutdown()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
+    <dd><p>A task that completes when the static facade is fully unmounted.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_NavigationService_SwitchPage_" data-uid="NekoLib.Navigation.NavigationService.SwitchPage*"></a>
+
+  <h3 id="NekoLib_Navigation_NavigationService_SwitchPage_System_Type_NekoLib_Navigation_Metadata_NavigationArgs_" data-uid="NekoLib.Navigation.NavigationService.SwitchPage(System.Type,NekoLib.Navigation.Metadata.NavigationArgs)">
+  SwitchPage(Type, NavigationArgs?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Navigate to a registered runtime page type using an immutable request.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;NavigationResult&gt; SwitchPage(Type type, NavigationArgs? args = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>type</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+    <dd></dd>
+    <dt><code>args</code> <a class="xref" href="NekoLib.Navigation.Metadata.NavigationArgs.html">NavigationArgs</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="NekoLib.Navigation.Metadata.NavigationResult.html">NavigationResult</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_NavigationService_SwitchPage_" data-uid="NekoLib.Navigation.NavigationService.SwitchPage*"></a>
+
+  <h3 id="NekoLib_Navigation_NavigationService_SwitchPage__1_NekoLib_Navigation_Metadata_NavigationArgs_" data-uid="NekoLib.Navigation.NavigationService.SwitchPage``1(NekoLib.Navigation.Metadata.NavigationArgs)">
+  SwitchPage&lt;T&gt;(NavigationArgs?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Navigate to a registered page using an immutable request and return its
+normal success, denial, or redirect outcome.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;NavigationResult&gt; SwitchPage&lt;T&gt;(NavigationArgs? args = null) where T : IPageView</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>args</code> <a class="xref" href="NekoLib.Navigation.Metadata.NavigationArgs.html">NavigationArgs</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="NekoLib.Navigation.Metadata.NavigationResult.html">NavigationResult</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="events">Events
+</h2>
+
+
+
+  <h3 id="NekoLib_Navigation_NavigationService_CurrentChanged" data-uid="NekoLib.Navigation.NavigationService.CurrentChanged">
+  CurrentChanged
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Raised after the current page reference changes; the value may be <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> during teardown.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static event Action&lt;IPageView?&gt;? CurrentChanged</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="NekoLib.Navigation.Contracts.Pages.IPageView.html">IPageView</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="NekoLib_Navigation_NavigationService_HistoryChanged" data-uid="NekoLib.Navigation.NavigationService.HistoryChanged">
+  HistoryChanged
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Raised after a committed change to the active context's history stacks.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static event Action? HistoryChanged</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action">Action</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="NekoLib_Navigation_NavigationService_Navigated" data-uid="NekoLib.Navigation.NavigationService.Navigated">
+  Navigated
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Raised on the UI thread after the target completes its synchronous
+navigation lifecycle. Subscriber exceptions are isolated.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static event Action&lt;IPageView?, IPageView, NavigationArgs&gt;? Navigated</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-3">Action</a>&lt;<a class="xref" href="NekoLib.Navigation.Contracts.Pages.IPageView.html">IPageView</a>, <a class="xref" href="NekoLib.Navigation.Contracts.Pages.IPageView.html">IPageView</a>, <a class="xref" href="NekoLib.Navigation.Metadata.NavigationArgs.html">NavigationArgs</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="NekoLib_Navigation_NavigationService_Navigating" data-uid="NekoLib.Navigation.NavigationService.Navigating">
+  Navigating
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Raised on the UI thread after target resolution and before guard
+evaluation. Arguments contain descriptor-effective metadata.
+Subscriber exceptions are isolated.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static event Action&lt;IPageView?, Type, NavigationArgs&gt;? Navigating</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-3">Action</a>&lt;<a class="xref" href="NekoLib.Navigation.Contracts.Pages.IPageView.html">IPageView</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a>, <a class="xref" href="NekoLib.Navigation.Metadata.NavigationArgs.html">NavigationArgs</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="NekoLib_Navigation_NavigationService_NavigationFailed" data-uid="NekoLib.Navigation.NavigationService.NavigationFailed">
+  NavigationFailed
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Raised for navigation exceptions after diagnostics capture. Guard
+denials and normal redirects are outcomes, not failures.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static event Action&lt;IPageView?, Type, Exception&gt;? NavigationFailed</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-3">Action</a>&lt;<a class="xref" href="NekoLib.Navigation.Contracts.Pages.IPageView.html">IPageView</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.exception">Exception</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="NekoLib_Navigation_NavigationService_OnFirstPageAttached" data-uid="NekoLib.Navigation.NavigationService.OnFirstPageAttached">
+  OnFirstPageAttached
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Raised when the first native page view becomes attached to an empty host.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static event Action&lt;IPageView&gt;? OnFirstPageAttached</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="NekoLib.Navigation.Contracts.Pages.IPageView.html">IPageView</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="NekoLib_Navigation_NavigationService_OnNoPageAttached" data-uid="NekoLib.Navigation.NavigationService.OnNoPageAttached">
+  OnNoPageAttached
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Raised when no page views remain attached to the host.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static event Action? OnNoPageAttached</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action">Action</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="NekoLib_Navigation_NavigationService_OnNoPageVisible" data-uid="NekoLib.Navigation.NavigationService.OnNoPageVisible">
+  OnNoPageVisible
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Raised when attached page views exist but none is visible.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static event Action? OnNoPageVisible</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action">Action</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Navigation 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

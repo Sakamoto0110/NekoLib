@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>Class WatchdogAutoBootstrap | NekoLib.Watchdog &#183; .NET Framework 4.8.1 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class WatchdogAutoBootstrap | NekoLib.Watchdog &#183; .NET Framework 4.8.1 ">
+      
+      <meta name="description" content="Optional control for package-generated automatic desktop startup. The package prepares this facade before application entry code and activates it at the first supported native-loop callback. No Main call is required.">
+      <link rel="icon" href="../assets/neko-purple-light.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../assets/neko-purple-light.png" alt="NekoLib.Watchdog &#183; .NET Framework 4.8.1">
+            NekoLib.Watchdog &#183; .NET Framework 4.8.1
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="NekoLib.Watchdog.WatchdogAutoBootstrap">
+
+
+
+  <h1 id="NekoLib_Watchdog_WatchdogAutoBootstrap" data-uid="NekoLib.Watchdog.WatchdogAutoBootstrap" class="text-break">
+Class WatchdogAutoBootstrap  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">NekoLib</span>.<a class="xref" href="NekoLib.Watchdog.html">Watchdog</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>NekoLib.Watchdog.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Optional control for package-generated automatic desktop startup. The
+package prepares this facade before application entry code and activates
+it at the first supported native-loop callback. No Main call is required.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class WatchdogAutoBootstrap</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">WatchdogAutoBootstrap</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="NekoLib_Watchdog_WatchdogAutoBootstrap_IsActive_" data-uid="NekoLib.Watchdog.WatchdogAutoBootstrap.IsActive*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogAutoBootstrap_IsActive" data-uid="NekoLib.Watchdog.WatchdogAutoBootstrap.IsActive">
+  IsActive
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether this facade has confirmed supervision of the current application PID.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsActive { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="NekoLib_Watchdog_WatchdogAutoBootstrap_Activate_" data-uid="NekoLib.Watchdog.WatchdogAutoBootstrap.Activate*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogAutoBootstrap_Activate" data-uid="NekoLib.Watchdog.WatchdogAutoBootstrap.Activate">
+  Activate()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Activates prepared supervision. Generated UI callbacks call this
+automatically; failures emit Warning and leave the application running.
+Repeated calls and calls after Disable do not start another supervisor.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void Activate()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogAutoBootstrap_Configure_" data-uid="NekoLib.Watchdog.WatchdogAutoBootstrap.Configure*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogAutoBootstrap_Configure_System_Action_NekoLib_Watchdog_WatchdogAutoBootstrapOptions__" data-uid="NekoLib.Watchdog.WatchdogAutoBootstrap.Configure(System.Action{NekoLib.Watchdog.WatchdogAutoBootstrapOptions})">
+  Configure(Action&lt;WatchdogAutoBootstrapOptions&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Changes a private configuration copy before activation. Retaining the
+callback's options does not allow later mutation of captured policy.
+Configuration is also allowed after Disable, before a later Enable.
+Target identity and process-local sinks are not configurable here.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void Configure(Action&lt;WatchdogAutoBootstrapOptions&gt; configure)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>configure</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="NekoLib.Watchdog.WatchdogAutoBootstrapOptions.html">WatchdogAutoBootstrapOptions</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>Bootstrap was not prepared, is activating or active.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogAutoBootstrap_Disable_" data-uid="NekoLib.Watchdog.WatchdogAutoBootstrap.Disable*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogAutoBootstrap_Disable" data-uid="NekoLib.Watchdog.WatchdogAutoBootstrap.Disable">
+  Disable()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Prevents automatic activation, or detaches active supervision while
+leaving the application running. May be called from optional startup
+code; it does not invoke the target-terminating Stop command.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void Disable()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>Bootstrap is currently activating or the supervisor rejects detachment.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timeoutexception">TimeoutException</a></dt>
+    <dd><p>Detachment is not confirmed within the configured budget.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogAutoBootstrap_Enable_" data-uid="NekoLib.Watchdog.WatchdogAutoBootstrap.Enable*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogAutoBootstrap_Enable" data-uid="NekoLib.Watchdog.WatchdogAutoBootstrap.Enable">
+  Enable()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Explicitly enables prepared automatic supervision, including after
+Disable. Starts a fresh supervisor session using the current copied
+configuration. Returns false and emits Warning if activation fails.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool Enable()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogAutoBootstrap_Shutdown_" data-uid="NekoLib.Watchdog.WatchdogAutoBootstrap.Shutdown*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogAutoBootstrap_Shutdown_System_Int32_" data-uid="NekoLib.Watchdog.WatchdogAutoBootstrap.Shutdown(System.Int32)">
+  Shutdown(int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Confirms that supervision is disabled, then terminates the current
+application with Environment.Exit. Callable from any thread. Complete
+application-owned cleanup before calling; this is process exit, not a
+framework window-close notification. If detachment fails, the method
+throws and does not exit into an unconfirmed restart race.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void Shutdown(int exitCode = 0)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>exitCode</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogAutoBootstrap_TryRunSupervisor_" data-uid="NekoLib.Watchdog.WatchdogAutoBootstrap.TryRunSupervisor*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogAutoBootstrap_TryRunSupervisor_System_String___System_Int32__" data-uid="NekoLib.Watchdog.WatchdogAutoBootstrap.TryRunSupervisor(System.String[],System.Int32@)">
+  TryRunSupervisor(string[], out int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Handles the reserved headless supervisor invocation before application
+code or UI initialization. Returns false for ordinary application args.
+A recognized invalid invocation returns true with exit code 1.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryRunSupervisor(string[] arguments, out int exitCode)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>arguments</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]</dt>
+    <dd></dd>
+    <dt><code>exitCode</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="events">Events
+</h2>
+
+
+
+  <h3 id="NekoLib_Watchdog_WatchdogAutoBootstrap_Warning" data-uid="NekoLib.Watchdog.WatchdogAutoBootstrap.Warning">
+  Warning
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Receives fail-soft activation/cleanup diagnostics on the calling thread. Subscriber failures are isolated.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static event Action&lt;string&gt;? Warning</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Watchdog 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

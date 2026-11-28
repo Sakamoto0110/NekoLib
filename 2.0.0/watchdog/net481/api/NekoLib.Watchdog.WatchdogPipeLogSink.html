@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>Class WatchdogPipeLogSink | NekoLib.Watchdog &#183; .NET Framework 4.8.1 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class WatchdogPipeLogSink | NekoLib.Watchdog &#183; .NET Framework 4.8.1 ">
+      
+      <meta name="description" content="Forwards diagnostics  values to the watchdog over its control pipe. Entries are queued and flushed in batches on a background thread, so the calling application never pays a pipe round-trip per log call. One pipe connection is amortized over a whole batch instead of one per entry. The target pipe name is resolved from the current process path by ; there is no pipe-name parameter.">
+      <link rel="icon" href="../assets/neko-purple-light.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../assets/neko-purple-light.png" alt="NekoLib.Watchdog &#183; .NET Framework 4.8.1">
+            NekoLib.Watchdog &#183; .NET Framework 4.8.1
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="NekoLib.Watchdog.WatchdogPipeLogSink">
+
+
+
+  <h1 id="NekoLib_Watchdog_WatchdogPipeLogSink" data-uid="NekoLib.Watchdog.WatchdogPipeLogSink" class="text-break">
+Class WatchdogPipeLogSink  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">NekoLib</span>.<a class="xref" href="NekoLib.Watchdog.html">Watchdog</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>NekoLib.Watchdog.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Forwards diagnostics <span class="xref">NekoLib.Core.Logging.LogEntry</span> values to the watchdog over its
+control pipe.</p>
+<p>Entries are queued and flushed in batches on a background thread, so the
+calling application never pays a pipe round-trip per log call. One pipe
+connection is amortized over a whole batch instead of one per entry.</p>
+<p>The target pipe name is resolved from the current process path by
+<a class="xref" href="NekoLib.Watchdog.WatchdogController.html">WatchdogController</a>; there is no pipe-name parameter.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class WatchdogPipeLogSink : ILogSink, IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">WatchdogPipeLogSink</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><span class="xref">ILogSink</span></div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="NekoLib_Watchdog_WatchdogPipeLogSink__ctor_" data-uid="NekoLib.Watchdog.WatchdogPipeLogSink.#ctor*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogPipeLogSink__ctor" data-uid="NekoLib.Watchdog.WatchdogPipeLogSink.#ctor">
+  WatchdogPipeLogSink()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a sink with a 1,000-entry queue, 250 ms coalescing window, and 64-entry batches.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public WatchdogPipeLogSink()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogPipeLogSink__ctor_" data-uid="NekoLib.Watchdog.WatchdogPipeLogSink.#ctor*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogPipeLogSink__ctor_System_Int32_System_Int32_System_Int32_" data-uid="NekoLib.Watchdog.WatchdogPipeLogSink.#ctor(System.Int32,System.Int32,System.Int32)">
+  WatchdogPipeLogSink(int, int, int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a best-effort asynchronous forwarding sink. Invalid bounds are
+normalized to their minimums rather than rejected.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public WatchdogPipeLogSink(int maxQueued = 1000, int flushIntervalMs = 250, int maxBatch = 64)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>maxQueued</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Bounded in-memory queue size; values below 1 become 1 and entries are dropped when full.</p>
+</dd>
+    <dt><code>flushIntervalMs</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Coalescing window between batches so bursts amortize into one connect.</p>
+</dd>
+    <dt><code>maxBatch</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Maximum entries sent per pipe round-trip; values below 1 become 1.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="NekoLib_Watchdog_WatchdogPipeLogSink_DroppedCount_" data-uid="NekoLib.Watchdog.WatchdogPipeLogSink.DroppedCount*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogPipeLogSink_DroppedCount" data-uid="NekoLib.Watchdog.WatchdogPipeLogSink.DroppedCount">
+  DroppedCount
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Total entries dropped because the queue was full.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long DroppedCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="NekoLib_Watchdog_WatchdogPipeLogSink_Dispose_" data-uid="NekoLib.Watchdog.WatchdogPipeLogSink.Dispose*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogPipeLogSink_Dispose" data-uid="NekoLib.Watchdog.WatchdogPipeLogSink.Dispose">
+  Dispose()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Stops accepting entries and waits at most three seconds for the current
+background flush thread. Disposal is idempotent and does not guarantee
+delivery of queued entries.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Dispose()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogPipeLogSink_Write_" data-uid="NekoLib.Watchdog.WatchdogPipeLogSink.Write*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogPipeLogSink_Write_NekoLib_Core_Logging_LogEntry_" data-uid="NekoLib.Watchdog.WatchdogPipeLogSink.Write(NekoLib.Core.Logging.LogEntry)">
+  Write(LogEntry)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Attempts to enqueue one entry without waiting for pipe I/O. Null entries
+and calls after disposal are ignored; a full queue increments
+<a class="xref" href="NekoLib.Watchdog.WatchdogPipeLogSink.html#NekoLib_Watchdog_WatchdogPipeLogSink_DroppedCount">DroppedCount</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Write(LogEntry entry)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>entry</code> <span class="xref">LogEntry</span></dt>
+    <dd><p>Entry to forward.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Watchdog 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

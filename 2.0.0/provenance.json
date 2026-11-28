@@ -1,0 +1,1565 @@
+{
+  "generated": "2026-11-28T16:22:05+00:00",
+  "profile": "release",
+  "label": "2.0.0 candidate",
+  "docfx": {
+    "version": "2.81.0"
+  },
+  "documentation": {
+    "revision": "91c7974",
+    "dirty": false,
+    "commit": "91c797489035acba263f6e0dddff51e69029c2ce"
+  },
+  "packages": {
+    "NekoLib.Core": {
+      "id": "NekoLib.Core",
+      "version": "2.0.0",
+      "commit": "ff56696a51a55837c17f3182bc158a89346296c4",
+      "archive": "NekoLib.Core.2.0.0.nupkg",
+      "sha256": "a07f0e74a57d36734d63c3ab74a074c3ce0beab3f45c59677b9a5483abdfecf5",
+      "lib": {
+        "net481": {
+          "NekoLib.Core.dll": "ab2a5c6bf27d185c3e086e334237abfc42356023aa5bdf8160a3ef1992fecd9a",
+          "NekoLib.Core.xml": "1064c7dda0ca72d163bea951b43ee1ab3cf76a640c90dd5f6972bef5166e0528"
+        },
+        "net9.0": {
+          "NekoLib.Core.dll": "ae8aeb605e2163dac5264b54b29128734809e1298223fda7fbcd7b5f664d2528",
+          "NekoLib.Core.xml": "1064c7dda0ca72d163bea951b43ee1ab3cf76a640c90dd5f6972bef5166e0528"
+        }
+      },
+      "files": [
+        "LICENSE.txt",
+        "NekoLib.Core.nuspec",
+        "README.md"
+      ],
+      "dependencies": {
+        "net481": [],
+        "net9.0": []
+      }
+    },
+    "NekoLib.Data": {
+      "id": "NekoLib.Data",
+      "version": "2.0.0",
+      "commit": "ff56696a51a55837c17f3182bc158a89346296c4",
+      "archive": "NekoLib.Data.2.0.0.nupkg",
+      "sha256": "7ac2606e7ecc1a46326b721a15dfaa085e616cac01256674efc7d41f7234e772",
+      "lib": {
+        "net481": {
+          "NekoLib.Data.dll": "00bcfd60a49d3277a43af13f2b48c408a3e79f411436ae5c37ce5f5a7ec464aa",
+          "NekoLib.Data.xml": "32bdd907afc6f54952eaa8f8f21363a436acdf8cb3d64a20c2325e70bdc805e1"
+        },
+        "net9.0": {
+          "NekoLib.Data.dll": "5ffcf82c75a95f8bdfcd917e9ab147cc2a4e559b250473869e2a88576d30f004",
+          "NekoLib.Data.xml": "ec76b1640de0e66d0c3c4bdf2b15ee0639c79a07f4a6dbc42c23254b9d30f201"
+        }
+      },
+      "files": [
+        "LICENSE.txt",
+        "NekoLib.Data.nuspec",
+        "README.md"
+      ],
+      "dependencies": {
+        "net481": [],
+        "net9.0": []
+      }
+    },
+    "NekoLib.Devices": {
+      "id": "NekoLib.Devices",
+      "version": "2.0.0",
+      "commit": "ff56696a51a55837c17f3182bc158a89346296c4",
+      "archive": "NekoLib.Devices.2.0.0.nupkg",
+      "sha256": "ed1dbf0579aa7c438fbe545720db84d7007a47d862c446f49095af6012d41ff0",
+      "lib": {
+        "net481": {
+          "NekoLib.Devices.dll": "cec4f4868d488bc89c15ae4784c8a2b5ea2dd5a214de1f9e0d60eaf2415f3be5",
+          "NekoLib.Devices.xml": "3012160d9a9e8613726d16bebd9a578919ea27cbf3a2aeca62f17b602a705e42"
+        },
+        "net9.0": {
+          "NekoLib.Devices.dll": "4ca3affb2a78223effcfaad4e44815de7afe1e4d0612f7841e71fa25fd224661",
+          "NekoLib.Devices.xml": "3012160d9a9e8613726d16bebd9a578919ea27cbf3a2aeca62f17b602a705e42"
+        }
+      },
+      "files": [
+        "LICENSE.txt",
+        "NekoLib.Devices.nuspec",
+        "README.md"
+      ],
+      "dependencies": {
+        "net481": [
+          {
+            "id": "Microsoft.Bcl.AsyncInterfaces",
+            "version": "10.0.1"
+          }
+        ],
+        "net9.0": [
+          {
+            "id": "System.IO.Ports",
+            "version": "9.0.0"
+          }
+        ]
+      }
+    },
+    "NekoLib.Diagnostics": {
+      "id": "NekoLib.Diagnostics",
+      "version": "2.0.0",
+      "commit": "ff56696a51a55837c17f3182bc158a89346296c4",
+      "archive": "NekoLib.Diagnostics.2.0.0.nupkg",
+      "sha256": "4f159f9068e9a5eb83a36a642e1dd065b6a120522d010b64a8c46803a56bc47f",
+      "lib": {
+        "net481": {
+          "NekoLib.Diagnostics.dll": "edb52acc99881802c7f9481a153b129eeab1916f9694c17f74336fe452f4c34b",
+          "NekoLib.Diagnostics.xml": "cde4f0d32f8eb8e2ef63bca19cdc0e2e307c408500506baa4a117583a5b95202"
+        },
+        "net9.0": {
+          "NekoLib.Diagnostics.dll": "109f28176e29d520773d44af9846c75b6a560f68bc987942687428ff0df47fbb",
+          "NekoLib.Diagnostics.xml": "cde4f0d32f8eb8e2ef63bca19cdc0e2e307c408500506baa4a117583a5b95202"
+        }
+      },
+      "files": [
+        "LICENSE.txt",
+        "NekoLib.Diagnostics.nuspec",
+        "README.md"
+      ],
+      "dependencies": {
+        "net481": [
+          {
+            "id": "NekoLib.Core",
+            "version": "2.0.0"
+          }
+        ],
+        "net9.0": [
+          {
+            "id": "NekoLib.Core",
+            "version": "2.0.0"
+          }
+        ]
+      }
+    },
+    "NekoLib.Diagnostics.Windows": {
+      "id": "NekoLib.Diagnostics.Windows",
+      "version": "2.0.0",
+      "commit": "ff56696a51a55837c17f3182bc158a89346296c4",
+      "archive": "NekoLib.Diagnostics.Windows.2.0.0.nupkg",
+      "sha256": "dd51579981668364c5a07b44a699eafcd2aec5ff712aa2a4fa942136f45e8771",
+      "lib": {
+        "net481": {
+          "NekoLib.Diagnostics.Windows.dll": "9a189d423e2bfcacd2bff3c8fdb0defc215baf6f443863da1b403fdcb5c8ba9b",
+          "NekoLib.Diagnostics.Windows.xml": "2d06dbeaed29f195ccb334132b2d0cadb192f15c05b70afa0a5bc4be1747a864"
+        },
+        "net9.0-windows7.0": {
+          "NekoLib.Diagnostics.Windows.dll": "10f1fffba828defe15bba3eac80904bd5fcd8098fe19486980cacf2c1e7fff64",
+          "NekoLib.Diagnostics.Windows.xml": "2d06dbeaed29f195ccb334132b2d0cadb192f15c05b70afa0a5bc4be1747a864"
+        }
+      },
+      "files": [
+        "LICENSE.txt",
+        "NekoLib.Diagnostics.Windows.nuspec",
+        "README.md"
+      ],
+      "dependencies": {
+        "net481": [
+          {
+            "id": "NekoLib.Diagnostics",
+            "version": "2.0.0"
+          }
+        ],
+        "net9.0-windows7.0": [
+          {
+            "id": "NekoLib.Diagnostics",
+            "version": "2.0.0"
+          }
+        ]
+      }
+    },
+    "NekoLib.Http": {
+      "id": "NekoLib.Http",
+      "version": "2.0.0",
+      "commit": "ff56696a51a55837c17f3182bc158a89346296c4",
+      "archive": "NekoLib.Http.2.0.0.nupkg",
+      "sha256": "5f9ab77c7f57faee9f82dd13d4f6dbd53cdbc0146b9a27a6f04752902a6cc405",
+      "lib": {
+        "net481": {
+          "NekoLib.Http.dll": "e54c6ea6163828148633f6782f02b360e585067dbbfe067cecf45a49b2be0ef1",
+          "NekoLib.Http.xml": "cd3c57c1555efb5a1638c6a28cdc652a13cada54e8e687468e89ace8c616c0aa"
+        },
+        "net9.0": {
+          "NekoLib.Http.dll": "429c2d46d8d0680dff5c9a60f9b14e96f95ecfdb2adda6d032e4f8e8cea4961e",
+          "NekoLib.Http.xml": "cd3c57c1555efb5a1638c6a28cdc652a13cada54e8e687468e89ace8c616c0aa"
+        }
+      },
+      "files": [
+        "LICENSE.txt",
+        "NekoLib.Http.nuspec",
+        "README.md"
+      ],
+      "dependencies": {
+        "net481": [
+          {
+            "id": "Newtonsoft.Json",
+            "version": "13.0.3"
+          }
+        ],
+        "net9.0": [
+          {
+            "id": "Newtonsoft.Json",
+            "version": "13.0.3"
+          }
+        ]
+      }
+    },
+    "NekoLib.Inspection": {
+      "id": "NekoLib.Inspection",
+      "version": "2.0.0",
+      "commit": "ff56696a51a55837c17f3182bc158a89346296c4",
+      "archive": "NekoLib.Inspection.2.0.0.nupkg",
+      "sha256": "ab29afc392669c6676b85e0902c33b5e8dd2673de44f1ef1617c6e05a22dde1b",
+      "lib": {
+        "net481": {
+          "NekoLib.Inspection.dll": "a1cba8a06e7da340c1d45909c2eadc5b89bba0167a8395099e01d6189d8bb03b",
+          "NekoLib.Inspection.xml": "cddb63be92f82506f6cd271c0c64dd6f31f34d9579ca3b55e03dbaf1a9e49f28"
+        },
+        "net9.0": {
+          "NekoLib.Inspection.dll": "b83453f04597d8b6d262766a4a1e677d579c7f85d0c06947bddbcd56644cccab",
+          "NekoLib.Inspection.xml": "cddb63be92f82506f6cd271c0c64dd6f31f34d9579ca3b55e03dbaf1a9e49f28"
+        }
+      },
+      "files": [
+        "LICENSE.txt",
+        "NekoLib.Inspection.nuspec",
+        "README.md"
+      ],
+      "dependencies": {
+        "net481": [
+          {
+            "id": "NekoLib.Core",
+            "version": "2.0.0"
+          }
+        ],
+        "net9.0": [
+          {
+            "id": "NekoLib.Core",
+            "version": "2.0.0"
+          }
+        ]
+      }
+    },
+    "NekoLib.Logging": {
+      "id": "NekoLib.Logging",
+      "version": "2.0.0",
+      "commit": "ff56696a51a55837c17f3182bc158a89346296c4",
+      "archive": "NekoLib.Logging.2.0.0.nupkg",
+      "sha256": "6f3fdf7ed82aeb0101e60e8ba93f633d72c460c83e50f23ea09b4fc77eef74e4",
+      "lib": {
+        "net481": {
+          "NekoLib.Logging.dll": "8df3d6df80e8925104360c9e58858c1bc806e82a2ca470d65e547adccc58303f",
+          "NekoLib.Logging.xml": "891dfc2271e22e617f0f52953cafb0ebb3de636720596a267bb6bcb34854b24a"
+        },
+        "net9.0": {
+          "NekoLib.Logging.dll": "c3c2139d8ae001d4ed094283785febfa00b2bdabc253d9d757c90748b472de93",
+          "NekoLib.Logging.xml": "891dfc2271e22e617f0f52953cafb0ebb3de636720596a267bb6bcb34854b24a"
+        }
+      },
+      "files": [
+        "LICENSE.txt",
+        "NekoLib.Logging.nuspec",
+        "README.md"
+      ],
+      "dependencies": {
+        "net481": [
+          {
+            "id": "NekoLib.Core",
+            "version": "2.0.0"
+          }
+        ],
+        "net9.0": [
+          {
+            "id": "NekoLib.Core",
+            "version": "2.0.0"
+          }
+        ]
+      }
+    },
+    "NekoLib.Mvvm": {
+      "id": "NekoLib.Mvvm",
+      "version": "2.0.0",
+      "commit": "ff56696a51a55837c17f3182bc158a89346296c4",
+      "archive": "NekoLib.Mvvm.2.0.0.nupkg",
+      "sha256": "c2f32532fe6d4e25423ba753ca38fbc1ceec730f959ea995c4e9314102f304ed",
+      "lib": {
+        "net481": {
+          "NekoLib.Mvvm.dll": "3d722195e61f9fb308ab36dd8b2c148b381da5be36ffe8bb8449885b78ac7a1d",
+          "NekoLib.Mvvm.xml": "fa364b982f72d9f40740538a91574243e879195cd37f1e72e76f76883c07b97d"
+        },
+        "net9.0": {
+          "NekoLib.Mvvm.dll": "77a2b7608879854d6c3a552418c97f6ffacfd1d22fe1f1584e5641de38219633",
+          "NekoLib.Mvvm.xml": "fa364b982f72d9f40740538a91574243e879195cd37f1e72e76f76883c07b97d"
+        }
+      },
+      "files": [
+        "LICENSE.txt",
+        "NekoLib.Mvvm.nuspec",
+        "README.md"
+      ],
+      "dependencies": {
+        "net481": [],
+        "net9.0": []
+      }
+    },
+    "NekoLib.Navigation": {
+      "id": "NekoLib.Navigation",
+      "version": "2.0.0",
+      "commit": "ff56696a51a55837c17f3182bc158a89346296c4",
+      "archive": "NekoLib.Navigation.2.0.0.nupkg",
+      "sha256": "3102ffab5fab2359f9ba64c3cd75b90162654c364a2d3e172bb4e1186a11edb2",
+      "lib": {
+        "net481": {
+          "NekoLib.Navigation.dll": "5a1b9eddf1c730459a46d8fa4bfe6fc89dad7b41e8dc69f60805fb429c603d6e",
+          "NekoLib.Navigation.xml": "8b5f6eee5513c4676d70500119d97a142faf5de7b0aa3f9a68383512c7f36d43"
+        },
+        "net9.0": {
+          "NekoLib.Navigation.dll": "f66503ff71521c47b52cce4729d5eb2793c1ad0194d0bd3f1c2730eb0b42c284",
+          "NekoLib.Navigation.xml": "8b5f6eee5513c4676d70500119d97a142faf5de7b0aa3f9a68383512c7f36d43"
+        }
+      },
+      "files": [
+        "LICENSE.txt",
+        "NekoLib.Navigation.nuspec",
+        "README.md"
+      ],
+      "dependencies": {
+        "net481": [
+          {
+            "id": "NekoLib.Core",
+            "version": "2.0.0"
+          },
+          {
+            "id": "Microsoft.Bcl.AsyncInterfaces",
+            "version": "10.0.1"
+          }
+        ],
+        "net9.0": [
+          {
+            "id": "NekoLib.Core",
+            "version": "2.0.0"
+          }
+        ]
+      }
+    },
+    "NekoLib.Navigation.WinForms": {
+      "id": "NekoLib.Navigation.WinForms",
+      "version": "2.0.0",
+      "commit": "ff56696a51a55837c17f3182bc158a89346296c4",
+      "archive": "NekoLib.Navigation.WinForms.2.0.0.nupkg",
+      "sha256": "1b3b884b90e773c2d57f2b8a85598f527a2369d51312f968126ee07f7fdce435",
+      "lib": {
+        "net481": {
+          "NekoLib.Navigation.WinForms.dll": "672ce095600a869412171564c6006bdf7e70151d0d7c4ccb77eed99e1dffb18d",
+          "NekoLib.Navigation.WinForms.xml": "aaffd63d52f1519072b57fed07c33313a0d284aa2a9739a367d67580ab56cdd4"
+        },
+        "net9.0-windows7.0": {
+          "NekoLib.Navigation.WinForms.dll": "576a5878839a9814f88be947f5d4c72528ead92dcb0dddf40f0a1378deb10bff",
+          "NekoLib.Navigation.WinForms.xml": "aaffd63d52f1519072b57fed07c33313a0d284aa2a9739a367d67580ab56cdd4"
+        }
+      },
+      "files": [
+        "LICENSE.txt",
+        "NekoLib.Navigation.WinForms.nuspec",
+        "README.md"
+      ],
+      "dependencies": {
+        "net481": [
+          {
+            "id": "NekoLib.Navigation",
+            "version": "2.0.0"
+          }
+        ],
+        "net9.0-windows7.0": [
+          {
+            "id": "NekoLib.Navigation",
+            "version": "2.0.0"
+          }
+        ]
+      }
+    },
+    "NekoLib.Navigation.Wpf": {
+      "id": "NekoLib.Navigation.Wpf",
+      "version": "2.0.0",
+      "commit": "ff56696a51a55837c17f3182bc158a89346296c4",
+      "archive": "NekoLib.Navigation.Wpf.2.0.0.nupkg",
+      "sha256": "0e858809048b3cab2d116aad6d3e4672d952b5bcec55bd2d6d631d7b07e549f8",
+      "lib": {
+        "net481": {
+          "NekoLib.Navigation.Wpf.dll": "3720380c912e7299f483e673e00fadec222cec85c89ca70fa276b725215318b2",
+          "NekoLib.Navigation.Wpf.xml": "46b82fe35eadb028bcb4ca2a43aeb367f127f1d0c29ffc33c71907291268868b"
+        },
+        "net9.0-windows7.0": {
+          "NekoLib.Navigation.Wpf.dll": "0f1efa0f593f32799533b801a7a985c60a314b6b5f0902c063fb05eb47796215",
+          "NekoLib.Navigation.Wpf.xml": "46b82fe35eadb028bcb4ca2a43aeb367f127f1d0c29ffc33c71907291268868b"
+        }
+      },
+      "files": [
+        "LICENSE.txt",
+        "NekoLib.Navigation.Wpf.nuspec",
+        "README.md"
+      ],
+      "dependencies": {
+        "net481": [
+          {
+            "id": "NekoLib.Navigation",
+            "version": "2.0.0"
+          }
+        ],
+        "net9.0-windows7.0": [
+          {
+            "id": "NekoLib.Navigation",
+            "version": "2.0.0"
+          }
+        ]
+      }
+    },
+    "NekoLib.Pipes": {
+      "id": "NekoLib.Pipes",
+      "version": "2.0.0",
+      "commit": "ff56696a51a55837c17f3182bc158a89346296c4",
+      "archive": "NekoLib.Pipes.2.0.0.nupkg",
+      "sha256": "3ddee732fdc2b05c21efbe893520e7cea6af085c0f47e35dc9179028a7b6f5b9",
+      "lib": {
+        "net481": {
+          "NekoLib.Pipes.dll": "6fa0d27fad7dcc9152f60b009c25f549771a16ad5a1ebd5eeb67fdc20c30e499",
+          "NekoLib.Pipes.xml": "a979f5ae2a2b890f511fe56992ad6904c1675121a2b8ed4d0ea38526ce8391d0"
+        },
+        "net9.0": {
+          "NekoLib.Pipes.dll": "a0558f89755884d5981691f13213b9fefe1ceeda14c27a71e8a48a53f039b95d",
+          "NekoLib.Pipes.xml": "d23ec0a22ac349e702ec7da7c3337eb2de06c8c50c413f36ded25600314d419c"
+        }
+      },
+      "files": [
+        "LICENSE.txt",
+        "NekoLib.Pipes.nuspec",
+        "README.md"
+      ],
+      "dependencies": {
+        "net481": [
+          {
+            "id": "Newtonsoft.Json",
+            "version": "13.0.3"
+          }
+        ],
+        "net9.0": []
+      }
+    },
+    "NekoLib.Telemetry": {
+      "id": "NekoLib.Telemetry",
+      "version": "2.0.0",
+      "commit": "ff56696a51a55837c17f3182bc158a89346296c4",
+      "archive": "NekoLib.Telemetry.2.0.0.nupkg",
+      "sha256": "0eeff1fd4c95fcfefe702ceaf35a9e8cf474d160c7f5a83bf14b7612280e7b1b",
+      "lib": {
+        "net481": {
+          "NekoLib.Telemetry.dll": "2aad04f23c4021d0314ff106f9468d94206696bc3b9810f4f108413cd928e532",
+          "NekoLib.Telemetry.xml": "c3fa2acffd0bf28d1e8865f7cb15c649fd8d0790e9049a80cb381b90639ba905"
+        },
+        "net9.0": {
+          "NekoLib.Telemetry.dll": "e6198f98ff93c5bfd0e2ecde8f04202f3422ed838a6771d0c7a6e0c3a82d2a4d",
+          "NekoLib.Telemetry.xml": "c3fa2acffd0bf28d1e8865f7cb15c649fd8d0790e9049a80cb381b90639ba905"
+        }
+      },
+      "files": [
+        "LICENSE.txt",
+        "NekoLib.Telemetry.nuspec",
+        "README.md"
+      ],
+      "dependencies": {
+        "net481": [
+          {
+            "id": "NekoLib.Core",
+            "version": "2.0.0"
+          }
+        ],
+        "net9.0": [
+          {
+            "id": "NekoLib.Core",
+            "version": "2.0.0"
+          }
+        ]
+      }
+    },
+    "NekoLib.Watchdog": {
+      "id": "NekoLib.Watchdog",
+      "version": "2.0.0",
+      "commit": "ff56696a51a55837c17f3182bc158a89346296c4",
+      "archive": "NekoLib.Watchdog.2.0.0.nupkg",
+      "sha256": "f362fc83dfd6cd66bde12fa045d59ab3f12124956ab0a632389127cd130b0a2e",
+      "lib": {
+        "net481": {
+          "NekoLib.Watchdog.dll": "a18a6bfa3175e2efcd90521530da65cd80a24956ded5204d80106b1d87429989",
+          "NekoLib.Watchdog.xml": "4fab23e634a73e395b09e9952e3236aa8d6458b4ca9fbff14784e1818b6fa84e"
+        },
+        "net9.0-windows7.0": {
+          "NekoLib.Watchdog.dll": "79952a32cbdc86eaa3ea1d2a708db78d1659a0a63ad774136364a57bebe9be0b",
+          "NekoLib.Watchdog.xml": "4fab23e634a73e395b09e9952e3236aa8d6458b4ca9fbff14784e1818b6fa84e"
+        }
+      },
+      "files": [
+        "LICENSE.txt",
+        "NekoLib.Watchdog.nuspec",
+        "README.md",
+        "analyzers/dotnet/cs/NekoLib.Watchdog.Generators.dll",
+        "build/NekoLib.Watchdog.targets"
+      ],
+      "dependencies": {
+        "net481": [
+          {
+            "id": "NekoLib.Core",
+            "version": "2.0.0"
+          },
+          {
+            "id": "NekoLib.Pipes",
+            "version": "2.0.0"
+          },
+          {
+            "id": "Newtonsoft.Json",
+            "version": "13.0.3"
+          }
+        ],
+        "net9.0-windows7.0": [
+          {
+            "id": "NekoLib.Core",
+            "version": "2.0.0"
+          },
+          {
+            "id": "NekoLib.Pipes",
+            "version": "2.0.0"
+          }
+        ]
+      }
+    },
+    "NekoLib.Watchdog.Host": {
+      "id": "NekoLib.Watchdog.Host",
+      "version": "2.0.0",
+      "commit": "ff56696a51a55837c17f3182bc158a89346296c4",
+      "archive": "NekoLib.Watchdog.Host.2.0.0.nupkg",
+      "sha256": "5d88dbdbddd99d9f235994223fefada1994c938b7d1e5f8ec7bf03e938875947",
+      "lib": {},
+      "files": [
+        "LICENSE.txt",
+        "NekoLib.Watchdog.Host.nuspec",
+        "README.md",
+        "build/NekoLib.Watchdog.Host.targets",
+        "tools/net481/NekoLib.Core.dll",
+        "tools/net481/NekoLib.Core.pdb",
+        "tools/net481/NekoLib.Core.xml",
+        "tools/net481/NekoLib.Pipes.dll",
+        "tools/net481/NekoLib.Pipes.pdb",
+        "tools/net481/NekoLib.Pipes.xml",
+        "tools/net481/NekoLib.Watchdog.Host.exe",
+        "tools/net481/NekoLib.Watchdog.Host.exe.config",
+        "tools/net481/NekoLib.Watchdog.Host.pdb",
+        "tools/net481/NekoLib.Watchdog.dll",
+        "tools/net481/NekoLib.Watchdog.pdb",
+        "tools/net481/NekoLib.Watchdog.xml",
+        "tools/net481/Newtonsoft.Json.dll",
+        "tools/net9.0-windows7.0/win-x64/NekoLib.Core.dll",
+        "tools/net9.0-windows7.0/win-x64/NekoLib.Core.pdb",
+        "tools/net9.0-windows7.0/win-x64/NekoLib.Core.xml",
+        "tools/net9.0-windows7.0/win-x64/NekoLib.Pipes.dll",
+        "tools/net9.0-windows7.0/win-x64/NekoLib.Pipes.pdb",
+        "tools/net9.0-windows7.0/win-x64/NekoLib.Pipes.xml",
+        "tools/net9.0-windows7.0/win-x64/NekoLib.Watchdog.Host.deps.json",
+        "tools/net9.0-windows7.0/win-x64/NekoLib.Watchdog.Host.dll",
+        "tools/net9.0-windows7.0/win-x64/NekoLib.Watchdog.Host.exe",
+        "tools/net9.0-windows7.0/win-x64/NekoLib.Watchdog.Host.pdb",
+        "tools/net9.0-windows7.0/win-x64/NekoLib.Watchdog.Host.runtimeconfig.json",
+        "tools/net9.0-windows7.0/win-x64/NekoLib.Watchdog.dll",
+        "tools/net9.0-windows7.0/win-x64/NekoLib.Watchdog.pdb",
+        "tools/net9.0-windows7.0/win-x64/NekoLib.Watchdog.xml",
+        "tools/net9.0-windows7.0/win-x86/NekoLib.Core.dll",
+        "tools/net9.0-windows7.0/win-x86/NekoLib.Core.pdb",
+        "tools/net9.0-windows7.0/win-x86/NekoLib.Core.xml",
+        "tools/net9.0-windows7.0/win-x86/NekoLib.Pipes.dll",
+        "tools/net9.0-windows7.0/win-x86/NekoLib.Pipes.pdb",
+        "tools/net9.0-windows7.0/win-x86/NekoLib.Pipes.xml",
+        "tools/net9.0-windows7.0/win-x86/NekoLib.Watchdog.Host.deps.json",
+        "tools/net9.0-windows7.0/win-x86/NekoLib.Watchdog.Host.dll",
+        "tools/net9.0-windows7.0/win-x86/NekoLib.Watchdog.Host.exe",
+        "tools/net9.0-windows7.0/win-x86/NekoLib.Watchdog.Host.pdb",
+        "tools/net9.0-windows7.0/win-x86/NekoLib.Watchdog.Host.runtimeconfig.json",
+        "tools/net9.0-windows7.0/win-x86/NekoLib.Watchdog.dll",
+        "tools/net9.0-windows7.0/win-x86/NekoLib.Watchdog.pdb",
+        "tools/net9.0-windows7.0/win-x86/NekoLib.Watchdog.xml"
+      ],
+      "dependencies": {
+        "net481": [
+          {
+            "id": "NekoLib.Watchdog",
+            "version": "2.0.0"
+          }
+        ],
+        "net9.0-windows7.0": [
+          {
+            "id": "NekoLib.Watchdog",
+            "version": "2.0.0"
+          }
+        ]
+      }
+    }
+  },
+  "views": [
+    {
+      "module": "core",
+      "target": "net9",
+      "tfm": "net9.0",
+      "after": [],
+      "inputs": [
+        {
+          "package": "NekoLib.Core",
+          "folder": "net9.0",
+          "dll": "ae8aeb605e2163dac5264b54b29128734809e1298223fda7fbcd7b5f664d2528",
+          "xml": "1064c7dda0ca72d163bea951b43ee1ab3cf76a640c90dd5f6972bef5166e0528"
+        }
+      ],
+      "missingReferences": [],
+      "api": true,
+      "frameworkReferences": [],
+      "unresolved": [],
+      "warnings": []
+    },
+    {
+      "module": "core",
+      "target": "net481",
+      "tfm": "net481",
+      "after": [],
+      "inputs": [
+        {
+          "package": "NekoLib.Core",
+          "folder": "net481",
+          "dll": "ab2a5c6bf27d185c3e086e334237abfc42356023aa5bdf8160a3ef1992fecd9a",
+          "xml": "1064c7dda0ca72d163bea951b43ee1ab3cf76a640c90dd5f6972bef5166e0528"
+        }
+      ],
+      "missingReferences": [],
+      "api": true,
+      "frameworkReferences": [],
+      "unresolved": [],
+      "warnings": []
+    },
+    {
+      "module": "data",
+      "target": "net9",
+      "tfm": "net9.0",
+      "after": [],
+      "inputs": [
+        {
+          "package": "NekoLib.Data",
+          "folder": "net9.0",
+          "dll": "5ffcf82c75a95f8bdfcd917e9ab147cc2a4e559b250473869e2a88576d30f004",
+          "xml": "ec76b1640de0e66d0c3c4bdf2b15ee0639c79a07f4a6dbc42c23254b9d30f201"
+        }
+      ],
+      "missingReferences": [],
+      "api": true,
+      "frameworkReferences": [],
+      "unresolved": [],
+      "warnings": []
+    },
+    {
+      "module": "data",
+      "target": "net481",
+      "tfm": "net481",
+      "after": [],
+      "inputs": [
+        {
+          "package": "NekoLib.Data",
+          "folder": "net481",
+          "dll": "00bcfd60a49d3277a43af13f2b48c408a3e79f411436ae5c37ce5f5a7ec464aa",
+          "xml": "32bdd907afc6f54952eaa8f8f21363a436acdf8cb3d64a20c2325e70bdc805e1"
+        }
+      ],
+      "missingReferences": [],
+      "api": true,
+      "frameworkReferences": [],
+      "unresolved": [],
+      "warnings": []
+    },
+    {
+      "module": "devices",
+      "target": "net9",
+      "tfm": "net9.0",
+      "after": [],
+      "inputs": [
+        {
+          "package": "NekoLib.Devices",
+          "folder": "net9.0",
+          "dll": "4ca3affb2a78223effcfaad4e44815de7afe1e4d0612f7841e71fa25fd224661",
+          "xml": "3012160d9a9e8613726d16bebd9a578919ea27cbf3a2aeca62f17b602a705e42"
+        },
+        {
+          "package": "System.IO.Ports",
+          "version": "9.0.0",
+          "folder": "net9.0",
+          "reference": true,
+          "dll": "bc831187317f2891a91229f4c998cd47bfb34370c1113c4f3d91b58402b7465a"
+        }
+      ],
+      "missingReferences": [],
+      "api": true,
+      "frameworkReferences": [],
+      "unresolved": [],
+      "warnings": []
+    },
+    {
+      "module": "devices",
+      "target": "net481",
+      "tfm": "net481",
+      "after": [],
+      "inputs": [
+        {
+          "package": "NekoLib.Devices",
+          "folder": "net481",
+          "dll": "cec4f4868d488bc89c15ae4784c8a2b5ea2dd5a214de1f9e0d60eaf2415f3be5",
+          "xml": "3012160d9a9e8613726d16bebd9a578919ea27cbf3a2aeca62f17b602a705e42"
+        },
+        {
+          "package": "Microsoft.Bcl.AsyncInterfaces",
+          "version": "10.0.1",
+          "folder": "net462",
+          "reference": true,
+          "dll": "b0e3846b989ce190d3472567054187669b648b962dab20472f54a3bfda1fb207"
+        },
+        {
+          "package": "System.Threading.Tasks.Extensions",
+          "version": "4.6.3",
+          "folder": "net462",
+          "reference": true,
+          "dll": "af4e13ef418fd89b432de20cd1dfb7fa10a7179c8dd049c9856316e50c5949ca"
+        },
+        {
+          "package": "System.Runtime.CompilerServices.Unsafe",
+          "version": "6.1.2",
+          "folder": "net462",
+          "reference": true,
+          "dll": "08cbd7278b66f1e68425a82d4b97181a4130d93e3dd91831407aba7212ccdacf"
+        }
+      ],
+      "missingReferences": [],
+      "api": true,
+      "frameworkReferences": [],
+      "unresolved": [],
+      "warnings": []
+    },
+    {
+      "module": "diagnostics",
+      "target": "net9",
+      "tfm": "net9.0",
+      "after": [],
+      "inputs": [
+        {
+          "package": "NekoLib.Diagnostics",
+          "folder": "net9.0",
+          "dll": "109f28176e29d520773d44af9846c75b6a560f68bc987942687428ff0df47fbb",
+          "xml": "cde4f0d32f8eb8e2ef63bca19cdc0e2e307c408500506baa4a117583a5b95202"
+        },
+        {
+          "package": "NekoLib.Core",
+          "folder": "net9.0",
+          "reference": true,
+          "dll": "ae8aeb605e2163dac5264b54b29128734809e1298223fda7fbcd7b5f664d2528"
+        }
+      ],
+      "missingReferences": [],
+      "api": true,
+      "frameworkReferences": [],
+      "unresolved": [],
+      "warnings": []
+    },
+    {
+      "module": "diagnostics",
+      "target": "net9-windows",
+      "tfm": "net9.0-windows",
+      "after": [
+        "diagnostics/net9"
+      ],
+      "inputs": [
+        {
+          "package": "NekoLib.Diagnostics.Windows",
+          "folder": "net9.0-windows7.0",
+          "dll": "10f1fffba828defe15bba3eac80904bd5fcd8098fe19486980cacf2c1e7fff64",
+          "xml": "2d06dbeaed29f195ccb334132b2d0cadb192f15c05b70afa0a5bc4be1747a864"
+        },
+        {
+          "package": "NekoLib.Diagnostics",
+          "folder": "net9.0",
+          "reference": true,
+          "dll": "109f28176e29d520773d44af9846c75b6a560f68bc987942687428ff0df47fbb"
+        },
+        {
+          "package": "NekoLib.Core",
+          "folder": "net9.0",
+          "reference": true,
+          "dll": "ae8aeb605e2163dac5264b54b29128734809e1298223fda7fbcd7b5f664d2528"
+        }
+      ],
+      "missingReferences": [],
+      "api": true,
+      "frameworkReferences": [],
+      "unresolved": [],
+      "warnings": []
+    },
+    {
+      "module": "diagnostics",
+      "target": "net481",
+      "tfm": "net481",
+      "after": [],
+      "inputs": [
+        {
+          "package": "NekoLib.Diagnostics",
+          "folder": "net481",
+          "dll": "edb52acc99881802c7f9481a153b129eeab1916f9694c17f74336fe452f4c34b",
+          "xml": "cde4f0d32f8eb8e2ef63bca19cdc0e2e307c408500506baa4a117583a5b95202"
+        },
+        {
+          "package": "NekoLib.Diagnostics.Windows",
+          "folder": "net481",
+          "dll": "9a189d423e2bfcacd2bff3c8fdb0defc215baf6f443863da1b403fdcb5c8ba9b",
+          "xml": "2d06dbeaed29f195ccb334132b2d0cadb192f15c05b70afa0a5bc4be1747a864"
+        },
+        {
+          "package": "NekoLib.Core",
+          "folder": "net481",
+          "reference": true,
+          "dll": "ab2a5c6bf27d185c3e086e334237abfc42356023aa5bdf8160a3ef1992fecd9a"
+        }
+      ],
+      "missingReferences": [],
+      "api": true,
+      "frameworkReferences": [],
+      "unresolved": [],
+      "warnings": []
+    },
+    {
+      "module": "http",
+      "target": "net9",
+      "tfm": "net9.0",
+      "after": [],
+      "inputs": [
+        {
+          "package": "NekoLib.Http",
+          "folder": "net9.0",
+          "dll": "429c2d46d8d0680dff5c9a60f9b14e96f95ecfdb2adda6d032e4f8e8cea4961e",
+          "xml": "cd3c57c1555efb5a1638c6a28cdc652a13cada54e8e687468e89ace8c616c0aa"
+        },
+        {
+          "package": "Newtonsoft.Json",
+          "version": "13.0.3",
+          "folder": "net6.0",
+          "reference": true,
+          "dll": "22c649f75fce5be7c7ccda8880473b634ef69ecf33f5d1ab8ad892caf47d5a07"
+        }
+      ],
+      "missingReferences": [],
+      "api": true,
+      "frameworkReferences": [],
+      "unresolved": [],
+      "warnings": []
+    },
+    {
+      "module": "http",
+      "target": "net481",
+      "tfm": "net481",
+      "after": [],
+      "inputs": [
+        {
+          "package": "NekoLib.Http",
+          "folder": "net481",
+          "dll": "e54c6ea6163828148633f6782f02b360e585067dbbfe067cecf45a49b2be0ef1",
+          "xml": "cd3c57c1555efb5a1638c6a28cdc652a13cada54e8e687468e89ace8c616c0aa"
+        },
+        {
+          "package": "Newtonsoft.Json",
+          "version": "13.0.3",
+          "folder": "netstandard2.0",
+          "reference": true,
+          "dll": "8c1dd5c184b4e2e7ead06971ff3ebcb46783be972292d1deb1061744369b4d80"
+        }
+      ],
+      "missingReferences": [],
+      "api": true,
+      "frameworkReferences": [],
+      "unresolved": [],
+      "warnings": []
+    },
+    {
+      "module": "inspection",
+      "target": "net9",
+      "tfm": "net9.0",
+      "after": [],
+      "inputs": [
+        {
+          "package": "NekoLib.Inspection",
+          "folder": "net9.0",
+          "dll": "b83453f04597d8b6d262766a4a1e677d579c7f85d0c06947bddbcd56644cccab",
+          "xml": "cddb63be92f82506f6cd271c0c64dd6f31f34d9579ca3b55e03dbaf1a9e49f28"
+        },
+        {
+          "package": "NekoLib.Core",
+          "folder": "net9.0",
+          "reference": true,
+          "dll": "ae8aeb605e2163dac5264b54b29128734809e1298223fda7fbcd7b5f664d2528"
+        }
+      ],
+      "missingReferences": [],
+      "api": true,
+      "frameworkReferences": [],
+      "unresolved": [],
+      "warnings": []
+    },
+    {
+      "module": "inspection",
+      "target": "net481",
+      "tfm": "net481",
+      "after": [],
+      "inputs": [
+        {
+          "package": "NekoLib.Inspection",
+          "folder": "net481",
+          "dll": "a1cba8a06e7da340c1d45909c2eadc5b89bba0167a8395099e01d6189d8bb03b",
+          "xml": "cddb63be92f82506f6cd271c0c64dd6f31f34d9579ca3b55e03dbaf1a9e49f28"
+        },
+        {
+          "package": "NekoLib.Core",
+          "folder": "net481",
+          "reference": true,
+          "dll": "ab2a5c6bf27d185c3e086e334237abfc42356023aa5bdf8160a3ef1992fecd9a"
+        }
+      ],
+      "missingReferences": [],
+      "api": true,
+      "frameworkReferences": [],
+      "unresolved": [],
+      "warnings": []
+    },
+    {
+      "module": "logging",
+      "target": "net9",
+      "tfm": "net9.0",
+      "after": [],
+      "inputs": [
+        {
+          "package": "NekoLib.Logging",
+          "folder": "net9.0",
+          "dll": "c3c2139d8ae001d4ed094283785febfa00b2bdabc253d9d757c90748b472de93",
+          "xml": "891dfc2271e22e617f0f52953cafb0ebb3de636720596a267bb6bcb34854b24a"
+        },
+        {
+          "package": "NekoLib.Core",
+          "folder": "net9.0",
+          "reference": true,
+          "dll": "ae8aeb605e2163dac5264b54b29128734809e1298223fda7fbcd7b5f664d2528"
+        }
+      ],
+      "missingReferences": [],
+      "api": true,
+      "frameworkReferences": [],
+      "unresolved": [],
+      "warnings": []
+    },
+    {
+      "module": "logging",
+      "target": "net481",
+      "tfm": "net481",
+      "after": [],
+      "inputs": [
+        {
+          "package": "NekoLib.Logging",
+          "folder": "net481",
+          "dll": "8df3d6df80e8925104360c9e58858c1bc806e82a2ca470d65e547adccc58303f",
+          "xml": "891dfc2271e22e617f0f52953cafb0ebb3de636720596a267bb6bcb34854b24a"
+        },
+        {
+          "package": "NekoLib.Core",
+          "folder": "net481",
+          "reference": true,
+          "dll": "ab2a5c6bf27d185c3e086e334237abfc42356023aa5bdf8160a3ef1992fecd9a"
+        }
+      ],
+      "missingReferences": [],
+      "api": true,
+      "frameworkReferences": [],
+      "unresolved": [],
+      "warnings": []
+    },
+    {
+      "module": "mvvm",
+      "target": "net9",
+      "tfm": "net9.0",
+      "after": [],
+      "inputs": [
+        {
+          "package": "NekoLib.Mvvm",
+          "folder": "net9.0",
+          "dll": "77a2b7608879854d6c3a552418c97f6ffacfd1d22fe1f1584e5641de38219633",
+          "xml": "fa364b982f72d9f40740538a91574243e879195cd37f1e72e76f76883c07b97d"
+        }
+      ],
+      "missingReferences": [],
+      "api": true,
+      "frameworkReferences": [],
+      "unresolved": [],
+      "warnings": []
+    },
+    {
+      "module": "mvvm",
+      "target": "net481",
+      "tfm": "net481",
+      "after": [],
+      "inputs": [
+        {
+          "package": "NekoLib.Mvvm",
+          "folder": "net481",
+          "dll": "3d722195e61f9fb308ab36dd8b2c148b381da5be36ffe8bb8449885b78ac7a1d",
+          "xml": "fa364b982f72d9f40740538a91574243e879195cd37f1e72e76f76883c07b97d"
+        }
+      ],
+      "missingReferences": [],
+      "api": true,
+      "frameworkReferences": [],
+      "unresolved": [],
+      "warnings": []
+    },
+    {
+      "module": "navigation",
+      "target": "net9",
+      "tfm": "net9.0",
+      "after": [],
+      "inputs": [
+        {
+          "package": "NekoLib.Navigation",
+          "folder": "net9.0",
+          "dll": "f66503ff71521c47b52cce4729d5eb2793c1ad0194d0bd3f1c2730eb0b42c284",
+          "xml": "8b5f6eee5513c4676d70500119d97a142faf5de7b0aa3f9a68383512c7f36d43"
+        },
+        {
+          "package": "NekoLib.Core",
+          "folder": "net9.0",
+          "reference": true,
+          "dll": "ae8aeb605e2163dac5264b54b29128734809e1298223fda7fbcd7b5f664d2528"
+        }
+      ],
+      "missingReferences": [],
+      "api": true,
+      "frameworkReferences": [],
+      "unresolved": [],
+      "warnings": []
+    },
+    {
+      "module": "navigation",
+      "target": "net9-windows",
+      "tfm": "net9.0-windows",
+      "after": [
+        "navigation/net9"
+      ],
+      "inputs": [
+        {
+          "package": "NekoLib.Navigation.WinForms",
+          "folder": "net9.0-windows7.0",
+          "dll": "576a5878839a9814f88be947f5d4c72528ead92dcb0dddf40f0a1378deb10bff",
+          "xml": "aaffd63d52f1519072b57fed07c33313a0d284aa2a9739a367d67580ab56cdd4"
+        },
+        {
+          "package": "NekoLib.Navigation.Wpf",
+          "folder": "net9.0-windows7.0",
+          "dll": "0f1efa0f593f32799533b801a7a985c60a314b6b5f0902c063fb05eb47796215",
+          "xml": "46b82fe35eadb028bcb4ca2a43aeb367f127f1d0c29ffc33c71907291268868b"
+        },
+        {
+          "package": "NekoLib.Navigation",
+          "folder": "net9.0",
+          "reference": true,
+          "dll": "f66503ff71521c47b52cce4729d5eb2793c1ad0194d0bd3f1c2730eb0b42c284"
+        },
+        {
+          "package": "NekoLib.Core",
+          "folder": "net9.0",
+          "reference": true,
+          "dll": "ae8aeb605e2163dac5264b54b29128734809e1298223fda7fbcd7b5f664d2528"
+        }
+      ],
+      "missingReferences": [],
+      "api": true,
+      "frameworkReferences": [],
+      "unresolved": [],
+      "warnings": []
+    },
+    {
+      "module": "navigation",
+      "target": "net481",
+      "tfm": "net481",
+      "after": [],
+      "inputs": [
+        {
+          "package": "NekoLib.Navigation",
+          "folder": "net481",
+          "dll": "5a1b9eddf1c730459a46d8fa4bfe6fc89dad7b41e8dc69f60805fb429c603d6e",
+          "xml": "8b5f6eee5513c4676d70500119d97a142faf5de7b0aa3f9a68383512c7f36d43"
+        },
+        {
+          "package": "NekoLib.Navigation.WinForms",
+          "folder": "net481",
+          "dll": "672ce095600a869412171564c6006bdf7e70151d0d7c4ccb77eed99e1dffb18d",
+          "xml": "aaffd63d52f1519072b57fed07c33313a0d284aa2a9739a367d67580ab56cdd4"
+        },
+        {
+          "package": "NekoLib.Navigation.Wpf",
+          "folder": "net481",
+          "dll": "3720380c912e7299f483e673e00fadec222cec85c89ca70fa276b725215318b2",
+          "xml": "46b82fe35eadb028bcb4ca2a43aeb367f127f1d0c29ffc33c71907291268868b"
+        },
+        {
+          "package": "NekoLib.Core",
+          "folder": "net481",
+          "reference": true,
+          "dll": "ab2a5c6bf27d185c3e086e334237abfc42356023aa5bdf8160a3ef1992fecd9a"
+        },
+        {
+          "package": "Microsoft.Bcl.AsyncInterfaces",
+          "version": "10.0.1",
+          "folder": "net462",
+          "reference": true,
+          "dll": "b0e3846b989ce190d3472567054187669b648b962dab20472f54a3bfda1fb207"
+        },
+        {
+          "package": "System.Threading.Tasks.Extensions",
+          "version": "4.6.3",
+          "folder": "net462",
+          "reference": true,
+          "dll": "af4e13ef418fd89b432de20cd1dfb7fa10a7179c8dd049c9856316e50c5949ca"
+        },
+        {
+          "package": "System.Runtime.CompilerServices.Unsafe",
+          "version": "6.1.2",
+          "folder": "net462",
+          "reference": true,
+          "dll": "08cbd7278b66f1e68425a82d4b97181a4130d93e3dd91831407aba7212ccdacf"
+        }
+      ],
+      "missingReferences": [],
+      "api": true,
+      "frameworkReferences": [],
+      "unresolved": [],
+      "warnings": []
+    },
+    {
+      "module": "pipes",
+      "target": "net9",
+      "tfm": "net9.0",
+      "after": [],
+      "inputs": [
+        {
+          "package": "NekoLib.Pipes",
+          "folder": "net9.0",
+          "dll": "a0558f89755884d5981691f13213b9fefe1ceeda14c27a71e8a48a53f039b95d",
+          "xml": "d23ec0a22ac349e702ec7da7c3337eb2de06c8c50c413f36ded25600314d419c"
+        }
+      ],
+      "missingReferences": [],
+      "api": true,
+      "frameworkReferences": [],
+      "unresolved": [],
+      "warnings": []
+    },
+    {
+      "module": "pipes",
+      "target": "net481",
+      "tfm": "net481",
+      "after": [],
+      "inputs": [
+        {
+          "package": "NekoLib.Pipes",
+          "folder": "net481",
+          "dll": "6fa0d27fad7dcc9152f60b009c25f549771a16ad5a1ebd5eeb67fdc20c30e499",
+          "xml": "a979f5ae2a2b890f511fe56992ad6904c1675121a2b8ed4d0ea38526ce8391d0"
+        },
+        {
+          "package": "Newtonsoft.Json",
+          "version": "13.0.3",
+          "folder": "netstandard2.0",
+          "reference": true,
+          "dll": "8c1dd5c184b4e2e7ead06971ff3ebcb46783be972292d1deb1061744369b4d80"
+        }
+      ],
+      "missingReferences": [],
+      "api": true,
+      "frameworkReferences": [],
+      "unresolved": [],
+      "warnings": []
+    },
+    {
+      "module": "telemetry",
+      "target": "net9",
+      "tfm": "net9.0",
+      "after": [],
+      "inputs": [
+        {
+          "package": "NekoLib.Telemetry",
+          "folder": "net9.0",
+          "dll": "e6198f98ff93c5bfd0e2ecde8f04202f3422ed838a6771d0c7a6e0c3a82d2a4d",
+          "xml": "c3fa2acffd0bf28d1e8865f7cb15c649fd8d0790e9049a80cb381b90639ba905"
+        },
+        {
+          "package": "NekoLib.Core",
+          "folder": "net9.0",
+          "reference": true,
+          "dll": "ae8aeb605e2163dac5264b54b29128734809e1298223fda7fbcd7b5f664d2528"
+        }
+      ],
+      "missingReferences": [],
+      "api": true,
+      "frameworkReferences": [],
+      "unresolved": [],
+      "warnings": []
+    },
+    {
+      "module": "telemetry",
+      "target": "net481",
+      "tfm": "net481",
+      "after": [],
+      "inputs": [
+        {
+          "package": "NekoLib.Telemetry",
+          "folder": "net481",
+          "dll": "2aad04f23c4021d0314ff106f9468d94206696bc3b9810f4f108413cd928e532",
+          "xml": "c3fa2acffd0bf28d1e8865f7cb15c649fd8d0790e9049a80cb381b90639ba905"
+        },
+        {
+          "package": "NekoLib.Core",
+          "folder": "net481",
+          "reference": true,
+          "dll": "ab2a5c6bf27d185c3e086e334237abfc42356023aa5bdf8160a3ef1992fecd9a"
+        }
+      ],
+      "missingReferences": [],
+      "api": true,
+      "frameworkReferences": [],
+      "unresolved": [],
+      "warnings": []
+    },
+    {
+      "module": "watchdog",
+      "target": "net9-windows",
+      "tfm": "net9.0-windows",
+      "after": [],
+      "inputs": [
+        {
+          "package": "NekoLib.Watchdog",
+          "folder": "net9.0-windows7.0",
+          "dll": "79952a32cbdc86eaa3ea1d2a708db78d1659a0a63ad774136364a57bebe9be0b",
+          "xml": "4fab23e634a73e395b09e9952e3236aa8d6458b4ca9fbff14784e1818b6fa84e"
+        },
+        {
+          "package": "NekoLib.Core",
+          "folder": "net9.0",
+          "reference": true,
+          "dll": "ae8aeb605e2163dac5264b54b29128734809e1298223fda7fbcd7b5f664d2528"
+        },
+        {
+          "package": "NekoLib.Pipes",
+          "folder": "net9.0",
+          "reference": true,
+          "dll": "a0558f89755884d5981691f13213b9fefe1ceeda14c27a71e8a48a53f039b95d"
+        }
+      ],
+      "missingReferences": [],
+      "api": true,
+      "frameworkReferences": [],
+      "unresolved": [],
+      "warnings": []
+    },
+    {
+      "module": "watchdog",
+      "target": "net481",
+      "tfm": "net481",
+      "after": [],
+      "inputs": [
+        {
+          "package": "NekoLib.Watchdog",
+          "folder": "net481",
+          "dll": "a18a6bfa3175e2efcd90521530da65cd80a24956ded5204d80106b1d87429989",
+          "xml": "4fab23e634a73e395b09e9952e3236aa8d6458b4ca9fbff14784e1818b6fa84e"
+        },
+        {
+          "package": "NekoLib.Core",
+          "folder": "net481",
+          "reference": true,
+          "dll": "ab2a5c6bf27d185c3e086e334237abfc42356023aa5bdf8160a3ef1992fecd9a"
+        },
+        {
+          "package": "NekoLib.Pipes",
+          "folder": "net481",
+          "reference": true,
+          "dll": "6fa0d27fad7dcc9152f60b009c25f549771a16ad5a1ebd5eeb67fdc20c30e499"
+        },
+        {
+          "package": "Newtonsoft.Json",
+          "version": "13.0.3",
+          "folder": "netstandard2.0",
+          "reference": true,
+          "dll": "8c1dd5c184b4e2e7ead06971ff3ebcb46783be972292d1deb1061744369b4d80"
+        }
+      ],
+      "missingReferences": [],
+      "api": true,
+      "frameworkReferences": [],
+      "unresolved": [],
+      "warnings": []
+    },
+    {
+      "module": "watchdoghost",
+      "target": "deploy",
+      "tfm": "net481",
+      "after": [],
+      "inputs": [],
+      "missingReferences": [],
+      "api": false,
+      "frameworkReferences": [],
+      "unresolved": [],
+      "warnings": []
+    }
+  ],
+  "catalog": {
+    "core": {
+      "net9": 113,
+      "net481": 113
+    },
+    "data": {
+      "net9": 486,
+      "net481": 473
+    },
+    "devices": {
+      "net9": 146,
+      "net481": 146
+    },
+    "diagnostics": {
+      "net9": 57,
+      "net9-windows": 7,
+      "net481": 64
+    },
+    "http": {
+      "net9": 77,
+      "net481": 77
+    },
+    "inspection": {
+      "net9": 31,
+      "net481": 31
+    },
+    "logging": {
+      "net9": 28,
+      "net481": 28
+    },
+    "mvvm": {
+      "net9": 19,
+      "net481": 19
+    },
+    "navigation": {
+      "net9": 449,
+      "net9-windows": 245,
+      "net481": 694
+    },
+    "pipes": {
+      "net9": 149,
+      "net481": 146
+    },
+    "telemetry": {
+      "net9": 8,
+      "net481": 8
+    },
+    "watchdog": {
+      "net9-windows": 103,
+      "net481": 103
+    },
+    "watchdoghost": {
+      "deploy": 0
+    }
+  },
+  "publicApi": [
+    {
+      "package": "NekoLib.Core",
+      "folder": "net481",
+      "baseline": "eng/public-api/NekoLib.Core/net481.approved.txt",
+      "status": "match"
+    },
+    {
+      "package": "NekoLib.Core",
+      "folder": "net9.0",
+      "baseline": "eng/public-api/NekoLib.Core/net9.0.approved.txt",
+      "status": "match"
+    },
+    {
+      "package": "NekoLib.Data",
+      "folder": "net481",
+      "baseline": "eng/public-api/NekoLib.Data/net481.approved.txt",
+      "status": "match"
+    },
+    {
+      "package": "NekoLib.Data",
+      "folder": "net9.0",
+      "baseline": "eng/public-api/NekoLib.Data/net9.0.approved.txt",
+      "status": "match"
+    },
+    {
+      "package": "NekoLib.Devices",
+      "folder": "net481",
+      "baseline": "eng/public-api/NekoLib.Devices/net481.approved.txt",
+      "status": "match"
+    },
+    {
+      "package": "NekoLib.Devices",
+      "folder": "net9.0",
+      "baseline": "eng/public-api/NekoLib.Devices/net9.0.approved.txt",
+      "status": "match"
+    },
+    {
+      "package": "NekoLib.Diagnostics",
+      "folder": "net481",
+      "baseline": "eng/public-api/NekoLib.Diagnostics/net481.approved.txt",
+      "status": "match"
+    },
+    {
+      "package": "NekoLib.Diagnostics",
+      "folder": "net9.0",
+      "baseline": "eng/public-api/NekoLib.Diagnostics/net9.0.approved.txt",
+      "status": "match"
+    },
+    {
+      "package": "NekoLib.Diagnostics.Windows",
+      "folder": "net481",
+      "baseline": "eng/public-api/NekoLib.Diagnostics.Windows/net481.approved.txt",
+      "status": "match"
+    },
+    {
+      "package": "NekoLib.Diagnostics.Windows",
+      "folder": "net9.0-windows7.0",
+      "baseline": "eng/public-api/NekoLib.Diagnostics.Windows/net9.0-windows.approved.txt",
+      "status": "match"
+    },
+    {
+      "package": "NekoLib.Http",
+      "folder": "net481",
+      "baseline": "eng/public-api/NekoLib.Http/net481.approved.txt",
+      "status": "match"
+    },
+    {
+      "package": "NekoLib.Http",
+      "folder": "net9.0",
+      "baseline": "eng/public-api/NekoLib.Http/net9.0.approved.txt",
+      "status": "match"
+    },
+    {
+      "package": "NekoLib.Inspection",
+      "folder": "net481",
+      "baseline": "eng/public-api/NekoLib.Inspection/net481.approved.txt",
+      "status": "match"
+    },
+    {
+      "package": "NekoLib.Inspection",
+      "folder": "net9.0",
+      "baseline": "eng/public-api/NekoLib.Inspection/net9.0.approved.txt",
+      "status": "match"
+    },
+    {
+      "package": "NekoLib.Logging",
+      "folder": "net481",
+      "baseline": "eng/public-api/NekoLib.Logging/net481.approved.txt",
+      "status": "match"
+    },
+    {
+      "package": "NekoLib.Logging",
+      "folder": "net9.0",
+      "baseline": "eng/public-api/NekoLib.Logging/net9.0.approved.txt",
+      "status": "match"
+    },
+    {
+      "package": "NekoLib.Mvvm",
+      "folder": "net481",
+      "baseline": "eng/public-api/NekoLib.Mvvm/net481.approved.txt",
+      "status": "match"
+    },
+    {
+      "package": "NekoLib.Mvvm",
+      "folder": "net9.0",
+      "baseline": "eng/public-api/NekoLib.Mvvm/net9.0.approved.txt",
+      "status": "match"
+    },
+    {
+      "package": "NekoLib.Navigation",
+      "folder": "net481",
+      "baseline": "eng/public-api/NekoLib.Navigation/net481.approved.txt",
+      "status": "match"
+    },
+    {
+      "package": "NekoLib.Navigation",
+      "folder": "net9.0",
+      "baseline": "eng/public-api/NekoLib.Navigation/net9.0.approved.txt",
+      "status": "match"
+    },
+    {
+      "package": "NekoLib.Navigation.WinForms",
+      "folder": "net481",
+      "baseline": "eng/public-api/NekoLib.Navigation.WinForms/net481.approved.txt",
+      "status": "match"
+    },
+    {
+      "package": "NekoLib.Navigation.WinForms",
+      "folder": "net9.0-windows7.0",
+      "baseline": "eng/public-api/NekoLib.Navigation.WinForms/net9.0-windows.approved.txt",
+      "status": "match"
+    },
+    {
+      "package": "NekoLib.Navigation.Wpf",
+      "folder": "net481",
+      "baseline": "eng/public-api/NekoLib.Navigation.Wpf/net481.approved.txt",
+      "status": "match"
+    },
+    {
+      "package": "NekoLib.Navigation.Wpf",
+      "folder": "net9.0-windows7.0",
+      "baseline": "eng/public-api/NekoLib.Navigation.Wpf/net9.0-windows.approved.txt",
+      "status": "match"
+    },
+    {
+      "package": "NekoLib.Pipes",
+      "folder": "net481",
+      "baseline": "eng/public-api/NekoLib.Pipes/net481.approved.txt",
+      "status": "match"
+    },
+    {
+      "package": "NekoLib.Pipes",
+      "folder": "net9.0",
+      "baseline": "eng/public-api/NekoLib.Pipes/net9.0.approved.txt",
+      "status": "match"
+    },
+    {
+      "package": "NekoLib.Telemetry",
+      "folder": "net481",
+      "baseline": "eng/public-api/NekoLib.Telemetry/net481.approved.txt",
+      "status": "match"
+    },
+    {
+      "package": "NekoLib.Telemetry",
+      "folder": "net9.0",
+      "baseline": "eng/public-api/NekoLib.Telemetry/net9.0.approved.txt",
+      "status": "match"
+    },
+    {
+      "package": "NekoLib.Watchdog",
+      "folder": "net481",
+      "baseline": "eng/public-api/NekoLib.Watchdog/net481.approved.txt",
+      "status": "match"
+    },
+    {
+      "package": "NekoLib.Watchdog",
+      "folder": "net9.0-windows7.0",
+      "baseline": "eng/public-api/NekoLib.Watchdog/net9.0-windows.approved.txt",
+      "status": "match"
+    }
+  ]
+}

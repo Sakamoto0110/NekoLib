@@ -1,0 +1,906 @@
+### YamlMime:XRefMap
+sorted: true
+references:
+- uid: NekoLib.Http
+  name: NekoLib.Http
+  href: api/NekoLib.Http.html
+  commentId: N:NekoLib.Http
+  fullName: NekoLib.Http
+  nameWithType: NekoLib.Http
+- uid: NekoLib.Http.HttpApiCatalog
+  name: HttpApiCatalog
+  href: api/NekoLib.Http.HttpApiCatalog.html
+  commentId: T:NekoLib.Http.HttpApiCatalog
+  fullName: NekoLib.Http.HttpApiCatalog
+  nameWithType: HttpApiCatalog
+- uid: NekoLib.Http.HttpApiCatalog.Create(System.Action{NekoLib.Http.HttpApiCatalogBuilder})
+  name: Create(Action<HttpApiCatalogBuilder>)
+  href: api/NekoLib.Http.HttpApiCatalog.html#NekoLib_Http_HttpApiCatalog_Create_System_Action_NekoLib_Http_HttpApiCatalogBuilder__
+  commentId: M:NekoLib.Http.HttpApiCatalog.Create(System.Action{NekoLib.Http.HttpApiCatalogBuilder})
+  name.vb: Create(Action(Of HttpApiCatalogBuilder))
+  fullName: NekoLib.Http.HttpApiCatalog.Create(System.Action<NekoLib.Http.HttpApiCatalogBuilder>)
+  fullName.vb: NekoLib.Http.HttpApiCatalog.Create(System.Action(Of NekoLib.Http.HttpApiCatalogBuilder))
+  nameWithType: HttpApiCatalog.Create(Action<HttpApiCatalogBuilder>)
+  nameWithType.vb: HttpApiCatalog.Create(Action(Of HttpApiCatalogBuilder))
+- uid: NekoLib.Http.HttpApiCatalog.Create*
+  name: Create
+  href: api/NekoLib.Http.HttpApiCatalog.html#NekoLib_Http_HttpApiCatalog_Create_
+  commentId: Overload:NekoLib.Http.HttpApiCatalog.Create
+  fullName: NekoLib.Http.HttpApiCatalog.Create
+  nameWithType: HttpApiCatalog.Create
+- uid: NekoLib.Http.HttpApiCatalog.Endpoints
+  name: Endpoints
+  href: api/NekoLib.Http.HttpApiCatalog.html#NekoLib_Http_HttpApiCatalog_Endpoints
+  commentId: P:NekoLib.Http.HttpApiCatalog.Endpoints
+  fullName: NekoLib.Http.HttpApiCatalog.Endpoints
+  nameWithType: HttpApiCatalog.Endpoints
+- uid: NekoLib.Http.HttpApiCatalog.Endpoints*
+  name: Endpoints
+  href: api/NekoLib.Http.HttpApiCatalog.html#NekoLib_Http_HttpApiCatalog_Endpoints_
+  commentId: Overload:NekoLib.Http.HttpApiCatalog.Endpoints
+  fullName: NekoLib.Http.HttpApiCatalog.Endpoints
+  nameWithType: HttpApiCatalog.Endpoints
+- uid: NekoLib.Http.HttpApiCatalog.Get(System.String)
+  name: Get(string)
+  href: api/NekoLib.Http.HttpApiCatalog.html#NekoLib_Http_HttpApiCatalog_Get_System_String_
+  commentId: M:NekoLib.Http.HttpApiCatalog.Get(System.String)
+  name.vb: Get(String)
+  fullName: NekoLib.Http.HttpApiCatalog.Get(string)
+  fullName.vb: NekoLib.Http.HttpApiCatalog.Get(String)
+  nameWithType: HttpApiCatalog.Get(string)
+  nameWithType.vb: HttpApiCatalog.Get(String)
+- uid: NekoLib.Http.HttpApiCatalog.Get*
+  name: Get
+  href: api/NekoLib.Http.HttpApiCatalog.html#NekoLib_Http_HttpApiCatalog_Get_
+  commentId: Overload:NekoLib.Http.HttpApiCatalog.Get
+  fullName: NekoLib.Http.HttpApiCatalog.Get
+  nameWithType: HttpApiCatalog.Get
+- uid: NekoLib.Http.HttpApiCatalogBuilder
+  name: HttpApiCatalogBuilder
+  href: api/NekoLib.Http.HttpApiCatalogBuilder.html
+  commentId: T:NekoLib.Http.HttpApiCatalogBuilder
+  fullName: NekoLib.Http.HttpApiCatalogBuilder
+  nameWithType: HttpApiCatalogBuilder
+- uid: NekoLib.Http.HttpApiCatalogBuilder.Register(NekoLib.Http.HttpEndpoint)
+  name: Register(HttpEndpoint)
+  href: api/NekoLib.Http.HttpApiCatalogBuilder.html#NekoLib_Http_HttpApiCatalogBuilder_Register_NekoLib_Http_HttpEndpoint_
+  commentId: M:NekoLib.Http.HttpApiCatalogBuilder.Register(NekoLib.Http.HttpEndpoint)
+  fullName: NekoLib.Http.HttpApiCatalogBuilder.Register(NekoLib.Http.HttpEndpoint)
+  nameWithType: HttpApiCatalogBuilder.Register(HttpEndpoint)
+- uid: NekoLib.Http.HttpApiCatalogBuilder.Register*
+  name: Register
+  href: api/NekoLib.Http.HttpApiCatalogBuilder.html#NekoLib_Http_HttpApiCatalogBuilder_Register_
+  commentId: Overload:NekoLib.Http.HttpApiCatalogBuilder.Register
+  fullName: NekoLib.Http.HttpApiCatalogBuilder.Register
+  nameWithType: HttpApiCatalogBuilder.Register
+- uid: NekoLib.Http.HttpApiClient
+  name: HttpApiClient
+  href: api/NekoLib.Http.HttpApiClient.html
+  commentId: T:NekoLib.Http.HttpApiClient
+  fullName: NekoLib.Http.HttpApiClient
+  nameWithType: HttpApiClient
+- uid: NekoLib.Http.HttpApiClient.#ctor(System.Net.Http.HttpClient,NekoLib.Http.HttpApiCatalog,NekoLib.Http.HttpApiClientOptions)
+  name: HttpApiClient(HttpClient, HttpApiCatalog, HttpApiClientOptions?)
+  href: api/NekoLib.Http.HttpApiClient.html#NekoLib_Http_HttpApiClient__ctor_System_Net_Http_HttpClient_NekoLib_Http_HttpApiCatalog_NekoLib_Http_HttpApiClientOptions_
+  commentId: M:NekoLib.Http.HttpApiClient.#ctor(System.Net.Http.HttpClient,NekoLib.Http.HttpApiCatalog,NekoLib.Http.HttpApiClientOptions)
+  name.vb: New(HttpClient, HttpApiCatalog, HttpApiClientOptions)
+  fullName: NekoLib.Http.HttpApiClient.HttpApiClient(System.Net.Http.HttpClient, NekoLib.Http.HttpApiCatalog, NekoLib.Http.HttpApiClientOptions?)
+  fullName.vb: NekoLib.Http.HttpApiClient.New(System.Net.Http.HttpClient, NekoLib.Http.HttpApiCatalog, NekoLib.Http.HttpApiClientOptions)
+  nameWithType: HttpApiClient.HttpApiClient(HttpClient, HttpApiCatalog, HttpApiClientOptions?)
+  nameWithType.vb: HttpApiClient.New(HttpClient, HttpApiCatalog, HttpApiClientOptions)
+- uid: NekoLib.Http.HttpApiClient.#ctor*
+  name: HttpApiClient
+  href: api/NekoLib.Http.HttpApiClient.html#NekoLib_Http_HttpApiClient__ctor_
+  commentId: Overload:NekoLib.Http.HttpApiClient.#ctor
+  name.vb: New
+  fullName: NekoLib.Http.HttpApiClient.HttpApiClient
+  fullName.vb: NekoLib.Http.HttpApiClient.New
+  nameWithType: HttpApiClient.HttpApiClient
+  nameWithType.vb: HttpApiClient.New
+- uid: NekoLib.Http.HttpApiClient.SendAsync*
+  name: SendAsync
+  href: api/NekoLib.Http.HttpApiClient.html#NekoLib_Http_HttpApiClient_SendAsync_
+  commentId: Overload:NekoLib.Http.HttpApiClient.SendAsync
+  fullName: NekoLib.Http.HttpApiClient.SendAsync
+  nameWithType: HttpApiClient.SendAsync
+- uid: NekoLib.Http.HttpApiClient.SendAsync``1(NekoLib.Http.HttpEndpoint{``0},System.Threading.CancellationToken)
+  name: SendAsync<TResponse>(HttpEndpoint<TResponse>, CancellationToken)
+  href: api/NekoLib.Http.HttpApiClient.html#NekoLib_Http_HttpApiClient_SendAsync__1_NekoLib_Http_HttpEndpoint___0__System_Threading_CancellationToken_
+  commentId: M:NekoLib.Http.HttpApiClient.SendAsync``1(NekoLib.Http.HttpEndpoint{``0},System.Threading.CancellationToken)
+  name.vb: SendAsync(Of TResponse)(HttpEndpoint(Of TResponse), CancellationToken)
+  fullName: NekoLib.Http.HttpApiClient.SendAsync<TResponse>(NekoLib.Http.HttpEndpoint<TResponse>, System.Threading.CancellationToken)
+  fullName.vb: NekoLib.Http.HttpApiClient.SendAsync(Of TResponse)(NekoLib.Http.HttpEndpoint(Of TResponse), System.Threading.CancellationToken)
+  nameWithType: HttpApiClient.SendAsync<TResponse>(HttpEndpoint<TResponse>, CancellationToken)
+  nameWithType.vb: HttpApiClient.SendAsync(Of TResponse)(HttpEndpoint(Of TResponse), CancellationToken)
+- uid: NekoLib.Http.HttpApiClient.SendAsync``2(NekoLib.Http.HttpEndpoint{``0,``1},``0,System.Threading.CancellationToken)
+  name: SendAsync<TRequest, TResponse>(HttpEndpoint<TRequest, TResponse>, TRequest, CancellationToken)
+  href: api/NekoLib.Http.HttpApiClient.html#NekoLib_Http_HttpApiClient_SendAsync__2_NekoLib_Http_HttpEndpoint___0___1____0_System_Threading_CancellationToken_
+  commentId: M:NekoLib.Http.HttpApiClient.SendAsync``2(NekoLib.Http.HttpEndpoint{``0,``1},``0,System.Threading.CancellationToken)
+  name.vb: SendAsync(Of TRequest, TResponse)(HttpEndpoint(Of TRequest, TResponse), TRequest, CancellationToken)
+  fullName: NekoLib.Http.HttpApiClient.SendAsync<TRequest, TResponse>(NekoLib.Http.HttpEndpoint<TRequest, TResponse>, TRequest, System.Threading.CancellationToken)
+  fullName.vb: NekoLib.Http.HttpApiClient.SendAsync(Of TRequest, TResponse)(NekoLib.Http.HttpEndpoint(Of TRequest, TResponse), TRequest, System.Threading.CancellationToken)
+  nameWithType: HttpApiClient.SendAsync<TRequest, TResponse>(HttpEndpoint<TRequest, TResponse>, TRequest, CancellationToken)
+  nameWithType.vb: HttpApiClient.SendAsync(Of TRequest, TResponse)(HttpEndpoint(Of TRequest, TResponse), TRequest, CancellationToken)
+- uid: NekoLib.Http.HttpApiClientOptions
+  name: HttpApiClientOptions
+  href: api/NekoLib.Http.HttpApiClientOptions.html
+  commentId: T:NekoLib.Http.HttpApiClientOptions
+  fullName: NekoLib.Http.HttpApiClientOptions
+  nameWithType: HttpApiClientOptions
+- uid: NekoLib.Http.HttpApiClientOptions.#ctor
+  name: HttpApiClientOptions()
+  href: api/NekoLib.Http.HttpApiClientOptions.html#NekoLib_Http_HttpApiClientOptions__ctor
+  commentId: M:NekoLib.Http.HttpApiClientOptions.#ctor
+  name.vb: New()
+  fullName: NekoLib.Http.HttpApiClientOptions.HttpApiClientOptions()
+  fullName.vb: NekoLib.Http.HttpApiClientOptions.New()
+  nameWithType: HttpApiClientOptions.HttpApiClientOptions()
+  nameWithType.vb: HttpApiClientOptions.New()
+- uid: NekoLib.Http.HttpApiClientOptions.#ctor*
+  name: HttpApiClientOptions
+  href: api/NekoLib.Http.HttpApiClientOptions.html#NekoLib_Http_HttpApiClientOptions__ctor_
+  commentId: Overload:NekoLib.Http.HttpApiClientOptions.#ctor
+  name.vb: New
+  fullName: NekoLib.Http.HttpApiClientOptions.HttpApiClientOptions
+  fullName.vb: NekoLib.Http.HttpApiClientOptions.New
+  nameWithType: HttpApiClientOptions.HttpApiClientOptions
+  nameWithType.vb: HttpApiClientOptions.New
+- uid: NekoLib.Http.HttpApiClientOptions.BodySerializer
+  name: BodySerializer
+  href: api/NekoLib.Http.HttpApiClientOptions.html#NekoLib_Http_HttpApiClientOptions_BodySerializer
+  commentId: P:NekoLib.Http.HttpApiClientOptions.BodySerializer
+  fullName: NekoLib.Http.HttpApiClientOptions.BodySerializer
+  nameWithType: HttpApiClientOptions.BodySerializer
+- uid: NekoLib.Http.HttpApiClientOptions.BodySerializer*
+  name: BodySerializer
+  href: api/NekoLib.Http.HttpApiClientOptions.html#NekoLib_Http_HttpApiClientOptions_BodySerializer_
+  commentId: Overload:NekoLib.Http.HttpApiClientOptions.BodySerializer
+  fullName: NekoLib.Http.HttpApiClientOptions.BodySerializer
+  nameWithType: HttpApiClientOptions.BodySerializer
+- uid: NekoLib.Http.HttpApiClientOptions.DefaultMaxResponseContentBytes
+  name: DefaultMaxResponseContentBytes
+  href: api/NekoLib.Http.HttpApiClientOptions.html#NekoLib_Http_HttpApiClientOptions_DefaultMaxResponseContentBytes
+  commentId: F:NekoLib.Http.HttpApiClientOptions.DefaultMaxResponseContentBytes
+  fullName: NekoLib.Http.HttpApiClientOptions.DefaultMaxResponseContentBytes
+  nameWithType: HttpApiClientOptions.DefaultMaxResponseContentBytes
+- uid: NekoLib.Http.HttpApiClientOptions.MaxResponseContentBytes
+  name: MaxResponseContentBytes
+  href: api/NekoLib.Http.HttpApiClientOptions.html#NekoLib_Http_HttpApiClientOptions_MaxResponseContentBytes
+  commentId: P:NekoLib.Http.HttpApiClientOptions.MaxResponseContentBytes
+  fullName: NekoLib.Http.HttpApiClientOptions.MaxResponseContentBytes
+  nameWithType: HttpApiClientOptions.MaxResponseContentBytes
+- uid: NekoLib.Http.HttpApiClientOptions.MaxResponseContentBytes*
+  name: MaxResponseContentBytes
+  href: api/NekoLib.Http.HttpApiClientOptions.html#NekoLib_Http_HttpApiClientOptions_MaxResponseContentBytes_
+  commentId: Overload:NekoLib.Http.HttpApiClientOptions.MaxResponseContentBytes
+  fullName: NekoLib.Http.HttpApiClientOptions.MaxResponseContentBytes
+  nameWithType: HttpApiClientOptions.MaxResponseContentBytes
+- uid: NekoLib.Http.HttpApiResponse`1
+  name: HttpApiResponse<TResponse>
+  href: api/NekoLib.Http.HttpApiResponse-1.html
+  commentId: T:NekoLib.Http.HttpApiResponse`1
+  name.vb: HttpApiResponse(Of TResponse)
+  fullName: NekoLib.Http.HttpApiResponse<TResponse>
+  fullName.vb: NekoLib.Http.HttpApiResponse(Of TResponse)
+  nameWithType: HttpApiResponse<TResponse>
+  nameWithType.vb: HttpApiResponse(Of TResponse)
+- uid: NekoLib.Http.HttpApiResponse`1.Body
+  name: Body
+  href: api/NekoLib.Http.HttpApiResponse-1.html#NekoLib_Http_HttpApiResponse_1_Body
+  commentId: P:NekoLib.Http.HttpApiResponse`1.Body
+  fullName: NekoLib.Http.HttpApiResponse<TResponse>.Body
+  fullName.vb: NekoLib.Http.HttpApiResponse(Of TResponse).Body
+  nameWithType: HttpApiResponse<TResponse>.Body
+  nameWithType.vb: HttpApiResponse(Of TResponse).Body
+- uid: NekoLib.Http.HttpApiResponse`1.Body*
+  name: Body
+  href: api/NekoLib.Http.HttpApiResponse-1.html#NekoLib_Http_HttpApiResponse_1_Body_
+  commentId: Overload:NekoLib.Http.HttpApiResponse`1.Body
+  fullName: NekoLib.Http.HttpApiResponse<TResponse>.Body
+  fullName.vb: NekoLib.Http.HttpApiResponse(Of TResponse).Body
+  nameWithType: HttpApiResponse<TResponse>.Body
+  nameWithType.vb: HttpApiResponse(Of TResponse).Body
+- uid: NekoLib.Http.HttpApiResponse`1.HasValue
+  name: HasValue
+  href: api/NekoLib.Http.HttpApiResponse-1.html#NekoLib_Http_HttpApiResponse_1_HasValue
+  commentId: P:NekoLib.Http.HttpApiResponse`1.HasValue
+  fullName: NekoLib.Http.HttpApiResponse<TResponse>.HasValue
+  fullName.vb: NekoLib.Http.HttpApiResponse(Of TResponse).HasValue
+  nameWithType: HttpApiResponse<TResponse>.HasValue
+  nameWithType.vb: HttpApiResponse(Of TResponse).HasValue
+- uid: NekoLib.Http.HttpApiResponse`1.HasValue*
+  name: HasValue
+  href: api/NekoLib.Http.HttpApiResponse-1.html#NekoLib_Http_HttpApiResponse_1_HasValue_
+  commentId: Overload:NekoLib.Http.HttpApiResponse`1.HasValue
+  fullName: NekoLib.Http.HttpApiResponse<TResponse>.HasValue
+  fullName.vb: NekoLib.Http.HttpApiResponse(Of TResponse).HasValue
+  nameWithType: HttpApiResponse<TResponse>.HasValue
+  nameWithType.vb: HttpApiResponse(Of TResponse).HasValue
+- uid: NekoLib.Http.HttpApiResponse`1.Headers
+  name: Headers
+  href: api/NekoLib.Http.HttpApiResponse-1.html#NekoLib_Http_HttpApiResponse_1_Headers
+  commentId: P:NekoLib.Http.HttpApiResponse`1.Headers
+  fullName: NekoLib.Http.HttpApiResponse<TResponse>.Headers
+  fullName.vb: NekoLib.Http.HttpApiResponse(Of TResponse).Headers
+  nameWithType: HttpApiResponse<TResponse>.Headers
+  nameWithType.vb: HttpApiResponse(Of TResponse).Headers
+- uid: NekoLib.Http.HttpApiResponse`1.Headers*
+  name: Headers
+  href: api/NekoLib.Http.HttpApiResponse-1.html#NekoLib_Http_HttpApiResponse_1_Headers_
+  commentId: Overload:NekoLib.Http.HttpApiResponse`1.Headers
+  fullName: NekoLib.Http.HttpApiResponse<TResponse>.Headers
+  fullName.vb: NekoLib.Http.HttpApiResponse(Of TResponse).Headers
+  nameWithType: HttpApiResponse<TResponse>.Headers
+  nameWithType.vb: HttpApiResponse(Of TResponse).Headers
+- uid: NekoLib.Http.HttpApiResponse`1.HttpVersion
+  name: HttpVersion
+  href: api/NekoLib.Http.HttpApiResponse-1.html#NekoLib_Http_HttpApiResponse_1_HttpVersion
+  commentId: P:NekoLib.Http.HttpApiResponse`1.HttpVersion
+  fullName: NekoLib.Http.HttpApiResponse<TResponse>.HttpVersion
+  fullName.vb: NekoLib.Http.HttpApiResponse(Of TResponse).HttpVersion
+  nameWithType: HttpApiResponse<TResponse>.HttpVersion
+  nameWithType.vb: HttpApiResponse(Of TResponse).HttpVersion
+- uid: NekoLib.Http.HttpApiResponse`1.HttpVersion*
+  name: HttpVersion
+  href: api/NekoLib.Http.HttpApiResponse-1.html#NekoLib_Http_HttpApiResponse_1_HttpVersion_
+  commentId: Overload:NekoLib.Http.HttpApiResponse`1.HttpVersion
+  fullName: NekoLib.Http.HttpApiResponse<TResponse>.HttpVersion
+  fullName.vb: NekoLib.Http.HttpApiResponse(Of TResponse).HttpVersion
+  nameWithType: HttpApiResponse<TResponse>.HttpVersion
+  nameWithType.vb: HttpApiResponse(Of TResponse).HttpVersion
+- uid: NekoLib.Http.HttpApiResponse`1.IsSuccessStatusCode
+  name: IsSuccessStatusCode
+  href: api/NekoLib.Http.HttpApiResponse-1.html#NekoLib_Http_HttpApiResponse_1_IsSuccessStatusCode
+  commentId: P:NekoLib.Http.HttpApiResponse`1.IsSuccessStatusCode
+  fullName: NekoLib.Http.HttpApiResponse<TResponse>.IsSuccessStatusCode
+  fullName.vb: NekoLib.Http.HttpApiResponse(Of TResponse).IsSuccessStatusCode
+  nameWithType: HttpApiResponse<TResponse>.IsSuccessStatusCode
+  nameWithType.vb: HttpApiResponse(Of TResponse).IsSuccessStatusCode
+- uid: NekoLib.Http.HttpApiResponse`1.IsSuccessStatusCode*
+  name: IsSuccessStatusCode
+  href: api/NekoLib.Http.HttpApiResponse-1.html#NekoLib_Http_HttpApiResponse_1_IsSuccessStatusCode_
+  commentId: Overload:NekoLib.Http.HttpApiResponse`1.IsSuccessStatusCode
+  fullName: NekoLib.Http.HttpApiResponse<TResponse>.IsSuccessStatusCode
+  fullName.vb: NekoLib.Http.HttpApiResponse(Of TResponse).IsSuccessStatusCode
+  nameWithType: HttpApiResponse<TResponse>.IsSuccessStatusCode
+  nameWithType.vb: HttpApiResponse(Of TResponse).IsSuccessStatusCode
+- uid: NekoLib.Http.HttpApiResponse`1.ReasonPhrase
+  name: ReasonPhrase
+  href: api/NekoLib.Http.HttpApiResponse-1.html#NekoLib_Http_HttpApiResponse_1_ReasonPhrase
+  commentId: P:NekoLib.Http.HttpApiResponse`1.ReasonPhrase
+  fullName: NekoLib.Http.HttpApiResponse<TResponse>.ReasonPhrase
+  fullName.vb: NekoLib.Http.HttpApiResponse(Of TResponse).ReasonPhrase
+  nameWithType: HttpApiResponse<TResponse>.ReasonPhrase
+  nameWithType.vb: HttpApiResponse(Of TResponse).ReasonPhrase
+- uid: NekoLib.Http.HttpApiResponse`1.ReasonPhrase*
+  name: ReasonPhrase
+  href: api/NekoLib.Http.HttpApiResponse-1.html#NekoLib_Http_HttpApiResponse_1_ReasonPhrase_
+  commentId: Overload:NekoLib.Http.HttpApiResponse`1.ReasonPhrase
+  fullName: NekoLib.Http.HttpApiResponse<TResponse>.ReasonPhrase
+  fullName.vb: NekoLib.Http.HttpApiResponse(Of TResponse).ReasonPhrase
+  nameWithType: HttpApiResponse<TResponse>.ReasonPhrase
+  nameWithType.vb: HttpApiResponse(Of TResponse).ReasonPhrase
+- uid: NekoLib.Http.HttpApiResponse`1.RequireValue
+  name: RequireValue()
+  href: api/NekoLib.Http.HttpApiResponse-1.html#NekoLib_Http_HttpApiResponse_1_RequireValue
+  commentId: M:NekoLib.Http.HttpApiResponse`1.RequireValue
+  fullName: NekoLib.Http.HttpApiResponse<TResponse>.RequireValue()
+  fullName.vb: NekoLib.Http.HttpApiResponse(Of TResponse).RequireValue()
+  nameWithType: HttpApiResponse<TResponse>.RequireValue()
+  nameWithType.vb: HttpApiResponse(Of TResponse).RequireValue()
+- uid: NekoLib.Http.HttpApiResponse`1.RequireValue*
+  name: RequireValue
+  href: api/NekoLib.Http.HttpApiResponse-1.html#NekoLib_Http_HttpApiResponse_1_RequireValue_
+  commentId: Overload:NekoLib.Http.HttpApiResponse`1.RequireValue
+  fullName: NekoLib.Http.HttpApiResponse<TResponse>.RequireValue
+  fullName.vb: NekoLib.Http.HttpApiResponse(Of TResponse).RequireValue
+  nameWithType: HttpApiResponse<TResponse>.RequireValue
+  nameWithType.vb: HttpApiResponse(Of TResponse).RequireValue
+- uid: NekoLib.Http.HttpApiResponse`1.StatusCode
+  name: StatusCode
+  href: api/NekoLib.Http.HttpApiResponse-1.html#NekoLib_Http_HttpApiResponse_1_StatusCode
+  commentId: P:NekoLib.Http.HttpApiResponse`1.StatusCode
+  fullName: NekoLib.Http.HttpApiResponse<TResponse>.StatusCode
+  fullName.vb: NekoLib.Http.HttpApiResponse(Of TResponse).StatusCode
+  nameWithType: HttpApiResponse<TResponse>.StatusCode
+  nameWithType.vb: HttpApiResponse(Of TResponse).StatusCode
+- uid: NekoLib.Http.HttpApiResponse`1.StatusCode*
+  name: StatusCode
+  href: api/NekoLib.Http.HttpApiResponse-1.html#NekoLib_Http_HttpApiResponse_1_StatusCode_
+  commentId: Overload:NekoLib.Http.HttpApiResponse`1.StatusCode
+  fullName: NekoLib.Http.HttpApiResponse<TResponse>.StatusCode
+  fullName.vb: NekoLib.Http.HttpApiResponse(Of TResponse).StatusCode
+  nameWithType: HttpApiResponse<TResponse>.StatusCode
+  nameWithType.vb: HttpApiResponse(Of TResponse).StatusCode
+- uid: NekoLib.Http.HttpApiResponse`1.Value
+  name: Value
+  href: api/NekoLib.Http.HttpApiResponse-1.html#NekoLib_Http_HttpApiResponse_1_Value
+  commentId: P:NekoLib.Http.HttpApiResponse`1.Value
+  fullName: NekoLib.Http.HttpApiResponse<TResponse>.Value
+  fullName.vb: NekoLib.Http.HttpApiResponse(Of TResponse).Value
+  nameWithType: HttpApiResponse<TResponse>.Value
+  nameWithType.vb: HttpApiResponse(Of TResponse).Value
+- uid: NekoLib.Http.HttpApiResponse`1.Value*
+  name: Value
+  href: api/NekoLib.Http.HttpApiResponse-1.html#NekoLib_Http_HttpApiResponse_1_Value_
+  commentId: Overload:NekoLib.Http.HttpApiResponse`1.Value
+  fullName: NekoLib.Http.HttpApiResponse<TResponse>.Value
+  fullName.vb: NekoLib.Http.HttpApiResponse(Of TResponse).Value
+  nameWithType: HttpApiResponse<TResponse>.Value
+  nameWithType.vb: HttpApiResponse(Of TResponse).Value
+- uid: NekoLib.Http.HttpEndpoint
+  name: HttpEndpoint
+  href: api/NekoLib.Http.HttpEndpoint.html
+  commentId: T:NekoLib.Http.HttpEndpoint
+  fullName: NekoLib.Http.HttpEndpoint
+  nameWithType: HttpEndpoint
+- uid: NekoLib.Http.HttpEndpoint.Create*
+  name: Create
+  href: api/NekoLib.Http.HttpEndpoint.html#NekoLib_Http_HttpEndpoint_Create_
+  commentId: Overload:NekoLib.Http.HttpEndpoint.Create
+  fullName: NekoLib.Http.HttpEndpoint.Create
+  nameWithType: HttpEndpoint.Create
+- uid: NekoLib.Http.HttpEndpoint.Create``2(System.String,System.Net.Http.HttpMethod,System.Func{``0,NekoLib.Http.RelativeUri},System.Func{``0,System.Object},System.Action{System.Net.Http.HttpRequestMessage,``0})
+  name: Create<TRequest, TResponse>(string, HttpMethod, Func<TRequest, RelativeUri>, Func<TRequest, object?>?, Action<HttpRequestMessage, TRequest>?)
+  href: api/NekoLib.Http.HttpEndpoint.html#NekoLib_Http_HttpEndpoint_Create__2_System_String_System_Net_Http_HttpMethod_System_Func___0_NekoLib_Http_RelativeUri__System_Func___0_System_Object__System_Action_System_Net_Http_HttpRequestMessage___0__
+  commentId: M:NekoLib.Http.HttpEndpoint.Create``2(System.String,System.Net.Http.HttpMethod,System.Func{``0,NekoLib.Http.RelativeUri},System.Func{``0,System.Object},System.Action{System.Net.Http.HttpRequestMessage,``0})
+  name.vb: Create(Of TRequest, TResponse)(String, HttpMethod, Func(Of TRequest, RelativeUri), Func(Of TRequest, Object), Action(Of HttpRequestMessage, TRequest))
+  fullName: NekoLib.Http.HttpEndpoint.Create<TRequest, TResponse>(string, System.Net.Http.HttpMethod, System.Func<TRequest, NekoLib.Http.RelativeUri>, System.Func<TRequest, object?>?, System.Action<System.Net.Http.HttpRequestMessage, TRequest>?)
+  fullName.vb: NekoLib.Http.HttpEndpoint.Create(Of TRequest, TResponse)(String, System.Net.Http.HttpMethod, System.Func(Of TRequest, NekoLib.Http.RelativeUri), System.Func(Of TRequest, Object), System.Action(Of System.Net.Http.HttpRequestMessage, TRequest))
+  nameWithType: HttpEndpoint.Create<TRequest, TResponse>(string, HttpMethod, Func<TRequest, RelativeUri>, Func<TRequest, object?>?, Action<HttpRequestMessage, TRequest>?)
+  nameWithType.vb: HttpEndpoint.Create(Of TRequest, TResponse)(String, HttpMethod, Func(Of TRequest, RelativeUri), Func(Of TRequest, Object), Action(Of HttpRequestMessage, TRequest))
+- uid: NekoLib.Http.HttpEndpoint.Delete*
+  name: Delete
+  href: api/NekoLib.Http.HttpEndpoint.html#NekoLib_Http_HttpEndpoint_Delete_
+  commentId: Overload:NekoLib.Http.HttpEndpoint.Delete
+  fullName: NekoLib.Http.HttpEndpoint.Delete
+  nameWithType: HttpEndpoint.Delete
+- uid: NekoLib.Http.HttpEndpoint.Delete``1(System.String,System.Func{``0,NekoLib.Http.RelativeUri},System.Action{System.Net.Http.HttpRequestMessage,``0})
+  name: Delete<TRequest>(string, Func<TRequest, RelativeUri>, Action<HttpRequestMessage, TRequest>?)
+  href: api/NekoLib.Http.HttpEndpoint.html#NekoLib_Http_HttpEndpoint_Delete__1_System_String_System_Func___0_NekoLib_Http_RelativeUri__System_Action_System_Net_Http_HttpRequestMessage___0__
+  commentId: M:NekoLib.Http.HttpEndpoint.Delete``1(System.String,System.Func{``0,NekoLib.Http.RelativeUri},System.Action{System.Net.Http.HttpRequestMessage,``0})
+  name.vb: Delete(Of TRequest)(String, Func(Of TRequest, RelativeUri), Action(Of HttpRequestMessage, TRequest))
+  fullName: NekoLib.Http.HttpEndpoint.Delete<TRequest>(string, System.Func<TRequest, NekoLib.Http.RelativeUri>, System.Action<System.Net.Http.HttpRequestMessage, TRequest>?)
+  fullName.vb: NekoLib.Http.HttpEndpoint.Delete(Of TRequest)(String, System.Func(Of TRequest, NekoLib.Http.RelativeUri), System.Action(Of System.Net.Http.HttpRequestMessage, TRequest))
+  nameWithType: HttpEndpoint.Delete<TRequest>(string, Func<TRequest, RelativeUri>, Action<HttpRequestMessage, TRequest>?)
+  nameWithType.vb: HttpEndpoint.Delete(Of TRequest)(String, Func(Of TRequest, RelativeUri), Action(Of HttpRequestMessage, TRequest))
+- uid: NekoLib.Http.HttpEndpoint.Delete``2(System.String,System.Func{``0,NekoLib.Http.RelativeUri},System.Action{System.Net.Http.HttpRequestMessage,``0})
+  name: Delete<TRequest, TResponse>(string, Func<TRequest, RelativeUri>, Action<HttpRequestMessage, TRequest>?)
+  href: api/NekoLib.Http.HttpEndpoint.html#NekoLib_Http_HttpEndpoint_Delete__2_System_String_System_Func___0_NekoLib_Http_RelativeUri__System_Action_System_Net_Http_HttpRequestMessage___0__
+  commentId: M:NekoLib.Http.HttpEndpoint.Delete``2(System.String,System.Func{``0,NekoLib.Http.RelativeUri},System.Action{System.Net.Http.HttpRequestMessage,``0})
+  name.vb: Delete(Of TRequest, TResponse)(String, Func(Of TRequest, RelativeUri), Action(Of HttpRequestMessage, TRequest))
+  fullName: NekoLib.Http.HttpEndpoint.Delete<TRequest, TResponse>(string, System.Func<TRequest, NekoLib.Http.RelativeUri>, System.Action<System.Net.Http.HttpRequestMessage, TRequest>?)
+  fullName.vb: NekoLib.Http.HttpEndpoint.Delete(Of TRequest, TResponse)(String, System.Func(Of TRequest, NekoLib.Http.RelativeUri), System.Action(Of System.Net.Http.HttpRequestMessage, TRequest))
+  nameWithType: HttpEndpoint.Delete<TRequest, TResponse>(string, Func<TRequest, RelativeUri>, Action<HttpRequestMessage, TRequest>?)
+  nameWithType.vb: HttpEndpoint.Delete(Of TRequest, TResponse)(String, Func(Of TRequest, RelativeUri), Action(Of HttpRequestMessage, TRequest))
+- uid: NekoLib.Http.HttpEndpoint.Get*
+  name: Get
+  href: api/NekoLib.Http.HttpEndpoint.html#NekoLib_Http_HttpEndpoint_Get_
+  commentId: Overload:NekoLib.Http.HttpEndpoint.Get
+  fullName: NekoLib.Http.HttpEndpoint.Get
+  nameWithType: HttpEndpoint.Get
+- uid: NekoLib.Http.HttpEndpoint.Get``1(System.String,NekoLib.Http.RelativeUri,System.Action{System.Net.Http.HttpRequestMessage})
+  name: Get<TResponse>(string, RelativeUri, Action<HttpRequestMessage>?)
+  href: api/NekoLib.Http.HttpEndpoint.html#NekoLib_Http_HttpEndpoint_Get__1_System_String_NekoLib_Http_RelativeUri_System_Action_System_Net_Http_HttpRequestMessage__
+  commentId: M:NekoLib.Http.HttpEndpoint.Get``1(System.String,NekoLib.Http.RelativeUri,System.Action{System.Net.Http.HttpRequestMessage})
+  name.vb: Get(Of TResponse)(String, RelativeUri, Action(Of HttpRequestMessage))
+  fullName: NekoLib.Http.HttpEndpoint.Get<TResponse>(string, NekoLib.Http.RelativeUri, System.Action<System.Net.Http.HttpRequestMessage>?)
+  fullName.vb: NekoLib.Http.HttpEndpoint.Get(Of TResponse)(String, NekoLib.Http.RelativeUri, System.Action(Of System.Net.Http.HttpRequestMessage))
+  nameWithType: HttpEndpoint.Get<TResponse>(string, RelativeUri, Action<HttpRequestMessage>?)
+  nameWithType.vb: HttpEndpoint.Get(Of TResponse)(String, RelativeUri, Action(Of HttpRequestMessage))
+- uid: NekoLib.Http.HttpEndpoint.Get``2(System.String,System.Func{``0,NekoLib.Http.RelativeUri},System.Action{System.Net.Http.HttpRequestMessage,``0})
+  name: Get<TRequest, TResponse>(string, Func<TRequest, RelativeUri>, Action<HttpRequestMessage, TRequest>?)
+  href: api/NekoLib.Http.HttpEndpoint.html#NekoLib_Http_HttpEndpoint_Get__2_System_String_System_Func___0_NekoLib_Http_RelativeUri__System_Action_System_Net_Http_HttpRequestMessage___0__
+  commentId: M:NekoLib.Http.HttpEndpoint.Get``2(System.String,System.Func{``0,NekoLib.Http.RelativeUri},System.Action{System.Net.Http.HttpRequestMessage,``0})
+  name.vb: Get(Of TRequest, TResponse)(String, Func(Of TRequest, RelativeUri), Action(Of HttpRequestMessage, TRequest))
+  fullName: NekoLib.Http.HttpEndpoint.Get<TRequest, TResponse>(string, System.Func<TRequest, NekoLib.Http.RelativeUri>, System.Action<System.Net.Http.HttpRequestMessage, TRequest>?)
+  fullName.vb: NekoLib.Http.HttpEndpoint.Get(Of TRequest, TResponse)(String, System.Func(Of TRequest, NekoLib.Http.RelativeUri), System.Action(Of System.Net.Http.HttpRequestMessage, TRequest))
+  nameWithType: HttpEndpoint.Get<TRequest, TResponse>(string, Func<TRequest, RelativeUri>, Action<HttpRequestMessage, TRequest>?)
+  nameWithType.vb: HttpEndpoint.Get(Of TRequest, TResponse)(String, Func(Of TRequest, RelativeUri), Action(Of HttpRequestMessage, TRequest))
+- uid: NekoLib.Http.HttpEndpoint.Method
+  name: Method
+  href: api/NekoLib.Http.HttpEndpoint.html#NekoLib_Http_HttpEndpoint_Method
+  commentId: P:NekoLib.Http.HttpEndpoint.Method
+  fullName: NekoLib.Http.HttpEndpoint.Method
+  nameWithType: HttpEndpoint.Method
+- uid: NekoLib.Http.HttpEndpoint.Method*
+  name: Method
+  href: api/NekoLib.Http.HttpEndpoint.html#NekoLib_Http_HttpEndpoint_Method_
+  commentId: Overload:NekoLib.Http.HttpEndpoint.Method
+  fullName: NekoLib.Http.HttpEndpoint.Method
+  nameWithType: HttpEndpoint.Method
+- uid: NekoLib.Http.HttpEndpoint.Name
+  name: Name
+  href: api/NekoLib.Http.HttpEndpoint.html#NekoLib_Http_HttpEndpoint_Name
+  commentId: P:NekoLib.Http.HttpEndpoint.Name
+  fullName: NekoLib.Http.HttpEndpoint.Name
+  nameWithType: HttpEndpoint.Name
+- uid: NekoLib.Http.HttpEndpoint.Name*
+  name: Name
+  href: api/NekoLib.Http.HttpEndpoint.html#NekoLib_Http_HttpEndpoint_Name_
+  commentId: Overload:NekoLib.Http.HttpEndpoint.Name
+  fullName: NekoLib.Http.HttpEndpoint.Name
+  nameWithType: HttpEndpoint.Name
+- uid: NekoLib.Http.HttpEndpoint.Patch*
+  name: Patch
+  href: api/NekoLib.Http.HttpEndpoint.html#NekoLib_Http_HttpEndpoint_Patch_
+  commentId: Overload:NekoLib.Http.HttpEndpoint.Patch
+  fullName: NekoLib.Http.HttpEndpoint.Patch
+  nameWithType: HttpEndpoint.Patch
+- uid: NekoLib.Http.HttpEndpoint.Patch``2(System.String,System.Func{``0,NekoLib.Http.RelativeUri},System.Func{``0,System.Object},System.Action{System.Net.Http.HttpRequestMessage,``0})
+  name: Patch<TRequest, TResponse>(string, Func<TRequest, RelativeUri>, Func<TRequest, object?>?, Action<HttpRequestMessage, TRequest>?)
+  href: api/NekoLib.Http.HttpEndpoint.html#NekoLib_Http_HttpEndpoint_Patch__2_System_String_System_Func___0_NekoLib_Http_RelativeUri__System_Func___0_System_Object__System_Action_System_Net_Http_HttpRequestMessage___0__
+  commentId: M:NekoLib.Http.HttpEndpoint.Patch``2(System.String,System.Func{``0,NekoLib.Http.RelativeUri},System.Func{``0,System.Object},System.Action{System.Net.Http.HttpRequestMessage,``0})
+  name.vb: Patch(Of TRequest, TResponse)(String, Func(Of TRequest, RelativeUri), Func(Of TRequest, Object), Action(Of HttpRequestMessage, TRequest))
+  fullName: NekoLib.Http.HttpEndpoint.Patch<TRequest, TResponse>(string, System.Func<TRequest, NekoLib.Http.RelativeUri>, System.Func<TRequest, object?>?, System.Action<System.Net.Http.HttpRequestMessage, TRequest>?)
+  fullName.vb: NekoLib.Http.HttpEndpoint.Patch(Of TRequest, TResponse)(String, System.Func(Of TRequest, NekoLib.Http.RelativeUri), System.Func(Of TRequest, Object), System.Action(Of System.Net.Http.HttpRequestMessage, TRequest))
+  nameWithType: HttpEndpoint.Patch<TRequest, TResponse>(string, Func<TRequest, RelativeUri>, Func<TRequest, object?>?, Action<HttpRequestMessage, TRequest>?)
+  nameWithType.vb: HttpEndpoint.Patch(Of TRequest, TResponse)(String, Func(Of TRequest, RelativeUri), Func(Of TRequest, Object), Action(Of HttpRequestMessage, TRequest))
+- uid: NekoLib.Http.HttpEndpoint.Post*
+  name: Post
+  href: api/NekoLib.Http.HttpEndpoint.html#NekoLib_Http_HttpEndpoint_Post_
+  commentId: Overload:NekoLib.Http.HttpEndpoint.Post
+  fullName: NekoLib.Http.HttpEndpoint.Post
+  nameWithType: HttpEndpoint.Post
+- uid: NekoLib.Http.HttpEndpoint.Post``2(System.String,System.Func{``0,NekoLib.Http.RelativeUri},System.Func{``0,System.Object},System.Action{System.Net.Http.HttpRequestMessage,``0})
+  name: Post<TRequest, TResponse>(string, Func<TRequest, RelativeUri>, Func<TRequest, object?>?, Action<HttpRequestMessage, TRequest>?)
+  href: api/NekoLib.Http.HttpEndpoint.html#NekoLib_Http_HttpEndpoint_Post__2_System_String_System_Func___0_NekoLib_Http_RelativeUri__System_Func___0_System_Object__System_Action_System_Net_Http_HttpRequestMessage___0__
+  commentId: M:NekoLib.Http.HttpEndpoint.Post``2(System.String,System.Func{``0,NekoLib.Http.RelativeUri},System.Func{``0,System.Object},System.Action{System.Net.Http.HttpRequestMessage,``0})
+  name.vb: Post(Of TRequest, TResponse)(String, Func(Of TRequest, RelativeUri), Func(Of TRequest, Object), Action(Of HttpRequestMessage, TRequest))
+  fullName: NekoLib.Http.HttpEndpoint.Post<TRequest, TResponse>(string, System.Func<TRequest, NekoLib.Http.RelativeUri>, System.Func<TRequest, object?>?, System.Action<System.Net.Http.HttpRequestMessage, TRequest>?)
+  fullName.vb: NekoLib.Http.HttpEndpoint.Post(Of TRequest, TResponse)(String, System.Func(Of TRequest, NekoLib.Http.RelativeUri), System.Func(Of TRequest, Object), System.Action(Of System.Net.Http.HttpRequestMessage, TRequest))
+  nameWithType: HttpEndpoint.Post<TRequest, TResponse>(string, Func<TRequest, RelativeUri>, Func<TRequest, object?>?, Action<HttpRequestMessage, TRequest>?)
+  nameWithType.vb: HttpEndpoint.Post(Of TRequest, TResponse)(String, Func(Of TRequest, RelativeUri), Func(Of TRequest, Object), Action(Of HttpRequestMessage, TRequest))
+- uid: NekoLib.Http.HttpEndpoint.Put*
+  name: Put
+  href: api/NekoLib.Http.HttpEndpoint.html#NekoLib_Http_HttpEndpoint_Put_
+  commentId: Overload:NekoLib.Http.HttpEndpoint.Put
+  fullName: NekoLib.Http.HttpEndpoint.Put
+  nameWithType: HttpEndpoint.Put
+- uid: NekoLib.Http.HttpEndpoint.Put``2(System.String,System.Func{``0,NekoLib.Http.RelativeUri},System.Func{``0,System.Object},System.Action{System.Net.Http.HttpRequestMessage,``0})
+  name: Put<TRequest, TResponse>(string, Func<TRequest, RelativeUri>, Func<TRequest, object?>?, Action<HttpRequestMessage, TRequest>?)
+  href: api/NekoLib.Http.HttpEndpoint.html#NekoLib_Http_HttpEndpoint_Put__2_System_String_System_Func___0_NekoLib_Http_RelativeUri__System_Func___0_System_Object__System_Action_System_Net_Http_HttpRequestMessage___0__
+  commentId: M:NekoLib.Http.HttpEndpoint.Put``2(System.String,System.Func{``0,NekoLib.Http.RelativeUri},System.Func{``0,System.Object},System.Action{System.Net.Http.HttpRequestMessage,``0})
+  name.vb: Put(Of TRequest, TResponse)(String, Func(Of TRequest, RelativeUri), Func(Of TRequest, Object), Action(Of HttpRequestMessage, TRequest))
+  fullName: NekoLib.Http.HttpEndpoint.Put<TRequest, TResponse>(string, System.Func<TRequest, NekoLib.Http.RelativeUri>, System.Func<TRequest, object?>?, System.Action<System.Net.Http.HttpRequestMessage, TRequest>?)
+  fullName.vb: NekoLib.Http.HttpEndpoint.Put(Of TRequest, TResponse)(String, System.Func(Of TRequest, NekoLib.Http.RelativeUri), System.Func(Of TRequest, Object), System.Action(Of System.Net.Http.HttpRequestMessage, TRequest))
+  nameWithType: HttpEndpoint.Put<TRequest, TResponse>(string, Func<TRequest, RelativeUri>, Func<TRequest, object?>?, Action<HttpRequestMessage, TRequest>?)
+  nameWithType.vb: HttpEndpoint.Put(Of TRequest, TResponse)(String, Func(Of TRequest, RelativeUri), Func(Of TRequest, Object), Action(Of HttpRequestMessage, TRequest))
+- uid: NekoLib.Http.HttpEndpoint.RequestType
+  name: RequestType
+  href: api/NekoLib.Http.HttpEndpoint.html#NekoLib_Http_HttpEndpoint_RequestType
+  commentId: P:NekoLib.Http.HttpEndpoint.RequestType
+  fullName: NekoLib.Http.HttpEndpoint.RequestType
+  nameWithType: HttpEndpoint.RequestType
+- uid: NekoLib.Http.HttpEndpoint.RequestType*
+  name: RequestType
+  href: api/NekoLib.Http.HttpEndpoint.html#NekoLib_Http_HttpEndpoint_RequestType_
+  commentId: Overload:NekoLib.Http.HttpEndpoint.RequestType
+  fullName: NekoLib.Http.HttpEndpoint.RequestType
+  nameWithType: HttpEndpoint.RequestType
+- uid: NekoLib.Http.HttpEndpoint.ResponseType
+  name: ResponseType
+  href: api/NekoLib.Http.HttpEndpoint.html#NekoLib_Http_HttpEndpoint_ResponseType
+  commentId: P:NekoLib.Http.HttpEndpoint.ResponseType
+  fullName: NekoLib.Http.HttpEndpoint.ResponseType
+  nameWithType: HttpEndpoint.ResponseType
+- uid: NekoLib.Http.HttpEndpoint.ResponseType*
+  name: ResponseType
+  href: api/NekoLib.Http.HttpEndpoint.html#NekoLib_Http_HttpEndpoint_ResponseType_
+  commentId: Overload:NekoLib.Http.HttpEndpoint.ResponseType
+  fullName: NekoLib.Http.HttpEndpoint.ResponseType
+  nameWithType: HttpEndpoint.ResponseType
+- uid: NekoLib.Http.HttpEndpoint`1
+  name: HttpEndpoint<TResponse>
+  href: api/NekoLib.Http.HttpEndpoint-1.html
+  commentId: T:NekoLib.Http.HttpEndpoint`1
+  name.vb: HttpEndpoint(Of TResponse)
+  fullName: NekoLib.Http.HttpEndpoint<TResponse>
+  fullName.vb: NekoLib.Http.HttpEndpoint(Of TResponse)
+  nameWithType: HttpEndpoint<TResponse>
+  nameWithType.vb: HttpEndpoint(Of TResponse)
+- uid: NekoLib.Http.HttpEndpoint`2
+  name: HttpEndpoint<TRequest, TResponse>
+  href: api/NekoLib.Http.HttpEndpoint-2.html
+  commentId: T:NekoLib.Http.HttpEndpoint`2
+  name.vb: HttpEndpoint(Of TRequest, TResponse)
+  fullName: NekoLib.Http.HttpEndpoint<TRequest, TResponse>
+  fullName.vb: NekoLib.Http.HttpEndpoint(Of TRequest, TResponse)
+  nameWithType: HttpEndpoint<TRequest, TResponse>
+  nameWithType.vb: HttpEndpoint(Of TRequest, TResponse)
+- uid: NekoLib.Http.HttpNoContent
+  name: HttpNoContent
+  href: api/NekoLib.Http.HttpNoContent.html
+  commentId: T:NekoLib.Http.HttpNoContent
+  fullName: NekoLib.Http.HttpNoContent
+  nameWithType: HttpNoContent
+- uid: NekoLib.Http.HttpNoContent.Value
+  name: Value
+  href: api/NekoLib.Http.HttpNoContent.html#NekoLib_Http_HttpNoContent_Value
+  commentId: P:NekoLib.Http.HttpNoContent.Value
+  fullName: NekoLib.Http.HttpNoContent.Value
+  nameWithType: HttpNoContent.Value
+- uid: NekoLib.Http.HttpNoContent.Value*
+  name: Value
+  href: api/NekoLib.Http.HttpNoContent.html#NekoLib_Http_HttpNoContent_Value_
+  commentId: Overload:NekoLib.Http.HttpNoContent.Value
+  fullName: NekoLib.Http.HttpNoContent.Value
+  nameWithType: HttpNoContent.Value
+- uid: NekoLib.Http.HttpNoRequest
+  name: HttpNoRequest
+  href: api/NekoLib.Http.HttpNoRequest.html
+  commentId: T:NekoLib.Http.HttpNoRequest
+  fullName: NekoLib.Http.HttpNoRequest
+  nameWithType: HttpNoRequest
+- uid: NekoLib.Http.HttpResponseContentTooLargeException
+  name: HttpResponseContentTooLargeException
+  href: api/NekoLib.Http.HttpResponseContentTooLargeException.html
+  commentId: T:NekoLib.Http.HttpResponseContentTooLargeException
+  fullName: NekoLib.Http.HttpResponseContentTooLargeException
+  nameWithType: HttpResponseContentTooLargeException
+- uid: NekoLib.Http.HttpResponseContentTooLargeException.EndpointName
+  name: EndpointName
+  href: api/NekoLib.Http.HttpResponseContentTooLargeException.html#NekoLib_Http_HttpResponseContentTooLargeException_EndpointName
+  commentId: P:NekoLib.Http.HttpResponseContentTooLargeException.EndpointName
+  fullName: NekoLib.Http.HttpResponseContentTooLargeException.EndpointName
+  nameWithType: HttpResponseContentTooLargeException.EndpointName
+- uid: NekoLib.Http.HttpResponseContentTooLargeException.EndpointName*
+  name: EndpointName
+  href: api/NekoLib.Http.HttpResponseContentTooLargeException.html#NekoLib_Http_HttpResponseContentTooLargeException_EndpointName_
+  commentId: Overload:NekoLib.Http.HttpResponseContentTooLargeException.EndpointName
+  fullName: NekoLib.Http.HttpResponseContentTooLargeException.EndpointName
+  nameWithType: HttpResponseContentTooLargeException.EndpointName
+- uid: NekoLib.Http.HttpResponseContentTooLargeException.Headers
+  name: Headers
+  href: api/NekoLib.Http.HttpResponseContentTooLargeException.html#NekoLib_Http_HttpResponseContentTooLargeException_Headers
+  commentId: P:NekoLib.Http.HttpResponseContentTooLargeException.Headers
+  fullName: NekoLib.Http.HttpResponseContentTooLargeException.Headers
+  nameWithType: HttpResponseContentTooLargeException.Headers
+- uid: NekoLib.Http.HttpResponseContentTooLargeException.Headers*
+  name: Headers
+  href: api/NekoLib.Http.HttpResponseContentTooLargeException.html#NekoLib_Http_HttpResponseContentTooLargeException_Headers_
+  commentId: Overload:NekoLib.Http.HttpResponseContentTooLargeException.Headers
+  fullName: NekoLib.Http.HttpResponseContentTooLargeException.Headers
+  nameWithType: HttpResponseContentTooLargeException.Headers
+- uid: NekoLib.Http.HttpResponseContentTooLargeException.MaximumBytes
+  name: MaximumBytes
+  href: api/NekoLib.Http.HttpResponseContentTooLargeException.html#NekoLib_Http_HttpResponseContentTooLargeException_MaximumBytes
+  commentId: P:NekoLib.Http.HttpResponseContentTooLargeException.MaximumBytes
+  fullName: NekoLib.Http.HttpResponseContentTooLargeException.MaximumBytes
+  nameWithType: HttpResponseContentTooLargeException.MaximumBytes
+- uid: NekoLib.Http.HttpResponseContentTooLargeException.MaximumBytes*
+  name: MaximumBytes
+  href: api/NekoLib.Http.HttpResponseContentTooLargeException.html#NekoLib_Http_HttpResponseContentTooLargeException_MaximumBytes_
+  commentId: Overload:NekoLib.Http.HttpResponseContentTooLargeException.MaximumBytes
+  fullName: NekoLib.Http.HttpResponseContentTooLargeException.MaximumBytes
+  nameWithType: HttpResponseContentTooLargeException.MaximumBytes
+- uid: NekoLib.Http.HttpResponseContentTooLargeException.ReasonPhrase
+  name: ReasonPhrase
+  href: api/NekoLib.Http.HttpResponseContentTooLargeException.html#NekoLib_Http_HttpResponseContentTooLargeException_ReasonPhrase
+  commentId: P:NekoLib.Http.HttpResponseContentTooLargeException.ReasonPhrase
+  fullName: NekoLib.Http.HttpResponseContentTooLargeException.ReasonPhrase
+  nameWithType: HttpResponseContentTooLargeException.ReasonPhrase
+- uid: NekoLib.Http.HttpResponseContentTooLargeException.ReasonPhrase*
+  name: ReasonPhrase
+  href: api/NekoLib.Http.HttpResponseContentTooLargeException.html#NekoLib_Http_HttpResponseContentTooLargeException_ReasonPhrase_
+  commentId: Overload:NekoLib.Http.HttpResponseContentTooLargeException.ReasonPhrase
+  fullName: NekoLib.Http.HttpResponseContentTooLargeException.ReasonPhrase
+  nameWithType: HttpResponseContentTooLargeException.ReasonPhrase
+- uid: NekoLib.Http.HttpResponseContentTooLargeException.StatusCode
+  name: StatusCode
+  href: api/NekoLib.Http.HttpResponseContentTooLargeException.html#NekoLib_Http_HttpResponseContentTooLargeException_StatusCode
+  commentId: P:NekoLib.Http.HttpResponseContentTooLargeException.StatusCode
+  fullName: NekoLib.Http.HttpResponseContentTooLargeException.StatusCode
+  nameWithType: HttpResponseContentTooLargeException.StatusCode
+- uid: NekoLib.Http.HttpResponseContentTooLargeException.StatusCode*
+  name: StatusCode
+  href: api/NekoLib.Http.HttpResponseContentTooLargeException.html#NekoLib_Http_HttpResponseContentTooLargeException_StatusCode_
+  commentId: Overload:NekoLib.Http.HttpResponseContentTooLargeException.StatusCode
+  fullName: NekoLib.Http.HttpResponseContentTooLargeException.StatusCode
+  nameWithType: HttpResponseContentTooLargeException.StatusCode
+- uid: NekoLib.Http.HttpResponseDeserializationException
+  name: HttpResponseDeserializationException
+  href: api/NekoLib.Http.HttpResponseDeserializationException.html
+  commentId: T:NekoLib.Http.HttpResponseDeserializationException
+  fullName: NekoLib.Http.HttpResponseDeserializationException
+  nameWithType: HttpResponseDeserializationException
+- uid: NekoLib.Http.HttpResponseDeserializationException.EndpointName
+  name: EndpointName
+  href: api/NekoLib.Http.HttpResponseDeserializationException.html#NekoLib_Http_HttpResponseDeserializationException_EndpointName
+  commentId: P:NekoLib.Http.HttpResponseDeserializationException.EndpointName
+  fullName: NekoLib.Http.HttpResponseDeserializationException.EndpointName
+  nameWithType: HttpResponseDeserializationException.EndpointName
+- uid: NekoLib.Http.HttpResponseDeserializationException.EndpointName*
+  name: EndpointName
+  href: api/NekoLib.Http.HttpResponseDeserializationException.html#NekoLib_Http_HttpResponseDeserializationException_EndpointName_
+  commentId: Overload:NekoLib.Http.HttpResponseDeserializationException.EndpointName
+  fullName: NekoLib.Http.HttpResponseDeserializationException.EndpointName
+  nameWithType: HttpResponseDeserializationException.EndpointName
+- uid: NekoLib.Http.HttpResponseDeserializationException.ResponseType
+  name: ResponseType
+  href: api/NekoLib.Http.HttpResponseDeserializationException.html#NekoLib_Http_HttpResponseDeserializationException_ResponseType
+  commentId: P:NekoLib.Http.HttpResponseDeserializationException.ResponseType
+  fullName: NekoLib.Http.HttpResponseDeserializationException.ResponseType
+  nameWithType: HttpResponseDeserializationException.ResponseType
+- uid: NekoLib.Http.HttpResponseDeserializationException.ResponseType*
+  name: ResponseType
+  href: api/NekoLib.Http.HttpResponseDeserializationException.html#NekoLib_Http_HttpResponseDeserializationException_ResponseType_
+  commentId: Overload:NekoLib.Http.HttpResponseDeserializationException.ResponseType
+  fullName: NekoLib.Http.HttpResponseDeserializationException.ResponseType
+  nameWithType: HttpResponseDeserializationException.ResponseType
+- uid: NekoLib.Http.HttpResponseDeserializationException.StatusCode
+  name: StatusCode
+  href: api/NekoLib.Http.HttpResponseDeserializationException.html#NekoLib_Http_HttpResponseDeserializationException_StatusCode
+  commentId: P:NekoLib.Http.HttpResponseDeserializationException.StatusCode
+  fullName: NekoLib.Http.HttpResponseDeserializationException.StatusCode
+  nameWithType: HttpResponseDeserializationException.StatusCode
+- uid: NekoLib.Http.HttpResponseDeserializationException.StatusCode*
+  name: StatusCode
+  href: api/NekoLib.Http.HttpResponseDeserializationException.html#NekoLib_Http_HttpResponseDeserializationException_StatusCode_
+  commentId: Overload:NekoLib.Http.HttpResponseDeserializationException.StatusCode
+  fullName: NekoLib.Http.HttpResponseDeserializationException.StatusCode
+  nameWithType: HttpResponseDeserializationException.StatusCode
+- uid: NekoLib.Http.RelativeUri
+  name: RelativeUri
+  href: api/NekoLib.Http.RelativeUri.html
+  commentId: T:NekoLib.Http.RelativeUri
+  fullName: NekoLib.Http.RelativeUri
+  nameWithType: RelativeUri
+- uid: NekoLib.Http.RelativeUri.FromPathSegments(System.String[])
+  name: FromPathSegments(params string[])
+  href: api/NekoLib.Http.RelativeUri.html#NekoLib_Http_RelativeUri_FromPathSegments_System_String___
+  commentId: M:NekoLib.Http.RelativeUri.FromPathSegments(System.String[])
+  name.vb: FromPathSegments(ParamArray String())
+  fullName: NekoLib.Http.RelativeUri.FromPathSegments(params string[])
+  fullName.vb: NekoLib.Http.RelativeUri.FromPathSegments(ParamArray String())
+  nameWithType: RelativeUri.FromPathSegments(params string[])
+  nameWithType.vb: RelativeUri.FromPathSegments(ParamArray String())
+- uid: NekoLib.Http.RelativeUri.FromPathSegments*
+  name: FromPathSegments
+  href: api/NekoLib.Http.RelativeUri.html#NekoLib_Http_RelativeUri_FromPathSegments_
+  commentId: Overload:NekoLib.Http.RelativeUri.FromPathSegments
+  fullName: NekoLib.Http.RelativeUri.FromPathSegments
+  nameWithType: RelativeUri.FromPathSegments
+- uid: NekoLib.Http.RelativeUri.ToString
+  name: ToString()
+  href: api/NekoLib.Http.RelativeUri.html#NekoLib_Http_RelativeUri_ToString
+  commentId: M:NekoLib.Http.RelativeUri.ToString
+  fullName: NekoLib.Http.RelativeUri.ToString()
+  nameWithType: RelativeUri.ToString()
+- uid: NekoLib.Http.RelativeUri.ToString*
+  name: ToString
+  href: api/NekoLib.Http.RelativeUri.html#NekoLib_Http_RelativeUri_ToString_
+  commentId: Overload:NekoLib.Http.RelativeUri.ToString
+  fullName: NekoLib.Http.RelativeUri.ToString
+  nameWithType: RelativeUri.ToString
+- uid: NekoLib.Http.RelativeUri.Value
+  name: Value
+  href: api/NekoLib.Http.RelativeUri.html#NekoLib_Http_RelativeUri_Value
+  commentId: P:NekoLib.Http.RelativeUri.Value
+  fullName: NekoLib.Http.RelativeUri.Value
+  nameWithType: RelativeUri.Value
+- uid: NekoLib.Http.RelativeUri.Value*
+  name: Value
+  href: api/NekoLib.Http.RelativeUri.html#NekoLib_Http_RelativeUri_Value_
+  commentId: Overload:NekoLib.Http.RelativeUri.Value
+  fullName: NekoLib.Http.RelativeUri.Value
+  nameWithType: RelativeUri.Value
+- uid: NekoLib.Http.RelativeUriBuilder
+  name: RelativeUriBuilder
+  href: api/NekoLib.Http.RelativeUriBuilder.html
+  commentId: T:NekoLib.Http.RelativeUriBuilder
+  fullName: NekoLib.Http.RelativeUriBuilder
+  nameWithType: RelativeUriBuilder
+- uid: NekoLib.Http.RelativeUriBuilder.AddQuery(System.String,System.Boolean)
+  name: AddQuery(string, bool)
+  href: api/NekoLib.Http.RelativeUriBuilder.html#NekoLib_Http_RelativeUriBuilder_AddQuery_System_String_System_Boolean_
+  commentId: M:NekoLib.Http.RelativeUriBuilder.AddQuery(System.String,System.Boolean)
+  name.vb: AddQuery(String, Boolean)
+  fullName: NekoLib.Http.RelativeUriBuilder.AddQuery(string, bool)
+  fullName.vb: NekoLib.Http.RelativeUriBuilder.AddQuery(String, Boolean)
+  nameWithType: RelativeUriBuilder.AddQuery(string, bool)
+  nameWithType.vb: RelativeUriBuilder.AddQuery(String, Boolean)
+- uid: NekoLib.Http.RelativeUriBuilder.AddQuery(System.String,System.Int32)
+  name: AddQuery(string, int)
+  href: api/NekoLib.Http.RelativeUriBuilder.html#NekoLib_Http_RelativeUriBuilder_AddQuery_System_String_System_Int32_
+  commentId: M:NekoLib.Http.RelativeUriBuilder.AddQuery(System.String,System.Int32)
+  name.vb: AddQuery(String, Integer)
+  fullName: NekoLib.Http.RelativeUriBuilder.AddQuery(string, int)
+  fullName.vb: NekoLib.Http.RelativeUriBuilder.AddQuery(String, Integer)
+  nameWithType: RelativeUriBuilder.AddQuery(string, int)
+  nameWithType.vb: RelativeUriBuilder.AddQuery(String, Integer)
+- uid: NekoLib.Http.RelativeUriBuilder.AddQuery(System.String,System.Int64)
+  name: AddQuery(string, long)
+  href: api/NekoLib.Http.RelativeUriBuilder.html#NekoLib_Http_RelativeUriBuilder_AddQuery_System_String_System_Int64_
+  commentId: M:NekoLib.Http.RelativeUriBuilder.AddQuery(System.String,System.Int64)
+  name.vb: AddQuery(String, Long)
+  fullName: NekoLib.Http.RelativeUriBuilder.AddQuery(string, long)
+  fullName.vb: NekoLib.Http.RelativeUriBuilder.AddQuery(String, Long)
+  nameWithType: RelativeUriBuilder.AddQuery(string, long)
+  nameWithType.vb: RelativeUriBuilder.AddQuery(String, Long)
+- uid: NekoLib.Http.RelativeUriBuilder.AddQuery(System.String,System.String)
+  name: AddQuery(string, string?)
+  href: api/NekoLib.Http.RelativeUriBuilder.html#NekoLib_Http_RelativeUriBuilder_AddQuery_System_String_System_String_
+  commentId: M:NekoLib.Http.RelativeUriBuilder.AddQuery(System.String,System.String)
+  name.vb: AddQuery(String, String)
+  fullName: NekoLib.Http.RelativeUriBuilder.AddQuery(string, string?)
+  fullName.vb: NekoLib.Http.RelativeUriBuilder.AddQuery(String, String)
+  nameWithType: RelativeUriBuilder.AddQuery(string, string?)
+  nameWithType.vb: RelativeUriBuilder.AddQuery(String, String)
+- uid: NekoLib.Http.RelativeUriBuilder.AddQuery*
+  name: AddQuery
+  href: api/NekoLib.Http.RelativeUriBuilder.html#NekoLib_Http_RelativeUriBuilder_AddQuery_
+  commentId: Overload:NekoLib.Http.RelativeUriBuilder.AddQuery
+  fullName: NekoLib.Http.RelativeUriBuilder.AddQuery
+  nameWithType: RelativeUriBuilder.AddQuery
+- uid: NekoLib.Http.RelativeUriBuilder.AppendPathSegment(System.String)
+  name: AppendPathSegment(string)
+  href: api/NekoLib.Http.RelativeUriBuilder.html#NekoLib_Http_RelativeUriBuilder_AppendPathSegment_System_String_
+  commentId: M:NekoLib.Http.RelativeUriBuilder.AppendPathSegment(System.String)
+  name.vb: AppendPathSegment(String)
+  fullName: NekoLib.Http.RelativeUriBuilder.AppendPathSegment(string)
+  fullName.vb: NekoLib.Http.RelativeUriBuilder.AppendPathSegment(String)
+  nameWithType: RelativeUriBuilder.AppendPathSegment(string)
+  nameWithType.vb: RelativeUriBuilder.AppendPathSegment(String)
+- uid: NekoLib.Http.RelativeUriBuilder.AppendPathSegment*
+  name: AppendPathSegment
+  href: api/NekoLib.Http.RelativeUriBuilder.html#NekoLib_Http_RelativeUriBuilder_AppendPathSegment_
+  commentId: Overload:NekoLib.Http.RelativeUriBuilder.AppendPathSegment
+  fullName: NekoLib.Http.RelativeUriBuilder.AppendPathSegment
+  nameWithType: RelativeUriBuilder.AppendPathSegment
+- uid: NekoLib.Http.RelativeUriBuilder.Build
+  name: Build()
+  href: api/NekoLib.Http.RelativeUriBuilder.html#NekoLib_Http_RelativeUriBuilder_Build
+  commentId: M:NekoLib.Http.RelativeUriBuilder.Build
+  fullName: NekoLib.Http.RelativeUriBuilder.Build()
+  nameWithType: RelativeUriBuilder.Build()
+- uid: NekoLib.Http.RelativeUriBuilder.Build*
+  name: Build
+  href: api/NekoLib.Http.RelativeUriBuilder.html#NekoLib_Http_RelativeUriBuilder_Build_
+  commentId: Overload:NekoLib.Http.RelativeUriBuilder.Build
+  fullName: NekoLib.Http.RelativeUriBuilder.Build
+  nameWithType: RelativeUriBuilder.Build
+- uid: NekoLib.Http.RelativeUriBuilder.Create(System.String[])
+  name: Create(params string[])
+  href: api/NekoLib.Http.RelativeUriBuilder.html#NekoLib_Http_RelativeUriBuilder_Create_System_String___
+  commentId: M:NekoLib.Http.RelativeUriBuilder.Create(System.String[])
+  name.vb: Create(ParamArray String())
+  fullName: NekoLib.Http.RelativeUriBuilder.Create(params string[])
+  fullName.vb: NekoLib.Http.RelativeUriBuilder.Create(ParamArray String())
+  nameWithType: RelativeUriBuilder.Create(params string[])
+  nameWithType.vb: RelativeUriBuilder.Create(ParamArray String())
+- uid: NekoLib.Http.RelativeUriBuilder.Create*
+  name: Create
+  href: api/NekoLib.Http.RelativeUriBuilder.html#NekoLib_Http_RelativeUriBuilder_Create_
+  commentId: Overload:NekoLib.Http.RelativeUriBuilder.Create
+  fullName: NekoLib.Http.RelativeUriBuilder.Create
+  nameWithType: RelativeUriBuilder.Create
+- uid: NekoLib.Http.Serialization
+  name: NekoLib.Http.Serialization
+  href: api/NekoLib.Http.Serialization.html
+  commentId: N:NekoLib.Http.Serialization
+  fullName: NekoLib.Http.Serialization
+  nameWithType: NekoLib.Http.Serialization
+- uid: NekoLib.Http.Serialization.IHttpBodySerializer
+  name: IHttpBodySerializer
+  href: api/NekoLib.Http.Serialization.IHttpBodySerializer.html
+  commentId: T:NekoLib.Http.Serialization.IHttpBodySerializer
+  fullName: NekoLib.Http.Serialization.IHttpBodySerializer
+  nameWithType: IHttpBodySerializer
+- uid: NekoLib.Http.Serialization.IHttpBodySerializer.Deserialize(System.String,System.Type)
+  name: Deserialize(string, Type)
+  href: api/NekoLib.Http.Serialization.IHttpBodySerializer.html#NekoLib_Http_Serialization_IHttpBodySerializer_Deserialize_System_String_System_Type_
+  commentId: M:NekoLib.Http.Serialization.IHttpBodySerializer.Deserialize(System.String,System.Type)
+  name.vb: Deserialize(String, Type)
+  fullName: NekoLib.Http.Serialization.IHttpBodySerializer.Deserialize(string, System.Type)
+  fullName.vb: NekoLib.Http.Serialization.IHttpBodySerializer.Deserialize(String, System.Type)
+  nameWithType: IHttpBodySerializer.Deserialize(string, Type)
+  nameWithType.vb: IHttpBodySerializer.Deserialize(String, Type)
+- uid: NekoLib.Http.Serialization.IHttpBodySerializer.Deserialize*
+  name: Deserialize
+  href: api/NekoLib.Http.Serialization.IHttpBodySerializer.html#NekoLib_Http_Serialization_IHttpBodySerializer_Deserialize_
+  commentId: Overload:NekoLib.Http.Serialization.IHttpBodySerializer.Deserialize
+  fullName: NekoLib.Http.Serialization.IHttpBodySerializer.Deserialize
+  nameWithType: IHttpBodySerializer.Deserialize
+- uid: NekoLib.Http.Serialization.IHttpBodySerializer.MediaType
+  name: MediaType
+  href: api/NekoLib.Http.Serialization.IHttpBodySerializer.html#NekoLib_Http_Serialization_IHttpBodySerializer_MediaType
+  commentId: P:NekoLib.Http.Serialization.IHttpBodySerializer.MediaType
+  fullName: NekoLib.Http.Serialization.IHttpBodySerializer.MediaType
+  nameWithType: IHttpBodySerializer.MediaType
+- uid: NekoLib.Http.Serialization.IHttpBodySerializer.MediaType*
+  name: MediaType
+  href: api/NekoLib.Http.Serialization.IHttpBodySerializer.html#NekoLib_Http_Serialization_IHttpBodySerializer_MediaType_
+  commentId: Overload:NekoLib.Http.Serialization.IHttpBodySerializer.MediaType
+  fullName: NekoLib.Http.Serialization.IHttpBodySerializer.MediaType
+  nameWithType: IHttpBodySerializer.MediaType
+- uid: NekoLib.Http.Serialization.IHttpBodySerializer.Serialize(System.Object,System.Type)
+  name: Serialize(object, Type)
+  href: api/NekoLib.Http.Serialization.IHttpBodySerializer.html#NekoLib_Http_Serialization_IHttpBodySerializer_Serialize_System_Object_System_Type_
+  commentId: M:NekoLib.Http.Serialization.IHttpBodySerializer.Serialize(System.Object,System.Type)
+  name.vb: Serialize(Object, Type)
+  fullName: NekoLib.Http.Serialization.IHttpBodySerializer.Serialize(object, System.Type)
+  fullName.vb: NekoLib.Http.Serialization.IHttpBodySerializer.Serialize(Object, System.Type)
+  nameWithType: IHttpBodySerializer.Serialize(object, Type)
+  nameWithType.vb: IHttpBodySerializer.Serialize(Object, Type)
+- uid: NekoLib.Http.Serialization.IHttpBodySerializer.Serialize*
+  name: Serialize
+  href: api/NekoLib.Http.Serialization.IHttpBodySerializer.html#NekoLib_Http_Serialization_IHttpBodySerializer_Serialize_
+  commentId: Overload:NekoLib.Http.Serialization.IHttpBodySerializer.Serialize
+  fullName: NekoLib.Http.Serialization.IHttpBodySerializer.Serialize
+  nameWithType: IHttpBodySerializer.Serialize
+- uid: NekoLib.Http.Serialization.JsonHttpBodySerializer
+  name: JsonHttpBodySerializer
+  href: api/NekoLib.Http.Serialization.JsonHttpBodySerializer.html
+  commentId: T:NekoLib.Http.Serialization.JsonHttpBodySerializer
+  fullName: NekoLib.Http.Serialization.JsonHttpBodySerializer
+  nameWithType: JsonHttpBodySerializer
+- uid: NekoLib.Http.Serialization.JsonHttpBodySerializer.#ctor
+  name: JsonHttpBodySerializer()
+  href: api/NekoLib.Http.Serialization.JsonHttpBodySerializer.html#NekoLib_Http_Serialization_JsonHttpBodySerializer__ctor
+  commentId: M:NekoLib.Http.Serialization.JsonHttpBodySerializer.#ctor
+  name.vb: New()
+  fullName: NekoLib.Http.Serialization.JsonHttpBodySerializer.JsonHttpBodySerializer()
+  fullName.vb: NekoLib.Http.Serialization.JsonHttpBodySerializer.New()
+  nameWithType: JsonHttpBodySerializer.JsonHttpBodySerializer()
+  nameWithType.vb: JsonHttpBodySerializer.New()
+- uid: NekoLib.Http.Serialization.JsonHttpBodySerializer.#ctor(Newtonsoft.Json.JsonSerializerSettings)
+  name: JsonHttpBodySerializer(JsonSerializerSettings)
+  href: api/NekoLib.Http.Serialization.JsonHttpBodySerializer.html#NekoLib_Http_Serialization_JsonHttpBodySerializer__ctor_Newtonsoft_Json_JsonSerializerSettings_
+  commentId: M:NekoLib.Http.Serialization.JsonHttpBodySerializer.#ctor(Newtonsoft.Json.JsonSerializerSettings)
+  name.vb: New(JsonSerializerSettings)
+  fullName: NekoLib.Http.Serialization.JsonHttpBodySerializer.JsonHttpBodySerializer(Newtonsoft.Json.JsonSerializerSettings)
+  fullName.vb: NekoLib.Http.Serialization.JsonHttpBodySerializer.New(Newtonsoft.Json.JsonSerializerSettings)
+  nameWithType: JsonHttpBodySerializer.JsonHttpBodySerializer(JsonSerializerSettings)
+  nameWithType.vb: JsonHttpBodySerializer.New(JsonSerializerSettings)
+- uid: NekoLib.Http.Serialization.JsonHttpBodySerializer.#ctor*
+  name: JsonHttpBodySerializer
+  href: api/NekoLib.Http.Serialization.JsonHttpBodySerializer.html#NekoLib_Http_Serialization_JsonHttpBodySerializer__ctor_
+  commentId: Overload:NekoLib.Http.Serialization.JsonHttpBodySerializer.#ctor
+  name.vb: New
+  fullName: NekoLib.Http.Serialization.JsonHttpBodySerializer.JsonHttpBodySerializer
+  fullName.vb: NekoLib.Http.Serialization.JsonHttpBodySerializer.New
+  nameWithType: JsonHttpBodySerializer.JsonHttpBodySerializer
+  nameWithType.vb: JsonHttpBodySerializer.New
+- uid: NekoLib.Http.Serialization.JsonHttpBodySerializer.Deserialize(System.String,System.Type)
+  name: Deserialize(string, Type)
+  href: api/NekoLib.Http.Serialization.JsonHttpBodySerializer.html#NekoLib_Http_Serialization_JsonHttpBodySerializer_Deserialize_System_String_System_Type_
+  commentId: M:NekoLib.Http.Serialization.JsonHttpBodySerializer.Deserialize(System.String,System.Type)
+  name.vb: Deserialize(String, Type)
+  fullName: NekoLib.Http.Serialization.JsonHttpBodySerializer.Deserialize(string, System.Type)
+  fullName.vb: NekoLib.Http.Serialization.JsonHttpBodySerializer.Deserialize(String, System.Type)
+  nameWithType: JsonHttpBodySerializer.Deserialize(string, Type)
+  nameWithType.vb: JsonHttpBodySerializer.Deserialize(String, Type)
+- uid: NekoLib.Http.Serialization.JsonHttpBodySerializer.Deserialize*
+  name: Deserialize
+  href: api/NekoLib.Http.Serialization.JsonHttpBodySerializer.html#NekoLib_Http_Serialization_JsonHttpBodySerializer_Deserialize_
+  commentId: Overload:NekoLib.Http.Serialization.JsonHttpBodySerializer.Deserialize
+  fullName: NekoLib.Http.Serialization.JsonHttpBodySerializer.Deserialize
+  nameWithType: JsonHttpBodySerializer.Deserialize
+- uid: NekoLib.Http.Serialization.JsonHttpBodySerializer.MediaType
+  name: MediaType
+  href: api/NekoLib.Http.Serialization.JsonHttpBodySerializer.html#NekoLib_Http_Serialization_JsonHttpBodySerializer_MediaType
+  commentId: P:NekoLib.Http.Serialization.JsonHttpBodySerializer.MediaType
+  fullName: NekoLib.Http.Serialization.JsonHttpBodySerializer.MediaType
+  nameWithType: JsonHttpBodySerializer.MediaType
+- uid: NekoLib.Http.Serialization.JsonHttpBodySerializer.MediaType*
+  name: MediaType
+  href: api/NekoLib.Http.Serialization.JsonHttpBodySerializer.html#NekoLib_Http_Serialization_JsonHttpBodySerializer_MediaType_
+  commentId: Overload:NekoLib.Http.Serialization.JsonHttpBodySerializer.MediaType
+  fullName: NekoLib.Http.Serialization.JsonHttpBodySerializer.MediaType
+  nameWithType: JsonHttpBodySerializer.MediaType
+- uid: NekoLib.Http.Serialization.JsonHttpBodySerializer.Serialize(System.Object,System.Type)
+  name: Serialize(object, Type)
+  href: api/NekoLib.Http.Serialization.JsonHttpBodySerializer.html#NekoLib_Http_Serialization_JsonHttpBodySerializer_Serialize_System_Object_System_Type_
+  commentId: M:NekoLib.Http.Serialization.JsonHttpBodySerializer.Serialize(System.Object,System.Type)
+  name.vb: Serialize(Object, Type)
+  fullName: NekoLib.Http.Serialization.JsonHttpBodySerializer.Serialize(object, System.Type)
+  fullName.vb: NekoLib.Http.Serialization.JsonHttpBodySerializer.Serialize(Object, System.Type)
+  nameWithType: JsonHttpBodySerializer.Serialize(object, Type)
+  nameWithType.vb: JsonHttpBodySerializer.Serialize(Object, Type)
+- uid: NekoLib.Http.Serialization.JsonHttpBodySerializer.Serialize*
+  name: Serialize
+  href: api/NekoLib.Http.Serialization.JsonHttpBodySerializer.html#NekoLib_Http_Serialization_JsonHttpBodySerializer_Serialize_
+  commentId: Overload:NekoLib.Http.Serialization.JsonHttpBodySerializer.Serialize
+  fullName: NekoLib.Http.Serialization.JsonHttpBodySerializer.Serialize
+  nameWithType: JsonHttpBodySerializer.Serialize

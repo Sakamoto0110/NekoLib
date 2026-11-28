@@ -1,0 +1,235 @@
+### YamlMime:XRefMap
+sorted: true
+references:
+- uid: NekoLib.Mvvm
+  name: NekoLib.Mvvm
+  href: api/NekoLib.Mvvm.html
+  commentId: N:NekoLib.Mvvm
+  fullName: NekoLib.Mvvm
+  nameWithType: NekoLib.Mvvm
+- uid: NekoLib.Mvvm.RelayCommand
+  name: RelayCommand
+  href: api/NekoLib.Mvvm.RelayCommand.html
+  commentId: T:NekoLib.Mvvm.RelayCommand
+  fullName: NekoLib.Mvvm.RelayCommand
+  nameWithType: RelayCommand
+- uid: NekoLib.Mvvm.RelayCommand.#ctor(System.Action,System.Func{System.Boolean})
+  name: RelayCommand(Action, Func<bool>?)
+  href: api/NekoLib.Mvvm.RelayCommand.html#NekoLib_Mvvm_RelayCommand__ctor_System_Action_System_Func_System_Boolean__
+  commentId: M:NekoLib.Mvvm.RelayCommand.#ctor(System.Action,System.Func{System.Boolean})
+  name.vb: New(Action, Func(Of Boolean))
+  fullName: NekoLib.Mvvm.RelayCommand.RelayCommand(System.Action, System.Func<bool>?)
+  fullName.vb: NekoLib.Mvvm.RelayCommand.New(System.Action, System.Func(Of Boolean))
+  nameWithType: RelayCommand.RelayCommand(Action, Func<bool>?)
+  nameWithType.vb: RelayCommand.New(Action, Func(Of Boolean))
+- uid: NekoLib.Mvvm.RelayCommand.#ctor(System.Action{System.Object},System.Predicate{System.Object})
+  name: RelayCommand(Action<object?>, Predicate<object?>?)
+  href: api/NekoLib.Mvvm.RelayCommand.html#NekoLib_Mvvm_RelayCommand__ctor_System_Action_System_Object__System_Predicate_System_Object__
+  commentId: M:NekoLib.Mvvm.RelayCommand.#ctor(System.Action{System.Object},System.Predicate{System.Object})
+  name.vb: New(Action(Of Object), Predicate(Of Object))
+  fullName: NekoLib.Mvvm.RelayCommand.RelayCommand(System.Action<object?>, System.Predicate<object?>?)
+  fullName.vb: NekoLib.Mvvm.RelayCommand.New(System.Action(Of Object), System.Predicate(Of Object))
+  nameWithType: RelayCommand.RelayCommand(Action<object?>, Predicate<object?>?)
+  nameWithType.vb: RelayCommand.New(Action(Of Object), Predicate(Of Object))
+- uid: NekoLib.Mvvm.RelayCommand.#ctor*
+  name: RelayCommand
+  href: api/NekoLib.Mvvm.RelayCommand.html#NekoLib_Mvvm_RelayCommand__ctor_
+  commentId: Overload:NekoLib.Mvvm.RelayCommand.#ctor
+  name.vb: New
+  fullName: NekoLib.Mvvm.RelayCommand.RelayCommand
+  fullName.vb: NekoLib.Mvvm.RelayCommand.New
+  nameWithType: RelayCommand.RelayCommand
+  nameWithType.vb: RelayCommand.New
+- uid: NekoLib.Mvvm.RelayCommand.CanExecute(System.Object)
+  name: CanExecute(object?)
+  href: api/NekoLib.Mvvm.RelayCommand.html#NekoLib_Mvvm_RelayCommand_CanExecute_System_Object_
+  commentId: M:NekoLib.Mvvm.RelayCommand.CanExecute(System.Object)
+  name.vb: CanExecute(Object)
+  fullName: NekoLib.Mvvm.RelayCommand.CanExecute(object?)
+  fullName.vb: NekoLib.Mvvm.RelayCommand.CanExecute(Object)
+  nameWithType: RelayCommand.CanExecute(object?)
+  nameWithType.vb: RelayCommand.CanExecute(Object)
+- uid: NekoLib.Mvvm.RelayCommand.CanExecute*
+  name: CanExecute
+  href: api/NekoLib.Mvvm.RelayCommand.html#NekoLib_Mvvm_RelayCommand_CanExecute_
+  commentId: Overload:NekoLib.Mvvm.RelayCommand.CanExecute
+  fullName: NekoLib.Mvvm.RelayCommand.CanExecute
+  nameWithType: RelayCommand.CanExecute
+- uid: NekoLib.Mvvm.RelayCommand.CanExecuteChanged
+  name: CanExecuteChanged
+  href: api/NekoLib.Mvvm.RelayCommand.html#NekoLib_Mvvm_RelayCommand_CanExecuteChanged
+  commentId: E:NekoLib.Mvvm.RelayCommand.CanExecuteChanged
+  fullName: NekoLib.Mvvm.RelayCommand.CanExecuteChanged
+  nameWithType: RelayCommand.CanExecuteChanged
+- uid: NekoLib.Mvvm.RelayCommand.Execute(System.Object)
+  name: Execute(object?)
+  href: api/NekoLib.Mvvm.RelayCommand.html#NekoLib_Mvvm_RelayCommand_Execute_System_Object_
+  commentId: M:NekoLib.Mvvm.RelayCommand.Execute(System.Object)
+  name.vb: Execute(Object)
+  fullName: NekoLib.Mvvm.RelayCommand.Execute(object?)
+  fullName.vb: NekoLib.Mvvm.RelayCommand.Execute(Object)
+  nameWithType: RelayCommand.Execute(object?)
+  nameWithType.vb: RelayCommand.Execute(Object)
+- uid: NekoLib.Mvvm.RelayCommand.Execute*
+  name: Execute
+  href: api/NekoLib.Mvvm.RelayCommand.html#NekoLib_Mvvm_RelayCommand_Execute_
+  commentId: Overload:NekoLib.Mvvm.RelayCommand.Execute
+  fullName: NekoLib.Mvvm.RelayCommand.Execute
+  nameWithType: RelayCommand.Execute
+- uid: NekoLib.Mvvm.RelayCommand.RaiseCanExecuteChanged
+  name: RaiseCanExecuteChanged()
+  href: api/NekoLib.Mvvm.RelayCommand.html#NekoLib_Mvvm_RelayCommand_RaiseCanExecuteChanged
+  commentId: M:NekoLib.Mvvm.RelayCommand.RaiseCanExecuteChanged
+  fullName: NekoLib.Mvvm.RelayCommand.RaiseCanExecuteChanged()
+  nameWithType: RelayCommand.RaiseCanExecuteChanged()
+- uid: NekoLib.Mvvm.RelayCommand.RaiseCanExecuteChanged*
+  name: RaiseCanExecuteChanged
+  href: api/NekoLib.Mvvm.RelayCommand.html#NekoLib_Mvvm_RelayCommand_RaiseCanExecuteChanged_
+  commentId: Overload:NekoLib.Mvvm.RelayCommand.RaiseCanExecuteChanged
+  fullName: NekoLib.Mvvm.RelayCommand.RaiseCanExecuteChanged
+  nameWithType: RelayCommand.RaiseCanExecuteChanged
+- uid: NekoLib.Mvvm.RelayCommand`1
+  name: RelayCommand<T>
+  href: api/NekoLib.Mvvm.RelayCommand-1.html
+  commentId: T:NekoLib.Mvvm.RelayCommand`1
+  name.vb: RelayCommand(Of T)
+  fullName: NekoLib.Mvvm.RelayCommand<T>
+  fullName.vb: NekoLib.Mvvm.RelayCommand(Of T)
+  nameWithType: RelayCommand<T>
+  nameWithType.vb: RelayCommand(Of T)
+- uid: NekoLib.Mvvm.RelayCommand`1.#ctor(System.Action{`0},System.Predicate{`0})
+  name: RelayCommand(Action<T>, Predicate<T>?)
+  href: api/NekoLib.Mvvm.RelayCommand-1.html#NekoLib_Mvvm_RelayCommand_1__ctor_System_Action__0__System_Predicate__0__
+  commentId: M:NekoLib.Mvvm.RelayCommand`1.#ctor(System.Action{`0},System.Predicate{`0})
+  name.vb: New(Action(Of T), Predicate(Of T))
+  fullName: NekoLib.Mvvm.RelayCommand<T>.RelayCommand(System.Action<T>, System.Predicate<T>?)
+  fullName.vb: NekoLib.Mvvm.RelayCommand(Of T).New(System.Action(Of T), System.Predicate(Of T))
+  nameWithType: RelayCommand<T>.RelayCommand(Action<T>, Predicate<T>?)
+  nameWithType.vb: RelayCommand(Of T).New(Action(Of T), Predicate(Of T))
+- uid: NekoLib.Mvvm.RelayCommand`1.#ctor*
+  name: RelayCommand
+  href: api/NekoLib.Mvvm.RelayCommand-1.html#NekoLib_Mvvm_RelayCommand_1__ctor_
+  commentId: Overload:NekoLib.Mvvm.RelayCommand`1.#ctor
+  name.vb: New
+  fullName: NekoLib.Mvvm.RelayCommand<T>.RelayCommand
+  fullName.vb: NekoLib.Mvvm.RelayCommand(Of T).New
+  nameWithType: RelayCommand<T>.RelayCommand
+  nameWithType.vb: RelayCommand(Of T).New
+- uid: NekoLib.Mvvm.RelayCommand`1.CanExecute(System.Object)
+  name: CanExecute(object?)
+  href: api/NekoLib.Mvvm.RelayCommand-1.html#NekoLib_Mvvm_RelayCommand_1_CanExecute_System_Object_
+  commentId: M:NekoLib.Mvvm.RelayCommand`1.CanExecute(System.Object)
+  name.vb: CanExecute(Object)
+  fullName: NekoLib.Mvvm.RelayCommand<T>.CanExecute(object?)
+  fullName.vb: NekoLib.Mvvm.RelayCommand(Of T).CanExecute(Object)
+  nameWithType: RelayCommand<T>.CanExecute(object?)
+  nameWithType.vb: RelayCommand(Of T).CanExecute(Object)
+- uid: NekoLib.Mvvm.RelayCommand`1.CanExecute*
+  name: CanExecute
+  href: api/NekoLib.Mvvm.RelayCommand-1.html#NekoLib_Mvvm_RelayCommand_1_CanExecute_
+  commentId: Overload:NekoLib.Mvvm.RelayCommand`1.CanExecute
+  fullName: NekoLib.Mvvm.RelayCommand<T>.CanExecute
+  fullName.vb: NekoLib.Mvvm.RelayCommand(Of T).CanExecute
+  nameWithType: RelayCommand<T>.CanExecute
+  nameWithType.vb: RelayCommand(Of T).CanExecute
+- uid: NekoLib.Mvvm.RelayCommand`1.CanExecuteChanged
+  name: CanExecuteChanged
+  href: api/NekoLib.Mvvm.RelayCommand-1.html#NekoLib_Mvvm_RelayCommand_1_CanExecuteChanged
+  commentId: E:NekoLib.Mvvm.RelayCommand`1.CanExecuteChanged
+  fullName: NekoLib.Mvvm.RelayCommand<T>.CanExecuteChanged
+  fullName.vb: NekoLib.Mvvm.RelayCommand(Of T).CanExecuteChanged
+  nameWithType: RelayCommand<T>.CanExecuteChanged
+  nameWithType.vb: RelayCommand(Of T).CanExecuteChanged
+- uid: NekoLib.Mvvm.RelayCommand`1.Execute(System.Object)
+  name: Execute(object?)
+  href: api/NekoLib.Mvvm.RelayCommand-1.html#NekoLib_Mvvm_RelayCommand_1_Execute_System_Object_
+  commentId: M:NekoLib.Mvvm.RelayCommand`1.Execute(System.Object)
+  name.vb: Execute(Object)
+  fullName: NekoLib.Mvvm.RelayCommand<T>.Execute(object?)
+  fullName.vb: NekoLib.Mvvm.RelayCommand(Of T).Execute(Object)
+  nameWithType: RelayCommand<T>.Execute(object?)
+  nameWithType.vb: RelayCommand(Of T).Execute(Object)
+- uid: NekoLib.Mvvm.RelayCommand`1.Execute*
+  name: Execute
+  href: api/NekoLib.Mvvm.RelayCommand-1.html#NekoLib_Mvvm_RelayCommand_1_Execute_
+  commentId: Overload:NekoLib.Mvvm.RelayCommand`1.Execute
+  fullName: NekoLib.Mvvm.RelayCommand<T>.Execute
+  fullName.vb: NekoLib.Mvvm.RelayCommand(Of T).Execute
+  nameWithType: RelayCommand<T>.Execute
+  nameWithType.vb: RelayCommand(Of T).Execute
+- uid: NekoLib.Mvvm.RelayCommand`1.RaiseCanExecuteChanged
+  name: RaiseCanExecuteChanged()
+  href: api/NekoLib.Mvvm.RelayCommand-1.html#NekoLib_Mvvm_RelayCommand_1_RaiseCanExecuteChanged
+  commentId: M:NekoLib.Mvvm.RelayCommand`1.RaiseCanExecuteChanged
+  fullName: NekoLib.Mvvm.RelayCommand<T>.RaiseCanExecuteChanged()
+  fullName.vb: NekoLib.Mvvm.RelayCommand(Of T).RaiseCanExecuteChanged()
+  nameWithType: RelayCommand<T>.RaiseCanExecuteChanged()
+  nameWithType.vb: RelayCommand(Of T).RaiseCanExecuteChanged()
+- uid: NekoLib.Mvvm.RelayCommand`1.RaiseCanExecuteChanged*
+  name: RaiseCanExecuteChanged
+  href: api/NekoLib.Mvvm.RelayCommand-1.html#NekoLib_Mvvm_RelayCommand_1_RaiseCanExecuteChanged_
+  commentId: Overload:NekoLib.Mvvm.RelayCommand`1.RaiseCanExecuteChanged
+  fullName: NekoLib.Mvvm.RelayCommand<T>.RaiseCanExecuteChanged
+  fullName.vb: NekoLib.Mvvm.RelayCommand(Of T).RaiseCanExecuteChanged
+  nameWithType: RelayCommand<T>.RaiseCanExecuteChanged
+  nameWithType.vb: RelayCommand(Of T).RaiseCanExecuteChanged
+- uid: NekoLib.Mvvm.ViewModelBase
+  name: ViewModelBase
+  href: api/NekoLib.Mvvm.ViewModelBase.html
+  commentId: T:NekoLib.Mvvm.ViewModelBase
+  fullName: NekoLib.Mvvm.ViewModelBase
+  nameWithType: ViewModelBase
+- uid: NekoLib.Mvvm.ViewModelBase.#ctor
+  name: ViewModelBase()
+  href: api/NekoLib.Mvvm.ViewModelBase.html#NekoLib_Mvvm_ViewModelBase__ctor
+  commentId: M:NekoLib.Mvvm.ViewModelBase.#ctor
+  name.vb: New()
+  fullName: NekoLib.Mvvm.ViewModelBase.ViewModelBase()
+  fullName.vb: NekoLib.Mvvm.ViewModelBase.New()
+  nameWithType: ViewModelBase.ViewModelBase()
+  nameWithType.vb: ViewModelBase.New()
+- uid: NekoLib.Mvvm.ViewModelBase.#ctor*
+  name: ViewModelBase
+  href: api/NekoLib.Mvvm.ViewModelBase.html#NekoLib_Mvvm_ViewModelBase__ctor_
+  commentId: Overload:NekoLib.Mvvm.ViewModelBase.#ctor
+  name.vb: New
+  fullName: NekoLib.Mvvm.ViewModelBase.ViewModelBase
+  fullName.vb: NekoLib.Mvvm.ViewModelBase.New
+  nameWithType: ViewModelBase.ViewModelBase
+  nameWithType.vb: ViewModelBase.New
+- uid: NekoLib.Mvvm.ViewModelBase.OnPropertyChanged(System.String)
+  name: OnPropertyChanged(string?)
+  href: api/NekoLib.Mvvm.ViewModelBase.html#NekoLib_Mvvm_ViewModelBase_OnPropertyChanged_System_String_
+  commentId: M:NekoLib.Mvvm.ViewModelBase.OnPropertyChanged(System.String)
+  name.vb: OnPropertyChanged(String)
+  fullName: NekoLib.Mvvm.ViewModelBase.OnPropertyChanged(string?)
+  fullName.vb: NekoLib.Mvvm.ViewModelBase.OnPropertyChanged(String)
+  nameWithType: ViewModelBase.OnPropertyChanged(string?)
+  nameWithType.vb: ViewModelBase.OnPropertyChanged(String)
+- uid: NekoLib.Mvvm.ViewModelBase.OnPropertyChanged*
+  name: OnPropertyChanged
+  href: api/NekoLib.Mvvm.ViewModelBase.html#NekoLib_Mvvm_ViewModelBase_OnPropertyChanged_
+  commentId: Overload:NekoLib.Mvvm.ViewModelBase.OnPropertyChanged
+  fullName: NekoLib.Mvvm.ViewModelBase.OnPropertyChanged
+  nameWithType: ViewModelBase.OnPropertyChanged
+- uid: NekoLib.Mvvm.ViewModelBase.PropertyChanged
+  name: PropertyChanged
+  href: api/NekoLib.Mvvm.ViewModelBase.html#NekoLib_Mvvm_ViewModelBase_PropertyChanged
+  commentId: E:NekoLib.Mvvm.ViewModelBase.PropertyChanged
+  fullName: NekoLib.Mvvm.ViewModelBase.PropertyChanged
+  nameWithType: ViewModelBase.PropertyChanged
+- uid: NekoLib.Mvvm.ViewModelBase.SetProperty*
+  name: SetProperty
+  href: api/NekoLib.Mvvm.ViewModelBase.html#NekoLib_Mvvm_ViewModelBase_SetProperty_
+  commentId: Overload:NekoLib.Mvvm.ViewModelBase.SetProperty
+  fullName: NekoLib.Mvvm.ViewModelBase.SetProperty
+  nameWithType: ViewModelBase.SetProperty
+- uid: NekoLib.Mvvm.ViewModelBase.SetProperty``1(``0@,``0,System.String)
+  name: SetProperty<T>(ref T, T, string?)
+  href: api/NekoLib.Mvvm.ViewModelBase.html#NekoLib_Mvvm_ViewModelBase_SetProperty__1___0____0_System_String_
+  commentId: M:NekoLib.Mvvm.ViewModelBase.SetProperty``1(``0@,``0,System.String)
+  name.vb: SetProperty(Of T)(T, T, String)
+  fullName: NekoLib.Mvvm.ViewModelBase.SetProperty<T>(ref T, T, string?)
+  fullName.vb: NekoLib.Mvvm.ViewModelBase.SetProperty(Of T)(T, T, String)
+  nameWithType: ViewModelBase.SetProperty<T>(ref T, T, string?)
+  nameWithType.vb: ViewModelBase.SetProperty(Of T)(T, T, String)

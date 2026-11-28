@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>NekoLib.Navigation for .NET 9 (Windows) | NekoLib.Navigation &#183; .NET 9 (Windows) </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="NekoLib.Navigation for .NET 9 (Windows) | NekoLib.Navigation &#183; .NET 9 (Windows) ">
+      
+      
+      <link rel="icon" href="assets/neko-purple-light.png">
+      <link rel="stylesheet" href="public/docfx.min.css">
+      <link rel="stylesheet" href="public/main.css">
+      <meta name="docfx:navrel" content="toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Sakamoto0110/NekoLib/blob/master/artifacts/docs/reference/_work/2.0.0/navigation/net9-windows/index.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="assets/neko-purple-light.png" alt="NekoLib.Navigation &#183; .NET 9 (Windows)">
+            NekoLib.Navigation &#183; .NET 9 (Windows)
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="nekolibnavigation-for-net-9-windows">NekoLib.Navigation for .NET 9 (Windows)</h1>
+
+<p>NekoLib.Navigation is the deterministic page-lifecycle runtime for unattended, touch-first, single-window WinForms and WPF applications. The <code>NekoLib.Navigation</code> package owns registration, navigation order, history, guards, session and idle behavior, overlays and optional diagnostics. <code>NekoLib.Navigation.WinForms</code> and <code>NekoLib.Navigation.Wpf</code> supply native hosts, view bases, interaction adapters and positioning helpers.</p>
+<p>Applications normally reference the WinForms or WPF package, compose a native host through <code>PageNavBootstrap.Use&lt;TPlatform&gt;(host)</code>, and navigate through the process-wide <code>NavigationService</code> facade. Always await <code>NavigationService.Shutdown()</code> before mounting a fresh context.</p>
+<h2 id="host-navigation-in-a-winforms-panel">Host navigation in a WinForms panel</h2>
+<pre><code class="lang-csharp">PageNavBootstrap
+    .Use&lt;WinFormsPlatformAdapter&gt;(mainPanel)
+    .RegisterPagesFromAssembly(typeof(IdlePage).Assembly)
+    .SetIdle&lt;IdlePage&gt;()
+    .UseIdleTimeout(TimeSpan.FromMinutes(5))
+    .UseSessionTimeout(TimeSpan.FromMinutes(30))
+    .Start();
+</code></pre>
+<p>For WPF, use a <code>Panel</code> host such as a <code>Grid</code> with <code>WpfPlatformAdapter</code>. After <code>Start()</code>, navigate through the facade:</p>
+<pre><code class="lang-csharp">var result = await NavigationService.SwitchPage&lt;DashboardPage&gt;();
+await NavigationService.GoBackAsync();
+await NavigationService.GoIdleAsync();
+</code></pre>
+<h2 id="idle-and-session-timeouts-in-20">Idle and session timeouts in 2.0</h2>
+<p><a class="xref" href="../../navigation/net9/api/NekoLib.Navigation.Bootstrap.PageNavBootstrap.html#NekoLib_Navigation_Bootstrap_PageNavBootstrap_UseIdleTimeout_System_TimeSpan_">UseIdleTimeout(TimeSpan)</a> sets the inactivity interval. The integer overload still accepts milliseconds, so five minutes matches the 1.x call <code>UseIdleTimeout(300_000)</code>. <a class="xref" href="../../navigation/net9/api/NekoLib.Navigation.Bootstrap.PageNavBootstrap.html#NekoLib_Navigation_Bootstrap_PageNavBootstrap_UseSessionTimeout_System_TimeSpan_">UseSessionTimeout(TimeSpan)</a> sets a separate maximum lifetime from each successful sign-in. It is disabled by default and requires a positive duration and an Idle page accessible after sign-out. With the settings above, operator input renews the five-minute interval and the session still expires thirty minutes after sign-in.</p>
+<p>For controls outside the observed host, such as a separate sidebar, call <a class="xref" href="../../navigation/net9/api/NekoLib.Navigation.NavigationService.html#NekoLib_Navigation_NavigationService_NotifyUserInteraction">NavigationService.NotifyUserInteraction()</a> from the user-input handler before requesting navigation.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Session and overlays</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An inactivity or session deadline expires</td>
+<td>The runtime signs out, cancels prompts and dismisses open popovers with <code>false</code> before presenting Idle.</td>
+</tr>
+<tr>
+<td>The application calls <code>Session.SignOut()</code></td>
+<td>The current page stays visible. Sign-out cancels prompts and clears saved drafts. An open popover can remain visible.</td>
+</tr>
+<tr>
+<td>The application calls <code>NavigationService.GoIdleAsync()</code></td>
+<td>Navigation to Idle preserves the session and cancels open prompts. A text prompt returns <code>null</code>. An open popover can remain visible.</td>
+</tr>
+</tbody>
+</table>
+<p>A <strong>prompt view</strong> can implement <a class="xref" href="../../navigation/net9/api/NekoLib.Navigation.Contracts.Pages.IPromptDraftState.html">IPromptDraftState</a> to retain unsubmitted input during direct navigation to Idle in a signed-in session. The built-in prompt service restores the draft once when the same prompt type reopens on its original page. Sign-out discards it.</p>
+<h2 id="read-next">Read next</h2>
+<ul>
+<li><a href="https://github.com/Sakamoto0110/NekoLib/blob/91c7974/docs/modules/Navigation/REFERENCE.md">Navigation technical reference</a></li>
+<li><a href="https://github.com/Sakamoto0110/NekoLib/blob/91c7974/docs/modules/Navigation/REFERENCE.md#idle-system">Idle and session behavior</a></li>
+<li><a href="https://github.com/Sakamoto0110/NekoLib/blob/91c7974/docs/release-notes-2.0.0.md#other-consumer-visible-changes">Changes in 2.0</a></li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Navigation 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

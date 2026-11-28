@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>Class PageLogEntry | NekoLib.Navigation &#183; .NET Framework 4.8.1 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class PageLogEntry | NekoLib.Navigation &#183; .NET Framework 4.8.1 ">
+      
+      <meta name="description" content="Immutable navigation outcome used for diagnostics and tracing. This is not a general-purpose logger entry.">
+      <link rel="icon" href="../assets/neko-purple-light.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../assets/neko-purple-light.png" alt="NekoLib.Navigation &#183; .NET Framework 4.8.1">
+            NekoLib.Navigation &#183; .NET Framework 4.8.1
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry">
+
+
+
+  <h1 id="NekoLib_Navigation_Diagnostics_PageLogEntry" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry" class="text-break">
+Class PageLogEntry  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">NekoLib</span>.<a class="xref" href="NekoLib.Navigation.html">Navigation</a>.<a class="xref" href="NekoLib.Navigation.Diagnostics.html">Diagnostics</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>NekoLib.Navigation.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Immutable navigation outcome used for diagnostics and tracing.
+This is not a general-purpose logger entry.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class PageLogEntry</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">PageLogEntry</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="NekoLib_Navigation_Diagnostics_PageLogEntry_AttemptId_" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.AttemptId*"></a>
+
+  <h3 id="NekoLib_Navigation_Diagnostics_PageLogEntry_AttemptId" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.AttemptId">
+  AttemptId
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the attempt correlation identifier, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> for a legacy entry.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? AttemptId { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_Diagnostics_PageLogEntry_DurationMilliseconds_" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.DurationMilliseconds*"></a>
+
+  <h3 id="NekoLib_Navigation_Diagnostics_PageLogEntry_DurationMilliseconds" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.DurationMilliseconds">
+  DurationMilliseconds
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets elapsed monotonic milliseconds from request start to this outcome.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long DurationMilliseconds { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_Diagnostics_PageLogEntry_Error_" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.Error*"></a>
+
+  <h3 id="NekoLib_Navigation_Diagnostics_PageLogEntry_Error" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.Error">
+  Error
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets captured failure text, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> when none was recorded.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? Error { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_Diagnostics_PageLogEntry_FailureKind_" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.FailureKind*"></a>
+
+  <h3 id="NekoLib_Navigation_Diagnostics_PageLogEntry_FailureKind" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.FailureKind">
+  FailureKind
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the normalized failure category.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NavigationFailureKind FailureKind { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Navigation.Runtime.NavigationFailureKind.html">NavigationFailureKind</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_Diagnostics_PageLogEntry_FromPageName_" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.FromPageName*"></a>
+
+  <h3 id="NekoLib_Navigation_Diagnostics_PageLogEntry_FromPageName" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.FromPageName">
+  FromPageName
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the previous page's descriptor name, if one was available.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? FromPageName { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_Diagnostics_PageLogEntry_FromPageType_" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.FromPageType*"></a>
+
+  <h3 id="NekoLib_Navigation_Diagnostics_PageLogEntry_FromPageType" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.FromPageType">
+  FromPageType
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the previous page type, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> when navigation started without one.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Type? FromPageType { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_Diagnostics_PageLogEntry_IsBackNavigation_" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.IsBackNavigation*"></a>
+
+  <h3 id="NekoLib_Navigation_Diagnostics_PageLogEntry_IsBackNavigation" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.IsBackNavigation">
+  IsBackNavigation
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether this outcome belongs to a back-navigation request.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsBackNavigation { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_Diagnostics_PageLogEntry_IsTimeout_" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.IsTimeout*"></a>
+
+  <h3 id="NekoLib_Navigation_Diagnostics_PageLogEntry_IsTimeout" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.IsTimeout">
+  IsTimeout
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether the terminal outcome represents an idle-timeout navigation failure.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsTimeout { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_Diagnostics_PageLogEntry_LoadMode_" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.LoadMode*"></a>
+
+  <h3 id="NekoLib_Navigation_Diagnostics_PageLogEntry_LoadMode" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.LoadMode">
+  LoadMode
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the descriptor-effective page load mode.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NavigationLoadMode LoadMode { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Navigation.Metadata.NavigationLoadMode.html">NavigationLoadMode</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_Diagnostics_PageLogEntry_ParentAttemptId_" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.ParentAttemptId*"></a>
+
+  <h3 id="NekoLib_Navigation_Diagnostics_PageLogEntry_ParentAttemptId" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.ParentAttemptId">
+  ParentAttemptId
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the parent attempt identifier for a redirect child, if any.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? ParentAttemptId { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_Diagnostics_PageLogEntry_RedirectDepth_" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.RedirectDepth*"></a>
+
+  <h3 id="NekoLib_Navigation_Diagnostics_PageLogEntry_RedirectDepth" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.RedirectDepth">
+  RedirectDepth
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the zero-based redirect depth.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int RedirectDepth { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_Diagnostics_PageLogEntry_RequestId_" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.RequestId*"></a>
+
+  <h3 id="NekoLib_Navigation_Diagnostics_PageLogEntry_RequestId" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.RequestId">
+  RequestId
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the request correlation identifier, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> for a legacy entry.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? RequestId { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_Diagnostics_PageLogEntry_ReusePolicy_" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.ReusePolicy*"></a>
+
+  <h3 id="NekoLib_Navigation_Diagnostics_PageLogEntry_ReusePolicy" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.ReusePolicy">
+  ReusePolicy
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the descriptor-effective instance reuse policy.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PageReusePolicy ReusePolicy { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Navigation.Metadata.PageReusePolicy.html">PageReusePolicy</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_Diagnostics_PageLogEntry_RuntimeId_" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.RuntimeId*"></a>
+
+  <h3 id="NekoLib_Navigation_Diagnostics_PageLogEntry_RuntimeId" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.RuntimeId">
+  RuntimeId
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Correlation is null for entries built through the legacy constructor.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? RuntimeId { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_Diagnostics_PageLogEntry_Success_" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.Success*"></a>
+
+  <h3 id="NekoLib_Navigation_Diagnostics_PageLogEntry_Success" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.Success">
+  Success
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether navigation completed successfully.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Success { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_Diagnostics_PageLogEntry_TimestampUtc_" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.TimestampUtc*"></a>
+
+  <h3 id="NekoLib_Navigation_Diagnostics_PageLogEntry_TimestampUtc" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.TimestampUtc">
+  TimestampUtc
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>UTC timestamp at which the correlated request began.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTime TimestampUtc { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_Diagnostics_PageLogEntry_ToPageName_" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.ToPageName*"></a>
+
+  <h3 id="NekoLib_Navigation_Diagnostics_PageLogEntry_ToPageName" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.ToPageName">
+  ToPageName
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the target page's descriptor name.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ToPageName { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_Diagnostics_PageLogEntry_ToPageType_" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.ToPageType*"></a>
+
+  <h3 id="NekoLib_Navigation_Diagnostics_PageLogEntry_ToPageType" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.ToPageType">
+  ToPageType
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the resolved target page type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Type ToPageType { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_Diagnostics_PageLogEntry_Trigger_" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.Trigger*"></a>
+
+  <h3 id="NekoLib_Navigation_Diagnostics_PageLogEntry_Trigger" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.Trigger">
+  Trigger
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the request trigger name, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> for a legacy entry.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? Trigger { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="NekoLib_Navigation_Diagnostics_PageLogEntry_ToString_" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.ToString*"></a>
+
+  <h3 id="NekoLib_Navigation_Diagnostics_PageLogEntry_ToString" data-uid="NekoLib.Navigation.Diagnostics.PageLogEntry.ToString">
+  ToString()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Formats a compact timestamped navigation outcome for diagnostics.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>A single-line outcome containing direction, page names, status, load mode, and reuse policy.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Navigation 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

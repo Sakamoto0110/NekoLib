@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>Class PipeServer | NekoLib.Pipes &#183; .NET Framework 4.8.1 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class PipeServer | NekoLib.Pipes &#183; .NET Framework 4.8.1 ">
+      
+      <meta name="description" content="Hosts instance-owned local named-pipe RPC handlers and an optional event hub. The server is one-shot: shutdown or disposal is terminal.">
+      <link rel="icon" href="../assets/neko-purple-light.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../assets/neko-purple-light.png" alt="NekoLib.Pipes &#183; .NET Framework 4.8.1">
+            NekoLib.Pipes &#183; .NET Framework 4.8.1
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="NekoLib.Pipes.PipeServer">
+
+
+
+  <h1 id="NekoLib_Pipes_PipeServer" data-uid="NekoLib.Pipes.PipeServer" class="text-break">
+Class PipeServer  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">NekoLib</span>.<a class="xref" href="NekoLib.Pipes.html">Pipes</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>NekoLib.Pipes.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Hosts instance-owned local named-pipe RPC handlers and an optional event
+hub. The server is one-shot: shutdown or disposal is terminal.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class PipeServer : IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">PipeServer</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="NekoLib_Pipes_PipeServer__ctor_" data-uid="NekoLib.Pipes.PipeServer.#ctor*"></a>
+
+  <h3 id="NekoLib_Pipes_PipeServer__ctor_NekoLib_Pipes_PipeServerOptions_" data-uid="NekoLib.Pipes.PipeServer.#ctor(NekoLib.Pipes.PipeServerOptions)">
+  PipeServer(PipeServerOptions)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Initializes a server and captures a validated snapshot of all options.
+The supplied options and metrics sink remain caller-owned.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PipeServer(PipeServerOptions options)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>options</code> <a class="xref" href="NekoLib.Pipes.PipeServerOptions.html">PipeServerOptions</a></dt>
+    <dd><p>Server and optional event-hub configuration.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p><code class="paramref">options</code> is null.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p>The configured pipe name is blank.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+    <dd><p>A count, timeout, frame limit, access policy, or overflow policy is unsupported.
+All event settings are validated even when events are disabled.</p>
+</dd>
+  </dl>
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="NekoLib_Pipes_PipeServer_AccessPolicy_" data-uid="NekoLib.Pipes.PipeServer.AccessPolicy*"></a>
+
+  <h3 id="NekoLib_Pipes_PipeServer_AccessPolicy" data-uid="NekoLib.Pipes.PipeServer.AccessPolicy">
+  AccessPolicy
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the captured operating-system access policy used by RPC and event endpoints.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PipeAccessPolicy AccessPolicy { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Pipes.PipeAccessPolicy.html">PipeAccessPolicy</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Pipes_PipeServer_Events_" data-uid="NekoLib.Pipes.PipeServer.Events*"></a>
+
+  <h3 id="NekoLib_Pipes_PipeServer_Events" data-uid="NekoLib.Pipes.PipeServer.Events">
+  Events
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the owned event hub after <a class="xref" href="NekoLib.Pipes.PipeServer.html#NekoLib_Pipes_PipeServer_Start">Start()</a> when events are
+enabled; otherwise null. The server shuts this hub down and disposes
+its resources.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PipeEventHub? Events { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Pipes.PipeEventHub.html">PipeEventHub</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="NekoLib_Pipes_PipeServer_Dispose_" data-uid="NekoLib.Pipes.PipeServer.Dispose*"></a>
+
+  <h3 id="NekoLib_Pipes_PipeServer_Dispose" data-uid="NekoLib.Pipes.PipeServer.Dispose">
+  Dispose()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Initiates terminal shutdown and waits synchronously for at most two
+seconds. User handlers that ignore cancellation may outlive this call;
+use <a class="xref" href="NekoLib.Pipes.PipeServer.html#NekoLib_Pipes_PipeServer_ShutdownAsync">ShutdownAsync()</a> for definitive completion.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Dispose()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Pipes_PipeServer_Map_" data-uid="NekoLib.Pipes.PipeServer.Map*"></a>
+
+  <h3 id="NekoLib_Pipes_PipeServer_Map_System_String_System_Func_NekoLib_Pipes_PipeMessage_System_Threading_CancellationToken_System_Threading_Tasks_Task_NekoLib_Pipes_PipeMessage___" data-uid="NekoLib.Pipes.PipeServer.Map(System.String,System.Func{NekoLib.Pipes.PipeMessage,System.Threading.CancellationToken,System.Threading.Tasks.Task{NekoLib.Pipes.PipeMessage}})">
+  Map(string, Func&lt;PipeMessage, CancellationToken, Task&lt;PipeMessage&gt;&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds or replaces the asynchronous handler for an operation name. The
+handler receives the request envelope and a token cancelled by server
+shutdown; client idle timeout is paused during handler execution.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Map(string name, Func&lt;PipeMessage, CancellationToken, Task&lt;PipeMessage&gt;&gt; handler)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Nonblank operation name used for exact lookup.</p>
+</dd>
+    <dt><code>handler</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-3">Func</a>&lt;<a class="xref" href="NekoLib.Pipes.PipeMessage.html">PipeMessage</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="NekoLib.Pipes.PipeMessage.html">PipeMessage</a>&gt;&gt;</dt>
+    <dd><p>Handler invoked concurrently for independent clients. Its returned
+envelope is normalized to the request ID, <code>res</code> type, and operation name.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="NekoLib_Pipes_PipeServer_Map_System_String_System_Func_NekoLib_Pipes_PipeMessage_System_Threading_CancellationToken_System_Threading_Tasks_Task_NekoLib_Pipes_PipeMessage____remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Handler exceptions are converted to a sanitized
+<a class="xref" href="NekoLib.Pipes.PipeErrorCodes.html#NekoLib_Pipes_PipeErrorCodes_Exception">Exception</a> response; the original exception
+is supplied only to local metrics. The server does not marshal handlers
+to a synchronization context.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p><code class="paramref">name</code> is blank.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p><code class="paramref">handler</code> is null.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></dt>
+    <dd><p>Shutdown has begun.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="NekoLib_Pipes_PipeServer_ShutdownAsync_" data-uid="NekoLib.Pipes.PipeServer.ShutdownAsync*"></a>
+
+  <h3 id="NekoLib_Pipes_PipeServer_ShutdownAsync" data-uid="NekoLib.Pipes.PipeServer.ShutdownAsync">
+  ShutdownAsync()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Enters terminal shutdown, closes transports, and asynchronously waits
+for all admitted server and event-hub work to finish.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task ShutdownAsync()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
+    <dd><p>An idempotent completion task for the accept loop, admitted client
+operations, event hub, and owned resource cleanup.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="NekoLib_Pipes_PipeServer_ShutdownAsync_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>A handler may initiate shutdown, but must not await this task from
+inside that same handler because the task includes the handler.</p>
+</div>
+
+
+
+
+  <a id="NekoLib_Pipes_PipeServer_Start_" data-uid="NekoLib.Pipes.PipeServer.Start*"></a>
+
+  <h3 id="NekoLib_Pipes_PipeServer_Start" data-uid="NekoLib.Pipes.PipeServer.Start">
+  Start()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Starts the RPC accept loop and, when enabled, the owned event hub.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Start()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>The server was already started.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></dt>
+    <dd><p>Shutdown or disposal has begun.</p>
+</dd>
+  </dl>
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Pipes 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

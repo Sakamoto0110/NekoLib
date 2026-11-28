@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>NekoLib.Navigation API reference | NekoLib.Navigation &#183; .NET 9 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="NekoLib.Navigation API reference | NekoLib.Navigation &#183; .NET 9 ">
+      
+      
+      <link rel="icon" href="assets/neko-purple-light.png">
+      <link rel="stylesheet" href="public/docfx.min.css">
+      <link rel="stylesheet" href="public/main.css">
+      <meta name="docfx:navrel" content="toc.html">
+      <meta name="docfx:tocrel" content="api/toc.html">
+      
+      <meta name="docfx:rel" content="">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Sakamoto0110/NekoLib/blob/master/artifacts/docs/reference/_work/2.0.0/navigation/net9/reference.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="assets/neko-purple-light.png" alt="NekoLib.Navigation &#183; .NET 9">
+            NekoLib.Navigation &#183; .NET 9
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="nekolibnavigation-api-reference">NekoLib.Navigation API reference</h1>
+
+<p>Browse by task for .NET 9.</p>
+<p><a id="pkg-nekolib-navigation"></a></p>
+<h2 id="configure-the-host-and-register-pages">Configure the host and register pages</h2>
+<p>Mount a context and configure which pages the application can open.</p>
+<p><a class="xref" href="api/NekoLib.Navigation.Bootstrap.PageNavBootstrap.html">PageNavBootstrap</a> · <a class="xref" href="api/NekoLib.Navigation.Runtime.Registry.PageRegistry.html">PageRegistry</a> · <a class="xref" href="api/NekoLib.Navigation.Contracts.Platform.IPlatformAdapter.html">IPlatformAdapter</a></p>
+<h2 id="navigate-and-manage-history">Navigate and manage history</h2>
+<p>Switch pages, inspect the navigation result and follow history entries.</p>
+<p><a class="xref" href="api/NekoLib.Navigation.NavigationService.html">NavigationService</a> · <a class="xref" href="api/NekoLib.Navigation.Metadata.NavigationResult.html">NavigationResult</a> · <a class="xref" href="api/NekoLib.Navigation.Runtime.History.NavigationHistory.html">NavigationHistory</a></p>
+<h2 id="control-access-with-guards">Control access with guards</h2>
+<p>Evaluate a navigation request against authentication and permission rules.</p>
+<p><a class="xref" href="api/NekoLib.Navigation.Contracts.Guards.IGuard.html">IGuard</a> · <a class="xref" href="api/NekoLib.Navigation.Contracts.Guards.GuardContext.html">GuardContext</a> · <a class="xref" href="api/NekoLib.Navigation.Runtime.Guards.RequireAuthenticatedGuard.html">RequireAuthenticatedGuard</a> · <a class="xref" href="api/NekoLib.Navigation.Runtime.Guards.RequirePermissionGuard.html">RequirePermissionGuard</a></p>
+<h2 id="manage-sessions-and-idle-behavior">Manage sessions and idle behavior</h2>
+<p>Work with the navigation session, observe interaction and configure idle handling.</p>
+<p><a class="xref" href="api/NekoLib.Navigation.Runtime.Session.NavigationSession.html">NavigationSession</a> · <a class="xref" href="api/NekoLib.Navigation.Bootstrap.PageNavBootstrap.html#NekoLib_Navigation_Bootstrap_PageNavBootstrap_UseIdleTimeout_System_TimeSpan_">UseIdleTimeout(TimeSpan)</a> · <a class="xref" href="api/NekoLib.Navigation.Bootstrap.PageNavBootstrap.html#NekoLib_Navigation_Bootstrap_PageNavBootstrap_UseSessionTimeout_System_TimeSpan_">UseSessionTimeout(TimeSpan)</a> · <a class="xref" href="api/NekoLib.Navigation.NavigationService.html#NekoLib_Navigation_NavigationService_NotifyUserInteraction">NotifyUserInteraction()</a> · <a class="xref" href="api/NekoLib.Navigation.Contracts.Runtime.IInteractionObserverService.html">IInteractionObserverService</a> · <a class="xref" href="api/NekoLib.Navigation.Contracts.Platform.ITimerAdapter.html">ITimerAdapter</a></p>
+<h2 id="show-dialogs-prompts-popovers-and-toasts">Show dialogs, prompts, popovers and toasts</h2>
+<p>Choose a service for the interaction and handle its result or dismissal.</p>
+<p><a class="xref" href="api/NekoLib.Navigation.Contracts.Runtime.IDialogService.html">IDialogService</a> · <a class="xref" href="api/NekoLib.Navigation.Contracts.Runtime.IPromptService.html">IPromptService</a> · <a class="xref" href="api/NekoLib.Navigation.Contracts.Pages.IPromptDraftState.html">IPromptDraftState</a> · <a class="xref" href="api/NekoLib.Navigation.Contracts.Runtime.IPopoverService.html">IPopoverService</a> · <a class="xref" href="api/NekoLib.Navigation.Contracts.Runtime.IToastService.html">IToastService</a></p>
+<h2 id="browse-all-namespaces">Browse all namespaces</h2>
+<p>Open <a class="xref" href="api/NekoLib.Navigation.html">NekoLib.Navigation</a> to explore the complete namespace tree for this framework.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Navigation 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

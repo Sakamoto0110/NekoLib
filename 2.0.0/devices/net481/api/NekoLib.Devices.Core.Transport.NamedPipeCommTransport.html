@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>Class NamedPipeCommTransport | NekoLib.Devices &#183; .NET Framework 4.8.1 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class NamedPipeCommTransport | NekoLib.Devices &#183; .NET Framework 4.8.1 ">
+      
+      <meta name="description" content="Byte-stream transport backed by a named-pipe client. Accepts a bare pipe name, \.\pipe\name, or the emulator&#39;s pipe://\.\pipe\name endpoint form.">
+      <link rel="icon" href="../assets/neko-purple-light.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../assets/neko-purple-light.png" alt="NekoLib.Devices &#183; .NET Framework 4.8.1">
+            NekoLib.Devices &#183; .NET Framework 4.8.1
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="NekoLib.Devices.Core.Transport.NamedPipeCommTransport">
+
+
+
+  <h1 id="NekoLib_Devices_Core_Transport_NamedPipeCommTransport" data-uid="NekoLib.Devices.Core.Transport.NamedPipeCommTransport" class="text-break">
+Class NamedPipeCommTransport  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">NekoLib</span>.<span class="xref">Devices</span>.<span class="xref">Core</span>.<a class="xref" href="NekoLib.Devices.Core.Transport.html">Transport</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>NekoLib.Devices.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Byte-stream transport backed by a named-pipe client.
+Accepts a bare pipe name, <code>\.\pipe\name</code>, or the emulator's
+<code>pipe://\.\pipe\name</code> endpoint form.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class NamedPipeCommTransport : StreamCommTransport, ICommTransport, IDisposable, IAsyncDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="NekoLib.Devices.Core.Transport.StreamCommTransport.html">StreamCommTransport</a></div>
+      <div><span class="xref">NamedPipeCommTransport</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="NekoLib.Devices.Core.Transport.ICommTransport.html">ICommTransport</a></div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iasyncdisposable">IAsyncDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_Configure_NekoLib_Devices_Core_Abstractions_SerialConfig_">StreamCommTransport.Configure(SerialConfig)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_Open_System_String_System_Threading_CancellationToken_">StreamCommTransport.Open(string, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_Open_System_Threading_CancellationToken_">StreamCommTransport.Open(CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_Close">StreamCommTransport.Close()</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_Write_System_String_System_Threading_CancellationToken_">StreamCommTransport.Write(string, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_Write_System_Byte___System_Int32_System_Int32_System_Threading_CancellationToken_">StreamCommTransport.Write(byte[], int, int, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_ReadLine_System_Int32_System_Threading_CancellationToken_">StreamCommTransport.ReadLine(int, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_ReadExact_System_Int32_System_Int32_System_Threading_CancellationToken_">StreamCommTransport.ReadExact(int, int, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_ReadAll_System_Int32_System_Int32_System_Threading_CancellationToken_">StreamCommTransport.ReadAll(int, int, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_DisposeAsync">StreamCommTransport.DisposeAsync()</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_Dispose">StreamCommTransport.Dispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_Log">StreamCommTransport.Log</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_PortInfo">StreamCommTransport.PortInfo</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_PortName">StreamCommTransport.PortName</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_IsOpen">StreamCommTransport.IsOpen</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="NekoLib_Devices_Core_Transport_NamedPipeCommTransport__ctor_" data-uid="NekoLib.Devices.Core.Transport.NamedPipeCommTransport.#ctor*"></a>
+
+  <h3 id="NekoLib_Devices_Core_Transport_NamedPipeCommTransport__ctor" data-uid="NekoLib.Devices.Core.Transport.NamedPipeCommTransport.#ctor">
+  NamedPipeCommTransport()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a named-pipe transport without a configured endpoint.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NamedPipeCommTransport()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Devices_Core_Transport_NamedPipeCommTransport__ctor_" data-uid="NekoLib.Devices.Core.Transport.NamedPipeCommTransport.#ctor*"></a>
+
+  <h3 id="NekoLib_Devices_Core_Transport_NamedPipeCommTransport__ctor_System_String_" data-uid="NekoLib.Devices.Core.Transport.NamedPipeCommTransport.#ctor(System.String)">
+  NamedPipeCommTransport(string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a named-pipe transport for a pipe name or endpoint.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NamedPipeCommTransport(string pipeNameOrEndpoint)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>pipeNameOrEndpoint</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Bare pipe name or supported named-pipe endpoint.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Devices_Core_Transport_NamedPipeCommTransport__ctor_" data-uid="NekoLib.Devices.Core.Transport.NamedPipeCommTransport.#ctor*"></a>
+
+  <h3 id="NekoLib_Devices_Core_Transport_NamedPipeCommTransport__ctor_System_String_System_String_" data-uid="NekoLib.Devices.Core.Transport.NamedPipeCommTransport.#ctor(System.String,System.String)">
+  NamedPipeCommTransport(string, string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a named-pipe transport for a server and pipe name.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NamedPipeCommTransport(string serverName, string pipeName)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>serverName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Non-blank server name; use <code>.</code> for the local machine.</p>
+</dd>
+    <dt><code>pipeName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Non-blank pipe name.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="NekoLib_Devices_Core_Transport_NamedPipeCommTransport_ConnectTimeout_" data-uid="NekoLib.Devices.Core.Transport.NamedPipeCommTransport.ConnectTimeout*"></a>
+
+  <h3 id="NekoLib_Devices_Core_Transport_NamedPipeCommTransport_ConnectTimeout" data-uid="NekoLib.Devices.Core.Transport.NamedPipeCommTransport.ConnectTimeout">
+  ConnectTimeout
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Maximum time allowed for establishing a pipe connection.
+The default is 5000 milliseconds. Zero disables the client-side
+connect timeout and negative values are rejected when opening.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int ConnectTimeout { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Devices_Core_Transport_NamedPipeCommTransport_TransportName_" data-uid="NekoLib.Devices.Core.Transport.NamedPipeCommTransport.TransportName*"></a>
+
+  <h3 id="NekoLib_Devices_Core_Transport_NamedPipeCommTransport_TransportName" data-uid="NekoLib.Devices.Core.Transport.NamedPipeCommTransport.TransportName">
+  TransportName
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Human-readable transport name used in diagnostics.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override string TransportName { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="NekoLib_Devices_Core_Transport_NamedPipeCommTransport_ConnectStream_" data-uid="NekoLib.Devices.Core.Transport.NamedPipeCommTransport.ConnectStream*"></a>
+
+  <h3 id="NekoLib_Devices_Core_Transport_NamedPipeCommTransport_ConnectStream_System_String_System_Threading_CancellationToken_" data-uid="NekoLib.Devices.Core.Transport.NamedPipeCommTransport.ConnectStream(System.String,System.Threading.CancellationToken)">
+  ConnectStream(string, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates and connects the underlying stream.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override Task&lt;Stream&gt; ConnectStream(string normalizedEndpoint, CancellationToken ct)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>normalizedEndpoint</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Canonical endpoint returned by <a class="xref" href="NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_NormalizeEndpoint_System_String_">NormalizeEndpoint(string)</a>.</p>
+</dd>
+    <dt><code>ct</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token governing connection.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a>&gt;</dt>
+    <dd><p>A connected caller-owned stream that this base class closes and disposes.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Devices_Core_Transport_NamedPipeCommTransport_NormalizeEndpoint_" data-uid="NekoLib.Devices.Core.Transport.NamedPipeCommTransport.NormalizeEndpoint*"></a>
+
+  <h3 id="NekoLib_Devices_Core_Transport_NamedPipeCommTransport_NormalizeEndpoint_System_String_" data-uid="NekoLib.Devices.Core.Transport.NamedPipeCommTransport.NormalizeEndpoint(System.String)">
+  NormalizeEndpoint(string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Normalizes and validates a transport-specific endpoint.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override string NormalizeEndpoint(string endpoint)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>endpoint</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Caller-supplied endpoint.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The canonical endpoint stored and passed to <a class="xref" href="NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_ConnectStream_System_String_System_Threading_CancellationToken_">ConnectStream(string, CancellationToken)</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Devices 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

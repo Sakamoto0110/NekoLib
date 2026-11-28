@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>Namespace NekoLib.Navigation.Wpf.Hosting | NekoLib.Navigation &#183; .NET 9 (Windows) </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Namespace NekoLib.Navigation.Wpf.Hosting | NekoLib.Navigation &#183; .NET 9 (Windows) ">
+      
+      
+      <link rel="icon" href="../assets/neko-purple-light.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../assets/neko-purple-light.png" alt="NekoLib.Navigation &#183; .NET 9 (Windows)">
+            NekoLib.Navigation &#183; .NET 9 (Windows)
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="NekoLib.Navigation.Wpf.Hosting">
+
+  <h1 id="NekoLib_Navigation_Wpf_Hosting" data-uid="NekoLib.Navigation.Wpf.Hosting" class="text-break">Namespace NekoLib.Navigation.Wpf.Hosting</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="markdown level0 remarks"></div>
+
+    <h3 id="classes">
+Classes
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.Wpf.Hosting.AutoDismissPopoverBase.html">AutoDismissPopoverBase</a></dt>
+      <dd><p>Popover that auto-dismisses when it loses focus. The default
+<a class="xref" href="NekoLib.Navigation.Wpf.Hosting.AutoDismissPopoverBase.html#NekoLib_Navigation_Wpf_Hosting_AutoDismissPopoverBase_OnUnfocusAsync">OnUnfocusAsync()</a> resolves the completion callback with
+<code>false</code>; override to add policy (e.g. confirm before closing).
+The platform's
+<a class="xref" href="../../../navigation/net9/api/NekoLib.Navigation.Contracts.Platform.IFocusObserverAdapter.html">IFocusObserverAdapter</a>
+raises the unfocus notification when keyboard focus leaves this popover's
+subtree or the owning window deactivates.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.Wpf.Hosting.DialogViewBase.html">DialogViewBase</a></dt>
+      <dd><p>WPF base class for dialog views. Subclasses call <a class="xref" href="NekoLib.Navigation.Wpf.Hosting.DialogViewBase.html#NekoLib_Navigation_Wpf_Hosting_DialogViewBase_Confirm">Confirm()</a> /
+<a class="xref" href="NekoLib.Navigation.Wpf.Hosting.DialogViewBase.html#NekoLib_Navigation_Wpf_Hosting_DialogViewBase_Cancel">Cancel()</a> to resolve the awaiting service task. Centers itself
+within the host using the designer-defined Width/Height (or default
+UserControl sizing).</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.Wpf.Hosting.PageView.html">PageView</a></dt>
+      <dd><p>WPF base class for navigated pages. Mirrors the WinForms PageView: implements
+IPageView + IPageLifecycle + IPageVisibility and exposes a design-time-safe
+DesignMode check.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.Wpf.Hosting.PopoverViewBase.html">PopoverViewBase</a></dt>
+      <dd><p>WPF base class for popover views (non-blocking overlays). Subclasses call
+<a class="xref" href="NekoLib.Navigation.Wpf.Hosting.PopoverViewBase.html#NekoLib_Navigation_Wpf_Hosting_PopoverViewBase_Complete_System_Boolean_">Complete(bool)</a> to resolve the awaiting service task. Unlike
+<a class="xref" href="NekoLib.Navigation.Wpf.Hosting.DialogViewBase.html">DialogViewBase</a>, popovers do NOT center themselves — the
+designer-defined alignment, margin, or attached Canvas position is
+preserved so subclasses keep full control of placement.</p>
+<p>
+For auto-dismissal on focus loss, derive from
+<a class="xref" href="NekoLib.Navigation.Wpf.Hosting.AutoDismissPopoverBase.html">AutoDismissPopoverBase</a> instead, or implement
+<a class="xref" href="../../../navigation/net9/api/NekoLib.Navigation.Contracts.Pages.IUnfocusAware.html">IUnfocusAware</a> directly.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.Wpf.Hosting.PromptViewBase-1.html">PromptViewBase&lt;TResult&gt;</a></dt>
+      <dd><p>WPF base class for prompt views (typed result). Subclasses call
+<a class="xref" href="NekoLib.Navigation.Wpf.Hosting.PromptViewBase-1.html#NekoLib_Navigation_Wpf_Hosting_PromptViewBase_1_CompletePrompt__0_">CompletePrompt(TResult?)</a> to resolve the awaiting service task.
+Centered, like <a class="xref" href="NekoLib.Navigation.Wpf.Hosting.DialogViewBase.html">DialogViewBase</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.Wpf.Hosting.ToastViewBase.html">ToastViewBase</a></dt>
+      <dd><p>WPF base class for toast views. Anchored to bottom-right by default and
+dismisses on click (early-dismiss equivalent to the WinForms toast base).</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.Wpf.Hosting.WpfLayeredPageHostBase.html">WpfLayeredPageHostBase</a></dt>
+      <dd><p>Managed host that layers content pages and transient surfaces (toasts, dialogs,
+prompts, the loading mask) inside a single Panel. Pages stay at the bottom of
+the Z-order; every other child is kept above them so surfaces remain visible.
+Mirrors WinFormsLayeredPageHostBase.</p>
+</dd>
+    </dl>
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Navigation 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

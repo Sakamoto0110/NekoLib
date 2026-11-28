@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>Namespace NekoLib.Navigation.Contracts.Runtime | NekoLib.Navigation &#183; .NET 9 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Namespace NekoLib.Navigation.Contracts.Runtime | NekoLib.Navigation &#183; .NET 9 ">
+      
+      
+      <link rel="icon" href="../assets/neko-purple-light.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../assets/neko-purple-light.png" alt="NekoLib.Navigation &#183; .NET 9">
+            NekoLib.Navigation &#183; .NET 9
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="NekoLib.Navigation.Contracts.Runtime">
+
+  <h1 id="NekoLib_Navigation_Contracts_Runtime" data-uid="NekoLib.Navigation.Contracts.Runtime" class="text-break">Namespace NekoLib.Navigation.Contracts.Runtime</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="markdown level0 remarks"></div>
+
+    <h3 id="interfaces">
+Interfaces
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.Contracts.Runtime.IDialogService.html">IDialogService</a></dt>
+      <dd><p>Blocking, awaitable service for binary-choice dialogs (Confirm / Cancel).
+Background interaction is blocked while the dialog is on screen.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.Contracts.Runtime.IInteractionObserverService.html">IInteractionObserverService</a></dt>
+      <dd><p>Reports host-level user interaction used to restart the idle timeout.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.Contracts.Runtime.IPopoverService.html">IPopoverService</a></dt>
+      <dd><p>Non-blocking overlay service. Mirrors <a class="xref" href="NekoLib.Navigation.Contracts.Runtime.IDialogService.html">IDialogService</a> in shape
+but never engages an <a class="xref" href="NekoLib.Navigation.Contracts.Platform.IInteractionBlocker.html">IInteractionBlocker</a>.
+Views that implement <a class="xref" href="NekoLib.Navigation.Contracts.Pages.IUnfocusAware.html">IUnfocusAware</a> receive an unfocus
+notification from the platform focus observer and may resolve their own
+completion callback to auto-dismiss.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.Contracts.Runtime.IPromptService.html">IPromptService</a></dt>
+      <dd><p>Blocking, awaitable service for modal prompts that produce a typed result.
+Background interaction is blocked (when an IInteractionBlocker is available)
+while a prompt is visible.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.Contracts.Runtime.IToastService.html">IToastService</a></dt>
+      <dd><p>Fire-and-forget service for ephemeral visual surfaces (toasts).
+Calling <a class="xref" href="NekoLib.Navigation.Contracts.Runtime.IToastService.html#NekoLib_Navigation_Contracts_Runtime_IToastService_ShowToast__1_System_Object_System_Int32_">ShowToast&lt;TToast&gt;(object?, int)</a> replaces any toast currently on screen.</p>
+</dd>
+    </dl>
+    <h3 id="enums">
+Enums
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.Contracts.Runtime.InteractionObservationMode.html">InteractionObservationMode</a></dt>
+      <dd><p>Chooses which native events renew navigation idle activity.</p>
+</dd>
+    </dl>
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Navigation 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

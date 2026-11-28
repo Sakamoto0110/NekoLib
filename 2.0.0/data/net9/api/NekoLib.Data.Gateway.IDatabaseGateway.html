@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>Interface IDatabaseGateway | NekoLib.Data &#183; .NET 9 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Interface IDatabaseGateway | NekoLib.Data &#183; .NET 9 ">
+      
+      <meta name="description" content="Combines the query, command, transaction, and asynchronous-streaming capability views exposed by a database gateway.">
+      <link rel="icon" href="../assets/neko-purple-light.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../assets/neko-purple-light.png" alt="NekoLib.Data &#183; .NET 9">
+            NekoLib.Data &#183; .NET 9
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="NekoLib.Data.Gateway.IDatabaseGateway">
+
+
+
+  <h1 id="NekoLib_Data_Gateway_IDatabaseGateway" data-uid="NekoLib.Data.Gateway.IDatabaseGateway" class="text-break">
+Interface IDatabaseGateway  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">NekoLib</span>.<a class="xref" href="NekoLib.Data.html">Data</a>.<a class="xref" href="NekoLib.Data.Gateway.html">Gateway</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>NekoLib.Data.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Combines the query, command, transaction, and asynchronous-streaming
+capability views exposed by a database gateway.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public interface IDatabaseGateway : IDqlGateway, IRawQueryGateway, IDtoQueryGateway, IDynamicQueryGateway, IDqlStreamingGateway, IDmlGateway, ITclGateway</code></pre>
+  </div>
+
+
+
+
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IRawQueryGateway.html#NekoLib_Data_Gateway_IRawQueryGateway_ContainsData_System_String_System_Threading_CancellationToken_">IRawQueryGateway.ContainsData(string, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IRawQueryGateway.html#NekoLib_Data_Gateway_IRawQueryGateway_ContainsData_System_String_System_Collections_Generic_Dictionary_System_String_System_Object__System_Threading_CancellationToken_">IRawQueryGateway.ContainsData(string, Dictionary&lt;string, object&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IRawQueryGateway.html#NekoLib_Data_Gateway_IRawQueryGateway_ContainsData_System_String_NekoLib_Data_DbSession_System_Threading_CancellationToken_">IRawQueryGateway.ContainsData(string, DbSession, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IRawQueryGateway.html#NekoLib_Data_Gateway_IRawQueryGateway_ContainsData_System_String_System_Collections_Generic_Dictionary_System_String_System_Object__NekoLib_Data_DbSession_System_Threading_CancellationToken_">IRawQueryGateway.ContainsData(string, Dictionary&lt;string, object&gt;, DbSession, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IRawQueryGateway.html#NekoLib_Data_Gateway_IRawQueryGateway_GetRaw_System_String_System_Collections_Generic_Dictionary_System_String_System_Object__System_Threading_CancellationToken_">IRawQueryGateway.GetRaw(string, Dictionary&lt;string, object&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IRawQueryGateway.html#NekoLib_Data_Gateway_IRawQueryGateway_GetRaw_System_String_System_Collections_Generic_Dictionary_System_String_System_Object__NekoLib_Data_DbSession_System_Threading_CancellationToken_">IRawQueryGateway.GetRaw(string, Dictionary&lt;string, object&gt;, DbSession, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IRawQueryGateway.html#NekoLib_Data_Gateway_IRawQueryGateway_GetRaw_NekoLib_Data_Query_QueryBuilder_System_Threading_CancellationToken_">IRawQueryGateway.GetRaw(QueryBuilder, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IRawQueryGateway.html#NekoLib_Data_Gateway_IRawQueryGateway_GetRaw_NekoLib_Data_Query_QueryBuilder_NekoLib_Data_DbSession_System_Threading_CancellationToken_">IRawQueryGateway.GetRaw(QueryBuilder, DbSession, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IRawQueryGateway.html#NekoLib_Data_Gateway_IRawQueryGateway_ReadRaw_System_String_System_Action_System_Collections_Generic_Dictionary_System_String_NekoLib_Data_RecordItem___System_Threading_CancellationToken_">IRawQueryGateway.ReadRaw(string, Action&lt;Dictionary&lt;string, RecordItem&gt;&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IRawQueryGateway.html#NekoLib_Data_Gateway_IRawQueryGateway_ReadRaw_System_String_System_Collections_Generic_Dictionary_System_String_System_Object__System_Action_System_Collections_Generic_Dictionary_System_String_NekoLib_Data_RecordItem___NekoLib_Data_DbSession_System_Threading_CancellationToken_">IRawQueryGateway.ReadRaw(string, Dictionary&lt;string, object&gt;, Action&lt;Dictionary&lt;string, RecordItem&gt;&gt;, DbSession, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IRawQueryGateway.html#NekoLib_Data_Gateway_IRawQueryGateway_ReadRaw_NekoLib_Data_Query_QueryBuilder_System_Action_System_Collections_Generic_Dictionary_System_String_NekoLib_Data_RecordItem___System_Threading_CancellationToken_">IRawQueryGateway.ReadRaw(QueryBuilder, Action&lt;Dictionary&lt;string, RecordItem&gt;&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IRawQueryGateway.html#NekoLib_Data_Gateway_IRawQueryGateway_ReadRaw_NekoLib_Data_Query_QueryBuilder_System_Action_System_Collections_Generic_Dictionary_System_String_NekoLib_Data_RecordItem___NekoLib_Data_DbSession_System_Threading_CancellationToken_">IRawQueryGateway.ReadRaw(QueryBuilder, Action&lt;Dictionary&lt;string, RecordItem&gt;&gt;, DbSession, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IDtoQueryGateway.html#NekoLib_Data_Gateway_IDtoQueryGateway_GetDto__1_System_String_System_Collections_Generic_Dictionary_System_String_System_Object__System_Threading_CancellationToken_">IDtoQueryGateway.GetDto&lt;T&gt;(string, Dictionary&lt;string, object&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IDtoQueryGateway.html#NekoLib_Data_Gateway_IDtoQueryGateway_GetDto__1_System_String_System_Collections_Generic_Dictionary_System_String_System_Object__NekoLib_Data_DbSession_System_Threading_CancellationToken_">IDtoQueryGateway.GetDto&lt;T&gt;(string, Dictionary&lt;string, object&gt;, DbSession, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IDtoQueryGateway.html#NekoLib_Data_Gateway_IDtoQueryGateway_GetDto__1_NekoLib_Data_Query_QueryBuilder_System_Threading_CancellationToken_">IDtoQueryGateway.GetDto&lt;T&gt;(QueryBuilder, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IDtoQueryGateway.html#NekoLib_Data_Gateway_IDtoQueryGateway_GetDto__1_NekoLib_Data_Query_QueryBuilder_NekoLib_Data_DbSession_System_Threading_CancellationToken_">IDtoQueryGateway.GetDto&lt;T&gt;(QueryBuilder, DbSession, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IDtoQueryGateway.html#NekoLib_Data_Gateway_IDtoQueryGateway_ReadDto__1_NekoLib_Data_Query_QueryBuilder_System_Action___0__System_Threading_CancellationToken_">IDtoQueryGateway.ReadDto&lt;T&gt;(QueryBuilder, Action&lt;T&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IDtoQueryGateway.html#NekoLib_Data_Gateway_IDtoQueryGateway_ReadDto__1_NekoLib_Data_Query_QueryBuilder_System_Action___0__NekoLib_Data_DbSession_System_Threading_CancellationToken_">IDtoQueryGateway.ReadDto&lt;T&gt;(QueryBuilder, Action&lt;T&gt;, DbSession, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IDynamicQueryGateway.html#NekoLib_Data_Gateway_IDynamicQueryGateway_GetDynamic_NekoLib_Data_Query_QueryBuilder_System_Threading_CancellationToken_">IDynamicQueryGateway.GetDynamic(QueryBuilder, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IDynamicQueryGateway.html#NekoLib_Data_Gateway_IDynamicQueryGateway_GetDynamic_NekoLib_Data_Query_QueryBuilder_NekoLib_Data_DbSession_System_Threading_CancellationToken_">IDynamicQueryGateway.GetDynamic(QueryBuilder, DbSession, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IDynamicQueryGateway.html#NekoLib_Data_Gateway_IDynamicQueryGateway_ReadDynamic_NekoLib_Data_Query_QueryBuilder_System_Action_NekoLib_Data_Dynamic_DynamicRow__System_Threading_CancellationToken_">IDynamicQueryGateway.ReadDynamic(QueryBuilder, Action&lt;DynamicRow&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IDynamicQueryGateway.html#NekoLib_Data_Gateway_IDynamicQueryGateway_ReadDynamic_NekoLib_Data_Query_QueryBuilder_System_Action_NekoLib_Data_Dynamic_DynamicRow__NekoLib_Data_DbSession_System_Threading_CancellationToken_">IDynamicQueryGateway.ReadDynamic(QueryBuilder, Action&lt;DynamicRow&gt;, DbSession, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IDqlStreamingGateway.html#NekoLib_Data_Gateway_IDqlStreamingGateway_StreamRaw_System_String_System_Collections_Generic_Dictionary_System_String_System_Object__System_Threading_CancellationToken_">IDqlStreamingGateway.StreamRaw(string, Dictionary&lt;string, object&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IDqlStreamingGateway.html#NekoLib_Data_Gateway_IDqlStreamingGateway_StreamRaw_System_String_System_Collections_Generic_Dictionary_System_String_System_Object__NekoLib_Data_DbSession_System_Threading_CancellationToken_">IDqlStreamingGateway.StreamRaw(string, Dictionary&lt;string, object&gt;, DbSession, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IDqlStreamingGateway.html#NekoLib_Data_Gateway_IDqlStreamingGateway_StreamDto__1_NekoLib_Data_Query_QueryBuilder_System_Threading_CancellationToken_">IDqlStreamingGateway.StreamDto&lt;T&gt;(QueryBuilder, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IDqlStreamingGateway.html#NekoLib_Data_Gateway_IDqlStreamingGateway_StreamDto__1_NekoLib_Data_Query_QueryBuilder_NekoLib_Data_DbSession_System_Threading_CancellationToken_">IDqlStreamingGateway.StreamDto&lt;T&gt;(QueryBuilder, DbSession, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IDqlStreamingGateway.html#NekoLib_Data_Gateway_IDqlStreamingGateway_StreamDynamic_NekoLib_Data_Query_QueryBuilder_System_Threading_CancellationToken_">IDqlStreamingGateway.StreamDynamic(QueryBuilder, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IDqlStreamingGateway.html#NekoLib_Data_Gateway_IDqlStreamingGateway_StreamDynamic_NekoLib_Data_Query_QueryBuilder_NekoLib_Data_DbSession_System_Threading_CancellationToken_">IDqlStreamingGateway.StreamDynamic(QueryBuilder, DbSession, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IDmlGateway.html#NekoLib_Data_Gateway_IDmlGateway_Insert_System_String_System_Collections_Generic_Dictionary_System_String_System_Object__System_Threading_CancellationToken_">IDmlGateway.Insert(string, Dictionary&lt;string, object&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IDmlGateway.html#NekoLib_Data_Gateway_IDmlGateway_Insert_System_String_System_Collections_Generic_Dictionary_System_String_System_Object__NekoLib_Data_DbSession_System_Threading_CancellationToken_">IDmlGateway.Insert(string, Dictionary&lt;string, object&gt;, DbSession, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IDmlGateway.html#NekoLib_Data_Gateway_IDmlGateway_Update_System_String_System_Collections_Generic_Dictionary_System_String_System_Object__System_Threading_CancellationToken_">IDmlGateway.Update(string, Dictionary&lt;string, object&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IDmlGateway.html#NekoLib_Data_Gateway_IDmlGateway_Update_System_String_System_Collections_Generic_Dictionary_System_String_System_Object__NekoLib_Data_DbSession_System_Threading_CancellationToken_">IDmlGateway.Update(string, Dictionary&lt;string, object&gt;, DbSession, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IDmlGateway.html#NekoLib_Data_Gateway_IDmlGateway_Delete_System_String_System_Collections_Generic_Dictionary_System_String_System_Object__System_Threading_CancellationToken_">IDmlGateway.Delete(string, Dictionary&lt;string, object&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IDmlGateway.html#NekoLib_Data_Gateway_IDmlGateway_Delete_System_String_System_Collections_Generic_Dictionary_System_String_System_Object__NekoLib_Data_DbSession_System_Threading_CancellationToken_">IDmlGateway.Delete(string, Dictionary&lt;string, object&gt;, DbSession, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IDmlGateway.html#NekoLib_Data_Gateway_IDmlGateway_Insert_NekoLib_Data_Query_QueryBuilder_System_Threading_CancellationToken_">IDmlGateway.Insert(QueryBuilder, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IDmlGateway.html#NekoLib_Data_Gateway_IDmlGateway_Insert_NekoLib_Data_Query_QueryBuilder_NekoLib_Data_DbSession_System_Threading_CancellationToken_">IDmlGateway.Insert(QueryBuilder, DbSession, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IDmlGateway.html#NekoLib_Data_Gateway_IDmlGateway_Update_NekoLib_Data_Query_QueryBuilder_System_Threading_CancellationToken_">IDmlGateway.Update(QueryBuilder, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IDmlGateway.html#NekoLib_Data_Gateway_IDmlGateway_Update_NekoLib_Data_Query_QueryBuilder_NekoLib_Data_DbSession_System_Threading_CancellationToken_">IDmlGateway.Update(QueryBuilder, DbSession, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IDmlGateway.html#NekoLib_Data_Gateway_IDmlGateway_Delete_NekoLib_Data_Query_QueryBuilder_System_Threading_CancellationToken_">IDmlGateway.Delete(QueryBuilder, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.IDmlGateway.html#NekoLib_Data_Gateway_IDmlGateway_Delete_NekoLib_Data_Query_QueryBuilder_NekoLib_Data_DbSession_System_Threading_CancellationToken_">IDmlGateway.Delete(QueryBuilder, DbSession, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="NekoLib.Data.Gateway.ITclGateway.html#NekoLib_Data_Gateway_ITclGateway_OpenSessionAsync_System_Threading_CancellationToken_">ITclGateway.OpenSessionAsync(CancellationToken)</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Data 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

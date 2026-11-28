@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>Interface ITelemetryOperation | NekoLib.Core &#183; .NET 9 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Interface ITelemetryOperation | NekoLib.Core &#183; .NET 9 ">
+      
+      <meta name="description" content="Represents one caller-owned telemetry operation in progress.">
+      <link rel="icon" href="../assets/neko-purple-light.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../assets/neko-purple-light.png" alt="NekoLib.Core &#183; .NET 9">
+            NekoLib.Core &#183; .NET 9
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="NekoLib.Core.Telemetry.ITelemetryOperation">
+
+
+
+  <h1 id="NekoLib_Core_Telemetry_ITelemetryOperation" data-uid="NekoLib.Core.Telemetry.ITelemetryOperation" class="text-break">
+Interface ITelemetryOperation  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">NekoLib</span>.<a class="xref" href="NekoLib.Core.html">Core</a>.<a class="xref" href="NekoLib.Core.Telemetry.html">Telemetry</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>NekoLib.Core.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Represents one caller-owned telemetry operation in progress.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public interface ITelemetryOperation</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 id="NekoLib_Core_Telemetry_ITelemetryOperation_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>The contract is intentionally not disposable. Callers explicitly record
+checkpoints and one terminal outcome; abandoning an operation does not
+invent an outcome.</p>
+</div>
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="NekoLib_Core_Telemetry_ITelemetryOperation_IsCompleted_" data-uid="NekoLib.Core.Telemetry.ITelemetryOperation.IsCompleted*"></a>
+
+  <h3 id="NekoLib_Core_Telemetry_ITelemetryOperation_IsCompleted" data-uid="NekoLib.Core.Telemetry.ITelemetryOperation.IsCompleted">
+  IsCompleted
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether a terminal completion has been accepted.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">bool IsCompleted { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Core_Telemetry_ITelemetryOperation_OperationId_" data-uid="NekoLib.Core.Telemetry.ITelemetryOperation.OperationId*"></a>
+
+  <h3 id="NekoLib_Core_Telemetry_ITelemetryOperation_OperationId" data-uid="NekoLib.Core.Telemetry.ITelemetryOperation.OperationId">
+  OperationId
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the implementation-selected correlation identity.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">string OperationId { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="NekoLib_Core_Telemetry_ITelemetryOperation_Checkpoint_" data-uid="NekoLib.Core.Telemetry.ITelemetryOperation.Checkpoint*"></a>
+
+  <h3 id="NekoLib_Core_Telemetry_ITelemetryOperation_Checkpoint_System_String_System_Collections_Generic_IReadOnlyDictionary_System_String_System_Object__" data-uid="NekoLib.Core.Telemetry.ITelemetryOperation.Checkpoint(System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.Object})">
+  Checkpoint(string, IReadOnlyDictionary&lt;string, object&gt;?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Records an intermediate checkpoint.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">TimeSpan Checkpoint(string name, IReadOnlyDictionary&lt;string, object&gt;? dimensions = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Non-null checkpoint name.</p>
+</dd>
+    <dt><code>dimensions</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2">IReadOnlyDictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>&gt;</dt>
+    <dd><p>Optional checkpoint dimensions.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a></dt>
+    <dd><p>The implementation's monotonic elapsed time for the checkpoint.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="NekoLib_Core_Telemetry_ITelemetryOperation_Checkpoint_System_String_System_Collections_Generic_IReadOnlyDictionary_System_String_System_Object___remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>A concrete implementation defines duplicate names and calls made after
+completion. Dimension values remain application-owned evidence.</p>
+</div>
+
+
+
+
+  <a id="NekoLib_Core_Telemetry_ITelemetryOperation_Complete_" data-uid="NekoLib.Core.Telemetry.ITelemetryOperation.Complete*"></a>
+
+  <h3 id="NekoLib_Core_Telemetry_ITelemetryOperation_Complete_NekoLib_Core_Telemetry_TelemetryOutcome_System_Collections_Generic_IReadOnlyDictionary_System_String_System_Object__System_Collections_Generic_IReadOnlyDictionary_System_String_System_Double__" data-uid="NekoLib.Core.Telemetry.ITelemetryOperation.Complete(NekoLib.Core.Telemetry.TelemetryOutcome,System.Collections.Generic.IReadOnlyDictionary{System.String,System.Object},System.Collections.Generic.IReadOnlyDictionary{System.String,System.Double})">
+  Complete(TelemetryOutcome, IReadOnlyDictionary&lt;string, object&gt;?, IReadOnlyDictionary&lt;string, double&gt;?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Attempts to record the terminal outcome and terminal evidence.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">void Complete(TelemetryOutcome outcome, IReadOnlyDictionary&lt;string, object&gt;? dimensions = null, IReadOnlyDictionary&lt;string, double&gt;? measurements = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>outcome</code> <a class="xref" href="NekoLib.Core.Telemetry.TelemetryOutcome.html">TelemetryOutcome</a></dt>
+    <dd><p>Terminal classification supplied by the caller.</p>
+</dd>
+    <dt><code>dimensions</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2">IReadOnlyDictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>&gt;</dt>
+    <dd><p>Optional terminal dimensions.</p>
+</dd>
+    <dt><code>measurements</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2">IReadOnlyDictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a>&gt;</dt>
+    <dd><p>Optional named numeric measurements.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="NekoLib_Core_Telemetry_ITelemetryOperation_Complete_NekoLib_Core_Telemetry_TelemetryOutcome_System_Collections_Generic_IReadOnlyDictionary_System_String_System_Object__System_Collections_Generic_IReadOnlyDictionary_System_String_System_Double___remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Callers should invoke this once. The supplied NekoLib telemetry pipeline
+accepts only the first completion and ignores later attempts. Values are
+not serialized, cloned deeply, validated numerically, or redacted by Core.</p>
+</div>
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Core 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

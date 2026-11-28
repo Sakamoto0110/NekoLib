@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>Class PageNavBootstrap | NekoLib.Navigation &#183; .NET Framework 4.8.1 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class PageNavBootstrap | NekoLib.Navigation &#183; .NET Framework 4.8.1 ">
+      
+      <meta name="description" content="Fluent bootstrap for creating a navigation context, registering pages, wiring platform services, and mounting the static NavigationService facade.">
+      <link rel="icon" href="../assets/neko-purple-light.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../assets/neko-purple-light.png" alt="NekoLib.Navigation &#183; .NET Framework 4.8.1">
+            NekoLib.Navigation &#183; .NET Framework 4.8.1
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap">
+
+
+
+  <h1 id="NekoLib_Navigation_Bootstrap_PageNavBootstrap" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap" class="text-break">
+Class PageNavBootstrap  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">NekoLib</span>.<a class="xref" href="NekoLib.Navigation.html">Navigation</a>.<a class="xref" href="NekoLib.Navigation.Bootstrap.html">Bootstrap</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>NekoLib.Navigation.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Fluent bootstrap for creating a navigation context, registering pages,
+wiring platform services, and mounting the static <code>NavigationService</code>
+facade.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class PageNavBootstrap</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">PageNavBootstrap</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_ConfigurePages_" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.ConfigurePages*"></a>
+
+  <h3 id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_ConfigurePages_System_Action_NekoLib_Navigation_Bootstrap_PageBuilderConfigurator__" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.ConfigurePages(System.Action{NekoLib.Navigation.Bootstrap.PageBuilderConfigurator})">
+  ConfigurePages(Action&lt;PageBuilderConfigurator&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Apply manual page metadata overrides through the fluent page DSL.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PageNavBootstrap ConfigurePages(Action&lt;PageBuilderConfigurator&gt; configureDsl)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>configureDsl</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="NekoLib.Navigation.Bootstrap.PageBuilderConfigurator.html">PageBuilderConfigurator</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Navigation.Bootstrap.PageNavBootstrap.html">PageNavBootstrap</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_ConfigurePages_" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.ConfigurePages*"></a>
+
+  <h3 id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_ConfigurePages_System_Action_NekoLib_Navigation_Bootstrap_PageMetadataBuilder__" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.ConfigurePages(System.Action{NekoLib.Navigation.Bootstrap.PageMetadataBuilder})">
+  ConfigurePages(Action&lt;PageMetadataBuilder&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Apply manual page metadata overrides after attribute defaults.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PageNavBootstrap ConfigurePages(Action&lt;PageMetadataBuilder&gt; configure)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>configure</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="NekoLib.Navigation.Bootstrap.PageMetadataBuilder.html">PageMetadataBuilder</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Navigation.Bootstrap.PageNavBootstrap.html">PageNavBootstrap</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_ConfigureServices_" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.ConfigureServices*"></a>
+
+  <h3 id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_ConfigureServices_System_Action_NekoLib_Navigation_Runtime_Services_ServiceLocator_NekoLib_Navigation_Contracts_Platform_IPlatformAdapter__" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.ConfigureServices(System.Action{NekoLib.Navigation.Runtime.Services.ServiceLocator,NekoLib.Navigation.Contracts.Platform.IPlatformAdapter})">
+  ConfigureServices(Action&lt;ServiceLocator, IPlatformAdapter&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Add application-specific services before the runtime service locator is locked.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PageNavBootstrap ConfigureServices(Action&lt;ServiceLocator, IPlatformAdapter&gt; configure)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>configure</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-2">Action</a>&lt;<a class="xref" href="NekoLib.Navigation.Runtime.Services.ServiceLocator.html">ServiceLocator</a>, <a class="xref" href="NekoLib.Navigation.Contracts.Platform.IPlatformAdapter.html">IPlatformAdapter</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Navigation.Bootstrap.PageNavBootstrap.html">PageNavBootstrap</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_RegisterPagesFromAssembly_" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.RegisterPagesFromAssembly*"></a>
+
+  <h3 id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_RegisterPagesFromAssembly_System_Reflection_Assembly_" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.RegisterPagesFromAssembly(System.Reflection.Assembly)">
+  RegisterPagesFromAssembly(Assembly)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Auto-register pages by scanning an assembly for <code>IPageView</code>
+implementations and page metadata attributes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PageNavBootstrap RegisterPagesFromAssembly(Assembly asm)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>asm</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.reflection.assembly">Assembly</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Navigation.Bootstrap.PageNavBootstrap.html">PageNavBootstrap</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_SetIdle_" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.SetIdle*"></a>
+
+  <h3 id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_SetIdle__1" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.SetIdle``1">
+  SetIdle&lt;TPage&gt;()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Declarative shortcut for marking <code class="typeparamref">TPage</code> as the idle
+page (equivalent to <code>ConfigurePages(cfg =&gt; cfg.Page&lt;TPage&gt;().AsIdle())</code>),
+surfaced at the top level of the fluent chain.</p>
+<p>
+Throws if called more than once on the same bootstrap, or if a
+<code>.AsIdle()</code> call in <a class="xref" href="NekoLib.Navigation.Bootstrap.PageNavBootstrap.html#NekoLib_Navigation_Bootstrap_PageNavBootstrap_ConfigurePages_System_Action_NekoLib_Navigation_Bootstrap_PageBuilderConfigurator__">ConfigurePages(Action&lt;PageBuilderConfigurator&gt;)</a>
+targets a different page. The idle page is exclusive, and split
+declarations make navigation behaviour non-obvious.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PageNavBootstrap SetIdle&lt;TPage&gt;() where TPage : IPageView</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Navigation.Bootstrap.PageNavBootstrap.html">PageNavBootstrap</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TPage</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_Start_" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.Start*"></a>
+
+  <h3 id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_Start" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.Start">
+  Start()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Build the registry and runtime services, lock the service locator, wire
+optional idle timeout, mount <code>NavigationService</code>, and return the
+created context.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NavigationContext Start()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Navigation.Runtime.Core.NavigationContext.html">NavigationContext</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_UseIdleTimeout_" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.UseIdleTimeout*"></a>
+
+  <h3 id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_UseIdleTimeout_System_Int32_" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.UseIdleTimeout(System.Int32)">
+  UseIdleTimeout(int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Return to the idle page after <code class="paramref">milliseconds</code> ms without
+any user interaction; also signs the framework-owned session out so
+guards re-evaluate on the next attempt. The bootstrap wires the
+platform interaction observer and timer adapter automatically; no
+consumer code is required.</p>
+<p>
+The idle page is resolved through the standard registry mechanism:
+the page tagged with <code>.AsIdle()</code> / <code>PageRole.Idle</code>, with a
+name fallback to a registered page named <code>IdlePage</code>.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PageNavBootstrap UseIdleTimeout(int milliseconds)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>milliseconds</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Navigation.Bootstrap.PageNavBootstrap.html">PageNavBootstrap</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_UseIdleTimeout_" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.UseIdleTimeout*"></a>
+
+  <h3 id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_UseIdleTimeout_System_TimeSpan_" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.UseIdleTimeout(System.TimeSpan)">
+  UseIdleTimeout(TimeSpan)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Signs the session out and navigates to the idle page after the configured
+time without observed user interaction. An idle-page timeout takes precedence.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PageNavBootstrap UseIdleTimeout(TimeSpan timeout)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>timeout</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a></dt>
+    <dd><p>A positive inactivity duration.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Navigation.Bootstrap.PageNavBootstrap.html">PageNavBootstrap</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+    <dd><p><code class="paramref">timeout</code> is zero or negative.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_UseInspection_" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.UseInspection*"></a>
+
+  <h3 id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_UseInspection" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.UseInspection">
+  UseInspection()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Resolve the opt-in process-wide observability hub from
+<span class="xref">NekoLib.Core.Inspection.InspectionProvider.Current</span> when <a class="xref" href="NekoLib.Navigation.Bootstrap.PageNavBootstrap.html#NekoLib_Navigation_Bootstrap_PageNavBootstrap_Start">Start()</a> runs.
+If the current hub is the no-op implementation, no observer is attached.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PageNavBootstrap UseInspection()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Navigation.Bootstrap.PageNavBootstrap.html">PageNavBootstrap</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_UseInspection_" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.UseInspection*"></a>
+
+  <h3 id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_UseInspection_NekoLib_Core_Inspection_IInspectionRecorder_" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.UseInspection(NekoLib.Core.Inspection.IInspectionRecorder)">
+  UseInspection(IInspectionRecorder)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Forward navigation events into an opt-in observability sink (debug builds).
+A disabled sink (e.g. <span class="xref">NekoLib.Core.Inspection.NullInspection</span>) is a no-op. Events stay
+available through the context event hub regardless.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PageNavBootstrap UseInspection(IInspectionRecorder inspection)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>inspection</code> <span class="xref">IInspectionRecorder</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Navigation.Bootstrap.PageNavBootstrap.html">PageNavBootstrap</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_UseInteractionObserver_" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.UseInteractionObserver*"></a>
+
+  <h3 id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_UseInteractionObserver_System_Func_NekoLib_Navigation_Contracts_Runtime_IInteractionObserverService__" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.UseInteractionObserver(System.Func{NekoLib.Navigation.Contracts.Runtime.IInteractionObserverService})">
+  UseInteractionObserver(Func&lt;IInteractionObserverService&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Uses an application-selected interaction policy instead of the platform default.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PageNavBootstrap UseInteractionObserver(Func&lt;IInteractionObserverService&gt; factory)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>factory</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-1">Func</a>&lt;<a class="xref" href="NekoLib.Navigation.Contracts.Runtime.IInteractionObserverService.html">IInteractionObserverService</a>&gt;</dt>
+    <dd><p>Creates a fresh observer on the UI thread for each Start. Bootstrap owns and disposes the result on shutdown or failed startup.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Navigation.Bootstrap.PageNavBootstrap.html">PageNavBootstrap</a></dt>
+    <dd><p>This bootstrap for chaining.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p><code class="paramref">factory</code> is null.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_UseLogging_" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.UseLogging*"></a>
+
+  <h3 id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_UseLogging_NekoLib_Core_Logging_ILogger_" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.UseLogging(NekoLib.Core.Logging.ILogger)">
+  UseLogging(ILogger)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Project navigation outcomes into the independent logging pipeline.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PageNavBootstrap UseLogging(ILogger logger)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>logger</code> <span class="xref">ILogger</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Navigation.Bootstrap.PageNavBootstrap.html">PageNavBootstrap</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_UseRegistry_" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.UseRegistry*"></a>
+
+  <h3 id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_UseRegistry_NekoLib_Navigation_Runtime_Registry_PageRegistry_" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.UseRegistry(NekoLib.Navigation.Runtime.Registry.PageRegistry)">
+  UseRegistry(PageRegistry)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Use a prebuilt registry instead of assembly scanning/manual page
+configuration. Page configuration methods cannot be combined with this.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PageNavBootstrap UseRegistry(PageRegistry registry)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>registry</code> <a class="xref" href="NekoLib.Navigation.Runtime.Registry.PageRegistry.html">PageRegistry</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Navigation.Bootstrap.PageNavBootstrap.html">PageNavBootstrap</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_UseSessionTimeout_" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.UseSessionTimeout*"></a>
+
+  <h3 id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_UseSessionTimeout_System_TimeSpan_" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.UseSessionTimeout(System.TimeSpan)">
+  UseSessionTimeout(TimeSpan)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets the maximum elapsed time from each successful sign-in. Expiration
+signs the session out and navigates to the configured idle page.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PageNavBootstrap UseSessionTimeout(TimeSpan maximumLifetime)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>maximumLifetime</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a></dt>
+    <dd><p>A positive duration independent of user activity.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Navigation.Bootstrap.PageNavBootstrap.html">PageNavBootstrap</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+    <dd><p><code class="paramref">maximumLifetime</code> is zero or negative.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_UseTelemetry_" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.UseTelemetry*"></a>
+
+  <h3 id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_UseTelemetry_NekoLib_Core_Telemetry_ITelemetry_" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.UseTelemetry(NekoLib.Core.Telemetry.ITelemetry)">
+  UseTelemetry(ITelemetry)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Capture correlated page-switch operations in the independent telemetry
+pipeline. Authentication remains application-owned and is reported
+through <code>NavigationTimingContext</code> when supplied in the arguments.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PageNavBootstrap UseTelemetry(ITelemetry telemetry)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>telemetry</code> <span class="xref">ITelemetry</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Navigation.Bootstrap.PageNavBootstrap.html">PageNavBootstrap</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_Use_" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.Use*"></a>
+
+  <h3 id="NekoLib_Navigation_Bootstrap_PageNavBootstrap_Use__1_System_Object_" data-uid="NekoLib.Navigation.Bootstrap.PageNavBootstrap.Use``1(System.Object)">
+  Use&lt;TPlatform&gt;(object)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Start a bootstrap chain with a concrete platform adapter such as
+<code>WinFormsPlatformAdapter</code> or <code>WpfPlatformAdapter</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PageNavBootstrap Use&lt;TPlatform&gt;(object nativeHost) where TPlatform : IPlatformAdapter, new()</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>nativeHost</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Navigation.Bootstrap.PageNavBootstrap.html">PageNavBootstrap</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TPlatform</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Navigation 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

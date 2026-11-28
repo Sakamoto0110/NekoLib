@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>NekoLib.Core for .NET 9 | NekoLib.Core &#183; .NET 9 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="NekoLib.Core for .NET 9 | NekoLib.Core &#183; .NET 9 ">
+      
+      
+      <link rel="icon" href="assets/neko-purple-light.png">
+      <link rel="stylesheet" href="public/docfx.min.css">
+      <link rel="stylesheet" href="public/main.css">
+      <meta name="docfx:navrel" content="toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Sakamoto0110/NekoLib/blob/master/artifacts/docs/reference/_work/2.0.0/core/net9/index.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="assets/neko-purple-light.png" alt="NekoLib.Core &#183; .NET 9">
+            NekoLib.Core &#183; .NET 9
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="nekolibcore-for-net-9">NekoLib.Core for .NET 9</h1>
+
+<p><code>NekoLib.Core</code> is the dependency-free contract package shared by Logging, Telemetry, Inspection, Diagnostics, Navigation and Watchdog. Applications normally receive it through one of those packages. Reference it directly to implement a custom <a class="xref" href="api/NekoLib.Core.Logging.ILogger.html">ILogger</a>, log sink, <a class="xref" href="api/NekoLib.Core.Telemetry.ITelemetrySink.html">ITelemetrySink</a>, Inspection recorder or read-only snapshot source.</p>
+<p>Core supplies no concrete pipeline, persistence, transport or lifetime management. The composition root constructs and owns each implementation. The only process-wide slot is <a class="xref" href="api/NekoLib.Core.Inspection.InspectionProvider.html">InspectionProvider</a>, and it does not own the installed recorder.</p>
+<h2 id="count-failed-operations-in-a-custom-sink">Count failed operations in a custom sink</h2>
+<p>Reference both NekoLib.Core and NekoLib.Telemetry to run this example.</p>
+<pre><code class="lang-csharp">using System;
+using System.Threading;
+using NekoLib.Core.Telemetry;
+using NekoLib.Telemetry;
+
+var sink = new FailureCountingSink();
+ITelemetry telemetry = new TelemetryPipeline(sinks: new ITelemetrySink[] { sink });
+telemetry.StartOperation(&quot;Catalog&quot;, &quot;load&quot;).Complete(TelemetryOutcome.Failed);
+Console.WriteLine(sink.Failures); // 1
+
+public sealed class FailureCountingSink : ITelemetrySink
+{
+    private long _failures;
+    public long Failures =&gt; Interlocked.Read(ref _failures);
+
+    public void Write(TelemetryOperation operation)
+    {
+        if (operation == null)
+            throw new ArgumentNullException(nameof(operation));
+
+        if (operation.Outcome == TelemetryOutcome.Failed)
+            Interlocked.Increment(ref _failures);
+    }
+}
+</code></pre>
+<p><code>TelemetryPipeline</code> is the concrete pipeline from the NekoLib.Telemetry package. The sink receives each completed operation.</p>
+<p><code>IInspectionRecorder.RegisterAction</code> is experimental under <code>NEKOEXP0001</code>. The compiler marker signals release status. It is not an authorization or remote-control boundary.</p>
+<h2 id="read-next">Read next</h2>
+<ul>
+<li><a href="https://github.com/Sakamoto0110/NekoLib/blob/91c7974/docs/modules/Core/REFERENCE.md">Core technical reference</a></li>
+<li><a class="xref" href="api/NekoLib.Core.Logging.ILogger.html">ILogger</a> and <a class="xref" href="api/NekoLib.Core.Logging.ILogSink.html">ILogSink</a></li>
+<li><a class="xref" href="api/NekoLib.Core.Telemetry.ITelemetry.html">ITelemetry</a> and <a class="xref" href="api/NekoLib.Core.Telemetry.TelemetryOperation.html">TelemetryOperation</a></li>
+<li><a class="xref" href="api/NekoLib.Core.Inspection.IInspectionRecorder.html">IInspectionRecorder</a></li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Core 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

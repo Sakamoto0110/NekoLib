@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>NekoLib.Diagnostics for .NET 9 | NekoLib.Diagnostics &#183; .NET 9 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="NekoLib.Diagnostics for .NET 9 | NekoLib.Diagnostics &#183; .NET 9 ">
+      
+      
+      <link rel="icon" href="assets/neko-purple-light.png">
+      <link rel="stylesheet" href="public/docfx.min.css">
+      <link rel="stylesheet" href="public/main.css">
+      <meta name="docfx:navrel" content="toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Sakamoto0110/NekoLib/blob/master/artifacts/docs/reference/_work/2.0.0/diagnostics/net9/index.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="assets/neko-purple-light.png" alt="NekoLib.Diagnostics &#183; .NET 9">
+            NekoLib.Diagnostics &#183; .NET 9
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="nekolibdiagnostics-for-net-9">NekoLib.Diagnostics for .NET 9</h1>
+
+<p>NekoLib.Diagnostics is the opt-in incident-evidence family for unattended and desktop applications. The cross-platform <code>NekoLib.Diagnostics</code> package coordinates unhandled-fault reporting, bounded contributors, redacted text bundles, optional dump and tail artifacts, and observable success or failure. The <code>NekoLib.Diagnostics.Windows</code> adapter adds WinForms and WPF exception hooks, <code>dbghelp.dll</code> minidumps and process-wide error-dialog suppression.</p>
+<h2 id="write-a-crash-bundle">Write a crash bundle</h2>
+<p>Construct a <a class="xref" href="api/NekoLib.Diagnostics.CrashHandler.html">CrashHandler</a> with application-owned Core contracts and budgets, subscribe to its outcome events, and call <code>Install()</code>.</p>
+<pre><code class="lang-csharp">var crashes = new CrashHandler(new CrashHandlerOptions
+{
+    CrashRootDirectory = Path.Combine(AppContext.BaseDirectory, &quot;crash&quot;),
+    Logger = logger,
+    TelemetrySnapshotSource = telemetry,
+    InspectionSnapshotSource = inspection,
+    EvidenceCollectionTimeout = TimeSpan.FromMilliseconds(250)
+});
+
+crashes.CrashBundleWritten += (s, e) =&gt; Console.WriteLine(&quot;bundle: &quot; + e.BundleDirectory);
+crashes.CrashBundleFailed  += (s, e) =&gt; Console.WriteLine(&quot;LOST: &quot; + e.Reason);
+
+crashes.Install();
+</code></pre>
+<p>Folder writing is enabled by default and needs a nonblank <code>CrashRootDirectory</code> for the text report. <code>DumpWriter</code> defaults to null, so no native dump is written unless the application asks for one.</p>
+<p>The Windows adapter is a separate package for <code>net481</code> and <code>net9.0-windows</code>. Select <strong>.NET 9 (Windows)</strong> on the module page to browse it.</p>
+<h2 id="read-next">Read next</h2>
+<ul>
+<li><a href="https://github.com/Sakamoto0110/NekoLib/blob/91c7974/docs/modules/Diagnostics/REFERENCE.md">Diagnostics technical reference</a></li>
+<li><a href="https://github.com/Sakamoto0110/NekoLib/blob/91c7974/docs/release-notes-2.0.0.md#other-consumer-visible-changes">Changes in 2.0</a></li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Diagnostics 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

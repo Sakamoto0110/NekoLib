@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>Class WinFormsFocusObserverAdapter | NekoLib.Navigation &#183; .NET Framework 4.8.1 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class WinFormsFocusObserverAdapter | NekoLib.Navigation &#183; .NET Framework 4.8.1 ">
+      
+      <meta name="description" content="WinForms . Observes both Leave on the tracked control and Form.Deactivate on its owner form, so a popover dismisses both when the user clicks a sibling control AND when the whole app loses focus.  Leave is the subtree-scoped counterpart of LostFocus: moving focus between the tracked control&#39;s own children does not raise it, but focus leaving the control entirely does. LostFocus is per-control and does not bubble in WinForms, so it never fired for a container surface — focusing such a surface forwards focus to its first selectable child, which means the container itself never holds the focus it would have to lose.">
+      <link rel="icon" href="../assets/neko-purple-light.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../assets/neko-purple-light.png" alt="NekoLib.Navigation &#183; .NET Framework 4.8.1">
+            NekoLib.Navigation &#183; .NET Framework 4.8.1
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="NekoLib.Navigation.WinForms.Adapters.WinFormsFocusObserverAdapter">
+
+
+
+  <h1 id="NekoLib_Navigation_WinForms_Adapters_WinFormsFocusObserverAdapter" data-uid="NekoLib.Navigation.WinForms.Adapters.WinFormsFocusObserverAdapter" class="text-break">
+Class WinFormsFocusObserverAdapter  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">NekoLib</span>.<a class="xref" href="NekoLib.Navigation.html">Navigation</a>.<span class="xref">WinForms</span>.<a class="xref" href="NekoLib.Navigation.WinForms.Adapters.html">Adapters</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>NekoLib.Navigation.WinForms.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>WinForms <a class="xref" href="NekoLib.Navigation.Contracts.Platform.IFocusObserverAdapter.html">IFocusObserverAdapter</a>. Observes both <code>Leave</code> on
+the tracked control and <code>Form.Deactivate</code> on its owner form, so a
+popover dismisses both when the user clicks a sibling control AND when the
+whole app loses focus.</p>
+<p>
+<code>Leave</code> is the subtree-scoped counterpart of <code>LostFocus</code>: moving
+focus between the tracked control's own children does not raise it, but
+focus leaving the control entirely does. <code>LostFocus</code> is per-control and
+does not bubble in WinForms, so it never fired for a container surface —
+focusing such a surface forwards focus to its first selectable child, which
+means the container itself never holds the focus it would have to lose.
+</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class WinFormsFocusObserverAdapter : IFocusObserverAdapter</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">WinFormsFocusObserverAdapter</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="NekoLib.Navigation.Contracts.Platform.IFocusObserverAdapter.html">IFocusObserverAdapter</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="NekoLib_Navigation_WinForms_Adapters_WinFormsFocusObserverAdapter__ctor_" data-uid="NekoLib.Navigation.WinForms.Adapters.WinFormsFocusObserverAdapter.#ctor*"></a>
+
+  <h3 id="NekoLib_Navigation_WinForms_Adapters_WinFormsFocusObserverAdapter__ctor" data-uid="NekoLib.Navigation.WinForms.Adapters.WinFormsFocusObserverAdapter.#ctor">
+  WinFormsFocusObserverAdapter()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public WinFormsFocusObserverAdapter()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="NekoLib_Navigation_WinForms_Adapters_WinFormsFocusObserverAdapter_Track_" data-uid="NekoLib.Navigation.WinForms.Adapters.WinFormsFocusObserverAdapter.Track*"></a>
+
+  <h3 id="NekoLib_Navigation_WinForms_Adapters_WinFormsFocusObserverAdapter_Track_System_Object_System_Action_" data-uid="NekoLib.Navigation.WinForms.Adapters.WinFormsFocusObserverAdapter.Track(System.Object,System.Action)">
+  Track(object, Action)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Subscribes to focus-loss notifications on <code class="paramref">nativeView</code>.
+The returned disposable, when disposed, unsubscribes; the service
+MUST dispose it when the view is closed or the runtime tears down.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IDisposable Track(object nativeView, Action onUnfocus)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>nativeView</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>The platform handle (e.g. WinForms <code>Control</code>).</p>
+</dd>
+    <dt><code>onUnfocus</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action">Action</a></dt>
+    <dd><p>Callback invoked when the view loses focus.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Navigation 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

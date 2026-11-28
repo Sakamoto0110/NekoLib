@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>Class DatabaseGatewayOptions | NekoLib.Data &#183; .NET Framework 4.8.1 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class DatabaseGatewayOptions | NekoLib.Data &#183; .NET Framework 4.8.1 ">
+      
+      <meta name="description" content="Configures production-safe gateway behavior.">
+      <link rel="icon" href="../assets/neko-purple-light.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../assets/neko-purple-light.png" alt="NekoLib.Data &#183; .NET Framework 4.8.1">
+            NekoLib.Data &#183; .NET Framework 4.8.1
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="NekoLib.Data.DatabaseGatewayOptions">
+
+
+
+  <h1 id="NekoLib_Data_DatabaseGatewayOptions" data-uid="NekoLib.Data.DatabaseGatewayOptions" class="text-break">
+Class DatabaseGatewayOptions  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">NekoLib</span>.<a class="xref" href="NekoLib.Data.html">Data</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>NekoLib.Data.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Configures production-safe gateway behavior.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class DatabaseGatewayOptions</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">DatabaseGatewayOptions</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="NekoLib_Data_DatabaseGatewayOptions__ctor_" data-uid="NekoLib.Data.DatabaseGatewayOptions.#ctor*"></a>
+
+  <h3 id="NekoLib_Data_DatabaseGatewayOptions__ctor" data-uid="NekoLib.Data.DatabaseGatewayOptions.#ctor">
+  DatabaseGatewayOptions()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DatabaseGatewayOptions()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="NekoLib_Data_DatabaseGatewayOptions_AllowExpandoFallback_" data-uid="NekoLib.Data.DatabaseGatewayOptions.AllowExpandoFallback*"></a>
+
+  <h3 id="NekoLib_Data_DatabaseGatewayOptions_AllowExpandoFallback" data-uid="NekoLib.Data.DatabaseGatewayOptions.AllowExpandoFallback">
+  AllowExpandoFallback
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether IL may fall back to Expando, including on AOT runtimes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool AllowExpandoFallback { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_DatabaseGatewayOptions_AutomaticDecayRules_" data-uid="NekoLib.Data.DatabaseGatewayOptions.AutomaticDecayRules*"></a>
+
+  <h3 id="NekoLib_Data_DatabaseGatewayOptions_AutomaticDecayRules" data-uid="NekoLib.Data.DatabaseGatewayOptions.AutomaticDecayRules">
+  AutomaticDecayRules
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the registered lossless representation fallbacks available to
+known provider profiles.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IList&lt;TypeDecayRule&gt; AutomaticDecayRules { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList</a>&lt;<a class="xref" href="NekoLib.Data.TypeDecayRule.html">TypeDecayRule</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_DatabaseGatewayOptions_AutomaticMaterializationRules_" data-uid="NekoLib.Data.DatabaseGatewayOptions.AutomaticMaterializationRules*"></a>
+
+  <h3 id="NekoLib_Data_DatabaseGatewayOptions_AutomaticMaterializationRules" data-uid="NekoLib.Data.DatabaseGatewayOptions.AutomaticMaterializationRules">
+  AutomaticMaterializationRules
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the lossless temporal conversions available automatically while
+materializing provider rows into DTO properties.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IList&lt;TypeMaterializationRule&gt; AutomaticMaterializationRules { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList</a>&lt;<a class="xref" href="NekoLib.Data.TypeMaterializationRule.html">TypeMaterializationRule</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_DatabaseGatewayOptions_AutomaticPromotionRules_" data-uid="NekoLib.Data.DatabaseGatewayOptions.AutomaticPromotionRules*"></a>
+
+  <h3 id="NekoLib_Data_DatabaseGatewayOptions_AutomaticPromotionRules" data-uid="NekoLib.Data.DatabaseGatewayOptions.AutomaticPromotionRules">
+  AutomaticPromotionRules
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the registered loss-classified rules available to
+<a class="xref" href="NekoLib.Data.TypePromotionPolicy.html#NekoLib_Data_TypePromotionPolicy_SchemaValidated">SchemaValidated</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IList&lt;TypePromotionRule&gt; AutomaticPromotionRules { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList</a>&lt;<a class="xref" href="NekoLib.Data.TypePromotionRule.html">TypePromotionRule</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_DatabaseGatewayOptions_ClearEventsOnContextDispose_" data-uid="NekoLib.Data.DatabaseGatewayOptions.ClearEventsOnContextDispose*"></a>
+
+  <h3 id="NekoLib_Data_DatabaseGatewayOptions_ClearEventsOnContextDispose" data-uid="NekoLib.Data.DatabaseGatewayOptions.ClearEventsOnContextDispose">
+  ClearEventsOnContextDispose
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether disposing the query context clears event subscribers.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool ClearEventsOnContextDispose { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_DatabaseGatewayOptions_DefaultCommandTimeoutSeconds_" data-uid="NekoLib.Data.DatabaseGatewayOptions.DefaultCommandTimeoutSeconds*"></a>
+
+  <h3 id="NekoLib_Data_DatabaseGatewayOptions_DefaultCommandTimeoutSeconds" data-uid="NekoLib.Data.DatabaseGatewayOptions.DefaultCommandTimeoutSeconds">
+  DefaultCommandTimeoutSeconds
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the command timeout used when a command has no
+per-query override. A null value preserves the provider default.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int? DefaultCommandTimeoutSeconds { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_DatabaseGatewayOptions_DynamicMode_" data-uid="NekoLib.Data.DatabaseGatewayOptions.DynamicMode*"></a>
+
+  <h3 id="NekoLib_Data_DatabaseGatewayOptions_DynamicMode" data-uid="NekoLib.Data.DatabaseGatewayOptions.DynamicMode">
+  DynamicMode
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the dynamic-result mode. Expando is recommended in production.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DynamicMode DynamicMode { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.DynamicMode.html">DynamicMode</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_DatabaseGatewayOptions_EmitRawSqlInEvents_" data-uid="NekoLib.Data.DatabaseGatewayOptions.EmitRawSqlInEvents*"></a>
+
+  <h3 id="NekoLib_Data_DatabaseGatewayOptions_EmitRawSqlInEvents" data-uid="NekoLib.Data.DatabaseGatewayOptions.EmitRawSqlInEvents">
+  EmitRawSqlInEvents
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether query events receive the original SQL. The
+secure default redacts SQL to avoid exposing literals in logs.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool EmitRawSqlInEvents { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_DatabaseGatewayOptions_FailOnDynamicSchemaLimit_" data-uid="NekoLib.Data.DatabaseGatewayOptions.FailOnDynamicSchemaLimit*"></a>
+
+  <h3 id="NekoLib_Data_DatabaseGatewayOptions_FailOnDynamicSchemaLimit" data-uid="NekoLib.Data.DatabaseGatewayOptions.FailOnDynamicSchemaLimit">
+  FailOnDynamicSchemaLimit
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether an unsupported or exhausted IL path throws
+instead of using the permitted Expando fallback.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool FailOnDynamicSchemaLimit { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_DatabaseGatewayOptions_IncludeCommandResultInSuccessEvents_" data-uid="NekoLib.Data.DatabaseGatewayOptions.IncludeCommandResultInSuccessEvents*"></a>
+
+  <h3 id="NekoLib_Data_DatabaseGatewayOptions_IncludeCommandResultInSuccessEvents" data-uid="NekoLib.Data.DatabaseGatewayOptions.IncludeCommandResultInSuccessEvents">
+  IncludeCommandResultInSuccessEvents
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether success events may include the complete result object.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IncludeCommandResultInSuccessEvents { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_DatabaseGatewayOptions_MappingFailureMode_" data-uid="NekoLib.Data.DatabaseGatewayOptions.MappingFailureMode*"></a>
+
+  <h3 id="NekoLib_Data_DatabaseGatewayOptions_MappingFailureMode" data-uid="NekoLib.Data.DatabaseGatewayOptions.MappingFailureMode">
+  MappingFailureMode
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Controls DTO property failures. Strict mapping is the production default.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DataMappingFailureMode MappingFailureMode { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.Mapping.DataMappingFailureMode.html">DataMappingFailureMode</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_DatabaseGatewayOptions_MaxDynamicSchemas_" data-uid="NekoLib.Data.DatabaseGatewayOptions.MaxDynamicSchemas*"></a>
+
+  <h3 id="NekoLib_Data_DatabaseGatewayOptions_MaxDynamicSchemas" data-uid="NekoLib.Data.DatabaseGatewayOptions.MaxDynamicSchemas">
+  MaxDynamicSchemas
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the process-wide IL schema limit requested by this
+context. The first IL use locks the process limit; later contexts
+cannot reconfigure it because emitted types are not unloadable.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int MaxDynamicSchemas { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_DatabaseGatewayOptions_MaxObserverFailures_" data-uid="NekoLib.Data.DatabaseGatewayOptions.MaxObserverFailures*"></a>
+
+  <h3 id="NekoLib_Data_DatabaseGatewayOptions_MaxObserverFailures" data-uid="NekoLib.Data.DatabaseGatewayOptions.MaxObserverFailures">
+  MaxObserverFailures
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Maximum number of recent query-observer failures retained by each
+<a class="xref" href="NekoLib.Data.Query.QueryExecutionContext.html">QueryExecutionContext</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int MaxObserverFailures { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_DatabaseGatewayOptions_ParameterBindingMode_" data-uid="NekoLib.Data.DatabaseGatewayOptions.ParameterBindingMode*"></a>
+
+  <h3 id="NekoLib_Data_DatabaseGatewayOptions_ParameterBindingMode" data-uid="NekoLib.Data.DatabaseGatewayOptions.ParameterBindingMode">
+  ParameterBindingMode
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the parameter-marker policy. Automatic selects
+positional binding only for OleDb commands.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DbParameterBindingMode ParameterBindingMode { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.DbParameterBindingMode.html">DbParameterBindingMode</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_DatabaseGatewayOptions_ReadTypeAdaptationRules_" data-uid="NekoLib.Data.DatabaseGatewayOptions.ReadTypeAdaptationRules*"></a>
+
+  <h3 id="NekoLib_Data_DatabaseGatewayOptions_ReadTypeAdaptationRules" data-uid="NekoLib.Data.DatabaseGatewayOptions.ReadTypeAdaptationRules">
+  ReadTypeAdaptationRules
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets explicit, DTO-property-scoped read adaptations. Potentially
+lossy rules additionally require <a class="xref" href="NekoLib.Data.TypeLossPolicy.html#NekoLib_Data_TypeLossPolicy_AllowExplicitAndReport">AllowExplicitAndReport</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IList&lt;ReadTypeAdaptationRule&gt; ReadTypeAdaptationRules { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList</a>&lt;<a class="xref" href="NekoLib.Data.ReadTypeAdaptationRule.html">ReadTypeAdaptationRule</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_DatabaseGatewayOptions_SchemaDiscoveryMode_" data-uid="NekoLib.Data.DatabaseGatewayOptions.SchemaDiscoveryMode*"></a>
+
+  <h3 id="NekoLib_Data_DatabaseGatewayOptions_SchemaDiscoveryMode" data-uid="NekoLib.Data.DatabaseGatewayOptions.SchemaDiscoveryMode">
+  SchemaDiscoveryMode
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Controls automatic schema discovery for structured parameters.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SchemaDiscoveryMode SchemaDiscoveryMode { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.SchemaDiscoveryMode.html">SchemaDiscoveryMode</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_DatabaseGatewayOptions_SynchronousFallbackMode_" data-uid="NekoLib.Data.DatabaseGatewayOptions.SynchronousFallbackMode*"></a>
+
+  <h3 id="NekoLib_Data_DatabaseGatewayOptions_SynchronousFallbackMode" data-uid="NekoLib.Data.DatabaseGatewayOptions.SynchronousFallbackMode">
+  SynchronousFallbackMode
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the explicit opt-in for providers that do not support
+native asynchronous open, execute, or read operations.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DbSynchronousFallbackMode SynchronousFallbackMode { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.DbSynchronousFallbackMode.html">DbSynchronousFallbackMode</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_DatabaseGatewayOptions_TypeDecayPolicy_" data-uid="NekoLib.Data.DatabaseGatewayOptions.TypeDecayPolicy*"></a>
+
+  <h3 id="NekoLib_Data_DatabaseGatewayOptions_TypeDecayPolicy" data-uid="NekoLib.Data.DatabaseGatewayOptions.TypeDecayPolicy">
+  TypeDecayPolicy
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Controls provider-representation fallback. Potentially lossy decay
+additionally requires an explicit logical-parameter rule.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TypeDecayPolicy TypeDecayPolicy { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.TypeDecayPolicy.html">TypeDecayPolicy</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_DatabaseGatewayOptions_TypeLossPolicy_" data-uid="NekoLib.Data.DatabaseGatewayOptions.TypeLossPolicy*"></a>
+
+  <h3 id="NekoLib_Data_DatabaseGatewayOptions_TypeLossPolicy" data-uid="NekoLib.Data.DatabaseGatewayOptions.TypeLossPolicy">
+  TypeLossPolicy
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Controls potentially lossy adaptation. The opt-in still requires an
+explicit rule on each affected logical parameter and always reports.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TypeLossPolicy TypeLossPolicy { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.TypeLossPolicy.html">TypeLossPolicy</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_DatabaseGatewayOptions_TypePromotionPolicy_" data-uid="NekoLib.Data.DatabaseGatewayOptions.TypePromotionPolicy*"></a>
+
+  <h3 id="NekoLib_Data_DatabaseGatewayOptions_TypePromotionPolicy" data-uid="NekoLib.Data.DatabaseGatewayOptions.TypePromotionPolicy">
+  TypePromotionPolicy
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Controls whether consumer values may be promoted before dispatch.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TypePromotionPolicy TypePromotionPolicy { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Data.TypePromotionPolicy.html">TypePromotionPolicy</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="NekoLib_Data_DatabaseGatewayOptions_Validate_" data-uid="NekoLib.Data.DatabaseGatewayOptions.Validate*"></a>
+
+  <h3 id="NekoLib_Data_DatabaseGatewayOptions_Validate" data-uid="NekoLib.Data.DatabaseGatewayOptions.Validate">
+  Validate()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Normalizes bounded numeric options and validates enum values and
+adaptation-rule collections before the options are used by a context.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Validate()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p>A rule collection contains an invalid, duplicate, or incompatible rule.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+    <dd><p>An enum value or command timeout is outside its supported range.</p>
+</dd>
+  </dl>
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Data 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

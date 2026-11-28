@@ -1,0 +1,96 @@
+/* Shared color tokens for the reference and the print edition. */
+:root,
+[data-bs-theme="dark"] {
+  color-scheme: dark;
+  --neko-background: #151322;
+  --neko-surface: #211c33;
+  --neko-raised: #302744;
+  --neko-hover-surface: #392f50;
+  --neko-divider: #453a5c;
+  --neko-control-edge: #9d94b2;
+  --neko-accent: #a68ad8;
+  --neko-accent-hover: #baa0eb;
+  --neko-accent-pressed: #8b70bd;
+  --neko-text: #e4ddf4;
+  --neko-secondary: #9d94b2;
+  --neko-disabled: #69617d;
+  --neko-on-accent: #151322;
+}
+
+[data-bs-theme="light"] {
+  color-scheme: light;
+  --neko-background: #faf9fc;
+  --neko-surface: #ffffff;
+  --neko-raised: #f1edf6;
+  --neko-hover-surface: #e9e2f3;
+  --neko-divider: #d6cfe0;
+  --neko-control-edge: #756a86;
+  --neko-accent: #594478;
+  --neko-accent-hover: #453a5c;
+  --neko-accent-pressed: #392f50;
+  --neko-text: #211c33;
+  --neko-secondary: #574f65;
+  --neko-disabled: #756e80;
+  --neko-on-accent: #ffffff;
+}
+
+@media print {
+  :root,
+  [data-bs-theme] {
+    color-scheme: light;
+    --neko-background: #ffffff;
+    --neko-surface: #ffffff;
+    --neko-raised: #f4f1f6;
+    --neko-text: #211c33;
+    --neko-secondary: #453a5c;
+    --neko-accent: #453a5c;
+  }
+}
+
+:root, [data-bs-theme] {
+  --bs-body-bg: var(--neko-background);
+  --bs-body-color: var(--neko-text);
+  --bs-emphasis-color: var(--neko-text);
+  --bs-secondary-color: var(--neko-secondary);
+  --bs-tertiary-color: var(--neko-secondary);
+  --bs-secondary-bg: var(--neko-raised);
+  --bs-tertiary-bg: var(--neko-surface);
+  --bs-border-color: var(--neko-divider);
+  --bs-link-color: var(--neko-accent);
+  --bs-link-hover-color: var(--neko-accent-hover);
+  --bs-code-color: var(--neko-accent);
+}
+:root, [data-bs-theme="dark"] {
+  --bs-body-bg-rgb:21,19,34; --bs-body-color-rgb:228,221,244;
+  --bs-link-color-rgb:166,138,216; --bs-link-hover-color-rgb:186,160,235;
+  --bs-emphasis-color-rgb:228,221,244; --bs-tertiary-bg-rgb:33,28,51;
+}
+[data-bs-theme="light"] {
+  --bs-body-bg-rgb:250,249,252; --bs-body-color-rgb:33,28,51;
+  --bs-link-color-rgb:89,68,120; --bs-link-hover-color-rgb:69,58,92;
+  --bs-emphasis-color-rgb:33,28,51; --bs-tertiary-bg-rgb:255,255,255;
+}
+body{background:var(--neko-background);color:var(--neko-text)}
+body>header.bg-body {background-color:var(--neko-surface)!important}
+.navbar-brand {font-weight:650;letter-spacing:-.025em;display:inline-flex;align-items:center;gap:9px}
+.navbar-brand img {display:inline-block;width:30px;height:31px;object-fit:contain}
+article h1 {letter-spacing:-.04em} article h2 {letter-spacing:-.022em}
+article pre,article pre code,.hljs {background:var(--neko-surface)}
+article pre{border:1px solid var(--neko-divider);border-radius:6px}
+article a {color:var(--neko-accent);text-decoration:underline;text-underline-offset:.15em}
+article a:hover{color:var(--neko-accent-hover)}
+.form-control{color:var(--neko-text);background-color:var(--neko-surface);border-color:var(--neko-control-edge)}
+.form-control::placeholder{color:var(--neko-secondary);opacity:1}
+a:focus-visible, button:focus-visible, input:focus-visible {outline:2px solid var(--neko-accent-hover);outline-offset:2px}
+[data-bs-theme=dark] .hljs-keyword,[data-bs-theme=dark] .hljs-type{color:#baa0eb}
+[data-bs-theme=dark] .hljs-comment{color:#9d94b2}
+[data-bs-theme=dark] .hljs-string{color:#85c7a5}
+
+#navbar .nav-link[href$="/reference.html"]::after {
+  content: "WIP" / "Work in progress";
+  margin-inline-start: 0.4em;
+  color: var(--neko-secondary);
+  font-size: 0.65em;
+  letter-spacing: 0.05em;
+  vertical-align: super;
+}

@@ -1,0 +1,1767 @@
+### YamlMime:XRefMap
+sorted: true
+references:
+- uid: NekoLib.Pipes
+  name: NekoLib.Pipes
+  href: api/NekoLib.Pipes.html
+  commentId: N:NekoLib.Pipes
+  fullName: NekoLib.Pipes
+  nameWithType: NekoLib.Pipes
+- uid: NekoLib.Pipes.IPipeMetrics
+  name: IPipeMetrics
+  href: api/NekoLib.Pipes.IPipeMetrics.html
+  commentId: T:NekoLib.Pipes.IPipeMetrics
+  fullName: NekoLib.Pipes.IPipeMetrics
+  nameWithType: IPipeMetrics
+- uid: NekoLib.Pipes.IPipeMetrics.OnClientConnect(System.String,System.TimeSpan,System.Boolean,System.String)
+  name: OnClientConnect(string, TimeSpan, bool, string?)
+  href: api/NekoLib.Pipes.IPipeMetrics.html#NekoLib_Pipes_IPipeMetrics_OnClientConnect_System_String_System_TimeSpan_System_Boolean_System_String_
+  commentId: M:NekoLib.Pipes.IPipeMetrics.OnClientConnect(System.String,System.TimeSpan,System.Boolean,System.String)
+  name.vb: OnClientConnect(String, TimeSpan, Boolean, String)
+  fullName: NekoLib.Pipes.IPipeMetrics.OnClientConnect(string, System.TimeSpan, bool, string?)
+  fullName.vb: NekoLib.Pipes.IPipeMetrics.OnClientConnect(String, System.TimeSpan, Boolean, String)
+  nameWithType: IPipeMetrics.OnClientConnect(string, TimeSpan, bool, string?)
+  nameWithType.vb: IPipeMetrics.OnClientConnect(String, TimeSpan, Boolean, String)
+- uid: NekoLib.Pipes.IPipeMetrics.OnClientConnect*
+  name: OnClientConnect
+  href: api/NekoLib.Pipes.IPipeMetrics.html#NekoLib_Pipes_IPipeMetrics_OnClientConnect_
+  commentId: Overload:NekoLib.Pipes.IPipeMetrics.OnClientConnect
+  fullName: NekoLib.Pipes.IPipeMetrics.OnClientConnect
+  nameWithType: IPipeMetrics.OnClientConnect
+- uid: NekoLib.Pipes.IPipeMetrics.OnClientRequest(System.String,System.String)
+  name: OnClientRequest(string, string)
+  href: api/NekoLib.Pipes.IPipeMetrics.html#NekoLib_Pipes_IPipeMetrics_OnClientRequest_System_String_System_String_
+  commentId: M:NekoLib.Pipes.IPipeMetrics.OnClientRequest(System.String,System.String)
+  name.vb: OnClientRequest(String, String)
+  fullName: NekoLib.Pipes.IPipeMetrics.OnClientRequest(string, string)
+  fullName.vb: NekoLib.Pipes.IPipeMetrics.OnClientRequest(String, String)
+  nameWithType: IPipeMetrics.OnClientRequest(string, string)
+  nameWithType.vb: IPipeMetrics.OnClientRequest(String, String)
+- uid: NekoLib.Pipes.IPipeMetrics.OnClientRequest*
+  name: OnClientRequest
+  href: api/NekoLib.Pipes.IPipeMetrics.html#NekoLib_Pipes_IPipeMetrics_OnClientRequest_
+  commentId: Overload:NekoLib.Pipes.IPipeMetrics.OnClientRequest
+  fullName: NekoLib.Pipes.IPipeMetrics.OnClientRequest
+  nameWithType: IPipeMetrics.OnClientRequest
+- uid: NekoLib.Pipes.IPipeMetrics.OnClientResponse(System.String,System.String,System.Boolean,System.TimeSpan,System.String)
+  name: OnClientResponse(string, string, bool, TimeSpan, string?)
+  href: api/NekoLib.Pipes.IPipeMetrics.html#NekoLib_Pipes_IPipeMetrics_OnClientResponse_System_String_System_String_System_Boolean_System_TimeSpan_System_String_
+  commentId: M:NekoLib.Pipes.IPipeMetrics.OnClientResponse(System.String,System.String,System.Boolean,System.TimeSpan,System.String)
+  name.vb: OnClientResponse(String, String, Boolean, TimeSpan, String)
+  fullName: NekoLib.Pipes.IPipeMetrics.OnClientResponse(string, string, bool, System.TimeSpan, string?)
+  fullName.vb: NekoLib.Pipes.IPipeMetrics.OnClientResponse(String, String, Boolean, System.TimeSpan, String)
+  nameWithType: IPipeMetrics.OnClientResponse(string, string, bool, TimeSpan, string?)
+  nameWithType.vb: IPipeMetrics.OnClientResponse(String, String, Boolean, TimeSpan, String)
+- uid: NekoLib.Pipes.IPipeMetrics.OnClientResponse*
+  name: OnClientResponse
+  href: api/NekoLib.Pipes.IPipeMetrics.html#NekoLib_Pipes_IPipeMetrics_OnClientResponse_
+  commentId: Overload:NekoLib.Pipes.IPipeMetrics.OnClientResponse
+  fullName: NekoLib.Pipes.IPipeMetrics.OnClientResponse
+  nameWithType: IPipeMetrics.OnClientResponse
+- uid: NekoLib.Pipes.IPipeMetrics.OnError(System.String,System.String,System.Exception)
+  name: OnError(string, string, Exception)
+  href: api/NekoLib.Pipes.IPipeMetrics.html#NekoLib_Pipes_IPipeMetrics_OnError_System_String_System_String_System_Exception_
+  commentId: M:NekoLib.Pipes.IPipeMetrics.OnError(System.String,System.String,System.Exception)
+  name.vb: OnError(String, String, Exception)
+  fullName: NekoLib.Pipes.IPipeMetrics.OnError(string, string, System.Exception)
+  fullName.vb: NekoLib.Pipes.IPipeMetrics.OnError(String, String, System.Exception)
+  nameWithType: IPipeMetrics.OnError(string, string, Exception)
+  nameWithType.vb: IPipeMetrics.OnError(String, String, Exception)
+- uid: NekoLib.Pipes.IPipeMetrics.OnError*
+  name: OnError
+  href: api/NekoLib.Pipes.IPipeMetrics.html#NekoLib_Pipes_IPipeMetrics_OnError_
+  commentId: Overload:NekoLib.Pipes.IPipeMetrics.OnError
+  fullName: NekoLib.Pipes.IPipeMetrics.OnError
+  nameWithType: IPipeMetrics.OnError
+- uid: NekoLib.Pipes.IPipeMetrics.OnServerClientConnected(System.String)
+  name: OnServerClientConnected(string)
+  href: api/NekoLib.Pipes.IPipeMetrics.html#NekoLib_Pipes_IPipeMetrics_OnServerClientConnected_System_String_
+  commentId: M:NekoLib.Pipes.IPipeMetrics.OnServerClientConnected(System.String)
+  name.vb: OnServerClientConnected(String)
+  fullName: NekoLib.Pipes.IPipeMetrics.OnServerClientConnected(string)
+  fullName.vb: NekoLib.Pipes.IPipeMetrics.OnServerClientConnected(String)
+  nameWithType: IPipeMetrics.OnServerClientConnected(string)
+  nameWithType.vb: IPipeMetrics.OnServerClientConnected(String)
+- uid: NekoLib.Pipes.IPipeMetrics.OnServerClientConnected*
+  name: OnServerClientConnected
+  href: api/NekoLib.Pipes.IPipeMetrics.html#NekoLib_Pipes_IPipeMetrics_OnServerClientConnected_
+  commentId: Overload:NekoLib.Pipes.IPipeMetrics.OnServerClientConnected
+  fullName: NekoLib.Pipes.IPipeMetrics.OnServerClientConnected
+  nameWithType: IPipeMetrics.OnServerClientConnected
+- uid: NekoLib.Pipes.IPipeMetrics.OnServerClientDisconnected(System.String)
+  name: OnServerClientDisconnected(string)
+  href: api/NekoLib.Pipes.IPipeMetrics.html#NekoLib_Pipes_IPipeMetrics_OnServerClientDisconnected_System_String_
+  commentId: M:NekoLib.Pipes.IPipeMetrics.OnServerClientDisconnected(System.String)
+  name.vb: OnServerClientDisconnected(String)
+  fullName: NekoLib.Pipes.IPipeMetrics.OnServerClientDisconnected(string)
+  fullName.vb: NekoLib.Pipes.IPipeMetrics.OnServerClientDisconnected(String)
+  nameWithType: IPipeMetrics.OnServerClientDisconnected(string)
+  nameWithType.vb: IPipeMetrics.OnServerClientDisconnected(String)
+- uid: NekoLib.Pipes.IPipeMetrics.OnServerClientDisconnected*
+  name: OnServerClientDisconnected
+  href: api/NekoLib.Pipes.IPipeMetrics.html#NekoLib_Pipes_IPipeMetrics_OnServerClientDisconnected_
+  commentId: Overload:NekoLib.Pipes.IPipeMetrics.OnServerClientDisconnected
+  fullName: NekoLib.Pipes.IPipeMetrics.OnServerClientDisconnected
+  nameWithType: IPipeMetrics.OnServerClientDisconnected
+- uid: NekoLib.Pipes.IPipeMetrics.OnServerEventPublished(System.String,System.String,System.Int32,System.Int32,System.Int32)
+  name: OnServerEventPublished(string, string, int, int, int)
+  href: api/NekoLib.Pipes.IPipeMetrics.html#NekoLib_Pipes_IPipeMetrics_OnServerEventPublished_System_String_System_String_System_Int32_System_Int32_System_Int32_
+  commentId: M:NekoLib.Pipes.IPipeMetrics.OnServerEventPublished(System.String,System.String,System.Int32,System.Int32,System.Int32)
+  name.vb: OnServerEventPublished(String, String, Integer, Integer, Integer)
+  fullName: NekoLib.Pipes.IPipeMetrics.OnServerEventPublished(string, string, int, int, int)
+  fullName.vb: NekoLib.Pipes.IPipeMetrics.OnServerEventPublished(String, String, Integer, Integer, Integer)
+  nameWithType: IPipeMetrics.OnServerEventPublished(string, string, int, int, int)
+  nameWithType.vb: IPipeMetrics.OnServerEventPublished(String, String, Integer, Integer, Integer)
+- uid: NekoLib.Pipes.IPipeMetrics.OnServerEventPublished*
+  name: OnServerEventPublished
+  href: api/NekoLib.Pipes.IPipeMetrics.html#NekoLib_Pipes_IPipeMetrics_OnServerEventPublished_
+  commentId: Overload:NekoLib.Pipes.IPipeMetrics.OnServerEventPublished
+  fullName: NekoLib.Pipes.IPipeMetrics.OnServerEventPublished
+  nameWithType: IPipeMetrics.OnServerEventPublished
+- uid: NekoLib.Pipes.IPipeMetrics.OnServerRequestReceived(System.String,System.String)
+  name: OnServerRequestReceived(string, string)
+  href: api/NekoLib.Pipes.IPipeMetrics.html#NekoLib_Pipes_IPipeMetrics_OnServerRequestReceived_System_String_System_String_
+  commentId: M:NekoLib.Pipes.IPipeMetrics.OnServerRequestReceived(System.String,System.String)
+  name.vb: OnServerRequestReceived(String, String)
+  fullName: NekoLib.Pipes.IPipeMetrics.OnServerRequestReceived(string, string)
+  fullName.vb: NekoLib.Pipes.IPipeMetrics.OnServerRequestReceived(String, String)
+  nameWithType: IPipeMetrics.OnServerRequestReceived(string, string)
+  nameWithType.vb: IPipeMetrics.OnServerRequestReceived(String, String)
+- uid: NekoLib.Pipes.IPipeMetrics.OnServerRequestReceived*
+  name: OnServerRequestReceived
+  href: api/NekoLib.Pipes.IPipeMetrics.html#NekoLib_Pipes_IPipeMetrics_OnServerRequestReceived_
+  commentId: Overload:NekoLib.Pipes.IPipeMetrics.OnServerRequestReceived
+  fullName: NekoLib.Pipes.IPipeMetrics.OnServerRequestReceived
+  nameWithType: IPipeMetrics.OnServerRequestReceived
+- uid: NekoLib.Pipes.IPipeMetrics.OnServerResponseSent(System.String,System.String,System.Boolean,System.TimeSpan)
+  name: OnServerResponseSent(string, string, bool, TimeSpan)
+  href: api/NekoLib.Pipes.IPipeMetrics.html#NekoLib_Pipes_IPipeMetrics_OnServerResponseSent_System_String_System_String_System_Boolean_System_TimeSpan_
+  commentId: M:NekoLib.Pipes.IPipeMetrics.OnServerResponseSent(System.String,System.String,System.Boolean,System.TimeSpan)
+  name.vb: OnServerResponseSent(String, String, Boolean, TimeSpan)
+  fullName: NekoLib.Pipes.IPipeMetrics.OnServerResponseSent(string, string, bool, System.TimeSpan)
+  fullName.vb: NekoLib.Pipes.IPipeMetrics.OnServerResponseSent(String, String, Boolean, System.TimeSpan)
+  nameWithType: IPipeMetrics.OnServerResponseSent(string, string, bool, TimeSpan)
+  nameWithType.vb: IPipeMetrics.OnServerResponseSent(String, String, Boolean, TimeSpan)
+- uid: NekoLib.Pipes.IPipeMetrics.OnServerResponseSent*
+  name: OnServerResponseSent
+  href: api/NekoLib.Pipes.IPipeMetrics.html#NekoLib_Pipes_IPipeMetrics_OnServerResponseSent_
+  commentId: Overload:NekoLib.Pipes.IPipeMetrics.OnServerResponseSent
+  fullName: NekoLib.Pipes.IPipeMetrics.OnServerResponseSent
+  nameWithType: IPipeMetrics.OnServerResponseSent
+- uid: NekoLib.Pipes.IPipeMetrics.Snapshot
+  name: Snapshot()
+  href: api/NekoLib.Pipes.IPipeMetrics.html#NekoLib_Pipes_IPipeMetrics_Snapshot
+  commentId: M:NekoLib.Pipes.IPipeMetrics.Snapshot
+  fullName: NekoLib.Pipes.IPipeMetrics.Snapshot()
+  nameWithType: IPipeMetrics.Snapshot()
+- uid: NekoLib.Pipes.IPipeMetrics.Snapshot*
+  name: Snapshot
+  href: api/NekoLib.Pipes.IPipeMetrics.html#NekoLib_Pipes_IPipeMetrics_Snapshot_
+  commentId: Overload:NekoLib.Pipes.IPipeMetrics.Snapshot
+  fullName: NekoLib.Pipes.IPipeMetrics.Snapshot
+  nameWithType: IPipeMetrics.Snapshot
+- uid: NekoLib.Pipes.NoopPipeMetrics
+  name: NoopPipeMetrics
+  href: api/NekoLib.Pipes.NoopPipeMetrics.html
+  commentId: T:NekoLib.Pipes.NoopPipeMetrics
+  fullName: NekoLib.Pipes.NoopPipeMetrics
+  nameWithType: NoopPipeMetrics
+- uid: NekoLib.Pipes.NoopPipeMetrics.#ctor
+  name: NoopPipeMetrics()
+  href: api/NekoLib.Pipes.NoopPipeMetrics.html#NekoLib_Pipes_NoopPipeMetrics__ctor
+  commentId: M:NekoLib.Pipes.NoopPipeMetrics.#ctor
+  name.vb: New()
+  fullName: NekoLib.Pipes.NoopPipeMetrics.NoopPipeMetrics()
+  fullName.vb: NekoLib.Pipes.NoopPipeMetrics.New()
+  nameWithType: NoopPipeMetrics.NoopPipeMetrics()
+  nameWithType.vb: NoopPipeMetrics.New()
+- uid: NekoLib.Pipes.NoopPipeMetrics.#ctor*
+  name: NoopPipeMetrics
+  href: api/NekoLib.Pipes.NoopPipeMetrics.html#NekoLib_Pipes_NoopPipeMetrics__ctor_
+  commentId: Overload:NekoLib.Pipes.NoopPipeMetrics.#ctor
+  name.vb: New
+  fullName: NekoLib.Pipes.NoopPipeMetrics.NoopPipeMetrics
+  fullName.vb: NekoLib.Pipes.NoopPipeMetrics.New
+  nameWithType: NoopPipeMetrics.NoopPipeMetrics
+  nameWithType.vb: NoopPipeMetrics.New
+- uid: NekoLib.Pipes.NoopPipeMetrics.Instance
+  name: Instance
+  href: api/NekoLib.Pipes.NoopPipeMetrics.html#NekoLib_Pipes_NoopPipeMetrics_Instance
+  commentId: F:NekoLib.Pipes.NoopPipeMetrics.Instance
+  fullName: NekoLib.Pipes.NoopPipeMetrics.Instance
+  nameWithType: NoopPipeMetrics.Instance
+- uid: NekoLib.Pipes.NoopPipeMetrics.OnClientConnect(System.String,System.TimeSpan,System.Boolean,System.String)
+  name: OnClientConnect(string, TimeSpan, bool, string?)
+  href: api/NekoLib.Pipes.NoopPipeMetrics.html#NekoLib_Pipes_NoopPipeMetrics_OnClientConnect_System_String_System_TimeSpan_System_Boolean_System_String_
+  commentId: M:NekoLib.Pipes.NoopPipeMetrics.OnClientConnect(System.String,System.TimeSpan,System.Boolean,System.String)
+  name.vb: OnClientConnect(String, TimeSpan, Boolean, String)
+  fullName: NekoLib.Pipes.NoopPipeMetrics.OnClientConnect(string, System.TimeSpan, bool, string?)
+  fullName.vb: NekoLib.Pipes.NoopPipeMetrics.OnClientConnect(String, System.TimeSpan, Boolean, String)
+  nameWithType: NoopPipeMetrics.OnClientConnect(string, TimeSpan, bool, string?)
+  nameWithType.vb: NoopPipeMetrics.OnClientConnect(String, TimeSpan, Boolean, String)
+- uid: NekoLib.Pipes.NoopPipeMetrics.OnClientConnect*
+  name: OnClientConnect
+  href: api/NekoLib.Pipes.NoopPipeMetrics.html#NekoLib_Pipes_NoopPipeMetrics_OnClientConnect_
+  commentId: Overload:NekoLib.Pipes.NoopPipeMetrics.OnClientConnect
+  fullName: NekoLib.Pipes.NoopPipeMetrics.OnClientConnect
+  nameWithType: NoopPipeMetrics.OnClientConnect
+- uid: NekoLib.Pipes.NoopPipeMetrics.OnClientRequest(System.String,System.String)
+  name: OnClientRequest(string, string)
+  href: api/NekoLib.Pipes.NoopPipeMetrics.html#NekoLib_Pipes_NoopPipeMetrics_OnClientRequest_System_String_System_String_
+  commentId: M:NekoLib.Pipes.NoopPipeMetrics.OnClientRequest(System.String,System.String)
+  name.vb: OnClientRequest(String, String)
+  fullName: NekoLib.Pipes.NoopPipeMetrics.OnClientRequest(string, string)
+  fullName.vb: NekoLib.Pipes.NoopPipeMetrics.OnClientRequest(String, String)
+  nameWithType: NoopPipeMetrics.OnClientRequest(string, string)
+  nameWithType.vb: NoopPipeMetrics.OnClientRequest(String, String)
+- uid: NekoLib.Pipes.NoopPipeMetrics.OnClientRequest*
+  name: OnClientRequest
+  href: api/NekoLib.Pipes.NoopPipeMetrics.html#NekoLib_Pipes_NoopPipeMetrics_OnClientRequest_
+  commentId: Overload:NekoLib.Pipes.NoopPipeMetrics.OnClientRequest
+  fullName: NekoLib.Pipes.NoopPipeMetrics.OnClientRequest
+  nameWithType: NoopPipeMetrics.OnClientRequest
+- uid: NekoLib.Pipes.NoopPipeMetrics.OnClientResponse(System.String,System.String,System.Boolean,System.TimeSpan,System.String)
+  name: OnClientResponse(string, string, bool, TimeSpan, string?)
+  href: api/NekoLib.Pipes.NoopPipeMetrics.html#NekoLib_Pipes_NoopPipeMetrics_OnClientResponse_System_String_System_String_System_Boolean_System_TimeSpan_System_String_
+  commentId: M:NekoLib.Pipes.NoopPipeMetrics.OnClientResponse(System.String,System.String,System.Boolean,System.TimeSpan,System.String)
+  name.vb: OnClientResponse(String, String, Boolean, TimeSpan, String)
+  fullName: NekoLib.Pipes.NoopPipeMetrics.OnClientResponse(string, string, bool, System.TimeSpan, string?)
+  fullName.vb: NekoLib.Pipes.NoopPipeMetrics.OnClientResponse(String, String, Boolean, System.TimeSpan, String)
+  nameWithType: NoopPipeMetrics.OnClientResponse(string, string, bool, TimeSpan, string?)
+  nameWithType.vb: NoopPipeMetrics.OnClientResponse(String, String, Boolean, TimeSpan, String)
+- uid: NekoLib.Pipes.NoopPipeMetrics.OnClientResponse*
+  name: OnClientResponse
+  href: api/NekoLib.Pipes.NoopPipeMetrics.html#NekoLib_Pipes_NoopPipeMetrics_OnClientResponse_
+  commentId: Overload:NekoLib.Pipes.NoopPipeMetrics.OnClientResponse
+  fullName: NekoLib.Pipes.NoopPipeMetrics.OnClientResponse
+  nameWithType: NoopPipeMetrics.OnClientResponse
+- uid: NekoLib.Pipes.NoopPipeMetrics.OnError(System.String,System.String,System.Exception)
+  name: OnError(string, string, Exception)
+  href: api/NekoLib.Pipes.NoopPipeMetrics.html#NekoLib_Pipes_NoopPipeMetrics_OnError_System_String_System_String_System_Exception_
+  commentId: M:NekoLib.Pipes.NoopPipeMetrics.OnError(System.String,System.String,System.Exception)
+  name.vb: OnError(String, String, Exception)
+  fullName: NekoLib.Pipes.NoopPipeMetrics.OnError(string, string, System.Exception)
+  fullName.vb: NekoLib.Pipes.NoopPipeMetrics.OnError(String, String, System.Exception)
+  nameWithType: NoopPipeMetrics.OnError(string, string, Exception)
+  nameWithType.vb: NoopPipeMetrics.OnError(String, String, Exception)
+- uid: NekoLib.Pipes.NoopPipeMetrics.OnError*
+  name: OnError
+  href: api/NekoLib.Pipes.NoopPipeMetrics.html#NekoLib_Pipes_NoopPipeMetrics_OnError_
+  commentId: Overload:NekoLib.Pipes.NoopPipeMetrics.OnError
+  fullName: NekoLib.Pipes.NoopPipeMetrics.OnError
+  nameWithType: NoopPipeMetrics.OnError
+- uid: NekoLib.Pipes.NoopPipeMetrics.OnServerClientConnected(System.String)
+  name: OnServerClientConnected(string)
+  href: api/NekoLib.Pipes.NoopPipeMetrics.html#NekoLib_Pipes_NoopPipeMetrics_OnServerClientConnected_System_String_
+  commentId: M:NekoLib.Pipes.NoopPipeMetrics.OnServerClientConnected(System.String)
+  name.vb: OnServerClientConnected(String)
+  fullName: NekoLib.Pipes.NoopPipeMetrics.OnServerClientConnected(string)
+  fullName.vb: NekoLib.Pipes.NoopPipeMetrics.OnServerClientConnected(String)
+  nameWithType: NoopPipeMetrics.OnServerClientConnected(string)
+  nameWithType.vb: NoopPipeMetrics.OnServerClientConnected(String)
+- uid: NekoLib.Pipes.NoopPipeMetrics.OnServerClientConnected*
+  name: OnServerClientConnected
+  href: api/NekoLib.Pipes.NoopPipeMetrics.html#NekoLib_Pipes_NoopPipeMetrics_OnServerClientConnected_
+  commentId: Overload:NekoLib.Pipes.NoopPipeMetrics.OnServerClientConnected
+  fullName: NekoLib.Pipes.NoopPipeMetrics.OnServerClientConnected
+  nameWithType: NoopPipeMetrics.OnServerClientConnected
+- uid: NekoLib.Pipes.NoopPipeMetrics.OnServerClientDisconnected(System.String)
+  name: OnServerClientDisconnected(string)
+  href: api/NekoLib.Pipes.NoopPipeMetrics.html#NekoLib_Pipes_NoopPipeMetrics_OnServerClientDisconnected_System_String_
+  commentId: M:NekoLib.Pipes.NoopPipeMetrics.OnServerClientDisconnected(System.String)
+  name.vb: OnServerClientDisconnected(String)
+  fullName: NekoLib.Pipes.NoopPipeMetrics.OnServerClientDisconnected(string)
+  fullName.vb: NekoLib.Pipes.NoopPipeMetrics.OnServerClientDisconnected(String)
+  nameWithType: NoopPipeMetrics.OnServerClientDisconnected(string)
+  nameWithType.vb: NoopPipeMetrics.OnServerClientDisconnected(String)
+- uid: NekoLib.Pipes.NoopPipeMetrics.OnServerClientDisconnected*
+  name: OnServerClientDisconnected
+  href: api/NekoLib.Pipes.NoopPipeMetrics.html#NekoLib_Pipes_NoopPipeMetrics_OnServerClientDisconnected_
+  commentId: Overload:NekoLib.Pipes.NoopPipeMetrics.OnServerClientDisconnected
+  fullName: NekoLib.Pipes.NoopPipeMetrics.OnServerClientDisconnected
+  nameWithType: NoopPipeMetrics.OnServerClientDisconnected
+- uid: NekoLib.Pipes.NoopPipeMetrics.OnServerEventPublished(System.String,System.String,System.Int32,System.Int32,System.Int32)
+  name: OnServerEventPublished(string, string, int, int, int)
+  href: api/NekoLib.Pipes.NoopPipeMetrics.html#NekoLib_Pipes_NoopPipeMetrics_OnServerEventPublished_System_String_System_String_System_Int32_System_Int32_System_Int32_
+  commentId: M:NekoLib.Pipes.NoopPipeMetrics.OnServerEventPublished(System.String,System.String,System.Int32,System.Int32,System.Int32)
+  name.vb: OnServerEventPublished(String, String, Integer, Integer, Integer)
+  fullName: NekoLib.Pipes.NoopPipeMetrics.OnServerEventPublished(string, string, int, int, int)
+  fullName.vb: NekoLib.Pipes.NoopPipeMetrics.OnServerEventPublished(String, String, Integer, Integer, Integer)
+  nameWithType: NoopPipeMetrics.OnServerEventPublished(string, string, int, int, int)
+  nameWithType.vb: NoopPipeMetrics.OnServerEventPublished(String, String, Integer, Integer, Integer)
+- uid: NekoLib.Pipes.NoopPipeMetrics.OnServerEventPublished*
+  name: OnServerEventPublished
+  href: api/NekoLib.Pipes.NoopPipeMetrics.html#NekoLib_Pipes_NoopPipeMetrics_OnServerEventPublished_
+  commentId: Overload:NekoLib.Pipes.NoopPipeMetrics.OnServerEventPublished
+  fullName: NekoLib.Pipes.NoopPipeMetrics.OnServerEventPublished
+  nameWithType: NoopPipeMetrics.OnServerEventPublished
+- uid: NekoLib.Pipes.NoopPipeMetrics.OnServerRequestReceived(System.String,System.String)
+  name: OnServerRequestReceived(string, string)
+  href: api/NekoLib.Pipes.NoopPipeMetrics.html#NekoLib_Pipes_NoopPipeMetrics_OnServerRequestReceived_System_String_System_String_
+  commentId: M:NekoLib.Pipes.NoopPipeMetrics.OnServerRequestReceived(System.String,System.String)
+  name.vb: OnServerRequestReceived(String, String)
+  fullName: NekoLib.Pipes.NoopPipeMetrics.OnServerRequestReceived(string, string)
+  fullName.vb: NekoLib.Pipes.NoopPipeMetrics.OnServerRequestReceived(String, String)
+  nameWithType: NoopPipeMetrics.OnServerRequestReceived(string, string)
+  nameWithType.vb: NoopPipeMetrics.OnServerRequestReceived(String, String)
+- uid: NekoLib.Pipes.NoopPipeMetrics.OnServerRequestReceived*
+  name: OnServerRequestReceived
+  href: api/NekoLib.Pipes.NoopPipeMetrics.html#NekoLib_Pipes_NoopPipeMetrics_OnServerRequestReceived_
+  commentId: Overload:NekoLib.Pipes.NoopPipeMetrics.OnServerRequestReceived
+  fullName: NekoLib.Pipes.NoopPipeMetrics.OnServerRequestReceived
+  nameWithType: NoopPipeMetrics.OnServerRequestReceived
+- uid: NekoLib.Pipes.NoopPipeMetrics.OnServerResponseSent(System.String,System.String,System.Boolean,System.TimeSpan)
+  name: OnServerResponseSent(string, string, bool, TimeSpan)
+  href: api/NekoLib.Pipes.NoopPipeMetrics.html#NekoLib_Pipes_NoopPipeMetrics_OnServerResponseSent_System_String_System_String_System_Boolean_System_TimeSpan_
+  commentId: M:NekoLib.Pipes.NoopPipeMetrics.OnServerResponseSent(System.String,System.String,System.Boolean,System.TimeSpan)
+  name.vb: OnServerResponseSent(String, String, Boolean, TimeSpan)
+  fullName: NekoLib.Pipes.NoopPipeMetrics.OnServerResponseSent(string, string, bool, System.TimeSpan)
+  fullName.vb: NekoLib.Pipes.NoopPipeMetrics.OnServerResponseSent(String, String, Boolean, System.TimeSpan)
+  nameWithType: NoopPipeMetrics.OnServerResponseSent(string, string, bool, TimeSpan)
+  nameWithType.vb: NoopPipeMetrics.OnServerResponseSent(String, String, Boolean, TimeSpan)
+- uid: NekoLib.Pipes.NoopPipeMetrics.OnServerResponseSent*
+  name: OnServerResponseSent
+  href: api/NekoLib.Pipes.NoopPipeMetrics.html#NekoLib_Pipes_NoopPipeMetrics_OnServerResponseSent_
+  commentId: Overload:NekoLib.Pipes.NoopPipeMetrics.OnServerResponseSent
+  fullName: NekoLib.Pipes.NoopPipeMetrics.OnServerResponseSent
+  nameWithType: NoopPipeMetrics.OnServerResponseSent
+- uid: NekoLib.Pipes.PipeAccessPolicy
+  name: PipeAccessPolicy
+  href: api/NekoLib.Pipes.PipeAccessPolicy.html
+  commentId: T:NekoLib.Pipes.PipeAccessPolicy
+  fullName: NekoLib.Pipes.PipeAccessPolicy
+  nameWithType: PipeAccessPolicy
+- uid: NekoLib.Pipes.PipeAccessPolicy.CurrentUserOnly
+  name: CurrentUserOnly
+  href: api/NekoLib.Pipes.PipeAccessPolicy.html#NekoLib_Pipes_PipeAccessPolicy_CurrentUserOnly
+  commentId: F:NekoLib.Pipes.PipeAccessPolicy.CurrentUserOnly
+  fullName: NekoLib.Pipes.PipeAccessPolicy.CurrentUserOnly
+  nameWithType: PipeAccessPolicy.CurrentUserOnly
+- uid: NekoLib.Pipes.PipeAccessPolicy.PlatformDefault
+  name: PlatformDefault
+  href: api/NekoLib.Pipes.PipeAccessPolicy.html#NekoLib_Pipes_PipeAccessPolicy_PlatformDefault
+  commentId: F:NekoLib.Pipes.PipeAccessPolicy.PlatformDefault
+  fullName: NekoLib.Pipes.PipeAccessPolicy.PlatformDefault
+  nameWithType: PipeAccessPolicy.PlatformDefault
+- uid: NekoLib.Pipes.PipeClient
+  name: PipeClient
+  href: api/NekoLib.Pipes.PipeClient.html
+  commentId: T:NekoLib.Pipes.PipeClient
+  fullName: NekoLib.Pipes.PipeClient
+  nameWithType: PipeClient
+- uid: NekoLib.Pipes.PipeClient.#ctor(NekoLib.Pipes.PipeClientOptions)
+  name: PipeClient(PipeClientOptions)
+  href: api/NekoLib.Pipes.PipeClient.html#NekoLib_Pipes_PipeClient__ctor_NekoLib_Pipes_PipeClientOptions_
+  commentId: M:NekoLib.Pipes.PipeClient.#ctor(NekoLib.Pipes.PipeClientOptions)
+  name.vb: New(PipeClientOptions)
+  fullName: NekoLib.Pipes.PipeClient.PipeClient(NekoLib.Pipes.PipeClientOptions)
+  fullName.vb: NekoLib.Pipes.PipeClient.New(NekoLib.Pipes.PipeClientOptions)
+  nameWithType: PipeClient.PipeClient(PipeClientOptions)
+  nameWithType.vb: PipeClient.New(PipeClientOptions)
+- uid: NekoLib.Pipes.PipeClient.#ctor*
+  name: PipeClient
+  href: api/NekoLib.Pipes.PipeClient.html#NekoLib_Pipes_PipeClient__ctor_
+  commentId: Overload:NekoLib.Pipes.PipeClient.#ctor
+  name.vb: New
+  fullName: NekoLib.Pipes.PipeClient.PipeClient
+  fullName.vb: NekoLib.Pipes.PipeClient.New
+  nameWithType: PipeClient.PipeClient
+  nameWithType.vb: PipeClient.New
+- uid: NekoLib.Pipes.PipeClient.SendAsync(System.String,System.Object,System.Threading.CancellationToken)
+  name: SendAsync(string, object?, CancellationToken)
+  href: api/NekoLib.Pipes.PipeClient.html#NekoLib_Pipes_PipeClient_SendAsync_System_String_System_Object_System_Threading_CancellationToken_
+  commentId: M:NekoLib.Pipes.PipeClient.SendAsync(System.String,System.Object,System.Threading.CancellationToken)
+  name.vb: SendAsync(String, Object, CancellationToken)
+  fullName: NekoLib.Pipes.PipeClient.SendAsync(string, object?, System.Threading.CancellationToken)
+  fullName.vb: NekoLib.Pipes.PipeClient.SendAsync(String, Object, System.Threading.CancellationToken)
+  nameWithType: PipeClient.SendAsync(string, object?, CancellationToken)
+  nameWithType.vb: PipeClient.SendAsync(String, Object, CancellationToken)
+- uid: NekoLib.Pipes.PipeClient.SendAsync*
+  name: SendAsync
+  href: api/NekoLib.Pipes.PipeClient.html#NekoLib_Pipes_PipeClient_SendAsync_
+  commentId: Overload:NekoLib.Pipes.PipeClient.SendAsync
+  fullName: NekoLib.Pipes.PipeClient.SendAsync
+  nameWithType: PipeClient.SendAsync
+- uid: NekoLib.Pipes.PipeClientOptions
+  name: PipeClientOptions
+  href: api/NekoLib.Pipes.PipeClientOptions.html
+  commentId: T:NekoLib.Pipes.PipeClientOptions
+  fullName: NekoLib.Pipes.PipeClientOptions
+  nameWithType: PipeClientOptions
+- uid: NekoLib.Pipes.PipeClientOptions.#ctor
+  name: PipeClientOptions()
+  href: api/NekoLib.Pipes.PipeClientOptions.html#NekoLib_Pipes_PipeClientOptions__ctor
+  commentId: M:NekoLib.Pipes.PipeClientOptions.#ctor
+  name.vb: New()
+  fullName: NekoLib.Pipes.PipeClientOptions.PipeClientOptions()
+  fullName.vb: NekoLib.Pipes.PipeClientOptions.New()
+  nameWithType: PipeClientOptions.PipeClientOptions()
+  nameWithType.vb: PipeClientOptions.New()
+- uid: NekoLib.Pipes.PipeClientOptions.#ctor*
+  name: PipeClientOptions
+  href: api/NekoLib.Pipes.PipeClientOptions.html#NekoLib_Pipes_PipeClientOptions__ctor_
+  commentId: Overload:NekoLib.Pipes.PipeClientOptions.#ctor
+  name.vb: New
+  fullName: NekoLib.Pipes.PipeClientOptions.PipeClientOptions
+  fullName.vb: NekoLib.Pipes.PipeClientOptions.New
+  nameWithType: PipeClientOptions.PipeClientOptions
+  nameWithType.vb: PipeClientOptions.New
+- uid: NekoLib.Pipes.PipeClientOptions.ConnectTimeout
+  name: ConnectTimeout
+  href: api/NekoLib.Pipes.PipeClientOptions.html#NekoLib_Pipes_PipeClientOptions_ConnectTimeout
+  commentId: P:NekoLib.Pipes.PipeClientOptions.ConnectTimeout
+  fullName: NekoLib.Pipes.PipeClientOptions.ConnectTimeout
+  nameWithType: PipeClientOptions.ConnectTimeout
+- uid: NekoLib.Pipes.PipeClientOptions.ConnectTimeout*
+  name: ConnectTimeout
+  href: api/NekoLib.Pipes.PipeClientOptions.html#NekoLib_Pipes_PipeClientOptions_ConnectTimeout_
+  commentId: Overload:NekoLib.Pipes.PipeClientOptions.ConnectTimeout
+  fullName: NekoLib.Pipes.PipeClientOptions.ConnectTimeout
+  nameWithType: PipeClientOptions.ConnectTimeout
+- uid: NekoLib.Pipes.PipeClientOptions.MaxMessageBytes
+  name: MaxMessageBytes
+  href: api/NekoLib.Pipes.PipeClientOptions.html#NekoLib_Pipes_PipeClientOptions_MaxMessageBytes
+  commentId: P:NekoLib.Pipes.PipeClientOptions.MaxMessageBytes
+  fullName: NekoLib.Pipes.PipeClientOptions.MaxMessageBytes
+  nameWithType: PipeClientOptions.MaxMessageBytes
+- uid: NekoLib.Pipes.PipeClientOptions.MaxMessageBytes*
+  name: MaxMessageBytes
+  href: api/NekoLib.Pipes.PipeClientOptions.html#NekoLib_Pipes_PipeClientOptions_MaxMessageBytes_
+  commentId: Overload:NekoLib.Pipes.PipeClientOptions.MaxMessageBytes
+  fullName: NekoLib.Pipes.PipeClientOptions.MaxMessageBytes
+  nameWithType: PipeClientOptions.MaxMessageBytes
+- uid: NekoLib.Pipes.PipeClientOptions.Metrics
+  name: Metrics
+  href: api/NekoLib.Pipes.PipeClientOptions.html#NekoLib_Pipes_PipeClientOptions_Metrics
+  commentId: P:NekoLib.Pipes.PipeClientOptions.Metrics
+  fullName: NekoLib.Pipes.PipeClientOptions.Metrics
+  nameWithType: PipeClientOptions.Metrics
+- uid: NekoLib.Pipes.PipeClientOptions.Metrics*
+  name: Metrics
+  href: api/NekoLib.Pipes.PipeClientOptions.html#NekoLib_Pipes_PipeClientOptions_Metrics_
+  commentId: Overload:NekoLib.Pipes.PipeClientOptions.Metrics
+  fullName: NekoLib.Pipes.PipeClientOptions.Metrics
+  nameWithType: PipeClientOptions.Metrics
+- uid: NekoLib.Pipes.PipeClientOptions.PipeName
+  name: PipeName
+  href: api/NekoLib.Pipes.PipeClientOptions.html#NekoLib_Pipes_PipeClientOptions_PipeName
+  commentId: P:NekoLib.Pipes.PipeClientOptions.PipeName
+  fullName: NekoLib.Pipes.PipeClientOptions.PipeName
+  nameWithType: PipeClientOptions.PipeName
+- uid: NekoLib.Pipes.PipeClientOptions.PipeName*
+  name: PipeName
+  href: api/NekoLib.Pipes.PipeClientOptions.html#NekoLib_Pipes_PipeClientOptions_PipeName_
+  commentId: Overload:NekoLib.Pipes.PipeClientOptions.PipeName
+  fullName: NekoLib.Pipes.PipeClientOptions.PipeName
+  nameWithType: PipeClientOptions.PipeName
+- uid: NekoLib.Pipes.PipeClientOptions.RequestTimeout
+  name: RequestTimeout
+  href: api/NekoLib.Pipes.PipeClientOptions.html#NekoLib_Pipes_PipeClientOptions_RequestTimeout
+  commentId: P:NekoLib.Pipes.PipeClientOptions.RequestTimeout
+  fullName: NekoLib.Pipes.PipeClientOptions.RequestTimeout
+  nameWithType: PipeClientOptions.RequestTimeout
+- uid: NekoLib.Pipes.PipeClientOptions.RequestTimeout*
+  name: RequestTimeout
+  href: api/NekoLib.Pipes.PipeClientOptions.html#NekoLib_Pipes_PipeClientOptions_RequestTimeout_
+  commentId: Overload:NekoLib.Pipes.PipeClientOptions.RequestTimeout
+  fullName: NekoLib.Pipes.PipeClientOptions.RequestTimeout
+  nameWithType: PipeClientOptions.RequestTimeout
+- uid: NekoLib.Pipes.PipeError
+  name: PipeError
+  href: api/NekoLib.Pipes.PipeError.html
+  commentId: T:NekoLib.Pipes.PipeError
+  fullName: NekoLib.Pipes.PipeError
+  nameWithType: PipeError
+- uid: NekoLib.Pipes.PipeError.#ctor
+  name: PipeError()
+  href: api/NekoLib.Pipes.PipeError.html#NekoLib_Pipes_PipeError__ctor
+  commentId: M:NekoLib.Pipes.PipeError.#ctor
+  name.vb: New()
+  fullName: NekoLib.Pipes.PipeError.PipeError()
+  fullName.vb: NekoLib.Pipes.PipeError.New()
+  nameWithType: PipeError.PipeError()
+  nameWithType.vb: PipeError.New()
+- uid: NekoLib.Pipes.PipeError.#ctor*
+  name: PipeError
+  href: api/NekoLib.Pipes.PipeError.html#NekoLib_Pipes_PipeError__ctor_
+  commentId: Overload:NekoLib.Pipes.PipeError.#ctor
+  name.vb: New
+  fullName: NekoLib.Pipes.PipeError.PipeError
+  fullName.vb: NekoLib.Pipes.PipeError.New
+  nameWithType: PipeError.PipeError
+  nameWithType.vb: PipeError.New
+- uid: NekoLib.Pipes.PipeError.Code
+  name: Code
+  href: api/NekoLib.Pipes.PipeError.html#NekoLib_Pipes_PipeError_Code
+  commentId: P:NekoLib.Pipes.PipeError.Code
+  fullName: NekoLib.Pipes.PipeError.Code
+  nameWithType: PipeError.Code
+- uid: NekoLib.Pipes.PipeError.Code*
+  name: Code
+  href: api/NekoLib.Pipes.PipeError.html#NekoLib_Pipes_PipeError_Code_
+  commentId: Overload:NekoLib.Pipes.PipeError.Code
+  fullName: NekoLib.Pipes.PipeError.Code
+  nameWithType: PipeError.Code
+- uid: NekoLib.Pipes.PipeError.Message
+  name: Message
+  href: api/NekoLib.Pipes.PipeError.html#NekoLib_Pipes_PipeError_Message
+  commentId: P:NekoLib.Pipes.PipeError.Message
+  fullName: NekoLib.Pipes.PipeError.Message
+  nameWithType: PipeError.Message
+- uid: NekoLib.Pipes.PipeError.Message*
+  name: Message
+  href: api/NekoLib.Pipes.PipeError.html#NekoLib_Pipes_PipeError_Message_
+  commentId: Overload:NekoLib.Pipes.PipeError.Message
+  fullName: NekoLib.Pipes.PipeError.Message
+  nameWithType: PipeError.Message
+- uid: NekoLib.Pipes.PipeErrorCodes
+  name: PipeErrorCodes
+  href: api/NekoLib.Pipes.PipeErrorCodes.html
+  commentId: T:NekoLib.Pipes.PipeErrorCodes
+  fullName: NekoLib.Pipes.PipeErrorCodes
+  nameWithType: PipeErrorCodes
+- uid: NekoLib.Pipes.PipeErrorCodes.ConnectionClosed
+  name: ConnectionClosed
+  href: api/NekoLib.Pipes.PipeErrorCodes.html#NekoLib_Pipes_PipeErrorCodes_ConnectionClosed
+  commentId: F:NekoLib.Pipes.PipeErrorCodes.ConnectionClosed
+  fullName: NekoLib.Pipes.PipeErrorCodes.ConnectionClosed
+  nameWithType: PipeErrorCodes.ConnectionClosed
+- uid: NekoLib.Pipes.PipeErrorCodes.Exception
+  name: Exception
+  href: api/NekoLib.Pipes.PipeErrorCodes.html#NekoLib_Pipes_PipeErrorCodes_Exception
+  commentId: F:NekoLib.Pipes.PipeErrorCodes.Exception
+  fullName: NekoLib.Pipes.PipeErrorCodes.Exception
+  nameWithType: PipeErrorCodes.Exception
+- uid: NekoLib.Pipes.PipeErrorCodes.NotFound
+  name: NotFound
+  href: api/NekoLib.Pipes.PipeErrorCodes.html#NekoLib_Pipes_PipeErrorCodes_NotFound
+  commentId: F:NekoLib.Pipes.PipeErrorCodes.NotFound
+  fullName: NekoLib.Pipes.PipeErrorCodes.NotFound
+  nameWithType: PipeErrorCodes.NotFound
+- uid: NekoLib.Pipes.PipeErrorCodes.ResponseTooLarge
+  name: ResponseTooLarge
+  href: api/NekoLib.Pipes.PipeErrorCodes.html#NekoLib_Pipes_PipeErrorCodes_ResponseTooLarge
+  commentId: F:NekoLib.Pipes.PipeErrorCodes.ResponseTooLarge
+  fullName: NekoLib.Pipes.PipeErrorCodes.ResponseTooLarge
+  nameWithType: PipeErrorCodes.ResponseTooLarge
+- uid: NekoLib.Pipes.PipeEventClient
+  name: PipeEventClient
+  href: api/NekoLib.Pipes.PipeEventClient.html
+  commentId: T:NekoLib.Pipes.PipeEventClient
+  fullName: NekoLib.Pipes.PipeEventClient
+  nameWithType: PipeEventClient
+- uid: NekoLib.Pipes.PipeEventClient.#ctor(System.String)
+  name: PipeEventClient(string)
+  href: api/NekoLib.Pipes.PipeEventClient.html#NekoLib_Pipes_PipeEventClient__ctor_System_String_
+  commentId: M:NekoLib.Pipes.PipeEventClient.#ctor(System.String)
+  name.vb: New(String)
+  fullName: NekoLib.Pipes.PipeEventClient.PipeEventClient(string)
+  fullName.vb: NekoLib.Pipes.PipeEventClient.New(String)
+  nameWithType: PipeEventClient.PipeEventClient(string)
+  nameWithType.vb: PipeEventClient.New(String)
+- uid: NekoLib.Pipes.PipeEventClient.#ctor*
+  name: PipeEventClient
+  href: api/NekoLib.Pipes.PipeEventClient.html#NekoLib_Pipes_PipeEventClient__ctor_
+  commentId: Overload:NekoLib.Pipes.PipeEventClient.#ctor
+  name.vb: New
+  fullName: NekoLib.Pipes.PipeEventClient.PipeEventClient
+  fullName.vb: NekoLib.Pipes.PipeEventClient.New
+  nameWithType: PipeEventClient.PipeEventClient
+  nameWithType.vb: PipeEventClient.New
+- uid: NekoLib.Pipes.PipeEventClient.AutoReconnect
+  name: AutoReconnect
+  href: api/NekoLib.Pipes.PipeEventClient.html#NekoLib_Pipes_PipeEventClient_AutoReconnect
+  commentId: P:NekoLib.Pipes.PipeEventClient.AutoReconnect
+  fullName: NekoLib.Pipes.PipeEventClient.AutoReconnect
+  nameWithType: PipeEventClient.AutoReconnect
+- uid: NekoLib.Pipes.PipeEventClient.AutoReconnect*
+  name: AutoReconnect
+  href: api/NekoLib.Pipes.PipeEventClient.html#NekoLib_Pipes_PipeEventClient_AutoReconnect_
+  commentId: Overload:NekoLib.Pipes.PipeEventClient.AutoReconnect
+  fullName: NekoLib.Pipes.PipeEventClient.AutoReconnect
+  nameWithType: PipeEventClient.AutoReconnect
+- uid: NekoLib.Pipes.PipeEventClient.ConnectTimeout
+  name: ConnectTimeout
+  href: api/NekoLib.Pipes.PipeEventClient.html#NekoLib_Pipes_PipeEventClient_ConnectTimeout
+  commentId: P:NekoLib.Pipes.PipeEventClient.ConnectTimeout
+  fullName: NekoLib.Pipes.PipeEventClient.ConnectTimeout
+  nameWithType: PipeEventClient.ConnectTimeout
+- uid: NekoLib.Pipes.PipeEventClient.ConnectTimeout*
+  name: ConnectTimeout
+  href: api/NekoLib.Pipes.PipeEventClient.html#NekoLib_Pipes_PipeEventClient_ConnectTimeout_
+  commentId: Overload:NekoLib.Pipes.PipeEventClient.ConnectTimeout
+  fullName: NekoLib.Pipes.PipeEventClient.ConnectTimeout
+  nameWithType: PipeEventClient.ConnectTimeout
+- uid: NekoLib.Pipes.PipeEventClient.Dispose
+  name: Dispose()
+  href: api/NekoLib.Pipes.PipeEventClient.html#NekoLib_Pipes_PipeEventClient_Dispose
+  commentId: M:NekoLib.Pipes.PipeEventClient.Dispose
+  fullName: NekoLib.Pipes.PipeEventClient.Dispose()
+  nameWithType: PipeEventClient.Dispose()
+- uid: NekoLib.Pipes.PipeEventClient.Dispose*
+  name: Dispose
+  href: api/NekoLib.Pipes.PipeEventClient.html#NekoLib_Pipes_PipeEventClient_Dispose_
+  commentId: Overload:NekoLib.Pipes.PipeEventClient.Dispose
+  fullName: NekoLib.Pipes.PipeEventClient.Dispose
+  nameWithType: PipeEventClient.Dispose
+- uid: NekoLib.Pipes.PipeEventClient.DisposeAsync
+  name: DisposeAsync()
+  href: api/NekoLib.Pipes.PipeEventClient.html#NekoLib_Pipes_PipeEventClient_DisposeAsync
+  commentId: M:NekoLib.Pipes.PipeEventClient.DisposeAsync
+  fullName: NekoLib.Pipes.PipeEventClient.DisposeAsync()
+  nameWithType: PipeEventClient.DisposeAsync()
+- uid: NekoLib.Pipes.PipeEventClient.DisposeAsync*
+  name: DisposeAsync
+  href: api/NekoLib.Pipes.PipeEventClient.html#NekoLib_Pipes_PipeEventClient_DisposeAsync_
+  commentId: Overload:NekoLib.Pipes.PipeEventClient.DisposeAsync
+  fullName: NekoLib.Pipes.PipeEventClient.DisposeAsync
+  nameWithType: PipeEventClient.DisposeAsync
+- uid: NekoLib.Pipes.PipeEventClient.OnConnected
+  name: OnConnected
+  href: api/NekoLib.Pipes.PipeEventClient.html#NekoLib_Pipes_PipeEventClient_OnConnected
+  commentId: E:NekoLib.Pipes.PipeEventClient.OnConnected
+  fullName: NekoLib.Pipes.PipeEventClient.OnConnected
+  nameWithType: PipeEventClient.OnConnected
+- uid: NekoLib.Pipes.PipeEventClient.OnDisconnected
+  name: OnDisconnected
+  href: api/NekoLib.Pipes.PipeEventClient.html#NekoLib_Pipes_PipeEventClient_OnDisconnected
+  commentId: E:NekoLib.Pipes.PipeEventClient.OnDisconnected
+  fullName: NekoLib.Pipes.PipeEventClient.OnDisconnected
+  nameWithType: PipeEventClient.OnDisconnected
+- uid: NekoLib.Pipes.PipeEventClient.OnError
+  name: OnError
+  href: api/NekoLib.Pipes.PipeEventClient.html#NekoLib_Pipes_PipeEventClient_OnError
+  commentId: E:NekoLib.Pipes.PipeEventClient.OnError
+  fullName: NekoLib.Pipes.PipeEventClient.OnError
+  nameWithType: PipeEventClient.OnError
+- uid: NekoLib.Pipes.PipeEventClient.OnEvent
+  name: OnEvent
+  href: api/NekoLib.Pipes.PipeEventClient.html#NekoLib_Pipes_PipeEventClient_OnEvent
+  commentId: E:NekoLib.Pipes.PipeEventClient.OnEvent
+  fullName: NekoLib.Pipes.PipeEventClient.OnEvent
+  nameWithType: PipeEventClient.OnEvent
+- uid: NekoLib.Pipes.PipeEventClient.ReconnectDelay
+  name: ReconnectDelay
+  href: api/NekoLib.Pipes.PipeEventClient.html#NekoLib_Pipes_PipeEventClient_ReconnectDelay
+  commentId: P:NekoLib.Pipes.PipeEventClient.ReconnectDelay
+  fullName: NekoLib.Pipes.PipeEventClient.ReconnectDelay
+  nameWithType: PipeEventClient.ReconnectDelay
+- uid: NekoLib.Pipes.PipeEventClient.ReconnectDelay*
+  name: ReconnectDelay
+  href: api/NekoLib.Pipes.PipeEventClient.html#NekoLib_Pipes_PipeEventClient_ReconnectDelay_
+  commentId: Overload:NekoLib.Pipes.PipeEventClient.ReconnectDelay
+  fullName: NekoLib.Pipes.PipeEventClient.ReconnectDelay
+  nameWithType: PipeEventClient.ReconnectDelay
+- uid: NekoLib.Pipes.PipeEventClient.ShutdownAsync
+  name: ShutdownAsync()
+  href: api/NekoLib.Pipes.PipeEventClient.html#NekoLib_Pipes_PipeEventClient_ShutdownAsync
+  commentId: M:NekoLib.Pipes.PipeEventClient.ShutdownAsync
+  fullName: NekoLib.Pipes.PipeEventClient.ShutdownAsync()
+  nameWithType: PipeEventClient.ShutdownAsync()
+- uid: NekoLib.Pipes.PipeEventClient.ShutdownAsync*
+  name: ShutdownAsync
+  href: api/NekoLib.Pipes.PipeEventClient.html#NekoLib_Pipes_PipeEventClient_ShutdownAsync_
+  commentId: Overload:NekoLib.Pipes.PipeEventClient.ShutdownAsync
+  fullName: NekoLib.Pipes.PipeEventClient.ShutdownAsync
+  nameWithType: PipeEventClient.ShutdownAsync
+- uid: NekoLib.Pipes.PipeEventClient.Start
+  name: Start()
+  href: api/NekoLib.Pipes.PipeEventClient.html#NekoLib_Pipes_PipeEventClient_Start
+  commentId: M:NekoLib.Pipes.PipeEventClient.Start
+  fullName: NekoLib.Pipes.PipeEventClient.Start()
+  nameWithType: PipeEventClient.Start()
+- uid: NekoLib.Pipes.PipeEventClient.Start*
+  name: Start
+  href: api/NekoLib.Pipes.PipeEventClient.html#NekoLib_Pipes_PipeEventClient_Start_
+  commentId: Overload:NekoLib.Pipes.PipeEventClient.Start
+  fullName: NekoLib.Pipes.PipeEventClient.Start
+  nameWithType: PipeEventClient.Start
+- uid: NekoLib.Pipes.PipeEventHub
+  name: PipeEventHub
+  href: api/NekoLib.Pipes.PipeEventHub.html
+  commentId: T:NekoLib.Pipes.PipeEventHub
+  fullName: NekoLib.Pipes.PipeEventHub
+  nameWithType: PipeEventHub
+- uid: NekoLib.Pipes.PipeEventHub.#ctor(System.String,System.Int32,NekoLib.Pipes.IPipeMetrics)
+  name: PipeEventHub(string, int, IPipeMetrics?)
+  href: api/NekoLib.Pipes.PipeEventHub.html#NekoLib_Pipes_PipeEventHub__ctor_System_String_System_Int32_NekoLib_Pipes_IPipeMetrics_
+  commentId: M:NekoLib.Pipes.PipeEventHub.#ctor(System.String,System.Int32,NekoLib.Pipes.IPipeMetrics)
+  name.vb: New(String, Integer, IPipeMetrics)
+  fullName: NekoLib.Pipes.PipeEventHub.PipeEventHub(string, int, NekoLib.Pipes.IPipeMetrics?)
+  fullName.vb: NekoLib.Pipes.PipeEventHub.New(String, Integer, NekoLib.Pipes.IPipeMetrics)
+  nameWithType: PipeEventHub.PipeEventHub(string, int, IPipeMetrics?)
+  nameWithType.vb: PipeEventHub.New(String, Integer, IPipeMetrics)
+- uid: NekoLib.Pipes.PipeEventHub.#ctor(System.String,System.Int32,NekoLib.Pipes.PipeAccessPolicy,NekoLib.Pipes.IPipeMetrics)
+  name: PipeEventHub(string, int, PipeAccessPolicy, IPipeMetrics?)
+  href: api/NekoLib.Pipes.PipeEventHub.html#NekoLib_Pipes_PipeEventHub__ctor_System_String_System_Int32_NekoLib_Pipes_PipeAccessPolicy_NekoLib_Pipes_IPipeMetrics_
+  commentId: M:NekoLib.Pipes.PipeEventHub.#ctor(System.String,System.Int32,NekoLib.Pipes.PipeAccessPolicy,NekoLib.Pipes.IPipeMetrics)
+  name.vb: New(String, Integer, PipeAccessPolicy, IPipeMetrics)
+  fullName: NekoLib.Pipes.PipeEventHub.PipeEventHub(string, int, NekoLib.Pipes.PipeAccessPolicy, NekoLib.Pipes.IPipeMetrics?)
+  fullName.vb: NekoLib.Pipes.PipeEventHub.New(String, Integer, NekoLib.Pipes.PipeAccessPolicy, NekoLib.Pipes.IPipeMetrics)
+  nameWithType: PipeEventHub.PipeEventHub(string, int, PipeAccessPolicy, IPipeMetrics?)
+  nameWithType.vb: PipeEventHub.New(String, Integer, PipeAccessPolicy, IPipeMetrics)
+- uid: NekoLib.Pipes.PipeEventHub.#ctor(System.String,System.Int32,NekoLib.Pipes.PipeAccessPolicy,System.Int32,NekoLib.Pipes.PipeEventQueueOverflowPolicy,NekoLib.Pipes.IPipeMetrics)
+  name: PipeEventHub(string, int, PipeAccessPolicy, int, PipeEventQueueOverflowPolicy, IPipeMetrics?)
+  href: api/NekoLib.Pipes.PipeEventHub.html#NekoLib_Pipes_PipeEventHub__ctor_System_String_System_Int32_NekoLib_Pipes_PipeAccessPolicy_System_Int32_NekoLib_Pipes_PipeEventQueueOverflowPolicy_NekoLib_Pipes_IPipeMetrics_
+  commentId: M:NekoLib.Pipes.PipeEventHub.#ctor(System.String,System.Int32,NekoLib.Pipes.PipeAccessPolicy,System.Int32,NekoLib.Pipes.PipeEventQueueOverflowPolicy,NekoLib.Pipes.IPipeMetrics)
+  name.vb: New(String, Integer, PipeAccessPolicy, Integer, PipeEventQueueOverflowPolicy, IPipeMetrics)
+  fullName: NekoLib.Pipes.PipeEventHub.PipeEventHub(string, int, NekoLib.Pipes.PipeAccessPolicy, int, NekoLib.Pipes.PipeEventQueueOverflowPolicy, NekoLib.Pipes.IPipeMetrics?)
+  fullName.vb: NekoLib.Pipes.PipeEventHub.New(String, Integer, NekoLib.Pipes.PipeAccessPolicy, Integer, NekoLib.Pipes.PipeEventQueueOverflowPolicy, NekoLib.Pipes.IPipeMetrics)
+  nameWithType: PipeEventHub.PipeEventHub(string, int, PipeAccessPolicy, int, PipeEventQueueOverflowPolicy, IPipeMetrics?)
+  nameWithType.vb: PipeEventHub.New(String, Integer, PipeAccessPolicy, Integer, PipeEventQueueOverflowPolicy, IPipeMetrics)
+- uid: NekoLib.Pipes.PipeEventHub.#ctor*
+  name: PipeEventHub
+  href: api/NekoLib.Pipes.PipeEventHub.html#NekoLib_Pipes_PipeEventHub__ctor_
+  commentId: Overload:NekoLib.Pipes.PipeEventHub.#ctor
+  name.vb: New
+  fullName: NekoLib.Pipes.PipeEventHub.PipeEventHub
+  fullName.vb: NekoLib.Pipes.PipeEventHub.New
+  nameWithType: PipeEventHub.PipeEventHub
+  nameWithType.vb: PipeEventHub.New
+- uid: NekoLib.Pipes.PipeEventHub.Dispose
+  name: Dispose()
+  href: api/NekoLib.Pipes.PipeEventHub.html#NekoLib_Pipes_PipeEventHub_Dispose
+  commentId: M:NekoLib.Pipes.PipeEventHub.Dispose
+  fullName: NekoLib.Pipes.PipeEventHub.Dispose()
+  nameWithType: PipeEventHub.Dispose()
+- uid: NekoLib.Pipes.PipeEventHub.Dispose*
+  name: Dispose
+  href: api/NekoLib.Pipes.PipeEventHub.html#NekoLib_Pipes_PipeEventHub_Dispose_
+  commentId: Overload:NekoLib.Pipes.PipeEventHub.Dispose
+  fullName: NekoLib.Pipes.PipeEventHub.Dispose
+  nameWithType: PipeEventHub.Dispose
+- uid: NekoLib.Pipes.PipeEventHub.DisposeAsync
+  name: DisposeAsync()
+  href: api/NekoLib.Pipes.PipeEventHub.html#NekoLib_Pipes_PipeEventHub_DisposeAsync
+  commentId: M:NekoLib.Pipes.PipeEventHub.DisposeAsync
+  fullName: NekoLib.Pipes.PipeEventHub.DisposeAsync()
+  nameWithType: PipeEventHub.DisposeAsync()
+- uid: NekoLib.Pipes.PipeEventHub.DisposeAsync*
+  name: DisposeAsync
+  href: api/NekoLib.Pipes.PipeEventHub.html#NekoLib_Pipes_PipeEventHub_DisposeAsync_
+  commentId: Overload:NekoLib.Pipes.PipeEventHub.DisposeAsync
+  fullName: NekoLib.Pipes.PipeEventHub.DisposeAsync
+  nameWithType: PipeEventHub.DisposeAsync
+- uid: NekoLib.Pipes.PipeEventHub.PublishAsync(System.String,System.Object,System.Threading.CancellationToken)
+  name: PublishAsync(string, object?, CancellationToken)
+  href: api/NekoLib.Pipes.PipeEventHub.html#NekoLib_Pipes_PipeEventHub_PublishAsync_System_String_System_Object_System_Threading_CancellationToken_
+  commentId: M:NekoLib.Pipes.PipeEventHub.PublishAsync(System.String,System.Object,System.Threading.CancellationToken)
+  name.vb: PublishAsync(String, Object, CancellationToken)
+  fullName: NekoLib.Pipes.PipeEventHub.PublishAsync(string, object?, System.Threading.CancellationToken)
+  fullName.vb: NekoLib.Pipes.PipeEventHub.PublishAsync(String, Object, System.Threading.CancellationToken)
+  nameWithType: PipeEventHub.PublishAsync(string, object?, CancellationToken)
+  nameWithType.vb: PipeEventHub.PublishAsync(String, Object, CancellationToken)
+- uid: NekoLib.Pipes.PipeEventHub.PublishAsync*
+  name: PublishAsync
+  href: api/NekoLib.Pipes.PipeEventHub.html#NekoLib_Pipes_PipeEventHub_PublishAsync_
+  commentId: Overload:NekoLib.Pipes.PipeEventHub.PublishAsync
+  fullName: NekoLib.Pipes.PipeEventHub.PublishAsync
+  nameWithType: PipeEventHub.PublishAsync
+- uid: NekoLib.Pipes.PipeEventHub.ShutdownAsync
+  name: ShutdownAsync()
+  href: api/NekoLib.Pipes.PipeEventHub.html#NekoLib_Pipes_PipeEventHub_ShutdownAsync
+  commentId: M:NekoLib.Pipes.PipeEventHub.ShutdownAsync
+  fullName: NekoLib.Pipes.PipeEventHub.ShutdownAsync()
+  nameWithType: PipeEventHub.ShutdownAsync()
+- uid: NekoLib.Pipes.PipeEventHub.ShutdownAsync*
+  name: ShutdownAsync
+  href: api/NekoLib.Pipes.PipeEventHub.html#NekoLib_Pipes_PipeEventHub_ShutdownAsync_
+  commentId: Overload:NekoLib.Pipes.PipeEventHub.ShutdownAsync
+  fullName: NekoLib.Pipes.PipeEventHub.ShutdownAsync
+  nameWithType: PipeEventHub.ShutdownAsync
+- uid: NekoLib.Pipes.PipeEventHub.Start
+  name: Start()
+  href: api/NekoLib.Pipes.PipeEventHub.html#NekoLib_Pipes_PipeEventHub_Start
+  commentId: M:NekoLib.Pipes.PipeEventHub.Start
+  fullName: NekoLib.Pipes.PipeEventHub.Start()
+  nameWithType: PipeEventHub.Start()
+- uid: NekoLib.Pipes.PipeEventHub.Start*
+  name: Start
+  href: api/NekoLib.Pipes.PipeEventHub.html#NekoLib_Pipes_PipeEventHub_Start_
+  commentId: Overload:NekoLib.Pipes.PipeEventHub.Start
+  fullName: NekoLib.Pipes.PipeEventHub.Start
+  nameWithType: PipeEventHub.Start
+- uid: NekoLib.Pipes.PipeEventHub.SubscriberCount
+  name: SubscriberCount
+  href: api/NekoLib.Pipes.PipeEventHub.html#NekoLib_Pipes_PipeEventHub_SubscriberCount
+  commentId: P:NekoLib.Pipes.PipeEventHub.SubscriberCount
+  fullName: NekoLib.Pipes.PipeEventHub.SubscriberCount
+  nameWithType: PipeEventHub.SubscriberCount
+- uid: NekoLib.Pipes.PipeEventHub.SubscriberCount*
+  name: SubscriberCount
+  href: api/NekoLib.Pipes.PipeEventHub.html#NekoLib_Pipes_PipeEventHub_SubscriberCount_
+  commentId: Overload:NekoLib.Pipes.PipeEventHub.SubscriberCount
+  fullName: NekoLib.Pipes.PipeEventHub.SubscriberCount
+  nameWithType: PipeEventHub.SubscriberCount
+- uid: NekoLib.Pipes.PipeEventQueueOverflowPolicy
+  name: PipeEventQueueOverflowPolicy
+  href: api/NekoLib.Pipes.PipeEventQueueOverflowPolicy.html
+  commentId: T:NekoLib.Pipes.PipeEventQueueOverflowPolicy
+  fullName: NekoLib.Pipes.PipeEventQueueOverflowPolicy
+  nameWithType: PipeEventQueueOverflowPolicy
+- uid: NekoLib.Pipes.PipeEventQueueOverflowPolicy.DisconnectSubscriber
+  name: DisconnectSubscriber
+  href: api/NekoLib.Pipes.PipeEventQueueOverflowPolicy.html#NekoLib_Pipes_PipeEventQueueOverflowPolicy_DisconnectSubscriber
+  commentId: F:NekoLib.Pipes.PipeEventQueueOverflowPolicy.DisconnectSubscriber
+  fullName: NekoLib.Pipes.PipeEventQueueOverflowPolicy.DisconnectSubscriber
+  nameWithType: PipeEventQueueOverflowPolicy.DisconnectSubscriber
+- uid: NekoLib.Pipes.PipeEventQueueOverflowPolicy.DropNewest
+  name: DropNewest
+  href: api/NekoLib.Pipes.PipeEventQueueOverflowPolicy.html#NekoLib_Pipes_PipeEventQueueOverflowPolicy_DropNewest
+  commentId: F:NekoLib.Pipes.PipeEventQueueOverflowPolicy.DropNewest
+  fullName: NekoLib.Pipes.PipeEventQueueOverflowPolicy.DropNewest
+  nameWithType: PipeEventQueueOverflowPolicy.DropNewest
+- uid: NekoLib.Pipes.PipeMessage
+  name: PipeMessage
+  href: api/NekoLib.Pipes.PipeMessage.html
+  commentId: T:NekoLib.Pipes.PipeMessage
+  fullName: NekoLib.Pipes.PipeMessage
+  nameWithType: PipeMessage
+- uid: NekoLib.Pipes.PipeMessage.#ctor
+  name: PipeMessage()
+  href: api/NekoLib.Pipes.PipeMessage.html#NekoLib_Pipes_PipeMessage__ctor
+  commentId: M:NekoLib.Pipes.PipeMessage.#ctor
+  name.vb: New()
+  fullName: NekoLib.Pipes.PipeMessage.PipeMessage()
+  fullName.vb: NekoLib.Pipes.PipeMessage.New()
+  nameWithType: PipeMessage.PipeMessage()
+  nameWithType.vb: PipeMessage.New()
+- uid: NekoLib.Pipes.PipeMessage.#ctor*
+  name: PipeMessage
+  href: api/NekoLib.Pipes.PipeMessage.html#NekoLib_Pipes_PipeMessage__ctor_
+  commentId: Overload:NekoLib.Pipes.PipeMessage.#ctor
+  name.vb: New
+  fullName: NekoLib.Pipes.PipeMessage.PipeMessage
+  fullName.vb: NekoLib.Pipes.PipeMessage.New
+  nameWithType: PipeMessage.PipeMessage
+  nameWithType.vb: PipeMessage.New
+- uid: NekoLib.Pipes.PipeMessage.Data
+  name: Data
+  href: api/NekoLib.Pipes.PipeMessage.html#NekoLib_Pipes_PipeMessage_Data
+  commentId: P:NekoLib.Pipes.PipeMessage.Data
+  fullName: NekoLib.Pipes.PipeMessage.Data
+  nameWithType: PipeMessage.Data
+- uid: NekoLib.Pipes.PipeMessage.Data*
+  name: Data
+  href: api/NekoLib.Pipes.PipeMessage.html#NekoLib_Pipes_PipeMessage_Data_
+  commentId: Overload:NekoLib.Pipes.PipeMessage.Data
+  fullName: NekoLib.Pipes.PipeMessage.Data
+  nameWithType: PipeMessage.Data
+- uid: NekoLib.Pipes.PipeMessage.Error
+  name: Error
+  href: api/NekoLib.Pipes.PipeMessage.html#NekoLib_Pipes_PipeMessage_Error
+  commentId: P:NekoLib.Pipes.PipeMessage.Error
+  fullName: NekoLib.Pipes.PipeMessage.Error
+  nameWithType: PipeMessage.Error
+- uid: NekoLib.Pipes.PipeMessage.Error*
+  name: Error
+  href: api/NekoLib.Pipes.PipeMessage.html#NekoLib_Pipes_PipeMessage_Error_
+  commentId: Overload:NekoLib.Pipes.PipeMessage.Error
+  fullName: NekoLib.Pipes.PipeMessage.Error
+  nameWithType: PipeMessage.Error
+- uid: NekoLib.Pipes.PipeMessage.Id
+  name: Id
+  href: api/NekoLib.Pipes.PipeMessage.html#NekoLib_Pipes_PipeMessage_Id
+  commentId: P:NekoLib.Pipes.PipeMessage.Id
+  fullName: NekoLib.Pipes.PipeMessage.Id
+  nameWithType: PipeMessage.Id
+- uid: NekoLib.Pipes.PipeMessage.Id*
+  name: Id
+  href: api/NekoLib.Pipes.PipeMessage.html#NekoLib_Pipes_PipeMessage_Id_
+  commentId: Overload:NekoLib.Pipes.PipeMessage.Id
+  fullName: NekoLib.Pipes.PipeMessage.Id
+  nameWithType: PipeMessage.Id
+- uid: NekoLib.Pipes.PipeMessage.Name
+  name: Name
+  href: api/NekoLib.Pipes.PipeMessage.html#NekoLib_Pipes_PipeMessage_Name
+  commentId: P:NekoLib.Pipes.PipeMessage.Name
+  fullName: NekoLib.Pipes.PipeMessage.Name
+  nameWithType: PipeMessage.Name
+- uid: NekoLib.Pipes.PipeMessage.Name*
+  name: Name
+  href: api/NekoLib.Pipes.PipeMessage.html#NekoLib_Pipes_PipeMessage_Name_
+  commentId: Overload:NekoLib.Pipes.PipeMessage.Name
+  fullName: NekoLib.Pipes.PipeMessage.Name
+  nameWithType: PipeMessage.Name
+- uid: NekoLib.Pipes.PipeMessage.Ok
+  name: Ok
+  href: api/NekoLib.Pipes.PipeMessage.html#NekoLib_Pipes_PipeMessage_Ok
+  commentId: P:NekoLib.Pipes.PipeMessage.Ok
+  fullName: NekoLib.Pipes.PipeMessage.Ok
+  nameWithType: PipeMessage.Ok
+- uid: NekoLib.Pipes.PipeMessage.Ok*
+  name: Ok
+  href: api/NekoLib.Pipes.PipeMessage.html#NekoLib_Pipes_PipeMessage_Ok_
+  commentId: Overload:NekoLib.Pipes.PipeMessage.Ok
+  fullName: NekoLib.Pipes.PipeMessage.Ok
+  nameWithType: PipeMessage.Ok
+- uid: NekoLib.Pipes.PipeMessage.Type
+  name: Type
+  href: api/NekoLib.Pipes.PipeMessage.html#NekoLib_Pipes_PipeMessage_Type
+  commentId: P:NekoLib.Pipes.PipeMessage.Type
+  fullName: NekoLib.Pipes.PipeMessage.Type
+  nameWithType: PipeMessage.Type
+- uid: NekoLib.Pipes.PipeMessage.Type*
+  name: Type
+  href: api/NekoLib.Pipes.PipeMessage.html#NekoLib_Pipes_PipeMessage_Type_
+  commentId: Overload:NekoLib.Pipes.PipeMessage.Type
+  fullName: NekoLib.Pipes.PipeMessage.Type
+  nameWithType: PipeMessage.Type
+- uid: NekoLib.Pipes.PipeMetricsSnapshot
+  name: PipeMetricsSnapshot
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.html
+  commentId: T:NekoLib.Pipes.PipeMetricsSnapshot
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot
+  nameWithType: PipeMetricsSnapshot
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.#ctor(NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics,NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics,NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics,NekoLib.Pipes.PipeMetricsSnapshot.ErrorMetrics)
+  name: PipeMetricsSnapshot(ServerMetrics, ClientMetrics, EventMetrics, ErrorMetrics)
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.html#NekoLib_Pipes_PipeMetricsSnapshot__ctor_NekoLib_Pipes_PipeMetricsSnapshot_ServerMetrics_NekoLib_Pipes_PipeMetricsSnapshot_ClientMetrics_NekoLib_Pipes_PipeMetricsSnapshot_EventMetrics_NekoLib_Pipes_PipeMetricsSnapshot_ErrorMetrics_
+  commentId: M:NekoLib.Pipes.PipeMetricsSnapshot.#ctor(NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics,NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics,NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics,NekoLib.Pipes.PipeMetricsSnapshot.ErrorMetrics)
+  name.vb: New(ServerMetrics, ClientMetrics, EventMetrics, ErrorMetrics)
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.PipeMetricsSnapshot(NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics, NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics, NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics, NekoLib.Pipes.PipeMetricsSnapshot.ErrorMetrics)
+  fullName.vb: NekoLib.Pipes.PipeMetricsSnapshot.New(NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics, NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics, NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics, NekoLib.Pipes.PipeMetricsSnapshot.ErrorMetrics)
+  nameWithType: PipeMetricsSnapshot.PipeMetricsSnapshot(PipeMetricsSnapshot.ServerMetrics, PipeMetricsSnapshot.ClientMetrics, PipeMetricsSnapshot.EventMetrics, PipeMetricsSnapshot.ErrorMetrics)
+  nameWithType.vb: PipeMetricsSnapshot.New(PipeMetricsSnapshot.ServerMetrics, PipeMetricsSnapshot.ClientMetrics, PipeMetricsSnapshot.EventMetrics, PipeMetricsSnapshot.ErrorMetrics)
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.#ctor*
+  name: PipeMetricsSnapshot
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.html#NekoLib_Pipes_PipeMetricsSnapshot__ctor_
+  commentId: Overload:NekoLib.Pipes.PipeMetricsSnapshot.#ctor
+  name.vb: New
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.PipeMetricsSnapshot
+  fullName.vb: NekoLib.Pipes.PipeMetricsSnapshot.New
+  nameWithType: PipeMetricsSnapshot.PipeMetricsSnapshot
+  nameWithType.vb: PipeMetricsSnapshot.New
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.Client
+  name: Client
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.html#NekoLib_Pipes_PipeMetricsSnapshot_Client
+  commentId: P:NekoLib.Pipes.PipeMetricsSnapshot.Client
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.Client
+  nameWithType: PipeMetricsSnapshot.Client
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.Client*
+  name: Client
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.html#NekoLib_Pipes_PipeMetricsSnapshot_Client_
+  commentId: Overload:NekoLib.Pipes.PipeMetricsSnapshot.Client
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.Client
+  nameWithType: PipeMetricsSnapshot.Client
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics
+  name: PipeMetricsSnapshot.ClientMetrics
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.html
+  commentId: T:NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics
+  nameWithType: PipeMetricsSnapshot.ClientMetrics
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.#ctor(System.Int64,System.Int64,System.Int64,System.Int64,System.Int64,System.Int64,System.Int64,System.Int64,System.Double,System.Double)
+  name: ClientMetrics(long, long, long, long, long, long, long, long, double, double)
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ClientMetrics__ctor_System_Int64_System_Int64_System_Int64_System_Int64_System_Int64_System_Int64_System_Int64_System_Int64_System_Double_System_Double_
+  commentId: M:NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.#ctor(System.Int64,System.Int64,System.Int64,System.Int64,System.Int64,System.Int64,System.Int64,System.Int64,System.Double,System.Double)
+  name.vb: New(Long, Long, Long, Long, Long, Long, Long, Long, Double, Double)
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.ClientMetrics(long, long, long, long, long, long, long, long, double, double)
+  fullName.vb: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.New(Long, Long, Long, Long, Long, Long, Long, Long, Double, Double)
+  nameWithType: PipeMetricsSnapshot.ClientMetrics.ClientMetrics(long, long, long, long, long, long, long, long, double, double)
+  nameWithType.vb: PipeMetricsSnapshot.ClientMetrics.New(Long, Long, Long, Long, Long, Long, Long, Long, Double, Double)
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.#ctor*
+  name: ClientMetrics
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ClientMetrics__ctor_
+  commentId: Overload:NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.#ctor
+  name.vb: New
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.ClientMetrics
+  fullName.vb: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.New
+  nameWithType: PipeMetricsSnapshot.ClientMetrics.ClientMetrics
+  nameWithType.vb: PipeMetricsSnapshot.ClientMetrics.New
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.AverageLatencyMs
+  name: AverageLatencyMs
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ClientMetrics_AverageLatencyMs
+  commentId: P:NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.AverageLatencyMs
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.AverageLatencyMs
+  nameWithType: PipeMetricsSnapshot.ClientMetrics.AverageLatencyMs
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.AverageLatencyMs*
+  name: AverageLatencyMs
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ClientMetrics_AverageLatencyMs_
+  commentId: Overload:NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.AverageLatencyMs
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.AverageLatencyMs
+  nameWithType: PipeMetricsSnapshot.ClientMetrics.AverageLatencyMs
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.ConnectAttempts
+  name: ConnectAttempts
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ClientMetrics_ConnectAttempts
+  commentId: P:NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.ConnectAttempts
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.ConnectAttempts
+  nameWithType: PipeMetricsSnapshot.ClientMetrics.ConnectAttempts
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.ConnectAttempts*
+  name: ConnectAttempts
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ClientMetrics_ConnectAttempts_
+  commentId: Overload:NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.ConnectAttempts
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.ConnectAttempts
+  nameWithType: PipeMetricsSnapshot.ClientMetrics.ConnectAttempts
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.ConnectFailures
+  name: ConnectFailures
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ClientMetrics_ConnectFailures
+  commentId: P:NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.ConnectFailures
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.ConnectFailures
+  nameWithType: PipeMetricsSnapshot.ClientMetrics.ConnectFailures
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.ConnectFailures*
+  name: ConnectFailures
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ClientMetrics_ConnectFailures_
+  commentId: Overload:NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.ConnectFailures
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.ConnectFailures
+  nameWithType: PipeMetricsSnapshot.ClientMetrics.ConnectFailures
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.ConnectSuccess
+  name: ConnectSuccess
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ClientMetrics_ConnectSuccess
+  commentId: P:NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.ConnectSuccess
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.ConnectSuccess
+  nameWithType: PipeMetricsSnapshot.ClientMetrics.ConnectSuccess
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.ConnectSuccess*
+  name: ConnectSuccess
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ClientMetrics_ConnectSuccess_
+  commentId: Overload:NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.ConnectSuccess
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.ConnectSuccess
+  nameWithType: PipeMetricsSnapshot.ClientMetrics.ConnectSuccess
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.EmaLatencyMs
+  name: EmaLatencyMs
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ClientMetrics_EmaLatencyMs
+  commentId: P:NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.EmaLatencyMs
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.EmaLatencyMs
+  nameWithType: PipeMetricsSnapshot.ClientMetrics.EmaLatencyMs
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.EmaLatencyMs*
+  name: EmaLatencyMs
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ClientMetrics_EmaLatencyMs_
+  commentId: Overload:NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.EmaLatencyMs
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.EmaLatencyMs
+  nameWithType: PipeMetricsSnapshot.ClientMetrics.EmaLatencyMs
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.Failures
+  name: Failures
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ClientMetrics_Failures
+  commentId: P:NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.Failures
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.Failures
+  nameWithType: PipeMetricsSnapshot.ClientMetrics.Failures
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.Failures*
+  name: Failures
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ClientMetrics_Failures_
+  commentId: Overload:NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.Failures
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.Failures
+  nameWithType: PipeMetricsSnapshot.ClientMetrics.Failures
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.LastLatencyMs
+  name: LastLatencyMs
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ClientMetrics_LastLatencyMs
+  commentId: P:NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.LastLatencyMs
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.LastLatencyMs
+  nameWithType: PipeMetricsSnapshot.ClientMetrics.LastLatencyMs
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.LastLatencyMs*
+  name: LastLatencyMs
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ClientMetrics_LastLatencyMs_
+  commentId: Overload:NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.LastLatencyMs
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.LastLatencyMs
+  nameWithType: PipeMetricsSnapshot.ClientMetrics.LastLatencyMs
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.MaxLatencyMs
+  name: MaxLatencyMs
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ClientMetrics_MaxLatencyMs
+  commentId: P:NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.MaxLatencyMs
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.MaxLatencyMs
+  nameWithType: PipeMetricsSnapshot.ClientMetrics.MaxLatencyMs
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.MaxLatencyMs*
+  name: MaxLatencyMs
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ClientMetrics_MaxLatencyMs_
+  commentId: Overload:NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.MaxLatencyMs
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.MaxLatencyMs
+  nameWithType: PipeMetricsSnapshot.ClientMetrics.MaxLatencyMs
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.Requests
+  name: Requests
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ClientMetrics_Requests
+  commentId: P:NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.Requests
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.Requests
+  nameWithType: PipeMetricsSnapshot.ClientMetrics.Requests
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.Requests*
+  name: Requests
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ClientMetrics_Requests_
+  commentId: Overload:NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.Requests
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.Requests
+  nameWithType: PipeMetricsSnapshot.ClientMetrics.Requests
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.Success
+  name: Success
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ClientMetrics_Success
+  commentId: P:NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.Success
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.Success
+  nameWithType: PipeMetricsSnapshot.ClientMetrics.Success
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.Success*
+  name: Success
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ClientMetrics_Success_
+  commentId: Overload:NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.Success
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ClientMetrics.Success
+  nameWithType: PipeMetricsSnapshot.ClientMetrics.Success
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ErrorMetrics
+  name: PipeMetricsSnapshot.ErrorMetrics
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ErrorMetrics.html
+  commentId: T:NekoLib.Pipes.PipeMetricsSnapshot.ErrorMetrics
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ErrorMetrics
+  nameWithType: PipeMetricsSnapshot.ErrorMetrics
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ErrorMetrics.#ctor(System.Int64)
+  name: ErrorMetrics(long)
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ErrorMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ErrorMetrics__ctor_System_Int64_
+  commentId: M:NekoLib.Pipes.PipeMetricsSnapshot.ErrorMetrics.#ctor(System.Int64)
+  name.vb: New(Long)
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ErrorMetrics.ErrorMetrics(long)
+  fullName.vb: NekoLib.Pipes.PipeMetricsSnapshot.ErrorMetrics.New(Long)
+  nameWithType: PipeMetricsSnapshot.ErrorMetrics.ErrorMetrics(long)
+  nameWithType.vb: PipeMetricsSnapshot.ErrorMetrics.New(Long)
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ErrorMetrics.#ctor*
+  name: ErrorMetrics
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ErrorMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ErrorMetrics__ctor_
+  commentId: Overload:NekoLib.Pipes.PipeMetricsSnapshot.ErrorMetrics.#ctor
+  name.vb: New
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ErrorMetrics.ErrorMetrics
+  fullName.vb: NekoLib.Pipes.PipeMetricsSnapshot.ErrorMetrics.New
+  nameWithType: PipeMetricsSnapshot.ErrorMetrics.ErrorMetrics
+  nameWithType.vb: PipeMetricsSnapshot.ErrorMetrics.New
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ErrorMetrics.Total
+  name: Total
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ErrorMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ErrorMetrics_Total
+  commentId: P:NekoLib.Pipes.PipeMetricsSnapshot.ErrorMetrics.Total
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ErrorMetrics.Total
+  nameWithType: PipeMetricsSnapshot.ErrorMetrics.Total
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ErrorMetrics.Total*
+  name: Total
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ErrorMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ErrorMetrics_Total_
+  commentId: Overload:NekoLib.Pipes.PipeMetricsSnapshot.ErrorMetrics.Total
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ErrorMetrics.Total
+  nameWithType: PipeMetricsSnapshot.ErrorMetrics.Total
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.Errors
+  name: Errors
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.html#NekoLib_Pipes_PipeMetricsSnapshot_Errors
+  commentId: P:NekoLib.Pipes.PipeMetricsSnapshot.Errors
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.Errors
+  nameWithType: PipeMetricsSnapshot.Errors
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.Errors*
+  name: Errors
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.html#NekoLib_Pipes_PipeMetricsSnapshot_Errors_
+  commentId: Overload:NekoLib.Pipes.PipeMetricsSnapshot.Errors
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.Errors
+  nameWithType: PipeMetricsSnapshot.Errors
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics
+  name: PipeMetricsSnapshot.EventMetrics
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.html
+  commentId: T:NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics
+  nameWithType: PipeMetricsSnapshot.EventMetrics
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.#ctor(System.Int64,System.Int64,System.Int64)
+  name: EventMetrics(long, long, long)
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_EventMetrics__ctor_System_Int64_System_Int64_System_Int64_
+  commentId: M:NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.#ctor(System.Int64,System.Int64,System.Int64)
+  name.vb: New(Long, Long, Long)
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.EventMetrics(long, long, long)
+  fullName.vb: NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.New(Long, Long, Long)
+  nameWithType: PipeMetricsSnapshot.EventMetrics.EventMetrics(long, long, long)
+  nameWithType.vb: PipeMetricsSnapshot.EventMetrics.New(Long, Long, Long)
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.#ctor*
+  name: EventMetrics
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_EventMetrics__ctor_
+  commentId: Overload:NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.#ctor
+  name.vb: New
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.EventMetrics
+  fullName.vb: NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.New
+  nameWithType: PipeMetricsSnapshot.EventMetrics.EventMetrics
+  nameWithType.vb: PipeMetricsSnapshot.EventMetrics.New
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.Delivered
+  name: Delivered
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_EventMetrics_Delivered
+  commentId: P:NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.Delivered
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.Delivered
+  nameWithType: PipeMetricsSnapshot.EventMetrics.Delivered
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.Delivered*
+  name: Delivered
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_EventMetrics_Delivered_
+  commentId: Overload:NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.Delivered
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.Delivered
+  nameWithType: PipeMetricsSnapshot.EventMetrics.Delivered
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.Failed
+  name: Failed
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_EventMetrics_Failed
+  commentId: P:NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.Failed
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.Failed
+  nameWithType: PipeMetricsSnapshot.EventMetrics.Failed
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.Failed*
+  name: Failed
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_EventMetrics_Failed_
+  commentId: Overload:NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.Failed
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.Failed
+  nameWithType: PipeMetricsSnapshot.EventMetrics.Failed
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.Published
+  name: Published
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_EventMetrics_Published
+  commentId: P:NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.Published
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.Published
+  nameWithType: PipeMetricsSnapshot.EventMetrics.Published
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.Published*
+  name: Published
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_EventMetrics_Published_
+  commentId: Overload:NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.Published
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.EventMetrics.Published
+  nameWithType: PipeMetricsSnapshot.EventMetrics.Published
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.Events
+  name: Events
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.html#NekoLib_Pipes_PipeMetricsSnapshot_Events
+  commentId: P:NekoLib.Pipes.PipeMetricsSnapshot.Events
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.Events
+  nameWithType: PipeMetricsSnapshot.Events
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.Events*
+  name: Events
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.html#NekoLib_Pipes_PipeMetricsSnapshot_Events_
+  commentId: Overload:NekoLib.Pipes.PipeMetricsSnapshot.Events
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.Events
+  nameWithType: PipeMetricsSnapshot.Events
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.Server
+  name: Server
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.html#NekoLib_Pipes_PipeMetricsSnapshot_Server
+  commentId: P:NekoLib.Pipes.PipeMetricsSnapshot.Server
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.Server
+  nameWithType: PipeMetricsSnapshot.Server
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.Server*
+  name: Server
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.html#NekoLib_Pipes_PipeMetricsSnapshot_Server_
+  commentId: Overload:NekoLib.Pipes.PipeMetricsSnapshot.Server
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.Server
+  nameWithType: PipeMetricsSnapshot.Server
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics
+  name: PipeMetricsSnapshot.ServerMetrics
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.html
+  commentId: T:NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics
+  nameWithType: PipeMetricsSnapshot.ServerMetrics
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.#ctor(System.Int64,System.Int64,System.Int64,System.Int64,System.Int64,System.Int64,System.Double,System.Double)
+  name: ServerMetrics(long, long, long, long, long, long, double, double)
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ServerMetrics__ctor_System_Int64_System_Int64_System_Int64_System_Int64_System_Int64_System_Int64_System_Double_System_Double_
+  commentId: M:NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.#ctor(System.Int64,System.Int64,System.Int64,System.Int64,System.Int64,System.Int64,System.Double,System.Double)
+  name.vb: New(Long, Long, Long, Long, Long, Long, Double, Double)
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.ServerMetrics(long, long, long, long, long, long, double, double)
+  fullName.vb: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.New(Long, Long, Long, Long, Long, Long, Double, Double)
+  nameWithType: PipeMetricsSnapshot.ServerMetrics.ServerMetrics(long, long, long, long, long, long, double, double)
+  nameWithType.vb: PipeMetricsSnapshot.ServerMetrics.New(Long, Long, Long, Long, Long, Long, Double, Double)
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.#ctor*
+  name: ServerMetrics
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ServerMetrics__ctor_
+  commentId: Overload:NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.#ctor
+  name.vb: New
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.ServerMetrics
+  fullName.vb: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.New
+  nameWithType: PipeMetricsSnapshot.ServerMetrics.ServerMetrics
+  nameWithType.vb: PipeMetricsSnapshot.ServerMetrics.New
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.AverageLatencyMs
+  name: AverageLatencyMs
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ServerMetrics_AverageLatencyMs
+  commentId: P:NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.AverageLatencyMs
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.AverageLatencyMs
+  nameWithType: PipeMetricsSnapshot.ServerMetrics.AverageLatencyMs
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.AverageLatencyMs*
+  name: AverageLatencyMs
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ServerMetrics_AverageLatencyMs_
+  commentId: Overload:NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.AverageLatencyMs
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.AverageLatencyMs
+  nameWithType: PipeMetricsSnapshot.ServerMetrics.AverageLatencyMs
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.ConnectedClients
+  name: ConnectedClients
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ServerMetrics_ConnectedClients
+  commentId: P:NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.ConnectedClients
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.ConnectedClients
+  nameWithType: PipeMetricsSnapshot.ServerMetrics.ConnectedClients
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.ConnectedClients*
+  name: ConnectedClients
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ServerMetrics_ConnectedClients_
+  commentId: Overload:NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.ConnectedClients
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.ConnectedClients
+  nameWithType: PipeMetricsSnapshot.ServerMetrics.ConnectedClients
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.EmaLatencyMs
+  name: EmaLatencyMs
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ServerMetrics_EmaLatencyMs
+  commentId: P:NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.EmaLatencyMs
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.EmaLatencyMs
+  nameWithType: PipeMetricsSnapshot.ServerMetrics.EmaLatencyMs
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.EmaLatencyMs*
+  name: EmaLatencyMs
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ServerMetrics_EmaLatencyMs_
+  commentId: Overload:NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.EmaLatencyMs
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.EmaLatencyMs
+  nameWithType: PipeMetricsSnapshot.ServerMetrics.EmaLatencyMs
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.Failures
+  name: Failures
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ServerMetrics_Failures
+  commentId: P:NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.Failures
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.Failures
+  nameWithType: PipeMetricsSnapshot.ServerMetrics.Failures
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.Failures*
+  name: Failures
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ServerMetrics_Failures_
+  commentId: Overload:NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.Failures
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.Failures
+  nameWithType: PipeMetricsSnapshot.ServerMetrics.Failures
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.LastLatencyMs
+  name: LastLatencyMs
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ServerMetrics_LastLatencyMs
+  commentId: P:NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.LastLatencyMs
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.LastLatencyMs
+  nameWithType: PipeMetricsSnapshot.ServerMetrics.LastLatencyMs
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.LastLatencyMs*
+  name: LastLatencyMs
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ServerMetrics_LastLatencyMs_
+  commentId: Overload:NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.LastLatencyMs
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.LastLatencyMs
+  nameWithType: PipeMetricsSnapshot.ServerMetrics.LastLatencyMs
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.MaxLatencyMs
+  name: MaxLatencyMs
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ServerMetrics_MaxLatencyMs
+  commentId: P:NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.MaxLatencyMs
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.MaxLatencyMs
+  nameWithType: PipeMetricsSnapshot.ServerMetrics.MaxLatencyMs
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.MaxLatencyMs*
+  name: MaxLatencyMs
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ServerMetrics_MaxLatencyMs_
+  commentId: Overload:NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.MaxLatencyMs
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.MaxLatencyMs
+  nameWithType: PipeMetricsSnapshot.ServerMetrics.MaxLatencyMs
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.Requests
+  name: Requests
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ServerMetrics_Requests
+  commentId: P:NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.Requests
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.Requests
+  nameWithType: PipeMetricsSnapshot.ServerMetrics.Requests
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.Requests*
+  name: Requests
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ServerMetrics_Requests_
+  commentId: Overload:NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.Requests
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.Requests
+  nameWithType: PipeMetricsSnapshot.ServerMetrics.Requests
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.Success
+  name: Success
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ServerMetrics_Success
+  commentId: P:NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.Success
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.Success
+  nameWithType: PipeMetricsSnapshot.ServerMetrics.Success
+- uid: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.Success*
+  name: Success
+  href: api/NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.html#NekoLib_Pipes_PipeMetricsSnapshot_ServerMetrics_Success_
+  commentId: Overload:NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.Success
+  fullName: NekoLib.Pipes.PipeMetricsSnapshot.ServerMetrics.Success
+  nameWithType: PipeMetricsSnapshot.ServerMetrics.Success
+- uid: NekoLib.Pipes.PipeServer
+  name: PipeServer
+  href: api/NekoLib.Pipes.PipeServer.html
+  commentId: T:NekoLib.Pipes.PipeServer
+  fullName: NekoLib.Pipes.PipeServer
+  nameWithType: PipeServer
+- uid: NekoLib.Pipes.PipeServer.#ctor(NekoLib.Pipes.PipeServerOptions)
+  name: PipeServer(PipeServerOptions)
+  href: api/NekoLib.Pipes.PipeServer.html#NekoLib_Pipes_PipeServer__ctor_NekoLib_Pipes_PipeServerOptions_
+  commentId: M:NekoLib.Pipes.PipeServer.#ctor(NekoLib.Pipes.PipeServerOptions)
+  name.vb: New(PipeServerOptions)
+  fullName: NekoLib.Pipes.PipeServer.PipeServer(NekoLib.Pipes.PipeServerOptions)
+  fullName.vb: NekoLib.Pipes.PipeServer.New(NekoLib.Pipes.PipeServerOptions)
+  nameWithType: PipeServer.PipeServer(PipeServerOptions)
+  nameWithType.vb: PipeServer.New(PipeServerOptions)
+- uid: NekoLib.Pipes.PipeServer.#ctor*
+  name: PipeServer
+  href: api/NekoLib.Pipes.PipeServer.html#NekoLib_Pipes_PipeServer__ctor_
+  commentId: Overload:NekoLib.Pipes.PipeServer.#ctor
+  name.vb: New
+  fullName: NekoLib.Pipes.PipeServer.PipeServer
+  fullName.vb: NekoLib.Pipes.PipeServer.New
+  nameWithType: PipeServer.PipeServer
+  nameWithType.vb: PipeServer.New
+- uid: NekoLib.Pipes.PipeServer.AccessPolicy
+  name: AccessPolicy
+  href: api/NekoLib.Pipes.PipeServer.html#NekoLib_Pipes_PipeServer_AccessPolicy
+  commentId: P:NekoLib.Pipes.PipeServer.AccessPolicy
+  fullName: NekoLib.Pipes.PipeServer.AccessPolicy
+  nameWithType: PipeServer.AccessPolicy
+- uid: NekoLib.Pipes.PipeServer.AccessPolicy*
+  name: AccessPolicy
+  href: api/NekoLib.Pipes.PipeServer.html#NekoLib_Pipes_PipeServer_AccessPolicy_
+  commentId: Overload:NekoLib.Pipes.PipeServer.AccessPolicy
+  fullName: NekoLib.Pipes.PipeServer.AccessPolicy
+  nameWithType: PipeServer.AccessPolicy
+- uid: NekoLib.Pipes.PipeServer.Dispose
+  name: Dispose()
+  href: api/NekoLib.Pipes.PipeServer.html#NekoLib_Pipes_PipeServer_Dispose
+  commentId: M:NekoLib.Pipes.PipeServer.Dispose
+  fullName: NekoLib.Pipes.PipeServer.Dispose()
+  nameWithType: PipeServer.Dispose()
+- uid: NekoLib.Pipes.PipeServer.Dispose*
+  name: Dispose
+  href: api/NekoLib.Pipes.PipeServer.html#NekoLib_Pipes_PipeServer_Dispose_
+  commentId: Overload:NekoLib.Pipes.PipeServer.Dispose
+  fullName: NekoLib.Pipes.PipeServer.Dispose
+  nameWithType: PipeServer.Dispose
+- uid: NekoLib.Pipes.PipeServer.DisposeAsync
+  name: DisposeAsync()
+  href: api/NekoLib.Pipes.PipeServer.html#NekoLib_Pipes_PipeServer_DisposeAsync
+  commentId: M:NekoLib.Pipes.PipeServer.DisposeAsync
+  fullName: NekoLib.Pipes.PipeServer.DisposeAsync()
+  nameWithType: PipeServer.DisposeAsync()
+- uid: NekoLib.Pipes.PipeServer.DisposeAsync*
+  name: DisposeAsync
+  href: api/NekoLib.Pipes.PipeServer.html#NekoLib_Pipes_PipeServer_DisposeAsync_
+  commentId: Overload:NekoLib.Pipes.PipeServer.DisposeAsync
+  fullName: NekoLib.Pipes.PipeServer.DisposeAsync
+  nameWithType: PipeServer.DisposeAsync
+- uid: NekoLib.Pipes.PipeServer.Events
+  name: Events
+  href: api/NekoLib.Pipes.PipeServer.html#NekoLib_Pipes_PipeServer_Events
+  commentId: P:NekoLib.Pipes.PipeServer.Events
+  fullName: NekoLib.Pipes.PipeServer.Events
+  nameWithType: PipeServer.Events
+- uid: NekoLib.Pipes.PipeServer.Events*
+  name: Events
+  href: api/NekoLib.Pipes.PipeServer.html#NekoLib_Pipes_PipeServer_Events_
+  commentId: Overload:NekoLib.Pipes.PipeServer.Events
+  fullName: NekoLib.Pipes.PipeServer.Events
+  nameWithType: PipeServer.Events
+- uid: NekoLib.Pipes.PipeServer.Map(System.String,System.Func{NekoLib.Pipes.PipeMessage,System.Threading.CancellationToken,System.Threading.Tasks.Task{NekoLib.Pipes.PipeMessage}})
+  name: Map(string, Func<PipeMessage, CancellationToken, Task<PipeMessage>>)
+  href: api/NekoLib.Pipes.PipeServer.html#NekoLib_Pipes_PipeServer_Map_System_String_System_Func_NekoLib_Pipes_PipeMessage_System_Threading_CancellationToken_System_Threading_Tasks_Task_NekoLib_Pipes_PipeMessage___
+  commentId: M:NekoLib.Pipes.PipeServer.Map(System.String,System.Func{NekoLib.Pipes.PipeMessage,System.Threading.CancellationToken,System.Threading.Tasks.Task{NekoLib.Pipes.PipeMessage}})
+  name.vb: Map(String, Func(Of PipeMessage, CancellationToken, Task(Of PipeMessage)))
+  fullName: NekoLib.Pipes.PipeServer.Map(string, System.Func<NekoLib.Pipes.PipeMessage, System.Threading.CancellationToken, System.Threading.Tasks.Task<NekoLib.Pipes.PipeMessage>>)
+  fullName.vb: NekoLib.Pipes.PipeServer.Map(String, System.Func(Of NekoLib.Pipes.PipeMessage, System.Threading.CancellationToken, System.Threading.Tasks.Task(Of NekoLib.Pipes.PipeMessage)))
+  nameWithType: PipeServer.Map(string, Func<PipeMessage, CancellationToken, Task<PipeMessage>>)
+  nameWithType.vb: PipeServer.Map(String, Func(Of PipeMessage, CancellationToken, Task(Of PipeMessage)))
+- uid: NekoLib.Pipes.PipeServer.Map*
+  name: Map
+  href: api/NekoLib.Pipes.PipeServer.html#NekoLib_Pipes_PipeServer_Map_
+  commentId: Overload:NekoLib.Pipes.PipeServer.Map
+  fullName: NekoLib.Pipes.PipeServer.Map
+  nameWithType: PipeServer.Map
+- uid: NekoLib.Pipes.PipeServer.ShutdownAsync
+  name: ShutdownAsync()
+  href: api/NekoLib.Pipes.PipeServer.html#NekoLib_Pipes_PipeServer_ShutdownAsync
+  commentId: M:NekoLib.Pipes.PipeServer.ShutdownAsync
+  fullName: NekoLib.Pipes.PipeServer.ShutdownAsync()
+  nameWithType: PipeServer.ShutdownAsync()
+- uid: NekoLib.Pipes.PipeServer.ShutdownAsync*
+  name: ShutdownAsync
+  href: api/NekoLib.Pipes.PipeServer.html#NekoLib_Pipes_PipeServer_ShutdownAsync_
+  commentId: Overload:NekoLib.Pipes.PipeServer.ShutdownAsync
+  fullName: NekoLib.Pipes.PipeServer.ShutdownAsync
+  nameWithType: PipeServer.ShutdownAsync
+- uid: NekoLib.Pipes.PipeServer.Start
+  name: Start()
+  href: api/NekoLib.Pipes.PipeServer.html#NekoLib_Pipes_PipeServer_Start
+  commentId: M:NekoLib.Pipes.PipeServer.Start
+  fullName: NekoLib.Pipes.PipeServer.Start()
+  nameWithType: PipeServer.Start()
+- uid: NekoLib.Pipes.PipeServer.Start*
+  name: Start
+  href: api/NekoLib.Pipes.PipeServer.html#NekoLib_Pipes_PipeServer_Start_
+  commentId: Overload:NekoLib.Pipes.PipeServer.Start
+  fullName: NekoLib.Pipes.PipeServer.Start
+  nameWithType: PipeServer.Start
+- uid: NekoLib.Pipes.PipeServerOptions
+  name: PipeServerOptions
+  href: api/NekoLib.Pipes.PipeServerOptions.html
+  commentId: T:NekoLib.Pipes.PipeServerOptions
+  fullName: NekoLib.Pipes.PipeServerOptions
+  nameWithType: PipeServerOptions
+- uid: NekoLib.Pipes.PipeServerOptions.#ctor
+  name: PipeServerOptions()
+  href: api/NekoLib.Pipes.PipeServerOptions.html#NekoLib_Pipes_PipeServerOptions__ctor
+  commentId: M:NekoLib.Pipes.PipeServerOptions.#ctor
+  name.vb: New()
+  fullName: NekoLib.Pipes.PipeServerOptions.PipeServerOptions()
+  fullName.vb: NekoLib.Pipes.PipeServerOptions.New()
+  nameWithType: PipeServerOptions.PipeServerOptions()
+  nameWithType.vb: PipeServerOptions.New()
+- uid: NekoLib.Pipes.PipeServerOptions.#ctor*
+  name: PipeServerOptions
+  href: api/NekoLib.Pipes.PipeServerOptions.html#NekoLib_Pipes_PipeServerOptions__ctor_
+  commentId: Overload:NekoLib.Pipes.PipeServerOptions.#ctor
+  name.vb: New
+  fullName: NekoLib.Pipes.PipeServerOptions.PipeServerOptions
+  fullName.vb: NekoLib.Pipes.PipeServerOptions.New
+  nameWithType: PipeServerOptions.PipeServerOptions
+  nameWithType.vb: PipeServerOptions.New
+- uid: NekoLib.Pipes.PipeServerOptions.AccessPolicy
+  name: AccessPolicy
+  href: api/NekoLib.Pipes.PipeServerOptions.html#NekoLib_Pipes_PipeServerOptions_AccessPolicy
+  commentId: P:NekoLib.Pipes.PipeServerOptions.AccessPolicy
+  fullName: NekoLib.Pipes.PipeServerOptions.AccessPolicy
+  nameWithType: PipeServerOptions.AccessPolicy
+- uid: NekoLib.Pipes.PipeServerOptions.AccessPolicy*
+  name: AccessPolicy
+  href: api/NekoLib.Pipes.PipeServerOptions.html#NekoLib_Pipes_PipeServerOptions_AccessPolicy_
+  commentId: Overload:NekoLib.Pipes.PipeServerOptions.AccessPolicy
+  fullName: NekoLib.Pipes.PipeServerOptions.AccessPolicy
+  nameWithType: PipeServerOptions.AccessPolicy
+- uid: NekoLib.Pipes.PipeServerOptions.ClientIdleTimeout
+  name: ClientIdleTimeout
+  href: api/NekoLib.Pipes.PipeServerOptions.html#NekoLib_Pipes_PipeServerOptions_ClientIdleTimeout
+  commentId: P:NekoLib.Pipes.PipeServerOptions.ClientIdleTimeout
+  fullName: NekoLib.Pipes.PipeServerOptions.ClientIdleTimeout
+  nameWithType: PipeServerOptions.ClientIdleTimeout
+- uid: NekoLib.Pipes.PipeServerOptions.ClientIdleTimeout*
+  name: ClientIdleTimeout
+  href: api/NekoLib.Pipes.PipeServerOptions.html#NekoLib_Pipes_PipeServerOptions_ClientIdleTimeout_
+  commentId: Overload:NekoLib.Pipes.PipeServerOptions.ClientIdleTimeout
+  fullName: NekoLib.Pipes.PipeServerOptions.ClientIdleTimeout
+  nameWithType: PipeServerOptions.ClientIdleTimeout
+- uid: NekoLib.Pipes.PipeServerOptions.EnableEvents
+  name: EnableEvents
+  href: api/NekoLib.Pipes.PipeServerOptions.html#NekoLib_Pipes_PipeServerOptions_EnableEvents
+  commentId: P:NekoLib.Pipes.PipeServerOptions.EnableEvents
+  fullName: NekoLib.Pipes.PipeServerOptions.EnableEvents
+  nameWithType: PipeServerOptions.EnableEvents
+- uid: NekoLib.Pipes.PipeServerOptions.EnableEvents*
+  name: EnableEvents
+  href: api/NekoLib.Pipes.PipeServerOptions.html#NekoLib_Pipes_PipeServerOptions_EnableEvents_
+  commentId: Overload:NekoLib.Pipes.PipeServerOptions.EnableEvents
+  fullName: NekoLib.Pipes.PipeServerOptions.EnableEvents
+  nameWithType: PipeServerOptions.EnableEvents
+- uid: NekoLib.Pipes.PipeServerOptions.EventQueueOverflowPolicy
+  name: EventQueueOverflowPolicy
+  href: api/NekoLib.Pipes.PipeServerOptions.html#NekoLib_Pipes_PipeServerOptions_EventQueueOverflowPolicy
+  commentId: P:NekoLib.Pipes.PipeServerOptions.EventQueueOverflowPolicy
+  fullName: NekoLib.Pipes.PipeServerOptions.EventQueueOverflowPolicy
+  nameWithType: PipeServerOptions.EventQueueOverflowPolicy
+- uid: NekoLib.Pipes.PipeServerOptions.EventQueueOverflowPolicy*
+  name: EventQueueOverflowPolicy
+  href: api/NekoLib.Pipes.PipeServerOptions.html#NekoLib_Pipes_PipeServerOptions_EventQueueOverflowPolicy_
+  commentId: Overload:NekoLib.Pipes.PipeServerOptions.EventQueueOverflowPolicy
+  fullName: NekoLib.Pipes.PipeServerOptions.EventQueueOverflowPolicy
+  nameWithType: PipeServerOptions.EventQueueOverflowPolicy
+- uid: NekoLib.Pipes.PipeServerOptions.EventSubscriberQueueCapacity
+  name: EventSubscriberQueueCapacity
+  href: api/NekoLib.Pipes.PipeServerOptions.html#NekoLib_Pipes_PipeServerOptions_EventSubscriberQueueCapacity
+  commentId: P:NekoLib.Pipes.PipeServerOptions.EventSubscriberQueueCapacity
+  fullName: NekoLib.Pipes.PipeServerOptions.EventSubscriberQueueCapacity
+  nameWithType: PipeServerOptions.EventSubscriberQueueCapacity
+- uid: NekoLib.Pipes.PipeServerOptions.EventSubscriberQueueCapacity*
+  name: EventSubscriberQueueCapacity
+  href: api/NekoLib.Pipes.PipeServerOptions.html#NekoLib_Pipes_PipeServerOptions_EventSubscriberQueueCapacity_
+  commentId: Overload:NekoLib.Pipes.PipeServerOptions.EventSubscriberQueueCapacity
+  fullName: NekoLib.Pipes.PipeServerOptions.EventSubscriberQueueCapacity
+  nameWithType: PipeServerOptions.EventSubscriberQueueCapacity
+- uid: NekoLib.Pipes.PipeServerOptions.MaxClients
+  name: MaxClients
+  href: api/NekoLib.Pipes.PipeServerOptions.html#NekoLib_Pipes_PipeServerOptions_MaxClients
+  commentId: P:NekoLib.Pipes.PipeServerOptions.MaxClients
+  fullName: NekoLib.Pipes.PipeServerOptions.MaxClients
+  nameWithType: PipeServerOptions.MaxClients
+- uid: NekoLib.Pipes.PipeServerOptions.MaxClients*
+  name: MaxClients
+  href: api/NekoLib.Pipes.PipeServerOptions.html#NekoLib_Pipes_PipeServerOptions_MaxClients_
+  commentId: Overload:NekoLib.Pipes.PipeServerOptions.MaxClients
+  fullName: NekoLib.Pipes.PipeServerOptions.MaxClients
+  nameWithType: PipeServerOptions.MaxClients
+- uid: NekoLib.Pipes.PipeServerOptions.MaxEventSubscribers
+  name: MaxEventSubscribers
+  href: api/NekoLib.Pipes.PipeServerOptions.html#NekoLib_Pipes_PipeServerOptions_MaxEventSubscribers
+  commentId: P:NekoLib.Pipes.PipeServerOptions.MaxEventSubscribers
+  fullName: NekoLib.Pipes.PipeServerOptions.MaxEventSubscribers
+  nameWithType: PipeServerOptions.MaxEventSubscribers
+- uid: NekoLib.Pipes.PipeServerOptions.MaxEventSubscribers*
+  name: MaxEventSubscribers
+  href: api/NekoLib.Pipes.PipeServerOptions.html#NekoLib_Pipes_PipeServerOptions_MaxEventSubscribers_
+  commentId: Overload:NekoLib.Pipes.PipeServerOptions.MaxEventSubscribers
+  fullName: NekoLib.Pipes.PipeServerOptions.MaxEventSubscribers
+  nameWithType: PipeServerOptions.MaxEventSubscribers
+- uid: NekoLib.Pipes.PipeServerOptions.MaxMessageBytes
+  name: MaxMessageBytes
+  href: api/NekoLib.Pipes.PipeServerOptions.html#NekoLib_Pipes_PipeServerOptions_MaxMessageBytes
+  commentId: P:NekoLib.Pipes.PipeServerOptions.MaxMessageBytes
+  fullName: NekoLib.Pipes.PipeServerOptions.MaxMessageBytes
+  nameWithType: PipeServerOptions.MaxMessageBytes
+- uid: NekoLib.Pipes.PipeServerOptions.MaxMessageBytes*
+  name: MaxMessageBytes
+  href: api/NekoLib.Pipes.PipeServerOptions.html#NekoLib_Pipes_PipeServerOptions_MaxMessageBytes_
+  commentId: Overload:NekoLib.Pipes.PipeServerOptions.MaxMessageBytes
+  fullName: NekoLib.Pipes.PipeServerOptions.MaxMessageBytes
+  nameWithType: PipeServerOptions.MaxMessageBytes
+- uid: NekoLib.Pipes.PipeServerOptions.Metrics
+  name: Metrics
+  href: api/NekoLib.Pipes.PipeServerOptions.html#NekoLib_Pipes_PipeServerOptions_Metrics
+  commentId: P:NekoLib.Pipes.PipeServerOptions.Metrics
+  fullName: NekoLib.Pipes.PipeServerOptions.Metrics
+  nameWithType: PipeServerOptions.Metrics
+- uid: NekoLib.Pipes.PipeServerOptions.Metrics*
+  name: Metrics
+  href: api/NekoLib.Pipes.PipeServerOptions.html#NekoLib_Pipes_PipeServerOptions_Metrics_
+  commentId: Overload:NekoLib.Pipes.PipeServerOptions.Metrics
+  fullName: NekoLib.Pipes.PipeServerOptions.Metrics
+  nameWithType: PipeServerOptions.Metrics
+- uid: NekoLib.Pipes.PipeServerOptions.PipeName
+  name: PipeName
+  href: api/NekoLib.Pipes.PipeServerOptions.html#NekoLib_Pipes_PipeServerOptions_PipeName
+  commentId: P:NekoLib.Pipes.PipeServerOptions.PipeName
+  fullName: NekoLib.Pipes.PipeServerOptions.PipeName
+  nameWithType: PipeServerOptions.PipeName
+- uid: NekoLib.Pipes.PipeServerOptions.PipeName*
+  name: PipeName
+  href: api/NekoLib.Pipes.PipeServerOptions.html#NekoLib_Pipes_PipeServerOptions_PipeName_
+  commentId: Overload:NekoLib.Pipes.PipeServerOptions.PipeName
+  fullName: NekoLib.Pipes.PipeServerOptions.PipeName
+  nameWithType: PipeServerOptions.PipeName
+- uid: NekoLib.Pipes.SimplePipeMetrics
+  name: SimplePipeMetrics
+  href: api/NekoLib.Pipes.SimplePipeMetrics.html
+  commentId: T:NekoLib.Pipes.SimplePipeMetrics
+  fullName: NekoLib.Pipes.SimplePipeMetrics
+  nameWithType: SimplePipeMetrics
+- uid: NekoLib.Pipes.SimplePipeMetrics.#ctor
+  name: SimplePipeMetrics()
+  href: api/NekoLib.Pipes.SimplePipeMetrics.html#NekoLib_Pipes_SimplePipeMetrics__ctor
+  commentId: M:NekoLib.Pipes.SimplePipeMetrics.#ctor
+  name.vb: New()
+  fullName: NekoLib.Pipes.SimplePipeMetrics.SimplePipeMetrics()
+  fullName.vb: NekoLib.Pipes.SimplePipeMetrics.New()
+  nameWithType: SimplePipeMetrics.SimplePipeMetrics()
+  nameWithType.vb: SimplePipeMetrics.New()
+- uid: NekoLib.Pipes.SimplePipeMetrics.#ctor*
+  name: SimplePipeMetrics
+  href: api/NekoLib.Pipes.SimplePipeMetrics.html#NekoLib_Pipes_SimplePipeMetrics__ctor_
+  commentId: Overload:NekoLib.Pipes.SimplePipeMetrics.#ctor
+  name.vb: New
+  fullName: NekoLib.Pipes.SimplePipeMetrics.SimplePipeMetrics
+  fullName.vb: NekoLib.Pipes.SimplePipeMetrics.New
+  nameWithType: SimplePipeMetrics.SimplePipeMetrics
+  nameWithType.vb: SimplePipeMetrics.New
+- uid: NekoLib.Pipes.SimplePipeMetrics.OnClientConnect(System.String,System.TimeSpan,System.Boolean,System.String)
+  name: OnClientConnect(string, TimeSpan, bool, string?)
+  href: api/NekoLib.Pipes.SimplePipeMetrics.html#NekoLib_Pipes_SimplePipeMetrics_OnClientConnect_System_String_System_TimeSpan_System_Boolean_System_String_
+  commentId: M:NekoLib.Pipes.SimplePipeMetrics.OnClientConnect(System.String,System.TimeSpan,System.Boolean,System.String)
+  name.vb: OnClientConnect(String, TimeSpan, Boolean, String)
+  fullName: NekoLib.Pipes.SimplePipeMetrics.OnClientConnect(string, System.TimeSpan, bool, string?)
+  fullName.vb: NekoLib.Pipes.SimplePipeMetrics.OnClientConnect(String, System.TimeSpan, Boolean, String)
+  nameWithType: SimplePipeMetrics.OnClientConnect(string, TimeSpan, bool, string?)
+  nameWithType.vb: SimplePipeMetrics.OnClientConnect(String, TimeSpan, Boolean, String)
+- uid: NekoLib.Pipes.SimplePipeMetrics.OnClientConnect*
+  name: OnClientConnect
+  href: api/NekoLib.Pipes.SimplePipeMetrics.html#NekoLib_Pipes_SimplePipeMetrics_OnClientConnect_
+  commentId: Overload:NekoLib.Pipes.SimplePipeMetrics.OnClientConnect
+  fullName: NekoLib.Pipes.SimplePipeMetrics.OnClientConnect
+  nameWithType: SimplePipeMetrics.OnClientConnect
+- uid: NekoLib.Pipes.SimplePipeMetrics.OnClientRequest(System.String,System.String)
+  name: OnClientRequest(string, string)
+  href: api/NekoLib.Pipes.SimplePipeMetrics.html#NekoLib_Pipes_SimplePipeMetrics_OnClientRequest_System_String_System_String_
+  commentId: M:NekoLib.Pipes.SimplePipeMetrics.OnClientRequest(System.String,System.String)
+  name.vb: OnClientRequest(String, String)
+  fullName: NekoLib.Pipes.SimplePipeMetrics.OnClientRequest(string, string)
+  fullName.vb: NekoLib.Pipes.SimplePipeMetrics.OnClientRequest(String, String)
+  nameWithType: SimplePipeMetrics.OnClientRequest(string, string)
+  nameWithType.vb: SimplePipeMetrics.OnClientRequest(String, String)
+- uid: NekoLib.Pipes.SimplePipeMetrics.OnClientRequest*
+  name: OnClientRequest
+  href: api/NekoLib.Pipes.SimplePipeMetrics.html#NekoLib_Pipes_SimplePipeMetrics_OnClientRequest_
+  commentId: Overload:NekoLib.Pipes.SimplePipeMetrics.OnClientRequest
+  fullName: NekoLib.Pipes.SimplePipeMetrics.OnClientRequest
+  nameWithType: SimplePipeMetrics.OnClientRequest
+- uid: NekoLib.Pipes.SimplePipeMetrics.OnClientResponse(System.String,System.String,System.Boolean,System.TimeSpan,System.String)
+  name: OnClientResponse(string, string, bool, TimeSpan, string?)
+  href: api/NekoLib.Pipes.SimplePipeMetrics.html#NekoLib_Pipes_SimplePipeMetrics_OnClientResponse_System_String_System_String_System_Boolean_System_TimeSpan_System_String_
+  commentId: M:NekoLib.Pipes.SimplePipeMetrics.OnClientResponse(System.String,System.String,System.Boolean,System.TimeSpan,System.String)
+  name.vb: OnClientResponse(String, String, Boolean, TimeSpan, String)
+  fullName: NekoLib.Pipes.SimplePipeMetrics.OnClientResponse(string, string, bool, System.TimeSpan, string?)
+  fullName.vb: NekoLib.Pipes.SimplePipeMetrics.OnClientResponse(String, String, Boolean, System.TimeSpan, String)
+  nameWithType: SimplePipeMetrics.OnClientResponse(string, string, bool, TimeSpan, string?)
+  nameWithType.vb: SimplePipeMetrics.OnClientResponse(String, String, Boolean, TimeSpan, String)
+- uid: NekoLib.Pipes.SimplePipeMetrics.OnClientResponse*
+  name: OnClientResponse
+  href: api/NekoLib.Pipes.SimplePipeMetrics.html#NekoLib_Pipes_SimplePipeMetrics_OnClientResponse_
+  commentId: Overload:NekoLib.Pipes.SimplePipeMetrics.OnClientResponse
+  fullName: NekoLib.Pipes.SimplePipeMetrics.OnClientResponse
+  nameWithType: SimplePipeMetrics.OnClientResponse
+- uid: NekoLib.Pipes.SimplePipeMetrics.OnError(System.String,System.String,System.Exception)
+  name: OnError(string, string, Exception)
+  href: api/NekoLib.Pipes.SimplePipeMetrics.html#NekoLib_Pipes_SimplePipeMetrics_OnError_System_String_System_String_System_Exception_
+  commentId: M:NekoLib.Pipes.SimplePipeMetrics.OnError(System.String,System.String,System.Exception)
+  name.vb: OnError(String, String, Exception)
+  fullName: NekoLib.Pipes.SimplePipeMetrics.OnError(string, string, System.Exception)
+  fullName.vb: NekoLib.Pipes.SimplePipeMetrics.OnError(String, String, System.Exception)
+  nameWithType: SimplePipeMetrics.OnError(string, string, Exception)
+  nameWithType.vb: SimplePipeMetrics.OnError(String, String, Exception)
+- uid: NekoLib.Pipes.SimplePipeMetrics.OnError*
+  name: OnError
+  href: api/NekoLib.Pipes.SimplePipeMetrics.html#NekoLib_Pipes_SimplePipeMetrics_OnError_
+  commentId: Overload:NekoLib.Pipes.SimplePipeMetrics.OnError
+  fullName: NekoLib.Pipes.SimplePipeMetrics.OnError
+  nameWithType: SimplePipeMetrics.OnError
+- uid: NekoLib.Pipes.SimplePipeMetrics.OnServerClientConnected(System.String)
+  name: OnServerClientConnected(string)
+  href: api/NekoLib.Pipes.SimplePipeMetrics.html#NekoLib_Pipes_SimplePipeMetrics_OnServerClientConnected_System_String_
+  commentId: M:NekoLib.Pipes.SimplePipeMetrics.OnServerClientConnected(System.String)
+  name.vb: OnServerClientConnected(String)
+  fullName: NekoLib.Pipes.SimplePipeMetrics.OnServerClientConnected(string)
+  fullName.vb: NekoLib.Pipes.SimplePipeMetrics.OnServerClientConnected(String)
+  nameWithType: SimplePipeMetrics.OnServerClientConnected(string)
+  nameWithType.vb: SimplePipeMetrics.OnServerClientConnected(String)
+- uid: NekoLib.Pipes.SimplePipeMetrics.OnServerClientConnected*
+  name: OnServerClientConnected
+  href: api/NekoLib.Pipes.SimplePipeMetrics.html#NekoLib_Pipes_SimplePipeMetrics_OnServerClientConnected_
+  commentId: Overload:NekoLib.Pipes.SimplePipeMetrics.OnServerClientConnected
+  fullName: NekoLib.Pipes.SimplePipeMetrics.OnServerClientConnected
+  nameWithType: SimplePipeMetrics.OnServerClientConnected
+- uid: NekoLib.Pipes.SimplePipeMetrics.OnServerClientDisconnected(System.String)
+  name: OnServerClientDisconnected(string)
+  href: api/NekoLib.Pipes.SimplePipeMetrics.html#NekoLib_Pipes_SimplePipeMetrics_OnServerClientDisconnected_System_String_
+  commentId: M:NekoLib.Pipes.SimplePipeMetrics.OnServerClientDisconnected(System.String)
+  name.vb: OnServerClientDisconnected(String)
+  fullName: NekoLib.Pipes.SimplePipeMetrics.OnServerClientDisconnected(string)
+  fullName.vb: NekoLib.Pipes.SimplePipeMetrics.OnServerClientDisconnected(String)
+  nameWithType: SimplePipeMetrics.OnServerClientDisconnected(string)
+  nameWithType.vb: SimplePipeMetrics.OnServerClientDisconnected(String)
+- uid: NekoLib.Pipes.SimplePipeMetrics.OnServerClientDisconnected*
+  name: OnServerClientDisconnected
+  href: api/NekoLib.Pipes.SimplePipeMetrics.html#NekoLib_Pipes_SimplePipeMetrics_OnServerClientDisconnected_
+  commentId: Overload:NekoLib.Pipes.SimplePipeMetrics.OnServerClientDisconnected
+  fullName: NekoLib.Pipes.SimplePipeMetrics.OnServerClientDisconnected
+  nameWithType: SimplePipeMetrics.OnServerClientDisconnected
+- uid: NekoLib.Pipes.SimplePipeMetrics.OnServerEventPublished(System.String,System.String,System.Int32,System.Int32,System.Int32)
+  name: OnServerEventPublished(string, string, int, int, int)
+  href: api/NekoLib.Pipes.SimplePipeMetrics.html#NekoLib_Pipes_SimplePipeMetrics_OnServerEventPublished_System_String_System_String_System_Int32_System_Int32_System_Int32_
+  commentId: M:NekoLib.Pipes.SimplePipeMetrics.OnServerEventPublished(System.String,System.String,System.Int32,System.Int32,System.Int32)
+  name.vb: OnServerEventPublished(String, String, Integer, Integer, Integer)
+  fullName: NekoLib.Pipes.SimplePipeMetrics.OnServerEventPublished(string, string, int, int, int)
+  fullName.vb: NekoLib.Pipes.SimplePipeMetrics.OnServerEventPublished(String, String, Integer, Integer, Integer)
+  nameWithType: SimplePipeMetrics.OnServerEventPublished(string, string, int, int, int)
+  nameWithType.vb: SimplePipeMetrics.OnServerEventPublished(String, String, Integer, Integer, Integer)
+- uid: NekoLib.Pipes.SimplePipeMetrics.OnServerEventPublished*
+  name: OnServerEventPublished
+  href: api/NekoLib.Pipes.SimplePipeMetrics.html#NekoLib_Pipes_SimplePipeMetrics_OnServerEventPublished_
+  commentId: Overload:NekoLib.Pipes.SimplePipeMetrics.OnServerEventPublished
+  fullName: NekoLib.Pipes.SimplePipeMetrics.OnServerEventPublished
+  nameWithType: SimplePipeMetrics.OnServerEventPublished
+- uid: NekoLib.Pipes.SimplePipeMetrics.OnServerRequestReceived(System.String,System.String)
+  name: OnServerRequestReceived(string, string)
+  href: api/NekoLib.Pipes.SimplePipeMetrics.html#NekoLib_Pipes_SimplePipeMetrics_OnServerRequestReceived_System_String_System_String_
+  commentId: M:NekoLib.Pipes.SimplePipeMetrics.OnServerRequestReceived(System.String,System.String)
+  name.vb: OnServerRequestReceived(String, String)
+  fullName: NekoLib.Pipes.SimplePipeMetrics.OnServerRequestReceived(string, string)
+  fullName.vb: NekoLib.Pipes.SimplePipeMetrics.OnServerRequestReceived(String, String)
+  nameWithType: SimplePipeMetrics.OnServerRequestReceived(string, string)
+  nameWithType.vb: SimplePipeMetrics.OnServerRequestReceived(String, String)
+- uid: NekoLib.Pipes.SimplePipeMetrics.OnServerRequestReceived*
+  name: OnServerRequestReceived
+  href: api/NekoLib.Pipes.SimplePipeMetrics.html#NekoLib_Pipes_SimplePipeMetrics_OnServerRequestReceived_
+  commentId: Overload:NekoLib.Pipes.SimplePipeMetrics.OnServerRequestReceived
+  fullName: NekoLib.Pipes.SimplePipeMetrics.OnServerRequestReceived
+  nameWithType: SimplePipeMetrics.OnServerRequestReceived
+- uid: NekoLib.Pipes.SimplePipeMetrics.OnServerResponseSent(System.String,System.String,System.Boolean,System.TimeSpan)
+  name: OnServerResponseSent(string, string, bool, TimeSpan)
+  href: api/NekoLib.Pipes.SimplePipeMetrics.html#NekoLib_Pipes_SimplePipeMetrics_OnServerResponseSent_System_String_System_String_System_Boolean_System_TimeSpan_
+  commentId: M:NekoLib.Pipes.SimplePipeMetrics.OnServerResponseSent(System.String,System.String,System.Boolean,System.TimeSpan)
+  name.vb: OnServerResponseSent(String, String, Boolean, TimeSpan)
+  fullName: NekoLib.Pipes.SimplePipeMetrics.OnServerResponseSent(string, string, bool, System.TimeSpan)
+  fullName.vb: NekoLib.Pipes.SimplePipeMetrics.OnServerResponseSent(String, String, Boolean, System.TimeSpan)
+  nameWithType: SimplePipeMetrics.OnServerResponseSent(string, string, bool, TimeSpan)
+  nameWithType.vb: SimplePipeMetrics.OnServerResponseSent(String, String, Boolean, TimeSpan)
+- uid: NekoLib.Pipes.SimplePipeMetrics.OnServerResponseSent*
+  name: OnServerResponseSent
+  href: api/NekoLib.Pipes.SimplePipeMetrics.html#NekoLib_Pipes_SimplePipeMetrics_OnServerResponseSent_
+  commentId: Overload:NekoLib.Pipes.SimplePipeMetrics.OnServerResponseSent
+  fullName: NekoLib.Pipes.SimplePipeMetrics.OnServerResponseSent
+  nameWithType: SimplePipeMetrics.OnServerResponseSent
+- uid: NekoLib.Pipes.SimplePipeMetrics.Snapshot
+  name: Snapshot()
+  href: api/NekoLib.Pipes.SimplePipeMetrics.html#NekoLib_Pipes_SimplePipeMetrics_Snapshot
+  commentId: M:NekoLib.Pipes.SimplePipeMetrics.Snapshot
+  fullName: NekoLib.Pipes.SimplePipeMetrics.Snapshot()
+  nameWithType: SimplePipeMetrics.Snapshot()
+- uid: NekoLib.Pipes.SimplePipeMetrics.Snapshot*
+  name: Snapshot
+  href: api/NekoLib.Pipes.SimplePipeMetrics.html#NekoLib_Pipes_SimplePipeMetrics_Snapshot_
+  commentId: Overload:NekoLib.Pipes.SimplePipeMetrics.Snapshot
+  fullName: NekoLib.Pipes.SimplePipeMetrics.Snapshot
+  nameWithType: SimplePipeMetrics.Snapshot

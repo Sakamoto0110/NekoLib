@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>Class SerialCommTransport | NekoLib.Devices &#183; .NET 9 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class SerialCommTransport | NekoLib.Devices &#183; .NET 9 ">
+      
+      <meta name="description" content="Provides a thread-safe asynchronous wrapper around . All access is serialized via  to prevent:  Mixed reads during Write() Fragmented responses Buffer corruption">
+      <link rel="icon" href="../assets/neko-purple-light.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../assets/neko-purple-light.png" alt="NekoLib.Devices &#183; .NET 9">
+            NekoLib.Devices &#183; .NET 9
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport">
+
+
+
+  <h1 id="NekoLib_Devices_Core_Transport_SerialCommTransport" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport" class="text-break">
+Class SerialCommTransport  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">NekoLib</span>.<span class="xref">Devices</span>.<span class="xref">Core</span>.<a class="xref" href="NekoLib.Devices.Core.Transport.html">Transport</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>NekoLib.Devices.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Provides a thread-safe asynchronous wrapper around <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ports.serialport">SerialPort</a>.
+All access is serialized via <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.semaphoreslim">SemaphoreSlim</a> to prevent:</p>
+<ul>
+<li>Mixed reads during Write()</li>
+<li>Fragmented responses</li>
+<li>Buffer corruption</li>
+</ul>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class SerialCommTransport : ICommTransport, IDisposable, IAsyncDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">SerialCommTransport</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="NekoLib.Devices.Core.Transport.ICommTransport.html">ICommTransport</a></div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iasyncdisposable">IAsyncDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="NekoLib_Devices_Core_Transport_SerialCommTransport__ctor_" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.#ctor*"></a>
+
+  <h3 id="NekoLib_Devices_Core_Transport_SerialCommTransport__ctor_System_String_" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.#ctor(System.String)">
+  SerialCommTransport(string?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Initializes the transport by optionally providing a default port name.
+It will not open automatically until <a class="xref" href="NekoLib.Devices.Core.Transport.SerialCommTransport.html#NekoLib_Devices_Core_Transport_SerialCommTransport_Open_System_Threading_CancellationToken_">Open(CancellationToken)</a> is called.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SerialCommTransport(string? portName = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>portName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Optional non-blank serial port name captured without opening.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="NekoLib_Devices_Core_Transport_SerialCommTransport_IsOpen_" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.IsOpen*"></a>
+
+  <h3 id="NekoLib_Devices_Core_Transport_SerialCommTransport_IsOpen" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.IsOpen">
+  IsOpen
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Indicates whether the transport is currently open.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsOpen { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Devices_Core_Transport_SerialCommTransport_Log_" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.Log*"></a>
+
+  <h3 id="NekoLib_Devices_Core_Transport_SerialCommTransport_Log" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.Log">
+  Log
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Optional logger injected by <a class="xref" href="NekoLib.Devices.Core.Engine.HardwareEngine.html">HardwareEngine</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HardwareLogHandler? Log { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Devices.Core.Abstractions.HardwareLogHandler.html">HardwareLogHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Devices_Core_Transport_SerialCommTransport_PortInfo_" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.PortInfo*"></a>
+
+  <h3 id="NekoLib_Devices_Core_Transport_SerialCommTransport_PortInfo" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.PortInfo">
+  PortInfo
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets a snapshot of the protocol/transport configuration.
+Serial transports apply every field. Stream transports apply the endpoint
+and newline, and preserve and report the remaining fields — including the
+read and write timeouts — without acting on them.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SerialConfig PortInfo { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Devices.Core.Abstractions.SerialConfig.html">SerialConfig</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Devices_Core_Transport_SerialCommTransport_PortName_" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.PortName*"></a>
+
+  <h3 id="NekoLib_Devices_Core_Transport_SerialCommTransport_PortName" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.PortName">
+  PortName
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the current endpoint (for example, &quot;COM3&quot;,
+&quot;tcp://127.0.0.1:5001&quot;, or &quot;\.\pipe\pcb-a&quot;).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string PortName { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="NekoLib_Devices_Core_Transport_SerialCommTransport_Close_" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.Close*"></a>
+
+  <h3 id="NekoLib_Devices_Core_Transport_SerialCommTransport_Close" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.Close">
+  Close()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Closes the transport.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task Close()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
+    <dd><p>A task that completes after connection resources and receive state are released.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Devices_Core_Transport_SerialCommTransport_Configure_" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.Configure*"></a>
+
+  <h3 id="NekoLib_Devices_Core_Transport_SerialCommTransport_Configure_NekoLib_Devices_Core_Abstractions_SerialConfig_" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.Configure(NekoLib.Devices.Core.Abstractions.SerialConfig)">
+  Configure(SerialConfig)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Applies the desired communication parameters to the underlying medium.
+Fields that have no meaning for a transport are preserved but ignored.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Configure(SerialConfig cfg)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>cfg</code> <a class="xref" href="NekoLib.Devices.Core.Abstractions.SerialConfig.html">SerialConfig</a></dt>
+    <dd><p>Caller-owned configuration to copy; implementations must not write back to it.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Devices_Core_Transport_SerialCommTransport_Dispose_" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.Dispose*"></a>
+
+  <h3 id="NekoLib_Devices_Core_Transport_SerialCommTransport_Dispose" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.Dispose">
+  Dispose()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Synchronously closes and disposes the serial port and operation gate.
+Disposal is terminal and idempotent and waits for in-flight serialized work.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Dispose()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Devices_Core_Transport_SerialCommTransport_DisposeAsync_" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.DisposeAsync*"></a>
+
+  <h3 id="NekoLib_Devices_Core_Transport_SerialCommTransport_DisposeAsync" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.DisposeAsync">
+  DisposeAsync()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Asynchronously closes and disposes the serial port and operation gate.
+Disposal is terminal and idempotent and waits for in-flight serialized work.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask DisposeAsync()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask">ValueTask</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Devices_Core_Transport_SerialCommTransport_Open_" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.Open*"></a>
+
+  <h3 id="NekoLib_Devices_Core_Transport_SerialCommTransport_Open_System_String_System_Threading_CancellationToken_" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.Open(System.String,System.Threading.CancellationToken)">
+  Open(string, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Opens the specified transport-specific endpoint, applying previous configuration.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;ICommTransport&gt; Open(string portName, CancellationToken ct = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>portName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Non-blank serial, TCP, named-pipe, or custom endpoint understood by the implementation.</p>
+</dd>
+    <dt><code>ct</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token for connection admission and establishment.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="NekoLib.Devices.Core.Transport.ICommTransport.html">ICommTransport</a>&gt;</dt>
+    <dd><p>This open transport instance.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Devices_Core_Transport_SerialCommTransport_Open_" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.Open*"></a>
+
+  <h3 id="NekoLib_Devices_Core_Transport_SerialCommTransport_Open_System_Threading_CancellationToken_" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.Open(System.Threading.CancellationToken)">
+  Open(CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Opens using the configured <a class="xref" href="NekoLib.Devices.Core.Abstractions.SerialConfig.html#NekoLib_Devices_Core_Abstractions_SerialConfig_PortName">PortName</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;ICommTransport&gt; Open(CancellationToken ct = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ct</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token for connection admission and establishment.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="NekoLib.Devices.Core.Transport.ICommTransport.html">ICommTransport</a>&gt;</dt>
+    <dd><p>This open transport instance.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Devices_Core_Transport_SerialCommTransport_ReadAll_" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.ReadAll*"></a>
+
+  <h3 id="NekoLib_Devices_Core_Transport_SerialCommTransport_ReadAll_System_Int32_System_Int32_System_Threading_CancellationToken_" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.ReadAll(System.Int32,System.Int32,System.Threading.CancellationToken)">
+  ReadAll(int, int, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads all available bytes until a quiet period or timeout occurs.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;byte[]?&gt; ReadAll(int timeoutMs = 2000, int quietPeriodMs = 100, CancellationToken ct = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>timeoutMs</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Non-negative budget for the first byte and total read in milliseconds.</p>
+</dd>
+    <dt><code>quietPeriodMs</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Non-negative silence window that starts only after the first byte arrives.</p>
+</dd>
+    <dt><code>ct</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]&gt;</dt>
+    <dd><p>Collected bytes, or <code>null</code> when no byte arrives before timeout.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Devices_Core_Transport_SerialCommTransport_ReadExact_" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.ReadExact*"></a>
+
+  <h3 id="NekoLib_Devices_Core_Transport_SerialCommTransport_ReadExact_System_Int32_System_Int32_System_Threading_CancellationToken_" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.ReadExact(System.Int32,System.Int32,System.Threading.CancellationToken)">
+  ReadExact(int, int, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads exactly <code class="paramref">length</code> bytes, or returns null on timeout.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;byte[]?&gt; ReadExact(int length, int timeoutMs = 2000, CancellationToken ct = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>length</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Non-negative exact byte count.</p>
+</dd>
+    <dt><code>timeoutMs</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Non-negative receive timeout in milliseconds.</p>
+</dd>
+    <dt><code>ct</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]&gt;</dt>
+    <dd><p>A complete buffer of the requested length, or <code>null</code>; partial buffers are never returned.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Devices_Core_Transport_SerialCommTransport_ReadLine_" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.ReadLine*"></a>
+
+  <h3 id="NekoLib_Devices_Core_Transport_SerialCommTransport_ReadLine_System_Int32_System_Threading_CancellationToken_" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.ReadLine(System.Int32,System.Threading.CancellationToken)">
+  ReadLine(int, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads a line terminated by <a class="xref" href="NekoLib.Devices.Core.Abstractions.SerialConfig.html#NekoLib_Devices_Core_Abstractions_SerialConfig_NewLine">NewLine</a>, or returns
+<code>null</code> if no line was received before <code class="paramref">timeoutMs</code> elapses.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;string?&gt; ReadLine(int timeoutMs = 2000, CancellationToken ct = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>timeoutMs</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Non-negative receive timeout in milliseconds.</p>
+</dd>
+    <dt><code>ct</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd><p>The ASCII line without its terminator, or <code>null</code> on timeout.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Devices_Core_Transport_SerialCommTransport_Write_" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.Write*"></a>
+
+  <h3 id="NekoLib_Devices_Core_Transport_SerialCommTransport_Write_System_Byte___System_Int32_System_Int32_System_Threading_CancellationToken_" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.Write(System.Byte[],System.Int32,System.Int32,System.Threading.CancellationToken)">
+  Write(byte[], int, int, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Writes a binary command.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task Write(byte[] data, int offset = 0, int count = -1, CancellationToken ct = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>data</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</dt>
+    <dd><p>Non-null caller-owned byte buffer.</p>
+</dd>
+    <dt><code>offset</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Zero-based starting offset.</p>
+</dd>
+    <dt><code>count</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Bytes to write, or -1 for the remainder of the buffer.</p>
+</dd>
+    <dt><code>ct</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token for operation admission and writing.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
+    <dd><p>A task that completes after the selected bytes are written.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Devices_Core_Transport_SerialCommTransport_Write_" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.Write*"></a>
+
+  <h3 id="NekoLib_Devices_Core_Transport_SerialCommTransport_Write_System_String_System_Threading_CancellationToken_" data-uid="NekoLib.Devices.Core.Transport.SerialCommTransport.Write(System.String,System.Threading.CancellationToken)">
+  Write(string, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Writes an ASCII text command.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task Write(string text, CancellationToken ct = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Non-null text encoded as ASCII.</p>
+</dd>
+    <dt><code>ct</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token for operation admission and writing.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
+    <dd><p>A task that completes after the bytes are written to the transport.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Devices 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

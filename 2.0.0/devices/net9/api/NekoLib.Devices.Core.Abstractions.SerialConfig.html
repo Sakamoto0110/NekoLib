@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>Class SerialConfig | NekoLib.Devices &#183; .NET 9 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class SerialConfig | NekoLib.Devices &#183; .NET 9 ">
+      
+      <meta name="description" content="Represents communication configuration used by a device. The type retains its serial-shaped fields for API compatibility. A serial transport applies every field; the shipped stream transports apply only the endpoint and newline, and validate, store, and report the remaining fields without acting on them. In particular  and  do not bound a stream transport&#39;s reads or writes — each read is bounded by its own timeoutMs argument.">
+      <link rel="icon" href="../assets/neko-purple-light.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../assets/neko-purple-light.png" alt="NekoLib.Devices &#183; .NET 9">
+            NekoLib.Devices &#183; .NET 9
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="NekoLib.Devices.Core.Abstractions.SerialConfig">
+
+
+
+  <h1 id="NekoLib_Devices_Core_Abstractions_SerialConfig" data-uid="NekoLib.Devices.Core.Abstractions.SerialConfig" class="text-break">
+Class SerialConfig  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">NekoLib</span>.<span class="xref">Devices</span>.<span class="xref">Core</span>.<a class="xref" href="NekoLib.Devices.Core.Abstractions.html">Abstractions</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>NekoLib.Devices.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Represents communication configuration used by a device.
+The type retains its serial-shaped fields for API compatibility. A serial
+transport applies every field; the shipped stream transports apply only the
+endpoint and newline, and validate, store, and report the remaining fields
+without acting on them. In particular <a class="xref" href="NekoLib.Devices.Core.Abstractions.SerialConfig.html#NekoLib_Devices_Core_Abstractions_SerialConfig_ReadTimeout">ReadTimeout</a> and
+<a class="xref" href="NekoLib.Devices.Core.Abstractions.SerialConfig.html#NekoLib_Devices_Core_Abstractions_SerialConfig_WriteTimeout">WriteTimeout</a> do not bound a stream transport's reads or writes —
+each read is bounded by its own <code>timeoutMs</code> argument.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class SerialConfig</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">SerialConfig</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="NekoLib_Devices_Core_Abstractions_SerialConfig__ctor_" data-uid="NekoLib.Devices.Core.Abstractions.SerialConfig.#ctor*"></a>
+
+  <h3 id="NekoLib_Devices_Core_Abstractions_SerialConfig__ctor" data-uid="NekoLib.Devices.Core.Abstractions.SerialConfig.#ctor">
+  SerialConfig()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SerialConfig()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="NekoLib_Devices_Core_Abstractions_SerialConfig_BaudRate" data-uid="NekoLib.Devices.Core.Abstractions.SerialConfig.BaudRate">
+  BaudRate
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Baud rate used by the serial port.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int BaudRate</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="NekoLib_Devices_Core_Abstractions_SerialConfig_DataBits" data-uid="NekoLib.Devices.Core.Abstractions.SerialConfig.DataBits">
+  DataBits
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of data bits.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int DataBits</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="NekoLib_Devices_Core_Abstractions_SerialConfig_DtrEnable" data-uid="NekoLib.Devices.Core.Abstractions.SerialConfig.DtrEnable">
+  DtrEnable
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether the Data Terminal Ready line is enabled.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool DtrEnable</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="NekoLib_Devices_Core_Abstractions_SerialConfig_Handshake" data-uid="NekoLib.Devices.Core.Abstractions.SerialConfig.Handshake">
+  Handshake
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Hardware/software flow-control mode.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Handshake Handshake</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ports.handshake">Handshake</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="NekoLib_Devices_Core_Abstractions_SerialConfig_NewLine" data-uid="NekoLib.Devices.Core.Abstractions.SerialConfig.NewLine">
+  NewLine
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>NewLine terminator used for ASCII protocols.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string NewLine</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="NekoLib_Devices_Core_Abstractions_SerialConfig_Parity" data-uid="NekoLib.Devices.Core.Abstractions.SerialConfig.Parity">
+  Parity
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Parity mode.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Parity Parity</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ports.parity">Parity</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="NekoLib_Devices_Core_Abstractions_SerialConfig_PortName" data-uid="NekoLib.Devices.Core.Abstractions.SerialConfig.PortName">
+  PortName
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Optional default transport endpoint (for example, &quot;COM3&quot;,
+&quot;tcp://127.0.0.1:5001&quot;, or &quot;\.\pipe\pcb-a&quot;).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string PortName</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="NekoLib_Devices_Core_Abstractions_SerialConfig_ReadTimeout" data-uid="NekoLib.Devices.Core.Abstractions.SerialConfig.ReadTimeout">
+  ReadTimeout
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Per-read timeout used by SerialPort.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int ReadTimeout</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="NekoLib_Devices_Core_Abstractions_SerialConfig_RtsEnable" data-uid="NekoLib.Devices.Core.Abstractions.SerialConfig.RtsEnable">
+  RtsEnable
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether the Request To Send line is enabled.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool RtsEnable</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="NekoLib_Devices_Core_Abstractions_SerialConfig_StopBits" data-uid="NekoLib.Devices.Core.Abstractions.SerialConfig.StopBits">
+  StopBits
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of stop bits.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public StopBits StopBits</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ports.stopbits">StopBits</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="NekoLib_Devices_Core_Abstractions_SerialConfig_WriteTimeout" data-uid="NekoLib.Devices.Core.Abstractions.SerialConfig.WriteTimeout">
+  WriteTimeout
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Write timeout used by SerialPort.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int WriteTimeout</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Devices 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>NekoLib.Telemetry for .NET 9 | NekoLib.Telemetry &#183; .NET 9 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="NekoLib.Telemetry for .NET 9 | NekoLib.Telemetry &#183; .NET 9 ">
+      
+      
+      <link rel="icon" href="assets/neko-purple-light.png">
+      <link rel="stylesheet" href="public/docfx.min.css">
+      <link rel="stylesheet" href="public/main.css">
+      <meta name="docfx:navrel" content="toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Sakamoto0110/NekoLib/blob/master/artifacts/docs/reference/_work/2.0.0/telemetry/net9/index.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="assets/neko-purple-light.png" alt="NekoLib.Telemetry &#183; .NET 9">
+            NekoLib.Telemetry &#183; .NET 9
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="nekolibtelemetry-for-net-9">NekoLib.Telemetry for .NET 9</h1>
+
+<p>NekoLib.Telemetry records correlated operations with checkpoints, a terminal outcome, string dimensions and numeric measurements. It keeps the newest completed operations in a bounded in-memory window that an incident collector can read. The composition root constructs <a class="xref" href="api/NekoLib.Telemetry.TelemetryPipeline.html">TelemetryPipeline</a> with its sinks and gives feature modules the Core <code>ITelemetry</code> contract.</p>
+<h2 id="measure-one-operation">Measure one operation</h2>
+<pre><code class="lang-csharp">using System;
+using System.Collections.Generic;
+using NekoLib.Core.Telemetry;
+using NekoLib.Telemetry;
+
+var telemetry = new TelemetryPipeline(
+    new TelemetryPipelineOptions { RecentOperationCapacity = 512 });
+var operation = telemetry.StartOperation(&quot;Catalog&quot;, &quot;load&quot;);
+operation.Checkpoint(&quot;query_sent&quot;);
+operation.Complete(
+    TelemetryOutcome.Succeeded,
+    new Dictionary&lt;string, object&gt; { [&quot;rows&quot;] = 42 },
+    new Dictionary&lt;string, double&gt; { [&quot;load.total_ms&quot;] = 18.4 });
+
+Console.WriteLine(telemetry.GetRecentOperations(1)[0].Outcome); // Succeeded
+</code></pre>
+<p>The caller owns exactly one explicit terminal call. An operation that is started and never completed is never recorded. Dispatch is synchronous and inline, so a slow sink blocks the completing thread. Read recent operations from the in-memory window. To export them, pass an <code>ITelemetrySink</code> to the pipeline constructor.</p>
+<h2 id="read-next">Read next</h2>
+<ul>
+<li><a href="https://github.com/Sakamoto0110/NekoLib/blob/91c7974/docs/modules/Telemetry/REFERENCE.md">Telemetry technical reference</a></li>
+<li><a class="xref" href="api/NekoLib.Telemetry.TelemetryPipeline.html">TelemetryPipeline</a> and <a class="xref" href="api/NekoLib.Telemetry.TelemetryPipelineOptions.html">TelemetryPipelineOptions</a></li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Telemetry 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

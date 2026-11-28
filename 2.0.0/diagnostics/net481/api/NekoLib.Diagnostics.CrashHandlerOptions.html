@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>Class CrashHandlerOptions | NekoLib.Diagnostics &#183; .NET Framework 4.8.1 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class CrashHandlerOptions | NekoLib.Diagnostics &#183; .NET Framework 4.8.1 ">
+      
+      <meta name="description" content="Composition-root configuration for . Every value is captured when the handler is constructed; mutating this object afterwards does not affect that handler.">
+      <link rel="icon" href="../assets/neko-purple-light.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../assets/neko-purple-light.png" alt="NekoLib.Diagnostics &#183; .NET Framework 4.8.1">
+            NekoLib.Diagnostics &#183; .NET Framework 4.8.1
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="NekoLib.Diagnostics.CrashHandlerOptions">
+
+
+
+  <h1 id="NekoLib_Diagnostics_CrashHandlerOptions" data-uid="NekoLib.Diagnostics.CrashHandlerOptions" class="text-break">
+Class CrashHandlerOptions  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">NekoLib</span>.<a class="xref" href="NekoLib.Diagnostics.html">Diagnostics</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>NekoLib.Diagnostics.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Composition-root configuration for <a class="xref" href="NekoLib.Diagnostics.CrashHandler.html">CrashHandler</a>. Every value
+is captured when the handler is constructed; mutating this object
+afterwards does not affect that handler.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class CrashHandlerOptions</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">CrashHandlerOptions</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="NekoLib_Diagnostics_CrashHandlerOptions__ctor_" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.#ctor*"></a>
+
+  <h3 id="NekoLib_Diagnostics_CrashHandlerOptions__ctor" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.#ctor">
+  CrashHandlerOptions()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CrashHandlerOptions()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="NekoLib_Diagnostics_CrashHandlerOptions_CrashRootDirectory_" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.CrashRootDirectory*"></a>
+
+  <h3 id="NekoLib_Diagnostics_CrashHandlerOptions_CrashRootDirectory" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.CrashRootDirectory">
+  CrashRootDirectory
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the crash-bundle root. It is required when
+<a class="xref" href="NekoLib.Diagnostics.CrashHandlerOptions.html#NekoLib_Diagnostics_CrashHandlerOptions_WriteCrashFolder">WriteCrashFolder</a> is <code>true</code> and is captured without creating it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? CrashRootDirectory { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Diagnostics_CrashHandlerOptions_DumpLevel_" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.DumpLevel*"></a>
+
+  <h3 id="NekoLib_Diagnostics_CrashHandlerOptions_DumpLevel" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.DumpLevel">
+  DumpLevel
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the level passed to a configured <a class="xref" href="NekoLib.Diagnostics.CrashHandlerOptions.html#NekoLib_Diagnostics_CrashHandlerOptions_DumpWriter">DumpWriter</a>.
+The default level is <a class="xref" href="NekoLib.Diagnostics.CrashDumpLevel.html#NekoLib_Diagnostics_CrashDumpLevel_MiniDumpNormal">MiniDumpNormal</a>.
+Dump generation requires an explicitly configured writer.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CrashDumpLevel DumpLevel { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Diagnostics.CrashDumpLevel.html">CrashDumpLevel</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Diagnostics_CrashHandlerOptions_DumpWriter_" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.DumpWriter*"></a>
+
+  <h3 id="NekoLib_Diagnostics_CrashHandlerOptions_DumpWriter" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.DumpWriter">
+  DumpWriter
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Optional OS-specific dump writer. When null (no platform package wired),
+no dump is produced and the crash bundle still contains crash.txt + tails.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CrashDumpWriter? DumpWriter { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Diagnostics.CrashDumpWriter.html">CrashDumpWriter</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Diagnostics_CrashHandlerOptions_EvidenceCollectionTimeout_" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.EvidenceCollectionTimeout*"></a>
+
+  <h3 id="NekoLib_Diagnostics_CrashHandlerOptions_EvidenceCollectionTimeout" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.EvidenceCollectionTimeout">
+  EvidenceCollectionTimeout
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Cooperative budget handed to each optional crash-evidence contributor.
+A contributor that ignores it is abandoned shortly afterwards; see the
+module reference for the exact settle margin.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TimeSpan EvidenceCollectionTimeout { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Diagnostics_CrashHandlerOptions_ExternalNotifier_" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.ExternalNotifier*"></a>
+
+  <h3 id="NekoLib_Diagnostics_CrashHandlerOptions_ExternalNotifier" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.ExternalNotifier">
+  ExternalNotifier
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Optional notification callback supplied by the application composition
+root. Diagnostics invokes it inline after the artifact stage completes or
+fails, including when crash-folder writing is disabled. The callback is
+unbudgeted and its exceptions are isolated. Leave it null when no external
+notification is required.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Action&lt;CrashDetectedEventArgs&gt;? ExternalNotifier { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="NekoLib.Diagnostics.CrashDetectedEventArgs.html">CrashDetectedEventArgs</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Diagnostics_CrashHandlerOptions_ExtraLines_" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.ExtraLines*"></a>
+
+  <h3 id="NekoLib_Diagnostics_CrashHandlerOptions_ExtraLines" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.ExtraLines">
+  ExtraLines
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Optional caller-owned evidence. The returned record count is not bounded,
+but the callback is time-bounded and persisted lines are redacted and
+truncated to <a class="xref" href="NekoLib.Diagnostics.CrashHandlerOptions.html#NekoLib_Diagnostics_CrashHandlerOptions_MaxEvidenceLineLength">MaxEvidenceLineLength</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Func&lt;IEnumerable&lt;string&gt;&gt;? ExtraLines { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-1">Func</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Diagnostics_CrashHandlerOptions_InspectionSnapshotSource_" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.InspectionSnapshotSource*"></a>
+
+  <h3 id="NekoLib_Diagnostics_CrashHandlerOptions_InspectionSnapshotSource" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.InspectionSnapshotSource">
+  InspectionSnapshotSource
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the optional caller-owned read-only inspection snapshot source.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IInspectionSnapshotSource? InspectionSnapshotSource { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IInspectionSnapshotSource</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Diagnostics_CrashHandlerOptions_LogFlusher_" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.LogFlusher*"></a>
+
+  <h3 id="NekoLib_Diagnostics_CrashHandlerOptions_LogFlusher" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.LogFlusher">
+  LogFlusher
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Optional flush capability. When omitted, Diagnostics uses
+<a class="xref" href="NekoLib.Diagnostics.CrashHandlerOptions.html#NekoLib_Diagnostics_CrashHandlerOptions_Logger">Logger</a> if it also implements <span class="xref">NekoLib.Core.Logging.ILogFlusher</span>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ILogFlusher? LogFlusher { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">ILogFlusher</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Diagnostics_CrashHandlerOptions_LogSnapshotSource_" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.LogSnapshotSource*"></a>
+
+  <h3 id="NekoLib_Diagnostics_CrashHandlerOptions_LogSnapshotSource" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.LogSnapshotSource">
+  LogSnapshotSource
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Optional recent-log reader. When omitted, Diagnostics uses
+<a class="xref" href="NekoLib.Diagnostics.CrashHandlerOptions.html#NekoLib_Diagnostics_CrashHandlerOptions_Logger">Logger</a> if it also implements <span class="xref">NekoLib.Core.Logging.ILogSnapshotSource</span>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ILogSnapshotSource? LogSnapshotSource { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">ILogSnapshotSource</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Diagnostics_CrashHandlerOptions_Logger_" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.Logger*"></a>
+
+  <h3 id="NekoLib_Diagnostics_CrashHandlerOptions_Logger" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.Logger">
+  Logger
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Optional fatal-event writer supplied by the composition root.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ILogger? Logger { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">ILogger</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Diagnostics_CrashHandlerOptions_MaxEvidenceLineLength_" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.MaxEvidenceLineLength*"></a>
+
+  <h3 id="NekoLib_Diagnostics_CrashHandlerOptions_MaxEvidenceLineLength" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.MaxEvidenceLineLength">
+  MaxEvidenceLineLength
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the maximum persisted evidence-line length. The default is 4096 and the minimum is 64.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int MaxEvidenceLineLength { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Diagnostics_CrashHandlerOptions_MaxInspectionOperations_" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.MaxInspectionOperations*"></a>
+
+  <h3 id="NekoLib_Diagnostics_CrashHandlerOptions_MaxInspectionOperations" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.MaxInspectionOperations">
+  MaxInspectionOperations
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the locally enforced retained-inspection-operation limit. The default is 100 and the value cannot be negative.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int MaxInspectionOperations { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Diagnostics_CrashHandlerOptions_MaxRecentLogEntries_" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.MaxRecentLogEntries*"></a>
+
+  <h3 id="NekoLib_Diagnostics_CrashHandlerOptions_MaxRecentLogEntries" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.MaxRecentLogEntries">
+  MaxRecentLogEntries
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the locally enforced recent-log entry limit. The default is 200 and the value cannot be negative.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int MaxRecentLogEntries { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Diagnostics_CrashHandlerOptions_MaxRecentTelemetryOperations_" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.MaxRecentTelemetryOperations*"></a>
+
+  <h3 id="NekoLib_Diagnostics_CrashHandlerOptions_MaxRecentTelemetryOperations" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.MaxRecentTelemetryOperations">
+  MaxRecentTelemetryOperations
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the locally enforced completed-telemetry limit. The default is 100 and the value cannot be negative.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int MaxRecentTelemetryOperations { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Diagnostics_CrashHandlerOptions_Redact_" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.Redact*"></a>
+
+  <h3 id="NekoLib_Diagnostics_CrashHandlerOptions_Redact" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.Redact">
+  Redact
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Optional line-oriented redactor applied to dynamic crash evidence and
+configured file tails before it is persisted. Failure or timeout fails
+closed and disables further redaction attempts for this handler. It
+governs persisted text only: native dump bytes are not redacted, and
+subscribers, <a class="xref" href="NekoLib.Diagnostics.CrashHandlerOptions.html#NekoLib_Diagnostics_CrashHandlerOptions_Logger">Logger</a>, and <a class="xref" href="NekoLib.Diagnostics.CrashHandlerOptions.html#NekoLib_Diagnostics_CrashHandlerOptions_ExternalNotifier">ExternalNotifier</a>
+receive raw data.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Func&lt;string, string&gt;? Redact { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Diagnostics_CrashHandlerOptions_TailFiles_" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.TailFiles*"></a>
+
+  <h3 id="NekoLib_Diagnostics_CrashHandlerOptions_TailFiles" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.TailFiles">
+  TailFiles
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets caller-owned file paths whose newest lines are copied into each bundle.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public List&lt;string&gt; TailFiles { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Diagnostics_CrashHandlerOptions_TailLines_" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.TailLines*"></a>
+
+  <h3 id="NekoLib_Diagnostics_CrashHandlerOptions_TailLines" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.TailLines">
+  TailLines
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the maximum lines copied from each tail file. The default is 400; a non-positive value writes no tail content.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int TailLines { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Diagnostics_CrashHandlerOptions_TelemetrySnapshotSource_" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.TelemetrySnapshotSource*"></a>
+
+  <h3 id="NekoLib_Diagnostics_CrashHandlerOptions_TelemetrySnapshotSource" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.TelemetrySnapshotSource">
+  TelemetrySnapshotSource
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the optional caller-owned source of recent completed telemetry operations.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ITelemetrySnapshotSource? TelemetrySnapshotSource { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">ITelemetrySnapshotSource</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Diagnostics_CrashHandlerOptions_WriteCrashFolder_" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.WriteCrashFolder*"></a>
+
+  <h3 id="NekoLib_Diagnostics_CrashHandlerOptions_WriteCrashFolder" data-uid="NekoLib.Diagnostics.CrashHandlerOptions.WriteCrashFolder">
+  WriteCrashFolder
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether crash folders are written. The default is
+<code>true</code>; when false, no bundle success or failure event is raised.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool WriteCrashFolder { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Diagnostics 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

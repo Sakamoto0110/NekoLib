@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>QueryBuilder migration from 1.x | NekoLib.Data &#183; .NET 9 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="QueryBuilder migration from 1.x | NekoLib.Data &#183; .NET 9 ">
+      
+      
+      <link rel="icon" href="assets/neko-purple-light.png">
+      <link rel="stylesheet" href="public/docfx.min.css">
+      <link rel="stylesheet" href="public/main.css">
+      <meta name="docfx:navrel" content="toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Sakamoto0110/NekoLib/blob/master/artifacts/docs/reference/_work/2.0.0/data/net9/migration.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="assets/neko-purple-light.png" alt="NekoLib.Data &#183; .NET 9">
+            NekoLib.Data &#183; .NET 9
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="querybuilder-migration-from-1x">QueryBuilder migration from 1.x</h1>
+
+<p><code>1.1.0</code> introduced structured calls and explicitly trusted SQL fragments.
+From that release onward, the four replaced overloads produced compiler warnings.
+The <code>2.0.0</code> source removes those overloads on both targets. Update source
+callers as shown below and rebuild consuming binaries before upgrading.
+The before-migration examples show the removed <code>1.x</code> API.</p>
+<h2 id="insert-and-update-values">INSERT and UPDATE values</h2>
+<p>Replace dictionary-first statements with one fluent value operation per column:</p>
+<pre><code class="lang-csharp">// Before
+var insert = new QueryBuilder().InsertInto(
+    &quot;Inventory&quot;,
+    new Dictionary&lt;string, object?&gt;
+    {
+        [&quot;Sku&quot;] = sku,
+        [&quot;Quantity&quot;] = quantity
+    });
+
+// After
+var insert = new QueryBuilder()
+    .InsertInto(&quot;Inventory&quot;)
+    .Value(&quot;Sku&quot;, sku)
+    .Value(&quot;Quantity&quot;, quantity);
+</code></pre>
+<pre><code class="lang-csharp">// Before
+var update = new QueryBuilder()
+    .Update(
+        &quot;Inventory&quot;,
+        new Dictionary&lt;string, object?&gt; { [&quot;Quantity&quot;] = quantity })
+    .Where(&quot;Id = @p1&quot;, id);
+
+// After
+var update = new QueryBuilder()
+    .Update(&quot;Inventory&quot;)
+    .Set(&quot;Quantity&quot;, quantity)
+    .Where(&quot;Id&quot;, QueryOperator.Equal, id);
+</code></pre>
+<p>With a non-null <code>id</code>, both UPDATE examples produce
+<code>UPDATE Inventory SET Quantity = @p2 WHERE Id = @p1</code>. The builder binds the
+row ID to <code>@p1</code> and the new quantity to <code>@p2</code>.</p>
+<p>Repeated <code>Value</code> or <code>Set</code> calls for the same column retain only the last value,
+matching the former dictionary assignment behavior. Repeated <code>Build()</code> calls
+remain idempotent.</p>
+<p>For values supplied as a dictionary at runtime, enumerate it into the builder:</p>
+<pre><code class="lang-csharp">var insert = new QueryBuilder().InsertInto(&quot;Inventory&quot;);
+foreach (var entry in values)
+    insert.Value(entry.Key, entry.Value);
+
+var update = new QueryBuilder().Update(&quot;Inventory&quot;);
+foreach (var entry in values)
+    update.Set(entry.Key, entry.Value);
+update.Where(&quot;Id&quot;, QueryOperator.Equal, id);
+</code></pre>
+<p>The removed overloads accepted a null dictionary as an empty value collection.
+If the application allows null, skip enumeration in that case and keep the
+builder's existing empty-statement and unconstrained-update validation.</p>
+<h2 id="structured-predicates">Structured predicates</h2>
+<p>Use <code>Where(column, operator, value)</code> for ordinary comparisons. Supported
+operators are <code>Equal</code>, <code>NotEqual</code>, <code>GreaterThan</code>, <code>GreaterThanOrEqual</code>,
+<code>LessThan</code>, and <code>LessThanOrEqual</code>.</p>
+<pre><code class="lang-csharp">builder
+    .Where(&quot;Quantity&quot;, QueryOperator.GreaterThan, minimum)
+    .Where(&quot;Active&quot;, QueryOperator.Equal, true);
+</code></pre>
+<p><code>Equal</code> with a null value emits <code>IS NULL</code>; <code>NotEqual</code> emits <code>IS NOT NULL</code>.
+Other operators reject null instead of emitting a meaningless comparison.</p>
+<p>Check nullable inputs before replacing a template with a structured comparison.
+For example, a legacy <code>Where(&quot;ArchivedAt = @p1&quot;, date)</code> with a null date binds
+one SQL NULL. Under ordinary SQL null semantics that predicate matches no rows.
+<code>Where(&quot;ArchivedAt&quot;, QueryOperator.Equal, date)</code> with the same C# null emits
+<code>ArchivedAt IS NULL</code> and selects rows with no archive date. On an UPDATE or
+DELETE this changes which rows are affected. To preserve the old predicate
+exactly, use <code>WhereTrusted(&quot;ArchivedAt = @p1&quot;, date)</code> with the original
+parameter. Use the structured form when matching null columns is intentional.</p>
+<p>When a structured predicate cannot represent the required SQL, make the trust
+boundary explicit:</p>
+<pre><code class="lang-csharp">builder.WhereTrusted(
+    &quot;Inventory.Quantity &gt; @p1 OR Inventory.Reserved &gt; @p1&quot;,
+    minimum);
+</code></pre>
+<p><code>WhereTrusted</code> retains the canonical <code>@p1</code>, <code>@p2</code>, ... template validation and
+parameterization behavior of the former overload. Renaming a call from
+<code>Where(&quot;Id = @p1&quot;, id)</code> to <code>WhereTrusted(&quot;Id = @p1&quot;, id)</code> preserves that
+template behavior. The condition text itself is trusted SQL and must not
+contain untrusted input.</p>
+<h2 id="joins">Joins</h2>
+<p>Use <code>JoinOn</code> for structured column comparisons. For example, replace
+<code>Join(&quot;Warehouses w&quot;, &quot;w.Id = Inventory.WarehouseId&quot;, &quot;LEFT&quot;)</code> with the call
+below. Passing <code>QueryJoinType.Left</code> keeps inventory rows with no matching
+warehouse in the result. Omitting it would select an inner join.</p>
+<pre><code class="lang-csharp">builder.JoinOn(
+    &quot;Warehouses w&quot;,
+    &quot;w.Id&quot;,
+    &quot;Inventory.WarehouseId&quot;,
+    QueryJoinType.Left);
+</code></pre>
+<p>The overload that accepts <code>QueryOperator</code> supports non-equality joins. Use
+<code>JoinTrusted</code> only when the ON-expression cannot be represented structurally:</p>
+<pre><code class="lang-csharp">builder.JoinTrusted(
+    &quot;Thresholds t&quot;,
+    &quot;Inventory.Quantity BETWEEN t.Minimum AND t.Maximum&quot;,
+    QueryJoinType.Inner);
+</code></pre>
+<p>Both replacements take <code>QueryJoinType</code> instead of the legacy join-type string.
+If the old call omitted <code>Type</code>, keep the default inner join by omitting it
+from the replacement. For example, <code>Join(&quot;Warehouses w&quot;, &quot;w.Id = Inventory.WarehouseId&quot;)</code>
+becomes <code>JoinOn(&quot;Warehouses w&quot;, &quot;w.Id&quot;, &quot;Inventory.WarehouseId&quot;)</code>. To reuse
+the same trusted SQL expression, call <code>JoinTrusted(&quot;Warehouses w&quot;, &quot;w.Id = Inventory.WarehouseId&quot;)</code>.
+Map <code>INNER</code>, <code>LEFT</code>, <code>RIGHT</code>, and <code>FULL</code> to <code>Inner</code>, <code>Left</code>, <code>Right</code>,
+and <code>Full</code>. <code>LEFT OUTER</code>, <code>RIGHT OUTER</code>, and <code>FULL OUTER</code> map to those same
+outer join values. Provider-specific join types outside that enum require the gateway's
+<a href="https://github.com/Sakamoto0110/NekoLib/blob/91c7974/docs/modules/Data/REFERENCE.md#raw-sql-and-explicit-parameter-binding">raw SQL surface</a>.</p>
+<h2 id="completed-compatibility-window">Completed compatibility window</h2>
+<p>These overloads emitted warning-only deprecations starting in the released
+<code>1.1.0</code> family. They are removed from the upcoming <code>2.0.0</code> family:</p>
+<table>
+<thead>
+<tr>
+<th>Deprecated overload</th>
+<th>Canonical replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>InsertInto(string Table, Dictionary&lt;string, object?&gt; Values)</code></td>
+<td><code>InsertInto(Table).Value(...)</code></td>
+</tr>
+<tr>
+<td><code>Update(string Table, Dictionary&lt;string, object?&gt; Values)</code></td>
+<td><code>Update(Table).Set(...)</code></td>
+</tr>
+<tr>
+<td><code>Where(string Condition, params object[] Values)</code></td>
+<td>structured <code>Where(...)</code> or <code>WhereTrusted(Condition, Values)</code></td>
+</tr>
+<tr>
+<td><code>Join(string Table, string OnExpression, string Type = &quot;INNER&quot;)</code></td>
+<td><code>JoinOn(...)</code> or <code>JoinTrusted(...)</code></td>
+</tr>
+</tbody>
+</table>
+<p>The warning-only window spanned the released <code>1.x</code> minors before this major.
+An existing binary compiled against a removed member also needs a source
+migration and rebuild. The coordinated <code>2.0.0</code> family stays unreleased until
+its release qualification and publication complete.</p>
+<h2 id="provider-binding-boundary">Provider binding boundary</h2>
+<p>The fluent API does not expose named versus positional binding. It creates the
+same logical placeholders for every provider. Named binders retain logical
+identity; positional binders use final SQL occurrence order and may therefore
+bind an UPDATE assignment before a predicate even when the predicate received
+the lower placeholder number.</p>
+<p>The structured parameter identities introduced here now also carry optional
+type-adaptation intent. A structured comparison records the column on its
+logical parameter. A trusted condition binds its values without inferring
+column names from the SQL text. Promotion, provider adaptation, schema discovery,
+decay/loss policy, and the observational hook are documented separately in the
+<a href="https://github.com/Sakamoto0110/NekoLib/blob/91c7974/docs/modules/Data/migrations/data-type-adaptation.md">Data type-adaptation migration guide</a>. Existing calls
+without configuration retain their exact supplied values unless the consumer
+opts into <code>SchemaValidated</code> promotion.</p>
+<p>Table names, column names, projections, grouping, ordering, and every explicitly
+trusted fragment remain caller-supplied SQL. The builder parameterizes values;
+it does not quote or validate identifiers.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Data 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

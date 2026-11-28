@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>Class InspectionRuntime | NekoLib.Inspection &#183; .NET 9 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class InspectionRuntime | NekoLib.Inspection &#183; .NET 9 ">
+      
+      <meta name="description" content="Opt-in in-process inspection runtime. Modules receive only the  push/register surface; consumers and Diagnostics receive the read-only . Registered actions never appear on the snapshot surface.">
+      <link rel="icon" href="../assets/neko-purple-light.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../assets/neko-purple-light.png" alt="NekoLib.Inspection &#183; .NET 9">
+            NekoLib.Inspection &#183; .NET 9
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="NekoLib.Inspection.InspectionRuntime">
+
+
+
+  <h1 id="NekoLib_Inspection_InspectionRuntime" data-uid="NekoLib.Inspection.InspectionRuntime" class="text-break">
+Class InspectionRuntime  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">NekoLib</span>.<a class="xref" href="NekoLib.Inspection.html">Inspection</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>NekoLib.Inspection.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Opt-in in-process inspection runtime. Modules receive only the
+<span class="xref">NekoLib.Core.Inspection.IInspectionRecorder</span> push/register surface; consumers and
+Diagnostics receive the read-only <span class="xref">NekoLib.Core.Inspection.IInspectionSnapshotSource</span>.
+Registered actions never appear on the snapshot surface.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class InspectionRuntime : IInspectionRecorder, IInspectionSnapshotSource, IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">InspectionRuntime</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><span class="xref">IInspectionRecorder</span></div>
+      <div><span class="xref">IInspectionSnapshotSource</span></div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="NekoLib_Inspection_InspectionRuntime__ctor_" data-uid="NekoLib.Inspection.InspectionRuntime.#ctor*"></a>
+
+  <h3 id="NekoLib_Inspection_InspectionRuntime__ctor_NekoLib_Inspection_InspectionOptions_" data-uid="NekoLib.Inspection.InspectionRuntime.#ctor(NekoLib.Inspection.InspectionOptions)">
+  InspectionRuntime(InspectionOptions?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates an enabled caller-owned runtime from a captured options snapshot.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public InspectionRuntime(InspectionOptions? options = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>options</code> <a class="xref" href="NekoLib.Inspection.InspectionOptions.html">InspectionOptions</a></dt>
+    <dd><p>Options to capture, or <code>null</code> for defaults.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+    <dd><p><a class="xref" href="NekoLib.Inspection.InspectionOptions.html#NekoLib_Inspection_InspectionOptions_Capacity">Capacity</a> is less than 1.</p>
+</dd>
+  </dl>
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="NekoLib_Inspection_InspectionRuntime_IsEnabled_" data-uid="NekoLib.Inspection.InspectionRuntime.IsEnabled*"></a>
+
+  <h3 id="NekoLib_Inspection_InspectionRuntime_IsEnabled" data-uid="NekoLib.Inspection.InspectionRuntime.IsEnabled">
+  IsEnabled
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether the runtime still accepts and exposes inspection state.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsEnabled { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="NekoLib_Inspection_InspectionRuntime_ActionKeys_" data-uid="NekoLib.Inspection.InspectionRuntime.ActionKeys*"></a>
+
+  <h3 id="NekoLib_Inspection_InspectionRuntime_ActionKeys" data-uid="NekoLib.Inspection.InspectionRuntime.ActionKeys">
+  ActionKeys()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns current experimental action identities in registration order.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Obsolete(&quot;Experimental API NEKOEXP0001: compatibility is not guaranteed.&quot;, false)]
+public IReadOnlyList&lt;string&gt; ActionKeys()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd><p>A detached list of ordinal, case-sensitive <code>module::name</code> identities.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Inspection_InspectionRuntime_CaptureSnapshot_" data-uid="NekoLib.Inspection.InspectionRuntime.CaptureSnapshot*"></a>
+
+  <h3 id="NekoLib_Inspection_InspectionRuntime_CaptureSnapshot_System_Int32_System_TimeSpan_" data-uid="NekoLib.Inspection.InspectionRuntime.CaptureSnapshot(System.Int32,System.TimeSpan)">
+  CaptureSnapshot(int, TimeSpan)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Captures the newest operation window and invokes state providers in
+registration order under one shared completion budget. The budget
+bounds caller completion but does not cancel provider code.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public InspectionSnapshot CaptureSnapshot(int maxOperations, TimeSpan timeout)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>maxOperations</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Maximum newest operations to include; zero is valid.</p>
+</dd>
+    <dt><code>timeout</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a></dt>
+    <dd><p>Shared non-negative provider completion budget.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">InspectionSnapshot</span></dt>
+    <dd><p>A detached snapshot with timeout, null, and failure markers for provider outcomes.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+    <dd><p>A limit or timeout is negative.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="NekoLib_Inspection_InspectionRuntime_CaptureState_" data-uid="NekoLib.Inspection.InspectionRuntime.CaptureState*"></a>
+
+  <h3 id="NekoLib_Inspection_InspectionRuntime_CaptureState" data-uid="NekoLib.Inspection.InspectionRuntime.CaptureState">
+  CaptureState()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Convenience synchronous read for a local Inspection owner. Providers are
+invoked in registration order and their failures are isolated into the
+same null and exception markers the budgeted capture uses.</p>
+<p></p>
+<p>This applies <b>no completion budget</b>: it invokes each provider
+directly and blocks for as long as a provider blocks. Bounded evidence
+collectors, including <code>NekoLib.Diagnostics</code>, must use
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">CaptureSnapshot(int, TimeSpan)</a> and supply a
+timeout instead.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyDictionary&lt;string, object&gt; CaptureState()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2">IReadOnlyDictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>&gt;</dt>
+    <dd><p>A new ordinal dictionary in provider registration order.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Inspection_InspectionRuntime_ClearOperations_" data-uid="NekoLib.Inspection.InspectionRuntime.ClearOperations*"></a>
+
+  <h3 id="NekoLib_Inspection_InspectionRuntime_ClearOperations" data-uid="NekoLib.Inspection.InspectionRuntime.ClearOperations">
+  ClearOperations()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Removes retained operations and increments the enabled clear count,
+while preserving lifetime totals, eviction count, and sequence state.
+Calls after disposal are inert.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ClearOperations()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Inspection_InspectionRuntime_Dispose_" data-uid="NekoLib.Inspection.InspectionRuntime.Dispose*"></a>
+
+  <h3 id="NekoLib_Inspection_InspectionRuntime_Dispose" data-uid="NekoLib.Inspection.InspectionRuntime.Dispose">
+  Dispose()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Disables the runtime, uninstalls a global ownership slot when held,
+and clears registrations and retained operations. Disposal is idempotent;
+delegates already copied by a concurrent capture are not cancelled.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Dispose()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Inspection_InspectionRuntime_EnableGlobal_" data-uid="NekoLib.Inspection.InspectionRuntime.EnableGlobal*"></a>
+
+  <h3 id="NekoLib_Inspection_InspectionRuntime_EnableGlobal_NekoLib_Inspection_InspectionOptions_" data-uid="NekoLib.Inspection.InspectionRuntime.EnableGlobal(NekoLib.Inspection.InspectionOptions)">
+  EnableGlobal(InspectionOptions?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates and installs the single process-wide runtime exposed through
+<span class="xref">NekoLib.Core.Inspection.InspectionProvider.Current</span>. Disposing the returned owner
+restores the Core null implementation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static InspectionRuntime EnableGlobal(InspectionOptions? options = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>options</code> <a class="xref" href="NekoLib.Inspection.InspectionOptions.html">InspectionOptions</a></dt>
+    <dd><p>Options to capture, or <code>null</code> for defaults.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Inspection.InspectionRuntime.html">InspectionRuntime</a></dt>
+    <dd><p>The installed runtime, whose disposal owns uninstallation.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="NekoLib_Inspection_InspectionRuntime_EnableGlobal_NekoLib_Inspection_InspectionOptions__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Every failure path rolls the installation back, so the process-wide slot
+is never left holding a disabled recorder.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>A global inspection runtime is already installed.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+    <dd><p><a class="xref" href="NekoLib.Inspection.InspectionOptions.html#NekoLib_Inspection_InspectionOptions_Capacity">Capacity</a> is less than 1.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></dt>
+    <dd><p>The new runtime was disposed while activation was being completed.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p>The recorder reported itself disabled while it was being installed.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="NekoLib_Inspection_InspectionRuntime_GetDiagnostics_" data-uid="NekoLib.Inspection.InspectionRuntime.GetDiagnostics*"></a>
+
+  <h3 id="NekoLib_Inspection_InspectionRuntime_GetDiagnostics" data-uid="NekoLib.Inspection.InspectionRuntime.GetDiagnostics">
+  GetDiagnostics()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Captures current lifecycle, retention, lifetime counter, and registration diagnostics.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public InspectionRuntimeDiagnostics GetDiagnostics()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NekoLib.Inspection.InspectionRuntimeDiagnostics.html">InspectionRuntimeDiagnostics</a></dt>
+    <dd><p>A best-effort immutable snapshot; operation and registry groups are not globally atomic.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Inspection_InspectionRuntime_GetOperations_" data-uid="NekoLib.Inspection.InspectionRuntime.GetOperations*"></a>
+
+  <h3 id="NekoLib_Inspection_InspectionRuntime_GetOperations" data-uid="NekoLib.Inspection.InspectionRuntime.GetOperations">
+  GetOperations()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns all currently retained operations in sequence order.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;InspectionOperation&gt; GetOperations()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<span class="xref">InspectionOperation</span>&gt;</dt>
+    <dd><p>A detached collection whose payload values remain shallow references.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Inspection_InspectionRuntime_Record_" data-uid="NekoLib.Inspection.InspectionRuntime.Record*"></a>
+
+  <h3 id="NekoLib_Inspection_InspectionRuntime_Record_System_String_System_String_System_Func_System_Object__" data-uid="NekoLib.Inspection.InspectionRuntime.Record(System.String,System.String,System.Func{System.Object})">
+  Record(string, string, Func&lt;object&gt;?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Records a bounded passive operation. Payload failures are converted to
+a type-only marker; valid calls after disposal are inert and do not
+evaluate <code class="paramref">payload</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Record(string module, string operation, Func&lt;object&gt;? payload = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>module</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Non-blank module identity; <code>::</code> is reserved.</p>
+</dd>
+    <dt><code>operation</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Non-blank operation name.</p>
+</dd>
+    <dt><code>payload</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-1">Func</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>&gt;</dt>
+    <dd><p>Optional synchronous payload factory evaluated before the operation lock.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p><code class="paramref">module</code> or <code class="paramref">operation</code> is <code>null</code>.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p>An identity is blank or <code class="paramref">module</code> contains <code>::</code>.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="NekoLib_Inspection_InspectionRuntime_RegisterAction_" data-uid="NekoLib.Inspection.InspectionRuntime.RegisterAction*"></a>
+
+  <h3 id="NekoLib_Inspection_InspectionRuntime_RegisterAction_System_String_System_String_System_Func_System_Object_System_Object__" data-uid="NekoLib.Inspection.InspectionRuntime.RegisterAction(System.String,System.String,System.Func{System.Object,System.Object})">
+  RegisterAction(string, string, Func&lt;object?, object?&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers a synchronous experimental action under the ordinal,
+case-sensitive identity <code>module::name</code>. This is not an
+authorization or remote-execution boundary.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Obsolete(&quot;Experimental API NEKOEXP0001: compatibility is not guaranteed.&quot;, false)]
+public IDisposable RegisterAction(string module, string name, Func&lt;object?, object?&gt; action)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>module</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Non-blank module identity without <code>::</code>.</p>
+</dd>
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Non-blank action name without <code>::</code>.</p>
+</dd>
+    <dt><code>action</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>&gt;</dt>
+    <dd><p>Action delegate invoked outside the registry lock.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></dt>
+    <dd><p>An idempotent handle that unregisters only this registration, or an inert handle after disposal.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>An identity or <code class="paramref">action</code> is <code>null</code>.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p>An identity is blank or contains <code>::</code>.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>The composed identity is already registered.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="NekoLib_Inspection_InspectionRuntime_RegisterStateProvider_" data-uid="NekoLib.Inspection.InspectionRuntime.RegisterStateProvider*"></a>
+
+  <h3 id="NekoLib_Inspection_InspectionRuntime_RegisterStateProvider_System_String_System_String_System_Func_System_Object__" data-uid="NekoLib.Inspection.InspectionRuntime.RegisterStateProvider(System.String,System.String,System.Func{System.Object})">
+  RegisterStateProvider(string, string, Func&lt;object&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers a pull-based state provider under the ordinal,
+case-sensitive identity <code>module::key</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IDisposable RegisterStateProvider(string module, string key, Func&lt;object&gt; snapshot)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>module</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Non-blank module identity without <code>::</code>.</p>
+</dd>
+    <dt><code>key</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Non-blank provider key without <code>::</code>.</p>
+</dd>
+    <dt><code>snapshot</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-1">Func</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>&gt;</dt>
+    <dd><p>Synchronous provider invoked by state capture.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></dt>
+    <dd><p>An idempotent handle that unregisters only this registration, or an inert handle after disposal.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>An identity or <code class="paramref">snapshot</code> is <code>null</code>.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p>An identity is blank or contains <code>::</code>.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>The composed identity is already registered.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="NekoLib_Inspection_InspectionRuntime_StateKeys_" data-uid="NekoLib.Inspection.InspectionRuntime.StateKeys*"></a>
+
+  <h3 id="NekoLib_Inspection_InspectionRuntime_StateKeys" data-uid="NekoLib.Inspection.InspectionRuntime.StateKeys">
+  StateKeys()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns current state-provider identities in registration order.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;string&gt; StateKeys()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd><p>A detached list of ordinal, case-sensitive <code>module::key</code> identities.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Inspection_InspectionRuntime_TryInvokeAction_" data-uid="NekoLib.Inspection.InspectionRuntime.TryInvokeAction*"></a>
+
+  <h3 id="NekoLib_Inspection_InspectionRuntime_TryInvokeAction_System_String_System_String_System_Object_System_Object__" data-uid="NekoLib.Inspection.InspectionRuntime.TryInvokeAction(System.String,System.String,System.Object,System.Object@)">
+  TryInvokeAction(string, string, object?, out object?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Invokes a registered experimental action synchronously outside the
+registry lock. Action exceptions propagate to the caller.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Obsolete(&quot;Experimental API NEKOEXP0001: compatibility is not guaranteed.&quot;, false)]
+public bool TryInvokeAction(string module, string name, object? argument, out object? result)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>module</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Non-blank module identity without <code>::</code>.</p>
+</dd>
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Non-blank action name without <code>::</code>.</p>
+</dd>
+    <dt><code>argument</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>Caller-owned argument passed through unchanged.</p>
+</dd>
+    <dt><code>result</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>Receives the action result, or <code>null</code> when no action is found.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><code>true</code> when an action was found and invoked; otherwise <code>false</code>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p><code class="paramref">module</code> or <code class="paramref">name</code> is <code>null</code>.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p>An identity is blank or contains <code>::</code>.</p>
+</dd>
+  </dl>
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Inspection 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

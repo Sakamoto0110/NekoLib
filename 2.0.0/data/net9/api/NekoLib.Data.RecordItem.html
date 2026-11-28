@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>Class RecordItem | NekoLib.Data &#183; .NET 9 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class RecordItem | NekoLib.Data &#183; .NET 9 ">
+      
+      <meta name="description" content="Represents one database record item (column). Stores its type, name, and invariant textual value. This format is intended for simple display and transport and does not preserve every original detail, including nulls, binary data, or provider-specific precision.">
+      <link rel="icon" href="../assets/neko-purple-light.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../assets/neko-purple-light.png" alt="NekoLib.Data &#183; .NET 9">
+            NekoLib.Data &#183; .NET 9
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="NekoLib.Data.RecordItem">
+
+
+
+  <h1 id="NekoLib_Data_RecordItem" data-uid="NekoLib.Data.RecordItem" class="text-break">
+Class RecordItem  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">NekoLib</span>.<a class="xref" href="NekoLib.Data.html">Data</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>NekoLib.Data.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Represents one database record item (column).
+Stores its type, name, and invariant textual value.
+This format is intended for simple display and transport and does not
+preserve every original detail, including nulls, binary data, or
+provider-specific precision.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class RecordItem</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">RecordItem</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="NekoLib_Data_RecordItem__ctor_" data-uid="NekoLib.Data.RecordItem.#ctor*"></a>
+
+  <h3 id="NekoLib_Data_RecordItem__ctor" data-uid="NekoLib.Data.RecordItem.#ctor">
+  RecordItem()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates an empty record item.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public RecordItem()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_RecordItem__ctor_" data-uid="NekoLib.Data.RecordItem.#ctor*"></a>
+
+  <h3 id="NekoLib_Data_RecordItem__ctor_System_Double_" data-uid="NekoLib.Data.RecordItem.#ctor(System.Double)">
+  RecordItem(double)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a record item from a double value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public RecordItem(double V)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>V</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd><p>The value to format with the invariant culture.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_RecordItem__ctor_" data-uid="NekoLib.Data.RecordItem.#ctor*"></a>
+
+  <h3 id="NekoLib_Data_RecordItem__ctor_System_Int32_" data-uid="NekoLib.Data.RecordItem.#ctor(System.Int32)">
+  RecordItem(int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a record item from an integer value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public RecordItem(int V)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>V</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The value to format with the invariant culture.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_RecordItem__ctor_" data-uid="NekoLib.Data.RecordItem.#ctor*"></a>
+
+  <h3 id="NekoLib_Data_RecordItem__ctor_System_String_" data-uid="NekoLib.Data.RecordItem.#ctor(System.String)">
+  RecordItem(string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a record item from a string value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public RecordItem(string V)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>V</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The textual value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="NekoLib_Data_RecordItem_Name" data-uid="NekoLib.Data.RecordItem.Name">
+  Name
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the source column name.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Name</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="NekoLib_Data_RecordItem_Type" data-uid="NekoLib.Data.RecordItem.Type">
+  Type
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the source value type name.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Type</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="NekoLib_Data_RecordItem_Value" data-uid="NekoLib.Data.RecordItem.Value">
+  Value
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the invariant textual representation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Value</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="NekoLib_Data_RecordItem_As_" data-uid="NekoLib.Data.RecordItem.As*"></a>
+
+  <h3 id="NekoLib_Data_RecordItem_As__1___0_" data-uid="NekoLib.Data.RecordItem.As``1(``0)">
+  As&lt;T&gt;(T)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Converts the textual value to a supported target type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public T As&lt;T&gt;(T DefaultValue = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>DefaultValue</code> <span class="xref">T</span></dt>
+    <dd><p>The value returned when conversion fails or the source is blank.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd><p>The converted value, or <code class="paramref">DefaultValue</code>.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The requested target type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_RecordItem_ToString_" data-uid="NekoLib.Data.RecordItem.ToString*"></a>
+
+  <h3 id="NekoLib_Data_RecordItem_ToString" data-uid="NekoLib.Data.RecordItem.ToString">
+  ToString()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the textual value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The stored value, or an empty string.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_RecordItem_ToString_" data-uid="NekoLib.Data.RecordItem.ToString*"></a>
+
+  <h3 id="NekoLib_Data_RecordItem_ToString_System_String_System_IFormatProvider_" data-uid="NekoLib.Data.RecordItem.ToString(System.String,System.IFormatProvider)">
+  ToString(string, IFormatProvider)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Formats the type, name, and value using the legacy token grammar.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ToString(string Format, IFormatProvider FormatProvider)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Format</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>A sequence containing <code>t</code>, <code>n</code>, <code>v</code> or their labeled
+uppercase variants; <code>tnv</code> and <code>nv</code> have compact predefined forms.</p>
+</dd>
+    <dt><code>FormatProvider</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iformatprovider">IFormatProvider</a></dt>
+    <dd><p>Accepted for compatibility; formatting is invariant.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The formatted record description.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="NekoLib_Data_RecordItem_op_Explicit_" data-uid="NekoLib.Data.RecordItem.op_Explicit*"></a>
+
+  <h3 id="NekoLib_Data_RecordItem_op_Explicit_NekoLib_Data_RecordItem__System_Double" data-uid="NekoLib.Data.RecordItem.op_Explicit(NekoLib.Data.RecordItem)~System.Double">
+  explicit operator double(RecordItem)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Converts a record item to a double, returning zero on failure.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static explicit operator double(RecordItem Item)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Item</code> <a class="xref" href="NekoLib.Data.RecordItem.html">RecordItem</a></dt>
+    <dd><p>The record item.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_RecordItem_op_Explicit_" data-uid="NekoLib.Data.RecordItem.op_Explicit*"></a>
+
+  <h3 id="NekoLib_Data_RecordItem_op_Explicit_NekoLib_Data_RecordItem__System_Int32" data-uid="NekoLib.Data.RecordItem.op_Explicit(NekoLib.Data.RecordItem)~System.Int32">
+  explicit operator int(RecordItem)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Converts a record item to an integer, returning zero on failure.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static explicit operator int(RecordItem Item)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Item</code> <a class="xref" href="NekoLib.Data.RecordItem.html">RecordItem</a></dt>
+    <dd><p>The record item.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_RecordItem_op_Implicit_" data-uid="NekoLib.Data.RecordItem.op_Implicit*"></a>
+
+  <h3 id="NekoLib_Data_RecordItem_op_Implicit_NekoLib_Data_RecordItem__System_String" data-uid="NekoLib.Data.RecordItem.op_Implicit(NekoLib.Data.RecordItem)~System.String">
+  implicit operator string(RecordItem)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the record item's textual value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static implicit operator string(RecordItem Item)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Item</code> <a class="xref" href="NekoLib.Data.RecordItem.html">RecordItem</a></dt>
+    <dd><p>The record item.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Data 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

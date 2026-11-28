@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>Interface IRawQueryGateway | NekoLib.Data &#183; .NET Framework 4.8.1 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Interface IRawQueryGateway | NekoLib.Data &#183; .NET Framework 4.8.1 ">
+      
+      <meta name="description" content="Provides buffered and callback query operations using the intentionally textual  compatibility shape.">
+      <link rel="icon" href="../assets/neko-purple-light.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../assets/neko-purple-light.png" alt="NekoLib.Data &#183; .NET Framework 4.8.1">
+            NekoLib.Data &#183; .NET Framework 4.8.1
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="NekoLib.Data.Gateway.IRawQueryGateway">
+
+
+
+  <h1 id="NekoLib_Data_Gateway_IRawQueryGateway" data-uid="NekoLib.Data.Gateway.IRawQueryGateway" class="text-break">
+Interface IRawQueryGateway  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">NekoLib</span>.<a class="xref" href="NekoLib.Data.html">Data</a>.<a class="xref" href="NekoLib.Data.Gateway.html">Gateway</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>NekoLib.Data.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Provides buffered and callback query operations using the intentionally
+textual <a class="xref" href="NekoLib.Data.RecordItem.html">RecordItem</a> compatibility shape.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public interface IRawQueryGateway</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="NekoLib_Data_Gateway_IRawQueryGateway_ContainsData_" data-uid="NekoLib.Data.Gateway.IRawQueryGateway.ContainsData*"></a>
+
+  <h3 id="NekoLib_Data_Gateway_IRawQueryGateway_ContainsData_System_String_NekoLib_Data_DbSession_System_Threading_CancellationToken_" data-uid="NekoLib.Data.Gateway.IRawQueryGateway.ContainsData(System.String,NekoLib.Data.DbSession,System.Threading.CancellationToken)">
+  ContainsData(string, DbSession, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Tests whether trusted SQL returns a row in an existing session.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;bool&gt; ContainsData(string sql, DbSession session, CancellationToken ct = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>sql</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Provider-specific SQL; identifiers and SQL fragments are trusted input.</p>
+</dd>
+    <dt><code>session</code> <a class="xref" href="NekoLib.Data.DbSession.html">DbSession</a></dt>
+    <dd><p>An open session affiliated with this gateway context.</p>
+</dd>
+    <dt><code>ct</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation observed by asynchronous provider operations.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> when the reader exposes at least one row.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Gateway_IRawQueryGateway_ContainsData_" data-uid="NekoLib.Data.Gateway.IRawQueryGateway.ContainsData*"></a>
+
+  <h3 id="NekoLib_Data_Gateway_IRawQueryGateway_ContainsData_System_String_System_Collections_Generic_Dictionary_System_String_System_Object__NekoLib_Data_DbSession_System_Threading_CancellationToken_" data-uid="NekoLib.Data.Gateway.IRawQueryGateway.ContainsData(System.String,System.Collections.Generic.Dictionary{System.String,System.Object},NekoLib.Data.DbSession,System.Threading.CancellationToken)">
+  ContainsData(string, Dictionary&lt;string, object?&gt;?, DbSession, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Tests whether parameterized trusted SQL returns a row in an existing session.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;bool&gt; ContainsData(string sql, Dictionary&lt;string, object?&gt;? parameters, DbSession session, CancellationToken ct = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>sql</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Provider-specific SQL; identifiers and SQL fragments are trusted input.</p>
+</dd>
+    <dt><code>parameters</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>&gt;</dt>
+    <dd><p>Values or parameter specifications keyed by logical name.</p>
+</dd>
+    <dt><code>session</code> <a class="xref" href="NekoLib.Data.DbSession.html">DbSession</a></dt>
+    <dd><p>An open session affiliated with this gateway context.</p>
+</dd>
+    <dt><code>ct</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation observed by asynchronous provider operations.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> when the reader exposes at least one row.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Gateway_IRawQueryGateway_ContainsData_" data-uid="NekoLib.Data.Gateway.IRawQueryGateway.ContainsData*"></a>
+
+  <h3 id="NekoLib_Data_Gateway_IRawQueryGateway_ContainsData_System_String_System_Collections_Generic_Dictionary_System_String_System_Object__System_Threading_CancellationToken_" data-uid="NekoLib.Data.Gateway.IRawQueryGateway.ContainsData(System.String,System.Collections.Generic.Dictionary{System.String,System.Object},System.Threading.CancellationToken)">
+  ContainsData(string, Dictionary&lt;string, object?&gt;?, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Tests whether parameterized trusted SQL returns at least one row.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;bool&gt; ContainsData(string sql, Dictionary&lt;string, object?&gt;? parameters, CancellationToken ct = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>sql</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Provider-specific SQL; identifiers and SQL fragments are trusted input.</p>
+</dd>
+    <dt><code>parameters</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>&gt;</dt>
+    <dd><p>Values or <a class="xref" href="NekoLib.Data.DbParameterSpec.html">DbParameterSpec</a> entries keyed by logical name.</p>
+</dd>
+    <dt><code>ct</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation observed by asynchronous provider operations.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> when the reader exposes at least one row.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Gateway_IRawQueryGateway_ContainsData_" data-uid="NekoLib.Data.Gateway.IRawQueryGateway.ContainsData*"></a>
+
+  <h3 id="NekoLib_Data_Gateway_IRawQueryGateway_ContainsData_System_String_System_Threading_CancellationToken_" data-uid="NekoLib.Data.Gateway.IRawQueryGateway.ContainsData(System.String,System.Threading.CancellationToken)">
+  ContainsData(string, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Tests whether trusted SQL returns at least one row.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;bool&gt; ContainsData(string sql, CancellationToken ct = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>sql</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Provider-specific SQL; identifiers and SQL fragments are trusted input.</p>
+</dd>
+    <dt><code>ct</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation observed by asynchronous provider operations.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> when the reader exposes at least one row.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Gateway_IRawQueryGateway_GetRaw_" data-uid="NekoLib.Data.Gateway.IRawQueryGateway.GetRaw*"></a>
+
+  <h3 id="NekoLib_Data_Gateway_IRawQueryGateway_GetRaw_NekoLib_Data_Query_QueryBuilder_NekoLib_Data_DbSession_System_Threading_CancellationToken_" data-uid="NekoLib.Data.Gateway.IRawQueryGateway.GetRaw(NekoLib.Data.Query.QueryBuilder,NekoLib.Data.DbSession,System.Threading.CancellationToken)">
+  GetRaw(QueryBuilder, DbSession, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Builds, translates, and buffers textual rows in an existing session.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;List&lt;Dictionary&lt;string, RecordItem&gt;&gt;&gt; GetRaw(QueryBuilder builder, DbSession session, CancellationToken ct = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>builder</code> <a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd><p>The configured SELECT builder.</p>
+</dd>
+    <dt><code>session</code> <a class="xref" href="NekoLib.Data.DbSession.html">DbSession</a></dt>
+    <dd><p>An open session affiliated with this gateway context.</p>
+</dd>
+    <dt><code>ct</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation observed by asynchronous provider operations.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="NekoLib.Data.RecordItem.html">RecordItem</a>&gt;&gt;&gt;</dt>
+    <dd><p>The complete textual result set.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Gateway_IRawQueryGateway_GetRaw_" data-uid="NekoLib.Data.Gateway.IRawQueryGateway.GetRaw*"></a>
+
+  <h3 id="NekoLib_Data_Gateway_IRawQueryGateway_GetRaw_NekoLib_Data_Query_QueryBuilder_System_Threading_CancellationToken_" data-uid="NekoLib.Data.Gateway.IRawQueryGateway.GetRaw(NekoLib.Data.Query.QueryBuilder,System.Threading.CancellationToken)">
+  GetRaw(QueryBuilder, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Builds, translates, and buffers textual rows on an owned connection.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;List&lt;Dictionary&lt;string, RecordItem&gt;&gt;&gt; GetRaw(QueryBuilder builder, CancellationToken ct = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>builder</code> <a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd><p>The configured SELECT builder.</p>
+</dd>
+    <dt><code>ct</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation observed by asynchronous provider operations.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="NekoLib.Data.RecordItem.html">RecordItem</a>&gt;&gt;&gt;</dt>
+    <dd><p>The complete textual result set.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Gateway_IRawQueryGateway_GetRaw_" data-uid="NekoLib.Data.Gateway.IRawQueryGateway.GetRaw*"></a>
+
+  <h3 id="NekoLib_Data_Gateway_IRawQueryGateway_GetRaw_System_String_System_Collections_Generic_Dictionary_System_String_System_Object__NekoLib_Data_DbSession_System_Threading_CancellationToken_" data-uid="NekoLib.Data.Gateway.IRawQueryGateway.GetRaw(System.String,System.Collections.Generic.Dictionary{System.String,System.Object},NekoLib.Data.DbSession,System.Threading.CancellationToken)">
+  GetRaw(string, Dictionary&lt;string, object?&gt;?, DbSession, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Buffers textual rows produced by trusted SQL in an existing session.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;List&lt;Dictionary&lt;string, RecordItem&gt;&gt;&gt; GetRaw(string sql, Dictionary&lt;string, object?&gt;? parameters, DbSession session, CancellationToken ct = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>sql</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Provider-specific SQL; identifiers and SQL fragments are trusted input.</p>
+</dd>
+    <dt><code>parameters</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>&gt;</dt>
+    <dd><p>Optional values or parameter specifications keyed by logical name.</p>
+</dd>
+    <dt><code>session</code> <a class="xref" href="NekoLib.Data.DbSession.html">DbSession</a></dt>
+    <dd><p>An open session affiliated with this gateway context.</p>
+</dd>
+    <dt><code>ct</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation observed by asynchronous provider operations.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="NekoLib.Data.RecordItem.html">RecordItem</a>&gt;&gt;&gt;</dt>
+    <dd><p>The complete textual result set.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Gateway_IRawQueryGateway_GetRaw_" data-uid="NekoLib.Data.Gateway.IRawQueryGateway.GetRaw*"></a>
+
+  <h3 id="NekoLib_Data_Gateway_IRawQueryGateway_GetRaw_System_String_System_Collections_Generic_Dictionary_System_String_System_Object__System_Threading_CancellationToken_" data-uid="NekoLib.Data.Gateway.IRawQueryGateway.GetRaw(System.String,System.Collections.Generic.Dictionary{System.String,System.Object},System.Threading.CancellationToken)">
+  GetRaw(string, Dictionary&lt;string, object?&gt;?, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Buffers textual rows produced by trusted SQL.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;List&lt;Dictionary&lt;string, RecordItem&gt;&gt;&gt; GetRaw(string sql, Dictionary&lt;string, object?&gt;? parameters = null, CancellationToken ct = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>sql</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Provider-specific SQL; identifiers and SQL fragments are trusted input.</p>
+</dd>
+    <dt><code>parameters</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>&gt;</dt>
+    <dd><p>Optional values or parameter specifications keyed by logical name.</p>
+</dd>
+    <dt><code>ct</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation observed by asynchronous provider operations.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="NekoLib.Data.RecordItem.html">RecordItem</a>&gt;&gt;&gt;</dt>
+    <dd><p>The complete textual result set.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Gateway_IRawQueryGateway_ReadRaw_" data-uid="NekoLib.Data.Gateway.IRawQueryGateway.ReadRaw*"></a>
+
+  <h3 id="NekoLib_Data_Gateway_IRawQueryGateway_ReadRaw_NekoLib_Data_Query_QueryBuilder_System_Action_System_Collections_Generic_Dictionary_System_String_NekoLib_Data_RecordItem___NekoLib_Data_DbSession_System_Threading_CancellationToken_" data-uid="NekoLib.Data.Gateway.IRawQueryGateway.ReadRaw(NekoLib.Data.Query.QueryBuilder,System.Action{System.Collections.Generic.Dictionary{System.String,NekoLib.Data.RecordItem}},NekoLib.Data.DbSession,System.Threading.CancellationToken)">
+  ReadRaw(QueryBuilder, Action&lt;Dictionary&lt;string, RecordItem&gt;&gt;, DbSession, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Builds, translates, and invokes a callback for each textual row in a session.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task ReadRaw(QueryBuilder builder, Action&lt;Dictionary&lt;string, RecordItem&gt;&gt; callback, DbSession session, CancellationToken ct = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>builder</code> <a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd><p>The configured SELECT builder.</p>
+</dd>
+    <dt><code>callback</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="NekoLib.Data.RecordItem.html">RecordItem</a>&gt;&gt;</dt>
+    <dd><p>The inline row callback; its exception terminates the operation.</p>
+</dd>
+    <dt><code>session</code> <a class="xref" href="NekoLib.Data.DbSession.html">DbSession</a></dt>
+    <dd><p>An open session affiliated with this gateway context.</p>
+</dd>
+    <dt><code>ct</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation observed between rows and by asynchronous provider operations.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
+    <dd><p>A task that completes after the reader and command are disposed.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Gateway_IRawQueryGateway_ReadRaw_" data-uid="NekoLib.Data.Gateway.IRawQueryGateway.ReadRaw*"></a>
+
+  <h3 id="NekoLib_Data_Gateway_IRawQueryGateway_ReadRaw_NekoLib_Data_Query_QueryBuilder_System_Action_System_Collections_Generic_Dictionary_System_String_NekoLib_Data_RecordItem___System_Threading_CancellationToken_" data-uid="NekoLib.Data.Gateway.IRawQueryGateway.ReadRaw(NekoLib.Data.Query.QueryBuilder,System.Action{System.Collections.Generic.Dictionary{System.String,NekoLib.Data.RecordItem}},System.Threading.CancellationToken)">
+  ReadRaw(QueryBuilder, Action&lt;Dictionary&lt;string, RecordItem&gt;&gt;, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Builds, translates, and invokes a callback for each textual row.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task ReadRaw(QueryBuilder builder, Action&lt;Dictionary&lt;string, RecordItem&gt;&gt; callback, CancellationToken ct = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>builder</code> <a class="xref" href="NekoLib.Data.Query.QueryBuilder.html">QueryBuilder</a></dt>
+    <dd><p>The configured SELECT builder.</p>
+</dd>
+    <dt><code>callback</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="NekoLib.Data.RecordItem.html">RecordItem</a>&gt;&gt;</dt>
+    <dd><p>The inline row callback; its exception terminates the operation.</p>
+</dd>
+    <dt><code>ct</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation observed between rows and by asynchronous provider operations.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
+    <dd><p>A task that completes after the reader and owned connection are disposed.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Gateway_IRawQueryGateway_ReadRaw_" data-uid="NekoLib.Data.Gateway.IRawQueryGateway.ReadRaw*"></a>
+
+  <h3 id="NekoLib_Data_Gateway_IRawQueryGateway_ReadRaw_System_String_System_Action_System_Collections_Generic_Dictionary_System_String_NekoLib_Data_RecordItem___System_Threading_CancellationToken_" data-uid="NekoLib.Data.Gateway.IRawQueryGateway.ReadRaw(System.String,System.Action{System.Collections.Generic.Dictionary{System.String,NekoLib.Data.RecordItem}},System.Threading.CancellationToken)">
+  ReadRaw(string, Action&lt;Dictionary&lt;string, RecordItem&gt;&gt;, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Invokes a callback synchronously for each textual row.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task ReadRaw(string sql, Action&lt;Dictionary&lt;string, RecordItem&gt;&gt; callback, CancellationToken ct = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>sql</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Provider-specific SQL; identifiers and SQL fragments are trusted input.</p>
+</dd>
+    <dt><code>callback</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="NekoLib.Data.RecordItem.html">RecordItem</a>&gt;&gt;</dt>
+    <dd><p>The inline row callback; its exception terminates the operation.</p>
+</dd>
+    <dt><code>ct</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation observed between rows and by asynchronous provider operations.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
+    <dd><p>A task that completes after the reader and owned connection are disposed.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Data_Gateway_IRawQueryGateway_ReadRaw_" data-uid="NekoLib.Data.Gateway.IRawQueryGateway.ReadRaw*"></a>
+
+  <h3 id="NekoLib_Data_Gateway_IRawQueryGateway_ReadRaw_System_String_System_Collections_Generic_Dictionary_System_String_System_Object__System_Action_System_Collections_Generic_Dictionary_System_String_NekoLib_Data_RecordItem___NekoLib_Data_DbSession_System_Threading_CancellationToken_" data-uid="NekoLib.Data.Gateway.IRawQueryGateway.ReadRaw(System.String,System.Collections.Generic.Dictionary{System.String,System.Object},System.Action{System.Collections.Generic.Dictionary{System.String,NekoLib.Data.RecordItem}},NekoLib.Data.DbSession,System.Threading.CancellationToken)">
+  ReadRaw(string, Dictionary&lt;string, object?&gt;?, Action&lt;Dictionary&lt;string, RecordItem&gt;&gt;, DbSession, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Invokes a callback synchronously for each textual row in an existing session.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task ReadRaw(string sql, Dictionary&lt;string, object?&gt;? parameters, Action&lt;Dictionary&lt;string, RecordItem&gt;&gt; callback, DbSession session, CancellationToken ct = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>sql</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Provider-specific SQL; identifiers and SQL fragments are trusted input.</p>
+</dd>
+    <dt><code>parameters</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>&gt;</dt>
+    <dd><p>Optional values or parameter specifications keyed by logical name.</p>
+</dd>
+    <dt><code>callback</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="NekoLib.Data.RecordItem.html">RecordItem</a>&gt;&gt;</dt>
+    <dd><p>The inline row callback; its exception terminates the operation.</p>
+</dd>
+    <dt><code>session</code> <a class="xref" href="NekoLib.Data.DbSession.html">DbSession</a></dt>
+    <dd><p>An open session affiliated with this gateway context.</p>
+</dd>
+    <dt><code>ct</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation observed between rows and by asynchronous provider operations.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
+    <dd><p>A task that completes after the reader and command are disposed.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Data 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

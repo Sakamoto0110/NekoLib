@@ -1,0 +1,99 @@
+### YamlMime:XRefMap
+sorted: true
+references:
+- uid: NekoLib.Telemetry
+  name: NekoLib.Telemetry
+  href: api/NekoLib.Telemetry.html
+  commentId: N:NekoLib.Telemetry
+  fullName: NekoLib.Telemetry
+  nameWithType: NekoLib.Telemetry
+- uid: NekoLib.Telemetry.TelemetryPipeline
+  name: TelemetryPipeline
+  href: api/NekoLib.Telemetry.TelemetryPipeline.html
+  commentId: T:NekoLib.Telemetry.TelemetryPipeline
+  fullName: NekoLib.Telemetry.TelemetryPipeline
+  nameWithType: TelemetryPipeline
+- uid: NekoLib.Telemetry.TelemetryPipeline.#ctor(NekoLib.Telemetry.TelemetryPipelineOptions,NekoLib.Core.Telemetry.ITelemetrySink[])
+  name: TelemetryPipeline(TelemetryPipelineOptions?, params ITelemetrySink[]?)
+  href: api/NekoLib.Telemetry.TelemetryPipeline.html#NekoLib_Telemetry_TelemetryPipeline__ctor_NekoLib_Telemetry_TelemetryPipelineOptions_NekoLib_Core_Telemetry_ITelemetrySink___
+  commentId: M:NekoLib.Telemetry.TelemetryPipeline.#ctor(NekoLib.Telemetry.TelemetryPipelineOptions,NekoLib.Core.Telemetry.ITelemetrySink[])
+  name.vb: New(TelemetryPipelineOptions, ParamArray ITelemetrySink())
+  fullName: NekoLib.Telemetry.TelemetryPipeline.TelemetryPipeline(NekoLib.Telemetry.TelemetryPipelineOptions?, params NekoLib.Core.Telemetry.ITelemetrySink[]?)
+  fullName.vb: NekoLib.Telemetry.TelemetryPipeline.New(NekoLib.Telemetry.TelemetryPipelineOptions, ParamArray NekoLib.Core.Telemetry.ITelemetrySink())
+  nameWithType: TelemetryPipeline.TelemetryPipeline(TelemetryPipelineOptions?, params ITelemetrySink[]?)
+  nameWithType.vb: TelemetryPipeline.New(TelemetryPipelineOptions, ParamArray ITelemetrySink())
+- uid: NekoLib.Telemetry.TelemetryPipeline.#ctor*
+  name: TelemetryPipeline
+  href: api/NekoLib.Telemetry.TelemetryPipeline.html#NekoLib_Telemetry_TelemetryPipeline__ctor_
+  commentId: Overload:NekoLib.Telemetry.TelemetryPipeline.#ctor
+  name.vb: New
+  fullName: NekoLib.Telemetry.TelemetryPipeline.TelemetryPipeline
+  fullName.vb: NekoLib.Telemetry.TelemetryPipeline.New
+  nameWithType: TelemetryPipeline.TelemetryPipeline
+  nameWithType.vb: TelemetryPipeline.New
+- uid: NekoLib.Telemetry.TelemetryPipeline.GetRecentOperations(System.Int32)
+  name: GetRecentOperations(int)
+  href: api/NekoLib.Telemetry.TelemetryPipeline.html#NekoLib_Telemetry_TelemetryPipeline_GetRecentOperations_System_Int32_
+  commentId: M:NekoLib.Telemetry.TelemetryPipeline.GetRecentOperations(System.Int32)
+  name.vb: GetRecentOperations(Integer)
+  fullName: NekoLib.Telemetry.TelemetryPipeline.GetRecentOperations(int)
+  fullName.vb: NekoLib.Telemetry.TelemetryPipeline.GetRecentOperations(Integer)
+  nameWithType: TelemetryPipeline.GetRecentOperations(int)
+  nameWithType.vb: TelemetryPipeline.GetRecentOperations(Integer)
+- uid: NekoLib.Telemetry.TelemetryPipeline.GetRecentOperations*
+  name: GetRecentOperations
+  href: api/NekoLib.Telemetry.TelemetryPipeline.html#NekoLib_Telemetry_TelemetryPipeline_GetRecentOperations_
+  commentId: Overload:NekoLib.Telemetry.TelemetryPipeline.GetRecentOperations
+  fullName: NekoLib.Telemetry.TelemetryPipeline.GetRecentOperations
+  nameWithType: TelemetryPipeline.GetRecentOperations
+- uid: NekoLib.Telemetry.TelemetryPipeline.StartOperation(System.String,System.String,System.String,System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.Object})
+  name: StartOperation(string, string, string?, string?, IReadOnlyDictionary<string, object>?)
+  href: api/NekoLib.Telemetry.TelemetryPipeline.html#NekoLib_Telemetry_TelemetryPipeline_StartOperation_System_String_System_String_System_String_System_String_System_Collections_Generic_IReadOnlyDictionary_System_String_System_Object__
+  commentId: M:NekoLib.Telemetry.TelemetryPipeline.StartOperation(System.String,System.String,System.String,System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.Object})
+  name.vb: StartOperation(String, String, String, String, IReadOnlyDictionary(Of String, Object))
+  fullName: NekoLib.Telemetry.TelemetryPipeline.StartOperation(string, string, string?, string?, System.Collections.Generic.IReadOnlyDictionary<string, object>?)
+  fullName.vb: NekoLib.Telemetry.TelemetryPipeline.StartOperation(String, String, String, String, System.Collections.Generic.IReadOnlyDictionary(Of String, Object))
+  nameWithType: TelemetryPipeline.StartOperation(string, string, string?, string?, IReadOnlyDictionary<string, object>?)
+  nameWithType.vb: TelemetryPipeline.StartOperation(String, String, String, String, IReadOnlyDictionary(Of String, Object))
+- uid: NekoLib.Telemetry.TelemetryPipeline.StartOperation*
+  name: StartOperation
+  href: api/NekoLib.Telemetry.TelemetryPipeline.html#NekoLib_Telemetry_TelemetryPipeline_StartOperation_
+  commentId: Overload:NekoLib.Telemetry.TelemetryPipeline.StartOperation
+  fullName: NekoLib.Telemetry.TelemetryPipeline.StartOperation
+  nameWithType: TelemetryPipeline.StartOperation
+- uid: NekoLib.Telemetry.TelemetryPipelineOptions
+  name: TelemetryPipelineOptions
+  href: api/NekoLib.Telemetry.TelemetryPipelineOptions.html
+  commentId: T:NekoLib.Telemetry.TelemetryPipelineOptions
+  fullName: NekoLib.Telemetry.TelemetryPipelineOptions
+  nameWithType: TelemetryPipelineOptions
+- uid: NekoLib.Telemetry.TelemetryPipelineOptions.#ctor
+  name: TelemetryPipelineOptions()
+  href: api/NekoLib.Telemetry.TelemetryPipelineOptions.html#NekoLib_Telemetry_TelemetryPipelineOptions__ctor
+  commentId: M:NekoLib.Telemetry.TelemetryPipelineOptions.#ctor
+  name.vb: New()
+  fullName: NekoLib.Telemetry.TelemetryPipelineOptions.TelemetryPipelineOptions()
+  fullName.vb: NekoLib.Telemetry.TelemetryPipelineOptions.New()
+  nameWithType: TelemetryPipelineOptions.TelemetryPipelineOptions()
+  nameWithType.vb: TelemetryPipelineOptions.New()
+- uid: NekoLib.Telemetry.TelemetryPipelineOptions.#ctor*
+  name: TelemetryPipelineOptions
+  href: api/NekoLib.Telemetry.TelemetryPipelineOptions.html#NekoLib_Telemetry_TelemetryPipelineOptions__ctor_
+  commentId: Overload:NekoLib.Telemetry.TelemetryPipelineOptions.#ctor
+  name.vb: New
+  fullName: NekoLib.Telemetry.TelemetryPipelineOptions.TelemetryPipelineOptions
+  fullName.vb: NekoLib.Telemetry.TelemetryPipelineOptions.New
+  nameWithType: TelemetryPipelineOptions.TelemetryPipelineOptions
+  nameWithType.vb: TelemetryPipelineOptions.New
+- uid: NekoLib.Telemetry.TelemetryPipelineOptions.RecentOperationCapacity
+  name: RecentOperationCapacity
+  href: api/NekoLib.Telemetry.TelemetryPipelineOptions.html#NekoLib_Telemetry_TelemetryPipelineOptions_RecentOperationCapacity
+  commentId: P:NekoLib.Telemetry.TelemetryPipelineOptions.RecentOperationCapacity
+  fullName: NekoLib.Telemetry.TelemetryPipelineOptions.RecentOperationCapacity
+  nameWithType: TelemetryPipelineOptions.RecentOperationCapacity
+- uid: NekoLib.Telemetry.TelemetryPipelineOptions.RecentOperationCapacity*
+  name: RecentOperationCapacity
+  href: api/NekoLib.Telemetry.TelemetryPipelineOptions.html#NekoLib_Telemetry_TelemetryPipelineOptions_RecentOperationCapacity_
+  commentId: Overload:NekoLib.Telemetry.TelemetryPipelineOptions.RecentOperationCapacity
+  fullName: NekoLib.Telemetry.TelemetryPipelineOptions.RecentOperationCapacity
+  nameWithType: TelemetryPipelineOptions.RecentOperationCapacity

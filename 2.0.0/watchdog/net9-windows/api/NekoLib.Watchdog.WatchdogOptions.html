@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>Class WatchdogOptions | NekoLib.Watchdog &#183; .NET 9 (Windows) </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class WatchdogOptions | NekoLib.Watchdog &#183; .NET 9 (Windows) ">
+      
+      <meta name="description" content="Configuration supplied when constructing a . The runtime validates, normalizes, and snapshots these values without mutating this object. Later changes do not affect a constructed runtime. Supplied sinks and telemetry instances remain owned by the caller.">
+      <link rel="icon" href="../assets/neko-purple-light.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../assets/neko-purple-light.png" alt="NekoLib.Watchdog &#183; .NET 9 (Windows)">
+            NekoLib.Watchdog &#183; .NET 9 (Windows)
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="NekoLib.Watchdog.WatchdogOptions">
+
+
+
+  <h1 id="NekoLib_Watchdog_WatchdogOptions" data-uid="NekoLib.Watchdog.WatchdogOptions" class="text-break">
+Class WatchdogOptions  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">NekoLib</span>.<a class="xref" href="NekoLib.Watchdog.html">Watchdog</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>NekoLib.Watchdog.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Configuration supplied when constructing a <a class="xref" href="NekoLib.Watchdog.WatchdogRuntime.html">WatchdogRuntime</a>.
+The runtime validates, normalizes, and snapshots these values without
+mutating this object. Later changes do not affect a constructed runtime.
+Supplied sinks and telemetry instances remain owned by the caller.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class WatchdogOptions</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">WatchdogOptions</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="NekoLib_Watchdog_WatchdogOptions__ctor_" data-uid="NekoLib.Watchdog.WatchdogOptions.#ctor*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogOptions__ctor" data-uid="NekoLib.Watchdog.WatchdogOptions.#ctor">
+  WatchdogOptions()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public WatchdogOptions()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="NekoLib_Watchdog_WatchdogOptions_AttachToken_" data-uid="NekoLib.Watchdog.WatchdogOptions.AttachToken*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogOptions_AttachToken" data-uid="NekoLib.Watchdog.WatchdogOptions.AttachToken">
+  AttachToken
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>One-time identity echoed by the attach handshake. Required whenever
+<a class="xref" href="NekoLib.Watchdog.WatchdogOptions.html#NekoLib_Watchdog_WatchdogOptions_InitialProcessId">InitialProcessId</a> is set. This is a correlation value, not
+an authentication secret.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? AttachToken { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogOptions_BringToFrontOnStartIfRunning_" data-uid="NekoLib.Watchdog.WatchdogOptions.BringToFrontOnStartIfRunning*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogOptions_BringToFrontOnStartIfRunning" data-uid="NekoLib.Watchdog.WatchdogOptions.BringToFrontOnStartIfRunning">
+  BringToFrontOnStartIfRunning
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether a failed duplicate start best-effort activates the existing target window.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool BringToFrontOnStartIfRunning { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogOptions_BundleRoot_" data-uid="NekoLib.Watchdog.WatchdogOptions.BundleRoot*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogOptions_BundleRoot" data-uid="NekoLib.Watchdog.WatchdogOptions.BundleRoot">
+  BundleRoot
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the finalized bundle root, or <code>null</code>/blank for <code>crash/bundles</code> below the working directory.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? BundleRoot { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogOptions_EnableBundleChecksums_" data-uid="NekoLib.Watchdog.WatchdogOptions.EnableBundleChecksums*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogOptions_EnableBundleChecksums" data-uid="NekoLib.Watchdog.WatchdogOptions.EnableBundleChecksums">
+  EnableBundleChecksums
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether finalized bundle manifests include per-file checksums.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool EnableBundleChecksums { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogOptions_EnableBundleManifests_" data-uid="NekoLib.Watchdog.WatchdogOptions.EnableBundleManifests*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogOptions_EnableBundleManifests" data-uid="NekoLib.Watchdog.WatchdogOptions.EnableBundleManifests">
+  EnableBundleManifests
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether finalization writes <code>manifest.json</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool EnableBundleManifests { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogOptions_EnableCrashBundling_" data-uid="NekoLib.Watchdog.WatchdogOptions.EnableCrashBundling*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogOptions_EnableCrashBundling" data-uid="NekoLib.Watchdog.WatchdogOptions.EnableCrashBundling">
+  EnableCrashBundling
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether pending application crash evidence is finalized into Watchdog bundles.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool EnableCrashBundling { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogOptions_EnableFileLogging_" data-uid="NekoLib.Watchdog.WatchdogOptions.EnableFileLogging*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogOptions_EnableFileLogging" data-uid="NekoLib.Watchdog.WatchdogOptions.EnableFileLogging">
+  EnableFileLogging
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether the runtime writes its own rolling log file. The default is <code>true</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool EnableFileLogging { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogOptions_EnableHotkeys_" data-uid="NekoLib.Watchdog.WatchdogOptions.EnableHotkeys*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogOptions_EnableHotkeys" data-uid="NekoLib.Watchdog.WatchdogOptions.EnableHotkeys">
+  EnableHotkeys
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers the compatibility-default Ctrl+Alt+P/R/Q global controls.
+Headless and custom supervisors can opt out before constructing the
+runtime.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool EnableHotkeys { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogOptions_EnableUiHangDetection_" data-uid="NekoLib.Watchdog.WatchdogOptions.EnableUiHangDetection*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogOptions_EnableUiHangDetection" data-uid="NekoLib.Watchdog.WatchdogOptions.EnableUiHangDetection">
+  EnableUiHangDetection
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether the external supervisor probes a target UI window
+and restarts sustained message-loop hangs. Defaults to false for manual
+runtimes; automatic desktop bootstrap enables it by default. Processes
+without an observable UI window are not classified as hung.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool EnableUiHangDetection { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogOptions_ForceKillTimeoutMs_" data-uid="NekoLib.Watchdog.WatchdogOptions.ForceKillTimeoutMs*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogOptions_ForceKillTimeoutMs" data-uid="NekoLib.Watchdog.WatchdogOptions.ForceKillTimeoutMs">
+  ForceKillTimeoutMs
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the forced-termination helper budget in milliseconds. Values below 100 are normalized to 100.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int ForceKillTimeoutMs { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogOptions_GracefulKillTimeoutMs_" data-uid="NekoLib.Watchdog.WatchdogOptions.GracefulKillTimeoutMs*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogOptions_GracefulKillTimeoutMs" data-uid="NekoLib.Watchdog.WatchdogOptions.GracefulKillTimeoutMs">
+  GracefulKillTimeoutMs
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the graceful close budget in milliseconds. Negative values are normalized to zero.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int GracefulKillTimeoutMs { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogOptions_HeartbeatIntervalMs_" data-uid="NekoLib.Watchdog.WatchdogOptions.HeartbeatIntervalMs*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogOptions_HeartbeatIntervalMs" data-uid="NekoLib.Watchdog.WatchdogOptions.HeartbeatIntervalMs">
+  HeartbeatIntervalMs
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the interval between heartbeat log entries and telemetry
+publications while a target is alive. A non-positive value disables the
+heartbeat. The value is not clamped, and the beat is observed on a
+<a class="xref" href="NekoLib.Watchdog.WatchdogOptions.html#NekoLib_Watchdog_WatchdogOptions_MonitorPollMs">MonitorPollMs</a> boundary rather than on an exact timer.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int HeartbeatIntervalMs { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogOptions_InitialProcessId_" data-uid="NekoLib.Watchdog.WatchdogOptions.InitialProcessId*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogOptions_InitialProcessId" data-uid="NekoLib.Watchdog.WatchdogOptions.InitialProcessId">
+  InitialProcessId
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Optional PID of an already-running first instance. The runtime attaches
+to it instead of launching a second process.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int? InitialProcessId { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogOptions_LogPath_" data-uid="NekoLib.Watchdog.WatchdogOptions.LogPath*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogOptions_LogPath" data-uid="NekoLib.Watchdog.WatchdogOptions.LogPath">
+  LogPath
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the runtime log path. When <a class="xref" href="NekoLib.Watchdog.WatchdogOptions.html#NekoLib_Watchdog_WatchdogOptions_EnableFileLogging">EnableFileLogging</a>
+is <code>true</code>, a <code>null</code>/blank value defaults to <code>watchdog.log</code>
+in the working directory; with file logging disabled a blank value stays
+unset.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? LogPath { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogOptions_LogSinks_" data-uid="NekoLib.Watchdog.WatchdogOptions.LogSinks*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogOptions_LogSinks" data-uid="NekoLib.Watchdog.WatchdogOptions.LogSinks">
+  LogSinks
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets additional caller-owned synchronous sinks. The outer array
+is copied; sink instances are not disposed. A <a class="xref" href="NekoLib.Watchdog.WatchdogPipeLogSink.html">WatchdogPipeLogSink</a>
+placed here is skipped, because forwarding the runtime's own entries onto
+its control pipe would feed them straight back into this runtime.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ILogSink?[]? LogSinks { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">ILogSink</span>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogOptions_MaxBundles_" data-uid="NekoLib.Watchdog.WatchdogOptions.MaxBundles*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogOptions_MaxBundles" data-uid="NekoLib.Watchdog.WatchdogOptions.MaxBundles">
+  MaxBundles
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the retained finalized-bundle count. A non-positive value disables retention deletion.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int MaxBundles { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogOptions_MaxLogBytes_" data-uid="NekoLib.Watchdog.WatchdogOptions.MaxLogBytes*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogOptions_MaxLogBytes" data-uid="NekoLib.Watchdog.WatchdogOptions.MaxLogBytes">
+  MaxLogBytes
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the rolling live-file size. Values below 64 KiB are normalized to 64 KiB.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long MaxLogBytes { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogOptions_MonitorPollMs_" data-uid="NekoLib.Watchdog.WatchdogOptions.MonitorPollMs*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogOptions_MonitorPollMs" data-uid="NekoLib.Watchdog.WatchdogOptions.MonitorPollMs">
+  MonitorPollMs
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the monitor polling interval in milliseconds. Values below 50 are normalized to 50.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int MonitorPollMs { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogOptions_PendingCrashRoot_" data-uid="NekoLib.Watchdog.WatchdogOptions.PendingCrashRoot*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogOptions_PendingCrashRoot" data-uid="NekoLib.Watchdog.WatchdogOptions.PendingCrashRoot">
+  PendingCrashRoot
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the pending crash root, or <code>null</code>/blank for <code>crash/pending</code> below the working directory.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? PendingCrashRoot { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogOptions_RestartDelayMs_" data-uid="NekoLib.Watchdog.WatchdogOptions.RestartDelayMs*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogOptions_RestartDelayMs" data-uid="NekoLib.Watchdog.WatchdogOptions.RestartDelayMs">
+  RestartDelayMs
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the replacement-process delay in milliseconds. Values below 200 are normalized to 200.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int RestartDelayMs { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogOptions_TargetArguments_" data-uid="NekoLib.Watchdog.WatchdogOptions.TargetArguments*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogOptions_TargetArguments" data-uid="NekoLib.Watchdog.WatchdogOptions.TargetArguments">
+  TargetArguments
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the command-line text supplied to each launched target instance.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? TargetArguments { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogOptions_TargetPath_" data-uid="NekoLib.Watchdog.WatchdogOptions.TargetPath*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogOptions_TargetPath" data-uid="NekoLib.Watchdog.WatchdogOptions.TargetPath">
+  TargetPath
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the required target executable path. It is normalized and must exist at runtime construction.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? TargetPath { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogOptions_Telemetry_" data-uid="NekoLib.Watchdog.WatchdogOptions.Telemetry*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogOptions_Telemetry" data-uid="NekoLib.Watchdog.WatchdogOptions.Telemetry">
+  Telemetry
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets optional caller-owned telemetry used for Watchdog operations.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ITelemetry? Telemetry { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">ITelemetry</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogOptions_UiHangStartupGraceMs_" data-uid="NekoLib.Watchdog.WatchdogOptions.UiHangStartupGraceMs*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogOptions_UiHangStartupGraceMs" data-uid="NekoLib.Watchdog.WatchdogOptions.UiHangStartupGraceMs">
+  UiHangStartupGraceMs
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the UI initialization grace for each target instance and
+resume, in milliseconds. Negative values are normalized to zero. Window
+discovery continues during grace but does not trigger recovery.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int UiHangStartupGraceMs { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogOptions_UiHangTimeoutMs_" data-uid="NekoLib.Watchdog.WatchdogOptions.UiHangTimeoutMs*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogOptions_UiHangTimeoutMs" data-uid="NekoLib.Watchdog.WatchdogOptions.UiHangTimeoutMs">
+  UiHangTimeoutMs
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the required consecutive UI probe failure duration, in
+milliseconds. Values below 1,000 are normalized to 1,000. Successful
+probes, window changes and pauses clear the failure interval.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int UiHangTimeoutMs { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogOptions_WorkingDirectory_" data-uid="NekoLib.Watchdog.WatchdogOptions.WorkingDirectory*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogOptions_WorkingDirectory" data-uid="NekoLib.Watchdog.WatchdogOptions.WorkingDirectory">
+  WorkingDirectory
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the target working directory, or <code>null</code>/blank to use the target directory.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? WorkingDirectory { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Watchdog 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

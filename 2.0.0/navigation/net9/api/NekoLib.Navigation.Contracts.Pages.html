@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>Namespace NekoLib.Navigation.Contracts.Pages | NekoLib.Navigation &#183; .NET 9 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Namespace NekoLib.Navigation.Contracts.Pages | NekoLib.Navigation &#183; .NET 9 ">
+      
+      
+      <link rel="icon" href="../assets/neko-purple-light.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../assets/neko-purple-light.png" alt="NekoLib.Navigation &#183; .NET 9">
+            NekoLib.Navigation &#183; .NET 9
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="NekoLib.Navigation.Contracts.Pages">
+
+  <h1 id="NekoLib_Navigation_Contracts_Pages" data-uid="NekoLib.Navigation.Contracts.Pages" class="text-break">Namespace NekoLib.Navigation.Contracts.Pages</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="markdown level0 remarks"></div>
+
+    <h3 id="interfaces">
+Interfaces
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.Contracts.Pages.IBackgroundLoadable.html">IBackgroundLoadable</a></dt>
+      <dd><p>Indicates that a page has load work that can be separated from UI attach.
+The target descriptor's <code>NavigationLoadMode</code> decides whether this work
+completes before show, immediately after show, or continues in a guarded
+background path.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.Contracts.Pages.IDialogView.html">IDialogView</a></dt>
+      <dd><p>Represents a modal &quot;choose&quot; dialog: the user picks between confirm / cancel
+and the service resolves to a <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.Contracts.Pages.IGlobalLoadingMask.html">IGlobalLoadingMask</a></dt>
+      <dd><p>Identifies the global loading overlay selected by bootstrap. At most one
+instance is opened around navigation load work.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.Contracts.Pages.IHostAttachable.html">IHostAttachable</a></dt>
+      <dd><p>Optional notification implemented by a page whose native view needs to know
+about real host membership changes. Platform hosts invoke these callbacks on
+the UI thread only when an add/remove actually occurs; repeated attach or
+detach requests do not repeat the callback.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.Contracts.Pages.IPageHost.html">IPageHost</a></dt>
+      <dd><p>Platform host that attaches, detaches, and orders page views inside a
+native container. Implemented by platform projects, not application pages.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.Contracts.Pages.IPageLifecycle.html">IPageLifecycle</a></dt>
+      <dd><p>Optional lifecycle callbacks invoked by the runtime on the UI thread.
+Implementations should avoid throwing after mutating external state: the
+runtime reports hook failures, but cannot transactionally undo arbitrary
+page-side effects.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.Contracts.Pages.IPageOverlay.html">IPageOverlay</a></dt>
+      <dd><p>Represents a visual overlay rendered above the current page. The built-in
+runtime consumes this contract for <a class="xref" href="NekoLib.Navigation.Contracts.Pages.IGlobalLoadingMask.html">IGlobalLoadingMask</a>
+instances. Toast, dialog, prompt, and popover surfaces use their dedicated
+contracts; merely implementing <a class="xref" href="NekoLib.Navigation.Contracts.Pages.IPageOverlay.html">IPageOverlay</a> does not turn a
+registered page into a surface.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.Contracts.Pages.IPageStateful.html">IPageStateful</a></dt>
+      <dd><p>Implemented by pages that want to participate in navigation history with state
+restoration. When the user navigates away, the runtime calls
+<a class="xref" href="NekoLib.Navigation.Contracts.Pages.IPageStateful.html#NekoLib_Navigation_Contracts_Pages_IPageStateful_CaptureState">CaptureState()</a> and stores the result in the history entry. When the
+user navigates <em>back</em> to this page, the runtime calls
+<a class="xref" href="NekoLib.Navigation.Contracts.Pages.IPageStateful.html#NekoLib_Navigation_Contracts_Pages_IPageStateful_RestoreState_System_Object_">RestoreState(object?)</a> with that blob <b>before</b> the page's
+<code>OnNavigatedToAsync</code> runs. The same blob is also exposed as
+<code>NavigationArgs.Payload</code> (with <code>NavigationArgs.IsBackNavigation == true</code>),
+but <a class="xref" href="NekoLib.Navigation.Contracts.Pages.IPageStateful.html#NekoLib_Navigation_Contracts_Pages_IPageStateful_RestoreState_System_Object_">RestoreState(object?)</a> is the preferred, unambiguous channel.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.Contracts.Pages.IPageView.html">IPageView</a></dt>
+      <dd><p>Minimal, framework-agnostic representation of a navigable view. The
+runtime owns attach/detach through <a class="xref" href="NekoLib.Navigation.Contracts.Pages.IPageHost.html">IPageHost</a>; the page owns
+its native view and disposal state.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.Contracts.Pages.IPageVisibility.html">IPageVisibility</a></dt>
+      <dd><p>Optional native visibility hook invoked on the UI thread when a page becomes
+the active destination or leaves the active position. Runtime visibility
+accounting is independent of this hook, so custom pages need not implement
+it merely to appear in diagnostics.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.Contracts.Pages.IPopoverView.html">IPopoverView</a></dt>
+      <dd><p>Non-blocking, light-dismissable overlay. Same shape as <a class="xref" href="NekoLib.Navigation.Contracts.Pages.IDialogView.html">IDialogView</a>
+but the service that owns it never blocks background interaction, and the
+view may opt into auto-dismissal on focus loss by implementing
+<a class="xref" href="NekoLib.Navigation.Contracts.Pages.IUnfocusAware.html">IUnfocusAware</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.Contracts.Pages.IPromptDraftState.html">IPromptDraftState</a></dt>
+      <dd><p>Allows a prompt to carry an unsubmitted draft through navigation to Idle
+within the same signed-in session.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.Contracts.Pages.IPromptView.html">IPromptView</a></dt>
+      <dd><p>Non-generic marker for prompt views. Prefer <a class="xref" href="NekoLib.Navigation.Contracts.Pages.IPromptView-1.html">IPromptView&lt;TResult&gt;</a>
+when implementing concrete prompts.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.Contracts.Pages.IPromptView-1.html">IPromptView&lt;TResult&gt;</a></dt>
+      <dd><p>Represents a modal prompt view that completes asynchronously with a typed result.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.Contracts.Pages.IToastView.html">IToastView</a></dt>
+      <dd><p>Represents an ephemeral, fire-and-forget visual surface (a &quot;toast&quot;).
+The view must wire an external dismiss callback supplied by the ToastService
+and may be auto-dismissed by the service when the timer elapses.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.Contracts.Pages.IUnfocusAware.html">IUnfocusAware</a></dt>
+      <dd><p>Optional hook implemented by views that want to react when focus leaves
+them. The service raises <a class="xref" href="NekoLib.Navigation.Contracts.Pages.IUnfocusAware.html#NekoLib_Navigation_Contracts_Pages_IUnfocusAware_OnUnfocusAsync">OnUnfocusAsync()</a> via the platform's
+focus observer; the view decides what to do. Popovers typically resolve
+their own completion callback to dismiss, but the contract itself is
+neutral about that behavior.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Navigation.Contracts.Pages.IViewHost.html">IViewHost</a></dt>
+      <dd><p>Low-level view operations for platform-specific services (overlays, focus, z-order).</p>
+</dd>
+    </dl>
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Navigation 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

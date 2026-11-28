@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>NekoLib.Watchdog for .NET 9 (Windows) | NekoLib.Watchdog &#183; .NET 9 (Windows) </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="NekoLib.Watchdog for .NET 9 (Windows) | NekoLib.Watchdog &#183; .NET 9 (Windows) ">
+      
+      
+      <link rel="icon" href="assets/neko-purple-light.png">
+      <link rel="stylesheet" href="public/docfx.min.css">
+      <link rel="stylesheet" href="public/main.css">
+      <meta name="docfx:navrel" content="toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Sakamoto0110/NekoLib/blob/master/artifacts/docs/reference/_work/2.0.0/watchdog/net9-windows/index.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="assets/neko-purple-light.png" alt="NekoLib.Watchdog &#183; .NET 9 (Windows)">
+            NekoLib.Watchdog &#183; .NET 9 (Windows)
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="nekolibwatchdog-for-net-9-windows">NekoLib.Watchdog for .NET 9 (Windows)</h1>
+
+<p>NekoLib.Watchdog keeps one unattended Windows application running. It attaches to the running instance or launches one, replaces it after a crash, exposes a small control channel over named pipes, forwards operational logs and finalizes crash evidence into retained bundles.</p>
+<h2 id="enable-automatic-startup">Enable automatic startup</h2>
+<p>For a C# WinForms or WPF executable, install <code>NekoLib.Watchdog</code> and enable automatic startup in the executable's project file. Set <code>NekoLibFamilyVersion</code> to the exact family version in use. For a local 2.0 candidate, use the full candidate package version for every NekoLib reference.</p>
+<pre><code class="lang-xml">&lt;PropertyGroup&gt;
+  &lt;NekoLibWatchdogAutoBootstrap&gt;true&lt;/NekoLibWatchdogAutoBootstrap&gt;
+&lt;/PropertyGroup&gt;
+&lt;ItemGroup&gt;
+  &lt;PackageReference Include=&quot;NekoLib.Watchdog&quot; Version=&quot;$(NekoLibFamilyVersion)&quot; /&gt;
+&lt;/ItemGroup&gt;
+</code></pre>
+<p>Rebuild and launch the application's <code>.exe</code>. Installing the package alone does not activate supervision. By default a second, headless process of the same executable supervises the application, so no Host package or <code>Main</code> call is needed. The optional sidecar needs a direct same-version <code>NekoLib.Watchdog.Host</code> reference.</p>
+<h2 id="control-the-supervisor">Control the supervisor</h2>
+<p><a class="xref" href="api/NekoLib.Watchdog.WatchdogController.html">WatchdogController</a> exposes static controls: <code>Disable()</code>, <code>Enable()</code>, <code>Shutdown(exitCode)</code>, <code>Pause()</code>, <code>Resume()</code>, <code>Ping()</code> and <code>Status()</code>. These calls are synchronous; change a running policy off the UI thread:</p>
+<pre><code class="lang-csharp">using NekoLib.Watchdog;
+using System.Threading.Tasks;
+
+public static class WatchdogSettings
+{
+    public static Task&lt;bool&gt; ApplyAsync(int timeoutMs)
+    {
+        return Task.Run(() =&gt;
+        {
+            WatchdogController.Disable();
+            WatchdogAutoBootstrap.Configure(options =&gt;
+                options.RuntimeOptions.UiHangTimeoutMs = timeoutMs);
+            return WatchdogController.Enable();
+        });
+    }
+}
+</code></pre>
+<p><strong>New in 2.0.</strong> <code>WatchdogController.RequestStopAsync()</code> returns a <a class="xref" href="api/NekoLib.Watchdog.WatchdogStopResult.html">WatchdogStopResult</a> receipt for a single stop request. The supervisor has 60 seconds to accept it. That deadline covers acceptance, not process exit: with <code>Accepted</code>, cleanup can still be running. With <code>Expired</code>, the queued request cannot stop the target later. Applications that need to know when the process has exited must observe the exit separately.</p>
+<p>Control is not authorized. Endpoints are <code>CurrentUserOnly</code>, which stops other users but not a hostile process running as the same user. The 2.0.0 qualification also recorded two legacy WinForms <code>net481</code> shutdown paths that exceeded a 15-second exit deadline. See the <a href="https://github.com/Sakamoto0110/NekoLib/blob/91c7974/docs/release-notes-2.0.0.md#legacy-watchdog-shutdown-exceeded-two-test-deadlines">known issue</a>.</p>
+<h2 id="read-next">Read next</h2>
+<ul>
+<li><a href="https://github.com/Sakamoto0110/NekoLib/blob/91c7974/docs/modules/Watchdog/REFERENCE.md">Watchdog technical reference</a></li>
+<li><a href="https://github.com/Sakamoto0110/NekoLib/blob/91c7974/docs/modules/Watchdog/REFERENCE.md#control-contract">Control contract and receipt outcomes</a></li>
+<li><a href="https://github.com/Sakamoto0110/NekoLib/blob/91c7974/docs/modules/Watchdog/REFERENCE.md#automatic-application-startup">Automatic application startup</a></li>
+<li><a class="xref" href="api/NekoLib.Watchdog.WatchdogAutoBootstrap.html">WatchdogAutoBootstrap</a> and <a class="xref" href="api/NekoLib.Watchdog.WatchdogRuntime.html">WatchdogRuntime</a></li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Watchdog 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

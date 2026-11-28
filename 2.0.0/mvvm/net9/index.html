@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>NekoLib.Mvvm for .NET 9 | NekoLib.Mvvm &#183; .NET 9 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="NekoLib.Mvvm for .NET 9 | NekoLib.Mvvm &#183; .NET 9 ">
+      
+      
+      <link rel="icon" href="assets/neko-purple-light.png">
+      <link rel="stylesheet" href="public/docfx.min.css">
+      <link rel="stylesheet" href="public/main.css">
+      <meta name="docfx:navrel" content="toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Sakamoto0110/NekoLib/blob/master/artifacts/docs/reference/_work/2.0.0/mvvm/net9/index.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="assets/neko-purple-light.png" alt="NekoLib.Mvvm &#183; .NET 9">
+            NekoLib.Mvvm &#183; .NET 9
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="nekolibmvvm-for-net-9">NekoLib.Mvvm for .NET 9</h1>
+
+<p><code>NekoLib.Mvvm</code> is a deliberately small, dependency-free binding-helper package. It provides <a class="xref" href="api/NekoLib.Mvvm.ViewModelBase.html">ViewModelBase</a>, <a class="xref" href="api/NekoLib.Mvvm.RelayCommand.html">RelayCommand</a> and <code>RelayCommand&lt;T&gt;</code> for applications that use <code>INotifyPropertyChanged</code> and <code>ICommand</code>, including WinForms and WPF.</p>
+<h2 id="bind-a-property-and-a-command">Bind a property and a command</h2>
+<pre><code class="lang-csharp">using System;
+using NekoLib.Mvvm;
+
+var order = new OrderViewModel(Console.WriteLine);
+order.Save.CanExecuteChanged += (_, __) =&gt; Console.WriteLine(order.Save.CanExecute(null));
+order.Customer = &quot;Mochi&quot;; // Prints True.
+order.Save.Execute(null); // Prints Mochi.
+
+public sealed class OrderViewModel : ViewModelBase
+{
+    private string? _customer;
+
+    public string? Customer
+    {
+        get =&gt; _customer;
+        set
+        {
+            if (SetProperty(ref _customer, value))
+                Save.RaiseCanExecuteChanged();
+        }
+    }
+
+    public RelayCommand Save { get; }
+
+    public OrderViewModel(Action&lt;string&gt; saveCustomer)
+    {
+        Save = new RelayCommand(() =&gt; saveCustomer(_customer!), () =&gt; !string.IsNullOrEmpty(_customer));
+    }
+}
+</code></pre>
+<p>A bound button listens for <code>CanExecuteChanged</code>. Raise it when <code>SetProperty</code> reports a change to a value used by the command predicate.</p>
+<h2 id="read-next">Read next</h2>
+<ul>
+<li><a href="https://github.com/Sakamoto0110/NekoLib/blob/91c7974/docs/modules/Mvvm/REFERENCE.md">Mvvm technical reference</a></li>
+<li><a class="xref" href="api/NekoLib.Mvvm.ViewModelBase.html">ViewModelBase</a></li>
+<li><a class="xref" href="api/NekoLib.Mvvm.RelayCommand.html">RelayCommand</a></li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Mvvm 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

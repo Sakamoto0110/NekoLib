@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>Class WatchdogController | NekoLib.Watchdog &#183; .NET 9 (Windows) </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class WatchdogController | NekoLib.Watchdog &#183; .NET 9 (Windows) ">
+      
+      <meta name="description" content="Application-side facade for the Watchdog Host associated with the current executable. It is not a controller for arbitrary processes.">
+      <link rel="icon" href="../assets/neko-purple-light.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../assets/neko-purple-light.png" alt="NekoLib.Watchdog &#183; .NET 9 (Windows)">
+            NekoLib.Watchdog &#183; .NET 9 (Windows)
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="NekoLib.Watchdog.WatchdogController">
+
+
+
+  <h1 id="NekoLib_Watchdog_WatchdogController" data-uid="NekoLib.Watchdog.WatchdogController" class="text-break">
+Class WatchdogController  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">NekoLib</span>.<a class="xref" href="NekoLib.Watchdog.html">Watchdog</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>NekoLib.Watchdog.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Application-side facade for the Watchdog Host associated with
+the current executable. It is not a controller for arbitrary processes.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class WatchdogController</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">WatchdogController</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="NekoLib_Watchdog_WatchdogController_Disable_" data-uid="NekoLib.Watchdog.WatchdogController.Disable*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogController_Disable" data-uid="NekoLib.Watchdog.WatchdogController.Disable">
+  Disable()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Globally disables supervision without closing the application. It may later be re-enabled with Enable.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void Disable()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogController_Enable_" data-uid="NekoLib.Watchdog.WatchdogController.Enable*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogController_Enable" data-uid="NekoLib.Watchdog.WatchdogController.Enable">
+  Enable()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Globally enables package-prepared supervision, including after Disable; emits a warning and returns false on failure.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool Enable()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogController_NotifyException_" data-uid="NekoLib.Watchdog.WatchdogController.NotifyException*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogController_NotifyException_System_String_System_String_System_String_" data-uid="NekoLib.Watchdog.WatchdogController.NotifyException(System.String,System.String,System.String)">
+  NotifyException(string?, string?, string?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Best-effort forwards exception metadata to the Host for the current executable.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void NotifyException(string? type, string? message, string? source)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>type</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Optional exception type name.</p>
+</dd>
+    <dt><code>message</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Optional exception message.</p>
+</dd>
+    <dt><code>source</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Optional application source.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogController_NotifyExceptionForTarget_" data-uid="NekoLib.Watchdog.WatchdogController.NotifyExceptionForTarget*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogController_NotifyExceptionForTarget_System_String_System_String_System_String_System_String_" data-uid="NekoLib.Watchdog.WatchdogController.NotifyExceptionForTarget(System.String,System.String,System.String,System.String)">
+  NotifyExceptionForTarget(string, string?, string?, string?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Best-effort forwards exception metadata to the Host identity derived
+from a target path. Pipe and protocol failures are swallowed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void NotifyExceptionForTarget(string targetPath, string? type, string? message, string? source)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>targetPath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Target executable path used only for pipe identity.</p>
+</dd>
+    <dt><code>type</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Optional exception type name.</p>
+</dd>
+    <dt><code>message</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Optional exception message.</p>
+</dd>
+    <dt><code>source</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Optional application source.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p><code class="paramref">targetPath</code> is <code>null</code>.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogController_NotifyLog_" data-uid="NekoLib.Watchdog.WatchdogController.NotifyLog*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogController_NotifyLog_NekoLib_Core_Logging_LogEntry_" data-uid="NekoLib.Watchdog.WatchdogController.NotifyLog(NekoLib.Core.Logging.LogEntry)">
+  NotifyLog(LogEntry?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Best-effort forwards one Core log entry to the current Host. Null
+entries and all pipe or protocol failures are ignored.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void NotifyLog(LogEntry? entry)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>entry</code> <span class="xref">LogEntry</span></dt>
+    <dd><p>Caller-owned log entry, or <code>null</code>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="NekoLib_Watchdog_WatchdogController_NotifyLog_NekoLib_Core_Logging_LogEntry__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The Host records the forwarded entry at info severity and carries the
+original level and category in its metadata. Exception text is sent but
+is not retained by the Host.</p>
+</div>
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogController_Pause_" data-uid="NekoLib.Watchdog.WatchdogController.Pause*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogController_Pause" data-uid="NekoLib.Watchdog.WatchdogController.Pause">
+  Pause()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Requests that the current Host pause restart supervision.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool Pause()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><code>true</code> only when the Host returns <code>paused</code>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogController_Ping_" data-uid="NekoLib.Watchdog.WatchdogController.Ping*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogController_Ping" data-uid="NekoLib.Watchdog.WatchdogController.Ping">
+  Ping()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks whether the current Host returns the expected health acknowledgement.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool Ping()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><code>true</code> only for <code>pong</code>; timeout, transport, protocol, and other responses return <code>false</code>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogController_RequestStopAsync_" data-uid="NekoLib.Watchdog.WatchdogController.RequestStopAsync*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogController_RequestStopAsync" data-uid="NekoLib.Watchdog.WatchdogController.RequestStopAsync">
+  RequestStopAsync()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Asynchronously asks the local supervisor to claim shutdown within 60 seconds.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;WatchdogStopResult&gt; RequestStopAsync()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="NekoLib.Watchdog.WatchdogStopResult.html">WatchdogStopResult</a>&gt;</dt>
+    <dd><p>The outcome for this request. Accepted confirms ownership of shutdown;
+Expired guarantees that this request cannot subsequently stop the target.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="NekoLib_Watchdog_WatchdogController_RequestStopAsync_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The acceptance deadline starts before connection. After a lost reply,
+one read-only receipt query has a separate three-second budget. Unknown means
+an acceptance could not be verified. Older Hosts reject the new command.</p>
+</div>
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogController_ResolvePipeNameForTarget_" data-uid="NekoLib.Watchdog.WatchdogController.ResolvePipeNameForTarget*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogController_ResolvePipeNameForTarget_System_String_" data-uid="NekoLib.Watchdog.WatchdogController.ResolvePipeNameForTarget(System.String)">
+  ResolvePipeNameForTarget(string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Derives the deterministic control-pipe identity from the lowercase
+absolute target path. The result is stable target identity, not a secret.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string ResolvePipeNameForTarget(string targetPath)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>targetPath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Target executable path.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The <code>NekoLib.Watchdog.</code>-prefixed SHA-1-derived pipe name.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p><code class="paramref">targetPath</code> is <code>null</code>.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogController_Restart_" data-uid="NekoLib.Watchdog.WatchdogController.Restart*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogController_Restart" data-uid="NekoLib.Watchdog.WatchdogController.Restart">
+  Restart()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Requests that the current Host replace the supervised target.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool Restart()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><code>true</code> only when the Host returns <code>restarting</code>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogController_Resume_" data-uid="NekoLib.Watchdog.WatchdogController.Resume*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogController_Resume" data-uid="NekoLib.Watchdog.WatchdogController.Resume">
+  Resume()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Requests that the current Host resume restart supervision.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool Resume()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><code>true</code> only when the Host returns <code>running</code>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogController_Shutdown_" data-uid="NekoLib.Watchdog.WatchdogController.Shutdown*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogController_Shutdown_System_Int32_" data-uid="NekoLib.Watchdog.WatchdogController.Shutdown(System.Int32)">
+  Shutdown(int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Globally disables supervision and exits the application with the given
+code. Uses Environment.Exit after confirmed detach; caller-owned
+cleanup must complete first. A failed detach throws without exiting.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void Shutdown(int exitCode = 0)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>exitCode</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogController_Status_" data-uid="NekoLib.Watchdog.WatchdogController.Status*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogController_Status" data-uid="NekoLib.Watchdog.WatchdogController.Status">
+  Status()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Requests the current Host status synchronously.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string Status()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Serialized status evidence, or an <code>error=...</code> value for unavailable, transport, or protocol failure.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogController_Stop_" data-uid="NekoLib.Watchdog.WatchdogController.Stop*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogController_Stop" data-uid="NekoLib.Watchdog.WatchdogController.Stop">
+  Stop()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Requests that the current Host stop supervision and the target.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool Stop()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><code>true</code> only when the Host returns <code>stopped</code>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogController_SubscribeLogLines_" data-uid="NekoLib.Watchdog.WatchdogController.SubscribeLogLines*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogController_SubscribeLogLines_System_Action_System_String__" data-uid="NekoLib.Watchdog.WatchdogController.SubscribeLogLines(System.Action{System.String})">
+  SubscribeLogLines(Action&lt;string&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Subscribes to formatted log lines, falling back to the structured
+message when no line is present. It retains the replay, ordering,
+threading, and gap behavior of <a class="xref" href="NekoLib.Watchdog.WatchdogController.html#NekoLib_Watchdog_WatchdogController_SubscribeLogs_System_Action_NekoLib_Watchdog_WatchdogController_LogEvent__">SubscribeLogs(Action&lt;LogEvent&gt;)</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IDisposable SubscribeLogLines(Action&lt;string&gt; onLine)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>onLine</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd><p>Application callback for non-blank line or message text.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></dt>
+    <dd><p>A caller-owned handle that stops the live subscription when disposed.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p><code class="paramref">onLine</code> is <code>null</code>.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="NekoLib_Watchdog_WatchdogController_SubscribeLogs_" data-uid="NekoLib.Watchdog.WatchdogController.SubscribeLogs*"></a>
+
+  <h3 id="NekoLib_Watchdog_WatchdogController_SubscribeLogs_System_Action_NekoLib_Watchdog_WatchdogController_LogEvent__" data-uid="NekoLib.Watchdog.WatchdogController.SubscribeLogs(System.Action{NekoLib.Watchdog.WatchdogController.LogEvent})">
+  SubscribeLogs(Action&lt;LogEvent&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Replays retained structured logs synchronously, then starts a live
+listener. Replay/live handoff is not gapless; ordering is guaranteed
+only within each phase, and callback exceptions are isolated.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IDisposable SubscribeLogs(Action&lt;WatchdogController.LogEvent&gt; onLog)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>onLog</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="NekoLib.Watchdog.WatchdogController.html">WatchdogController</a>.<a class="xref" href="NekoLib.Watchdog.WatchdogController.LogEvent.html">LogEvent</a>&gt;</dt>
+    <dd><p>Application callback invoked on the subscribing thread during replay and on the event-client thread for live events.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></dt>
+    <dd><p>A caller-owned handle that stops the live subscription when disposed.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p><code class="paramref">onLog</code> is <code>null</code>.</p>
+</dd>
+  </dl>
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Watchdog 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

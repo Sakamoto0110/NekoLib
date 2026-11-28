@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>Namespace NekoLib.Data | NekoLib.Data &#183; .NET Framework 4.8.1 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Namespace NekoLib.Data | NekoLib.Data &#183; .NET Framework 4.8.1 ">
+      
+      
+      <link rel="icon" href="../assets/neko-purple-light.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        if (!localStorage.getItem('theme')) localStorage.setItem('theme','dark');
+        const theme = localStorage.getItem('theme') || 'dark'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../assets/neko-purple-light.png" alt="NekoLib.Data &#183; .NET Framework 4.8.1">
+            NekoLib.Data &#183; .NET Framework 4.8.1
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="NekoLib.Data">
+
+  <h1 id="NekoLib_Data" data-uid="NekoLib.Data" class="text-break">Namespace NekoLib.Data</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="markdown level0 remarks"></div>
+
+    <h3 id="classes">
+Classes
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.DatabaseGatewayOptions.html">DatabaseGatewayOptions</a></dt>
+      <dd><p>Configures production-safe gateway behavior.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.DbCommandPolicy.html">DbCommandPolicy</a></dt>
+      <dd><p>Contains overrides applied to one translated command.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.DbParameterSpec.html">DbParameterSpec</a></dt>
+      <dd><p>Describes provider-neutral metadata for one database parameter.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.DbSession.html">DbSession</a></dt>
+      <dd><p>Owns one open database connection and an optional transaction across
+multiple gateway operations.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.ReadTypeAdaptationRule.html">ReadTypeAdaptationRule</a></dt>
+      <dd><p>Binds an explicit read adaptation to one DTO property.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.RecordItem.html">RecordItem</a></dt>
+      <dd><p>Represents one database record item (column).
+Stores its type, name, and invariant textual value.
+This format is intended for simple display and transport and does not
+preserve every original detail, including nulls, binary data, or
+provider-specific precision.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.TypeAdaptationAttempt.html">TypeAdaptationAttempt</a></dt>
+      <dd><p>One value-free attempt in a bounded adaptation report.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.TypeAdaptationEventArgs.html">TypeAdaptationEventArgs</a></dt>
+      <dd><p>Sanitized evidence emitted after one logical adaptation.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.TypeAdaptationException.html">TypeAdaptationException</a></dt>
+      <dd><p>A sanitized local adaptation failure.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.TypeDecayRule.html">TypeDecayRule</a></dt>
+      <dd><p>Describes one provider-representation fallback.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.TypeDecays.html">TypeDecays</a></dt>
+      <dd><p>Provider-neutral built-in representation fallbacks.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.TypeMaterializationRule.html">TypeMaterializationRule</a></dt>
+      <dd><p>Describes one exact provider-value to DTO-value conversion.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.TypeMaterializations.html">TypeMaterializations</a></dt>
+      <dd><p>Provider-neutral temporal rules for DTO materialization.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.TypePromotionRule.html">TypePromotionRule</a></dt>
+      <dd><p>Describes one exact, locally executable input-promotion rule.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.TypePromotions.html">TypePromotions</a></dt>
+      <dd><p>Provider-neutral built-in promotion rules.</p>
+</dd>
+    </dl>
+    <h3 id="enums">
+Enums
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.DbParameterBindingMode.html">DbParameterBindingMode</a></dt>
+      <dd><p>Controls how SQL parameter markers are bound.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.DbSynchronousFallbackMode.html">DbSynchronousFallbackMode</a></dt>
+      <dd><p>Controls fallback to blocking ADO.NET provider methods.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.DynamicMode.html">DynamicMode</a></dt>
+      <dd><p>Available dynamic-result modes.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.SchemaDiscoveryMode.html">SchemaDiscoveryMode</a></dt>
+      <dd><p>Controls automatic database-schema discovery.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.TypeAdaptationDirection.html">TypeAdaptationDirection</a></dt>
+      <dd><p>Identifies whether an adaptation occurs during binding or materialization.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.TypeAdaptationKind.html">TypeAdaptationKind</a></dt>
+      <dd><p>Identifies the adaptation stage that produced an outcome.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.TypeAdaptationLoss.html">TypeAdaptationLoss</a></dt>
+      <dd><p>Classifies whether an adaptation can discard semantic information.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.TypeAdaptationReasonCode.html">TypeAdaptationReasonCode</a></dt>
+      <dd><p>Stable, value-free reason codes for adaptation outcomes.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.TypeDecayPolicy.html">TypeDecayPolicy</a></dt>
+      <dd><p>Controls fallback from a preferred provider representation.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.TypeLossPolicy.html">TypeLossPolicy</a></dt>
+      <dd><p>Controls whether an explicit rule may lose semantic information.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.TypePromotionPolicy.html">TypePromotionPolicy</a></dt>
+      <dd><p>Controls input promotion before database dispatch.</p>
+</dd>
+    </dl>
+    <h3 id="delegates">
+Delegates
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="NekoLib.Data.TypeValueConverter.html">TypeValueConverter</a></dt>
+      <dd><p>Converts one semantic value without receiving SQL or credentials.</p>
+</dd>
+    </dl>
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          NekoLib.Data 2.0.0 candidate · Package base ff56696
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

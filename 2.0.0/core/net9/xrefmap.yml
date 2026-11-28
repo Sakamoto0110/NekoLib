@@ -1,0 +1,1215 @@
+### YamlMime:XRefMap
+sorted: true
+references:
+- uid: NekoLib.Core
+  name: NekoLib.Core
+  href: api/NekoLib.Core.html
+  commentId: N:NekoLib.Core
+  fullName: NekoLib.Core
+  nameWithType: NekoLib.Core
+- uid: NekoLib.Core.Disposable
+  name: Disposable
+  href: api/NekoLib.Core.Disposable.html
+  commentId: T:NekoLib.Core.Disposable
+  fullName: NekoLib.Core.Disposable
+  nameWithType: Disposable
+- uid: NekoLib.Core.Disposable.Empty
+  name: Empty
+  href: api/NekoLib.Core.Disposable.html#NekoLib_Core_Disposable_Empty
+  commentId: P:NekoLib.Core.Disposable.Empty
+  fullName: NekoLib.Core.Disposable.Empty
+  nameWithType: Disposable.Empty
+- uid: NekoLib.Core.Disposable.Empty*
+  name: Empty
+  href: api/NekoLib.Core.Disposable.html#NekoLib_Core_Disposable_Empty_
+  commentId: Overload:NekoLib.Core.Disposable.Empty
+  fullName: NekoLib.Core.Disposable.Empty
+  nameWithType: Disposable.Empty
+- uid: NekoLib.Core.Inspection
+  name: NekoLib.Core.Inspection
+  href: api/NekoLib.Core.Inspection.html
+  commentId: N:NekoLib.Core.Inspection
+  fullName: NekoLib.Core.Inspection
+  nameWithType: NekoLib.Core.Inspection
+- uid: NekoLib.Core.Inspection.IInspectionRecorder
+  name: IInspectionRecorder
+  href: api/NekoLib.Core.Inspection.IInspectionRecorder.html
+  commentId: T:NekoLib.Core.Inspection.IInspectionRecorder
+  fullName: NekoLib.Core.Inspection.IInspectionRecorder
+  nameWithType: IInspectionRecorder
+- uid: NekoLib.Core.Inspection.IInspectionRecorder.IsEnabled
+  name: IsEnabled
+  href: api/NekoLib.Core.Inspection.IInspectionRecorder.html#NekoLib_Core_Inspection_IInspectionRecorder_IsEnabled
+  commentId: P:NekoLib.Core.Inspection.IInspectionRecorder.IsEnabled
+  fullName: NekoLib.Core.Inspection.IInspectionRecorder.IsEnabled
+  nameWithType: IInspectionRecorder.IsEnabled
+- uid: NekoLib.Core.Inspection.IInspectionRecorder.IsEnabled*
+  name: IsEnabled
+  href: api/NekoLib.Core.Inspection.IInspectionRecorder.html#NekoLib_Core_Inspection_IInspectionRecorder_IsEnabled_
+  commentId: Overload:NekoLib.Core.Inspection.IInspectionRecorder.IsEnabled
+  fullName: NekoLib.Core.Inspection.IInspectionRecorder.IsEnabled
+  nameWithType: IInspectionRecorder.IsEnabled
+- uid: NekoLib.Core.Inspection.IInspectionRecorder.Record(System.String,System.String,System.Func{System.Object})
+  name: Record(string, string, Func<object>?)
+  href: api/NekoLib.Core.Inspection.IInspectionRecorder.html#NekoLib_Core_Inspection_IInspectionRecorder_Record_System_String_System_String_System_Func_System_Object__
+  commentId: M:NekoLib.Core.Inspection.IInspectionRecorder.Record(System.String,System.String,System.Func{System.Object})
+  name.vb: Record(String, String, Func(Of Object))
+  fullName: NekoLib.Core.Inspection.IInspectionRecorder.Record(string, string, System.Func<object>?)
+  fullName.vb: NekoLib.Core.Inspection.IInspectionRecorder.Record(String, String, System.Func(Of Object))
+  nameWithType: IInspectionRecorder.Record(string, string, Func<object>?)
+  nameWithType.vb: IInspectionRecorder.Record(String, String, Func(Of Object))
+- uid: NekoLib.Core.Inspection.IInspectionRecorder.Record*
+  name: Record
+  href: api/NekoLib.Core.Inspection.IInspectionRecorder.html#NekoLib_Core_Inspection_IInspectionRecorder_Record_
+  commentId: Overload:NekoLib.Core.Inspection.IInspectionRecorder.Record
+  fullName: NekoLib.Core.Inspection.IInspectionRecorder.Record
+  nameWithType: IInspectionRecorder.Record
+- uid: NekoLib.Core.Inspection.IInspectionRecorder.RegisterAction(System.String,System.String,System.Func{System.Object,System.Object})
+  name: RegisterAction(string, string, Func<object?, object?>)
+  href: api/NekoLib.Core.Inspection.IInspectionRecorder.html#NekoLib_Core_Inspection_IInspectionRecorder_RegisterAction_System_String_System_String_System_Func_System_Object_System_Object__
+  commentId: M:NekoLib.Core.Inspection.IInspectionRecorder.RegisterAction(System.String,System.String,System.Func{System.Object,System.Object})
+  name.vb: RegisterAction(String, String, Func(Of Object, Object))
+  fullName: NekoLib.Core.Inspection.IInspectionRecorder.RegisterAction(string, string, System.Func<object?, object?>)
+  fullName.vb: NekoLib.Core.Inspection.IInspectionRecorder.RegisterAction(String, String, System.Func(Of Object, Object))
+  nameWithType: IInspectionRecorder.RegisterAction(string, string, Func<object?, object?>)
+  nameWithType.vb: IInspectionRecorder.RegisterAction(String, String, Func(Of Object, Object))
+- uid: NekoLib.Core.Inspection.IInspectionRecorder.RegisterAction*
+  name: RegisterAction
+  href: api/NekoLib.Core.Inspection.IInspectionRecorder.html#NekoLib_Core_Inspection_IInspectionRecorder_RegisterAction_
+  commentId: Overload:NekoLib.Core.Inspection.IInspectionRecorder.RegisterAction
+  fullName: NekoLib.Core.Inspection.IInspectionRecorder.RegisterAction
+  nameWithType: IInspectionRecorder.RegisterAction
+- uid: NekoLib.Core.Inspection.IInspectionRecorder.RegisterStateProvider(System.String,System.String,System.Func{System.Object})
+  name: RegisterStateProvider(string, string, Func<object>)
+  href: api/NekoLib.Core.Inspection.IInspectionRecorder.html#NekoLib_Core_Inspection_IInspectionRecorder_RegisterStateProvider_System_String_System_String_System_Func_System_Object__
+  commentId: M:NekoLib.Core.Inspection.IInspectionRecorder.RegisterStateProvider(System.String,System.String,System.Func{System.Object})
+  name.vb: RegisterStateProvider(String, String, Func(Of Object))
+  fullName: NekoLib.Core.Inspection.IInspectionRecorder.RegisterStateProvider(string, string, System.Func<object>)
+  fullName.vb: NekoLib.Core.Inspection.IInspectionRecorder.RegisterStateProvider(String, String, System.Func(Of Object))
+  nameWithType: IInspectionRecorder.RegisterStateProvider(string, string, Func<object>)
+  nameWithType.vb: IInspectionRecorder.RegisterStateProvider(String, String, Func(Of Object))
+- uid: NekoLib.Core.Inspection.IInspectionRecorder.RegisterStateProvider*
+  name: RegisterStateProvider
+  href: api/NekoLib.Core.Inspection.IInspectionRecorder.html#NekoLib_Core_Inspection_IInspectionRecorder_RegisterStateProvider_
+  commentId: Overload:NekoLib.Core.Inspection.IInspectionRecorder.RegisterStateProvider
+  fullName: NekoLib.Core.Inspection.IInspectionRecorder.RegisterStateProvider
+  nameWithType: IInspectionRecorder.RegisterStateProvider
+- uid: NekoLib.Core.Inspection.IInspectionSnapshotSource
+  name: IInspectionSnapshotSource
+  href: api/NekoLib.Core.Inspection.IInspectionSnapshotSource.html
+  commentId: T:NekoLib.Core.Inspection.IInspectionSnapshotSource
+  fullName: NekoLib.Core.Inspection.IInspectionSnapshotSource
+  nameWithType: IInspectionSnapshotSource
+- uid: NekoLib.Core.Inspection.IInspectionSnapshotSource.CaptureSnapshot(System.Int32,System.TimeSpan)
+  name: CaptureSnapshot(int, TimeSpan)
+  href: api/NekoLib.Core.Inspection.IInspectionSnapshotSource.html#NekoLib_Core_Inspection_IInspectionSnapshotSource_CaptureSnapshot_System_Int32_System_TimeSpan_
+  commentId: M:NekoLib.Core.Inspection.IInspectionSnapshotSource.CaptureSnapshot(System.Int32,System.TimeSpan)
+  name.vb: CaptureSnapshot(Integer, TimeSpan)
+  fullName: NekoLib.Core.Inspection.IInspectionSnapshotSource.CaptureSnapshot(int, System.TimeSpan)
+  fullName.vb: NekoLib.Core.Inspection.IInspectionSnapshotSource.CaptureSnapshot(Integer, System.TimeSpan)
+  nameWithType: IInspectionSnapshotSource.CaptureSnapshot(int, TimeSpan)
+  nameWithType.vb: IInspectionSnapshotSource.CaptureSnapshot(Integer, TimeSpan)
+- uid: NekoLib.Core.Inspection.IInspectionSnapshotSource.CaptureSnapshot*
+  name: CaptureSnapshot
+  href: api/NekoLib.Core.Inspection.IInspectionSnapshotSource.html#NekoLib_Core_Inspection_IInspectionSnapshotSource_CaptureSnapshot_
+  commentId: Overload:NekoLib.Core.Inspection.IInspectionSnapshotSource.CaptureSnapshot
+  fullName: NekoLib.Core.Inspection.IInspectionSnapshotSource.CaptureSnapshot
+  nameWithType: IInspectionSnapshotSource.CaptureSnapshot
+- uid: NekoLib.Core.Inspection.InspectionOperation
+  name: InspectionOperation
+  href: api/NekoLib.Core.Inspection.InspectionOperation.html
+  commentId: T:NekoLib.Core.Inspection.InspectionOperation
+  fullName: NekoLib.Core.Inspection.InspectionOperation
+  nameWithType: InspectionOperation
+- uid: NekoLib.Core.Inspection.InspectionOperation.#ctor(System.Int64,System.DateTime,System.String,System.String,System.Object)
+  name: InspectionOperation(long, DateTime, string, string, object?)
+  href: api/NekoLib.Core.Inspection.InspectionOperation.html#NekoLib_Core_Inspection_InspectionOperation__ctor_System_Int64_System_DateTime_System_String_System_String_System_Object_
+  commentId: M:NekoLib.Core.Inspection.InspectionOperation.#ctor(System.Int64,System.DateTime,System.String,System.String,System.Object)
+  name.vb: New(Long, Date, String, String, Object)
+  fullName: NekoLib.Core.Inspection.InspectionOperation.InspectionOperation(long, System.DateTime, string, string, object?)
+  fullName.vb: NekoLib.Core.Inspection.InspectionOperation.New(Long, Date, String, String, Object)
+  nameWithType: InspectionOperation.InspectionOperation(long, DateTime, string, string, object?)
+  nameWithType.vb: InspectionOperation.New(Long, Date, String, String, Object)
+- uid: NekoLib.Core.Inspection.InspectionOperation.#ctor*
+  name: InspectionOperation
+  href: api/NekoLib.Core.Inspection.InspectionOperation.html#NekoLib_Core_Inspection_InspectionOperation__ctor_
+  commentId: Overload:NekoLib.Core.Inspection.InspectionOperation.#ctor
+  name.vb: New
+  fullName: NekoLib.Core.Inspection.InspectionOperation.InspectionOperation
+  fullName.vb: NekoLib.Core.Inspection.InspectionOperation.New
+  nameWithType: InspectionOperation.InspectionOperation
+  nameWithType.vb: InspectionOperation.New
+- uid: NekoLib.Core.Inspection.InspectionOperation.Module
+  name: Module
+  href: api/NekoLib.Core.Inspection.InspectionOperation.html#NekoLib_Core_Inspection_InspectionOperation_Module
+  commentId: P:NekoLib.Core.Inspection.InspectionOperation.Module
+  fullName: NekoLib.Core.Inspection.InspectionOperation.Module
+  nameWithType: InspectionOperation.Module
+- uid: NekoLib.Core.Inspection.InspectionOperation.Module*
+  name: Module
+  href: api/NekoLib.Core.Inspection.InspectionOperation.html#NekoLib_Core_Inspection_InspectionOperation_Module_
+  commentId: Overload:NekoLib.Core.Inspection.InspectionOperation.Module
+  fullName: NekoLib.Core.Inspection.InspectionOperation.Module
+  nameWithType: InspectionOperation.Module
+- uid: NekoLib.Core.Inspection.InspectionOperation.Operation
+  name: Operation
+  href: api/NekoLib.Core.Inspection.InspectionOperation.html#NekoLib_Core_Inspection_InspectionOperation_Operation
+  commentId: P:NekoLib.Core.Inspection.InspectionOperation.Operation
+  fullName: NekoLib.Core.Inspection.InspectionOperation.Operation
+  nameWithType: InspectionOperation.Operation
+- uid: NekoLib.Core.Inspection.InspectionOperation.Operation*
+  name: Operation
+  href: api/NekoLib.Core.Inspection.InspectionOperation.html#NekoLib_Core_Inspection_InspectionOperation_Operation_
+  commentId: Overload:NekoLib.Core.Inspection.InspectionOperation.Operation
+  fullName: NekoLib.Core.Inspection.InspectionOperation.Operation
+  nameWithType: InspectionOperation.Operation
+- uid: NekoLib.Core.Inspection.InspectionOperation.Payload
+  name: Payload
+  href: api/NekoLib.Core.Inspection.InspectionOperation.html#NekoLib_Core_Inspection_InspectionOperation_Payload
+  commentId: P:NekoLib.Core.Inspection.InspectionOperation.Payload
+  fullName: NekoLib.Core.Inspection.InspectionOperation.Payload
+  nameWithType: InspectionOperation.Payload
+- uid: NekoLib.Core.Inspection.InspectionOperation.Payload*
+  name: Payload
+  href: api/NekoLib.Core.Inspection.InspectionOperation.html#NekoLib_Core_Inspection_InspectionOperation_Payload_
+  commentId: Overload:NekoLib.Core.Inspection.InspectionOperation.Payload
+  fullName: NekoLib.Core.Inspection.InspectionOperation.Payload
+  nameWithType: InspectionOperation.Payload
+- uid: NekoLib.Core.Inspection.InspectionOperation.Sequence
+  name: Sequence
+  href: api/NekoLib.Core.Inspection.InspectionOperation.html#NekoLib_Core_Inspection_InspectionOperation_Sequence
+  commentId: P:NekoLib.Core.Inspection.InspectionOperation.Sequence
+  fullName: NekoLib.Core.Inspection.InspectionOperation.Sequence
+  nameWithType: InspectionOperation.Sequence
+- uid: NekoLib.Core.Inspection.InspectionOperation.Sequence*
+  name: Sequence
+  href: api/NekoLib.Core.Inspection.InspectionOperation.html#NekoLib_Core_Inspection_InspectionOperation_Sequence_
+  commentId: Overload:NekoLib.Core.Inspection.InspectionOperation.Sequence
+  fullName: NekoLib.Core.Inspection.InspectionOperation.Sequence
+  nameWithType: InspectionOperation.Sequence
+- uid: NekoLib.Core.Inspection.InspectionOperation.TimestampUtc
+  name: TimestampUtc
+  href: api/NekoLib.Core.Inspection.InspectionOperation.html#NekoLib_Core_Inspection_InspectionOperation_TimestampUtc
+  commentId: P:NekoLib.Core.Inspection.InspectionOperation.TimestampUtc
+  fullName: NekoLib.Core.Inspection.InspectionOperation.TimestampUtc
+  nameWithType: InspectionOperation.TimestampUtc
+- uid: NekoLib.Core.Inspection.InspectionOperation.TimestampUtc*
+  name: TimestampUtc
+  href: api/NekoLib.Core.Inspection.InspectionOperation.html#NekoLib_Core_Inspection_InspectionOperation_TimestampUtc_
+  commentId: Overload:NekoLib.Core.Inspection.InspectionOperation.TimestampUtc
+  fullName: NekoLib.Core.Inspection.InspectionOperation.TimestampUtc
+  nameWithType: InspectionOperation.TimestampUtc
+- uid: NekoLib.Core.Inspection.InspectionOperation.ToString
+  name: ToString()
+  href: api/NekoLib.Core.Inspection.InspectionOperation.html#NekoLib_Core_Inspection_InspectionOperation_ToString
+  commentId: M:NekoLib.Core.Inspection.InspectionOperation.ToString
+  fullName: NekoLib.Core.Inspection.InspectionOperation.ToString()
+  nameWithType: InspectionOperation.ToString()
+- uid: NekoLib.Core.Inspection.InspectionOperation.ToString*
+  name: ToString
+  href: api/NekoLib.Core.Inspection.InspectionOperation.html#NekoLib_Core_Inspection_InspectionOperation_ToString_
+  commentId: Overload:NekoLib.Core.Inspection.InspectionOperation.ToString
+  fullName: NekoLib.Core.Inspection.InspectionOperation.ToString
+  nameWithType: InspectionOperation.ToString
+- uid: NekoLib.Core.Inspection.InspectionProvider
+  name: InspectionProvider
+  href: api/NekoLib.Core.Inspection.InspectionProvider.html
+  commentId: T:NekoLib.Core.Inspection.InspectionProvider
+  fullName: NekoLib.Core.Inspection.InspectionProvider
+  nameWithType: InspectionProvider
+- uid: NekoLib.Core.Inspection.InspectionProvider.Current
+  name: Current
+  href: api/NekoLib.Core.Inspection.InspectionProvider.html#NekoLib_Core_Inspection_InspectionProvider_Current
+  commentId: P:NekoLib.Core.Inspection.InspectionProvider.Current
+  fullName: NekoLib.Core.Inspection.InspectionProvider.Current
+  nameWithType: InspectionProvider.Current
+- uid: NekoLib.Core.Inspection.InspectionProvider.Current*
+  name: Current
+  href: api/NekoLib.Core.Inspection.InspectionProvider.html#NekoLib_Core_Inspection_InspectionProvider_Current_
+  commentId: Overload:NekoLib.Core.Inspection.InspectionProvider.Current
+  fullName: NekoLib.Core.Inspection.InspectionProvider.Current
+  nameWithType: InspectionProvider.Current
+- uid: NekoLib.Core.Inspection.InspectionProvider.Install(NekoLib.Core.Inspection.IInspectionRecorder)
+  name: Install(IInspectionRecorder)
+  href: api/NekoLib.Core.Inspection.InspectionProvider.html#NekoLib_Core_Inspection_InspectionProvider_Install_NekoLib_Core_Inspection_IInspectionRecorder_
+  commentId: M:NekoLib.Core.Inspection.InspectionProvider.Install(NekoLib.Core.Inspection.IInspectionRecorder)
+  fullName: NekoLib.Core.Inspection.InspectionProvider.Install(NekoLib.Core.Inspection.IInspectionRecorder)
+  nameWithType: InspectionProvider.Install(IInspectionRecorder)
+- uid: NekoLib.Core.Inspection.InspectionProvider.Install*
+  name: Install
+  href: api/NekoLib.Core.Inspection.InspectionProvider.html#NekoLib_Core_Inspection_InspectionProvider_Install_
+  commentId: Overload:NekoLib.Core.Inspection.InspectionProvider.Install
+  fullName: NekoLib.Core.Inspection.InspectionProvider.Install
+  nameWithType: InspectionProvider.Install
+- uid: NekoLib.Core.Inspection.InspectionSnapshot
+  name: InspectionSnapshot
+  href: api/NekoLib.Core.Inspection.InspectionSnapshot.html
+  commentId: T:NekoLib.Core.Inspection.InspectionSnapshot
+  fullName: NekoLib.Core.Inspection.InspectionSnapshot
+  nameWithType: InspectionSnapshot
+- uid: NekoLib.Core.Inspection.InspectionSnapshot.#ctor(System.DateTime,System.Collections.Generic.IReadOnlyList{NekoLib.Core.Inspection.InspectionOperation},System.Collections.Generic.IReadOnlyDictionary{System.String,System.Object},System.Int32,System.Int64,System.Int64)
+  name: InspectionSnapshot(DateTime, IReadOnlyList<InspectionOperation>, IReadOnlyDictionary<string, object>, int, long, long)
+  href: api/NekoLib.Core.Inspection.InspectionSnapshot.html#NekoLib_Core_Inspection_InspectionSnapshot__ctor_System_DateTime_System_Collections_Generic_IReadOnlyList_NekoLib_Core_Inspection_InspectionOperation__System_Collections_Generic_IReadOnlyDictionary_System_String_System_Object__System_Int32_System_Int64_System_Int64_
+  commentId: M:NekoLib.Core.Inspection.InspectionSnapshot.#ctor(System.DateTime,System.Collections.Generic.IReadOnlyList{NekoLib.Core.Inspection.InspectionOperation},System.Collections.Generic.IReadOnlyDictionary{System.String,System.Object},System.Int32,System.Int64,System.Int64)
+  name.vb: New(Date, IReadOnlyList(Of InspectionOperation), IReadOnlyDictionary(Of String, Object), Integer, Long, Long)
+  fullName: NekoLib.Core.Inspection.InspectionSnapshot.InspectionSnapshot(System.DateTime, System.Collections.Generic.IReadOnlyList<NekoLib.Core.Inspection.InspectionOperation>, System.Collections.Generic.IReadOnlyDictionary<string, object>, int, long, long)
+  fullName.vb: NekoLib.Core.Inspection.InspectionSnapshot.New(Date, System.Collections.Generic.IReadOnlyList(Of NekoLib.Core.Inspection.InspectionOperation), System.Collections.Generic.IReadOnlyDictionary(Of String, Object), Integer, Long, Long)
+  nameWithType: InspectionSnapshot.InspectionSnapshot(DateTime, IReadOnlyList<InspectionOperation>, IReadOnlyDictionary<string, object>, int, long, long)
+  nameWithType.vb: InspectionSnapshot.New(Date, IReadOnlyList(Of InspectionOperation), IReadOnlyDictionary(Of String, Object), Integer, Long, Long)
+- uid: NekoLib.Core.Inspection.InspectionSnapshot.#ctor*
+  name: InspectionSnapshot
+  href: api/NekoLib.Core.Inspection.InspectionSnapshot.html#NekoLib_Core_Inspection_InspectionSnapshot__ctor_
+  commentId: Overload:NekoLib.Core.Inspection.InspectionSnapshot.#ctor
+  name.vb: New
+  fullName: NekoLib.Core.Inspection.InspectionSnapshot.InspectionSnapshot
+  fullName.vb: NekoLib.Core.Inspection.InspectionSnapshot.New
+  nameWithType: InspectionSnapshot.InspectionSnapshot
+  nameWithType.vb: InspectionSnapshot.New
+- uid: NekoLib.Core.Inspection.InspectionSnapshot.Capacity
+  name: Capacity
+  href: api/NekoLib.Core.Inspection.InspectionSnapshot.html#NekoLib_Core_Inspection_InspectionSnapshot_Capacity
+  commentId: P:NekoLib.Core.Inspection.InspectionSnapshot.Capacity
+  fullName: NekoLib.Core.Inspection.InspectionSnapshot.Capacity
+  nameWithType: InspectionSnapshot.Capacity
+- uid: NekoLib.Core.Inspection.InspectionSnapshot.Capacity*
+  name: Capacity
+  href: api/NekoLib.Core.Inspection.InspectionSnapshot.html#NekoLib_Core_Inspection_InspectionSnapshot_Capacity_
+  commentId: Overload:NekoLib.Core.Inspection.InspectionSnapshot.Capacity
+  fullName: NekoLib.Core.Inspection.InspectionSnapshot.Capacity
+  nameWithType: InspectionSnapshot.Capacity
+- uid: NekoLib.Core.Inspection.InspectionSnapshot.CapturedUtc
+  name: CapturedUtc
+  href: api/NekoLib.Core.Inspection.InspectionSnapshot.html#NekoLib_Core_Inspection_InspectionSnapshot_CapturedUtc
+  commentId: P:NekoLib.Core.Inspection.InspectionSnapshot.CapturedUtc
+  fullName: NekoLib.Core.Inspection.InspectionSnapshot.CapturedUtc
+  nameWithType: InspectionSnapshot.CapturedUtc
+- uid: NekoLib.Core.Inspection.InspectionSnapshot.CapturedUtc*
+  name: CapturedUtc
+  href: api/NekoLib.Core.Inspection.InspectionSnapshot.html#NekoLib_Core_Inspection_InspectionSnapshot_CapturedUtc_
+  commentId: Overload:NekoLib.Core.Inspection.InspectionSnapshot.CapturedUtc
+  fullName: NekoLib.Core.Inspection.InspectionSnapshot.CapturedUtc
+  nameWithType: InspectionSnapshot.CapturedUtc
+- uid: NekoLib.Core.Inspection.InspectionSnapshot.EvictedCount
+  name: EvictedCount
+  href: api/NekoLib.Core.Inspection.InspectionSnapshot.html#NekoLib_Core_Inspection_InspectionSnapshot_EvictedCount
+  commentId: P:NekoLib.Core.Inspection.InspectionSnapshot.EvictedCount
+  fullName: NekoLib.Core.Inspection.InspectionSnapshot.EvictedCount
+  nameWithType: InspectionSnapshot.EvictedCount
+- uid: NekoLib.Core.Inspection.InspectionSnapshot.EvictedCount*
+  name: EvictedCount
+  href: api/NekoLib.Core.Inspection.InspectionSnapshot.html#NekoLib_Core_Inspection_InspectionSnapshot_EvictedCount_
+  commentId: Overload:NekoLib.Core.Inspection.InspectionSnapshot.EvictedCount
+  fullName: NekoLib.Core.Inspection.InspectionSnapshot.EvictedCount
+  nameWithType: InspectionSnapshot.EvictedCount
+- uid: NekoLib.Core.Inspection.InspectionSnapshot.Operations
+  name: Operations
+  href: api/NekoLib.Core.Inspection.InspectionSnapshot.html#NekoLib_Core_Inspection_InspectionSnapshot_Operations
+  commentId: P:NekoLib.Core.Inspection.InspectionSnapshot.Operations
+  fullName: NekoLib.Core.Inspection.InspectionSnapshot.Operations
+  nameWithType: InspectionSnapshot.Operations
+- uid: NekoLib.Core.Inspection.InspectionSnapshot.Operations*
+  name: Operations
+  href: api/NekoLib.Core.Inspection.InspectionSnapshot.html#NekoLib_Core_Inspection_InspectionSnapshot_Operations_
+  commentId: Overload:NekoLib.Core.Inspection.InspectionSnapshot.Operations
+  fullName: NekoLib.Core.Inspection.InspectionSnapshot.Operations
+  nameWithType: InspectionSnapshot.Operations
+- uid: NekoLib.Core.Inspection.InspectionSnapshot.State
+  name: State
+  href: api/NekoLib.Core.Inspection.InspectionSnapshot.html#NekoLib_Core_Inspection_InspectionSnapshot_State
+  commentId: P:NekoLib.Core.Inspection.InspectionSnapshot.State
+  fullName: NekoLib.Core.Inspection.InspectionSnapshot.State
+  nameWithType: InspectionSnapshot.State
+- uid: NekoLib.Core.Inspection.InspectionSnapshot.State*
+  name: State
+  href: api/NekoLib.Core.Inspection.InspectionSnapshot.html#NekoLib_Core_Inspection_InspectionSnapshot_State_
+  commentId: Overload:NekoLib.Core.Inspection.InspectionSnapshot.State
+  fullName: NekoLib.Core.Inspection.InspectionSnapshot.State
+  nameWithType: InspectionSnapshot.State
+- uid: NekoLib.Core.Inspection.InspectionSnapshot.TotalRecorded
+  name: TotalRecorded
+  href: api/NekoLib.Core.Inspection.InspectionSnapshot.html#NekoLib_Core_Inspection_InspectionSnapshot_TotalRecorded
+  commentId: P:NekoLib.Core.Inspection.InspectionSnapshot.TotalRecorded
+  fullName: NekoLib.Core.Inspection.InspectionSnapshot.TotalRecorded
+  nameWithType: InspectionSnapshot.TotalRecorded
+- uid: NekoLib.Core.Inspection.InspectionSnapshot.TotalRecorded*
+  name: TotalRecorded
+  href: api/NekoLib.Core.Inspection.InspectionSnapshot.html#NekoLib_Core_Inspection_InspectionSnapshot_TotalRecorded_
+  commentId: Overload:NekoLib.Core.Inspection.InspectionSnapshot.TotalRecorded
+  fullName: NekoLib.Core.Inspection.InspectionSnapshot.TotalRecorded
+  nameWithType: InspectionSnapshot.TotalRecorded
+- uid: NekoLib.Core.Inspection.NullInspection
+  name: NullInspection
+  href: api/NekoLib.Core.Inspection.NullInspection.html
+  commentId: T:NekoLib.Core.Inspection.NullInspection
+  fullName: NekoLib.Core.Inspection.NullInspection
+  nameWithType: NullInspection
+- uid: NekoLib.Core.Inspection.NullInspection.CaptureSnapshot(System.Int32,System.TimeSpan)
+  name: CaptureSnapshot(int, TimeSpan)
+  href: api/NekoLib.Core.Inspection.NullInspection.html#NekoLib_Core_Inspection_NullInspection_CaptureSnapshot_System_Int32_System_TimeSpan_
+  commentId: M:NekoLib.Core.Inspection.NullInspection.CaptureSnapshot(System.Int32,System.TimeSpan)
+  name.vb: CaptureSnapshot(Integer, TimeSpan)
+  fullName: NekoLib.Core.Inspection.NullInspection.CaptureSnapshot(int, System.TimeSpan)
+  fullName.vb: NekoLib.Core.Inspection.NullInspection.CaptureSnapshot(Integer, System.TimeSpan)
+  nameWithType: NullInspection.CaptureSnapshot(int, TimeSpan)
+  nameWithType.vb: NullInspection.CaptureSnapshot(Integer, TimeSpan)
+- uid: NekoLib.Core.Inspection.NullInspection.CaptureSnapshot*
+  name: CaptureSnapshot
+  href: api/NekoLib.Core.Inspection.NullInspection.html#NekoLib_Core_Inspection_NullInspection_CaptureSnapshot_
+  commentId: Overload:NekoLib.Core.Inspection.NullInspection.CaptureSnapshot
+  fullName: NekoLib.Core.Inspection.NullInspection.CaptureSnapshot
+  nameWithType: NullInspection.CaptureSnapshot
+- uid: NekoLib.Core.Inspection.NullInspection.Instance
+  name: Instance
+  href: api/NekoLib.Core.Inspection.NullInspection.html#NekoLib_Core_Inspection_NullInspection_Instance
+  commentId: F:NekoLib.Core.Inspection.NullInspection.Instance
+  fullName: NekoLib.Core.Inspection.NullInspection.Instance
+  nameWithType: NullInspection.Instance
+- uid: NekoLib.Core.Inspection.NullInspection.IsEnabled
+  name: IsEnabled
+  href: api/NekoLib.Core.Inspection.NullInspection.html#NekoLib_Core_Inspection_NullInspection_IsEnabled
+  commentId: P:NekoLib.Core.Inspection.NullInspection.IsEnabled
+  fullName: NekoLib.Core.Inspection.NullInspection.IsEnabled
+  nameWithType: NullInspection.IsEnabled
+- uid: NekoLib.Core.Inspection.NullInspection.IsEnabled*
+  name: IsEnabled
+  href: api/NekoLib.Core.Inspection.NullInspection.html#NekoLib_Core_Inspection_NullInspection_IsEnabled_
+  commentId: Overload:NekoLib.Core.Inspection.NullInspection.IsEnabled
+  fullName: NekoLib.Core.Inspection.NullInspection.IsEnabled
+  nameWithType: NullInspection.IsEnabled
+- uid: NekoLib.Core.Inspection.NullInspection.Record(System.String,System.String,System.Func{System.Object})
+  name: Record(string, string, Func<object>?)
+  href: api/NekoLib.Core.Inspection.NullInspection.html#NekoLib_Core_Inspection_NullInspection_Record_System_String_System_String_System_Func_System_Object__
+  commentId: M:NekoLib.Core.Inspection.NullInspection.Record(System.String,System.String,System.Func{System.Object})
+  name.vb: Record(String, String, Func(Of Object))
+  fullName: NekoLib.Core.Inspection.NullInspection.Record(string, string, System.Func<object>?)
+  fullName.vb: NekoLib.Core.Inspection.NullInspection.Record(String, String, System.Func(Of Object))
+  nameWithType: NullInspection.Record(string, string, Func<object>?)
+  nameWithType.vb: NullInspection.Record(String, String, Func(Of Object))
+- uid: NekoLib.Core.Inspection.NullInspection.Record*
+  name: Record
+  href: api/NekoLib.Core.Inspection.NullInspection.html#NekoLib_Core_Inspection_NullInspection_Record_
+  commentId: Overload:NekoLib.Core.Inspection.NullInspection.Record
+  fullName: NekoLib.Core.Inspection.NullInspection.Record
+  nameWithType: NullInspection.Record
+- uid: NekoLib.Core.Inspection.NullInspection.RegisterAction(System.String,System.String,System.Func{System.Object,System.Object})
+  name: RegisterAction(string, string, Func<object?, object?>)
+  href: api/NekoLib.Core.Inspection.NullInspection.html#NekoLib_Core_Inspection_NullInspection_RegisterAction_System_String_System_String_System_Func_System_Object_System_Object__
+  commentId: M:NekoLib.Core.Inspection.NullInspection.RegisterAction(System.String,System.String,System.Func{System.Object,System.Object})
+  name.vb: RegisterAction(String, String, Func(Of Object, Object))
+  fullName: NekoLib.Core.Inspection.NullInspection.RegisterAction(string, string, System.Func<object?, object?>)
+  fullName.vb: NekoLib.Core.Inspection.NullInspection.RegisterAction(String, String, System.Func(Of Object, Object))
+  nameWithType: NullInspection.RegisterAction(string, string, Func<object?, object?>)
+  nameWithType.vb: NullInspection.RegisterAction(String, String, Func(Of Object, Object))
+- uid: NekoLib.Core.Inspection.NullInspection.RegisterAction*
+  name: RegisterAction
+  href: api/NekoLib.Core.Inspection.NullInspection.html#NekoLib_Core_Inspection_NullInspection_RegisterAction_
+  commentId: Overload:NekoLib.Core.Inspection.NullInspection.RegisterAction
+  fullName: NekoLib.Core.Inspection.NullInspection.RegisterAction
+  nameWithType: NullInspection.RegisterAction
+- uid: NekoLib.Core.Inspection.NullInspection.RegisterStateProvider(System.String,System.String,System.Func{System.Object})
+  name: RegisterStateProvider(string, string, Func<object>)
+  href: api/NekoLib.Core.Inspection.NullInspection.html#NekoLib_Core_Inspection_NullInspection_RegisterStateProvider_System_String_System_String_System_Func_System_Object__
+  commentId: M:NekoLib.Core.Inspection.NullInspection.RegisterStateProvider(System.String,System.String,System.Func{System.Object})
+  name.vb: RegisterStateProvider(String, String, Func(Of Object))
+  fullName: NekoLib.Core.Inspection.NullInspection.RegisterStateProvider(string, string, System.Func<object>)
+  fullName.vb: NekoLib.Core.Inspection.NullInspection.RegisterStateProvider(String, String, System.Func(Of Object))
+  nameWithType: NullInspection.RegisterStateProvider(string, string, Func<object>)
+  nameWithType.vb: NullInspection.RegisterStateProvider(String, String, Func(Of Object))
+- uid: NekoLib.Core.Inspection.NullInspection.RegisterStateProvider*
+  name: RegisterStateProvider
+  href: api/NekoLib.Core.Inspection.NullInspection.html#NekoLib_Core_Inspection_NullInspection_RegisterStateProvider_
+  commentId: Overload:NekoLib.Core.Inspection.NullInspection.RegisterStateProvider
+  fullName: NekoLib.Core.Inspection.NullInspection.RegisterStateProvider
+  nameWithType: NullInspection.RegisterStateProvider
+- uid: NekoLib.Core.Logging
+  name: NekoLib.Core.Logging
+  href: api/NekoLib.Core.Logging.html
+  commentId: N:NekoLib.Core.Logging
+  fullName: NekoLib.Core.Logging
+  nameWithType: NekoLib.Core.Logging
+- uid: NekoLib.Core.Logging.IFlushableLogSink
+  name: IFlushableLogSink
+  href: api/NekoLib.Core.Logging.IFlushableLogSink.html
+  commentId: T:NekoLib.Core.Logging.IFlushableLogSink
+  fullName: NekoLib.Core.Logging.IFlushableLogSink
+  nameWithType: IFlushableLogSink
+- uid: NekoLib.Core.Logging.IFlushableLogSink.Flush
+  name: Flush()
+  href: api/NekoLib.Core.Logging.IFlushableLogSink.html#NekoLib_Core_Logging_IFlushableLogSink_Flush
+  commentId: M:NekoLib.Core.Logging.IFlushableLogSink.Flush
+  fullName: NekoLib.Core.Logging.IFlushableLogSink.Flush()
+  nameWithType: IFlushableLogSink.Flush()
+- uid: NekoLib.Core.Logging.IFlushableLogSink.Flush*
+  name: Flush
+  href: api/NekoLib.Core.Logging.IFlushableLogSink.html#NekoLib_Core_Logging_IFlushableLogSink_Flush_
+  commentId: Overload:NekoLib.Core.Logging.IFlushableLogSink.Flush
+  fullName: NekoLib.Core.Logging.IFlushableLogSink.Flush
+  nameWithType: IFlushableLogSink.Flush
+- uid: NekoLib.Core.Logging.ILogFlusher
+  name: ILogFlusher
+  href: api/NekoLib.Core.Logging.ILogFlusher.html
+  commentId: T:NekoLib.Core.Logging.ILogFlusher
+  fullName: NekoLib.Core.Logging.ILogFlusher
+  nameWithType: ILogFlusher
+- uid: NekoLib.Core.Logging.ILogFlusher.Flush(System.TimeSpan)
+  name: Flush(TimeSpan)
+  href: api/NekoLib.Core.Logging.ILogFlusher.html#NekoLib_Core_Logging_ILogFlusher_Flush_System_TimeSpan_
+  commentId: M:NekoLib.Core.Logging.ILogFlusher.Flush(System.TimeSpan)
+  fullName: NekoLib.Core.Logging.ILogFlusher.Flush(System.TimeSpan)
+  nameWithType: ILogFlusher.Flush(TimeSpan)
+- uid: NekoLib.Core.Logging.ILogFlusher.Flush*
+  name: Flush
+  href: api/NekoLib.Core.Logging.ILogFlusher.html#NekoLib_Core_Logging_ILogFlusher_Flush_
+  commentId: Overload:NekoLib.Core.Logging.ILogFlusher.Flush
+  fullName: NekoLib.Core.Logging.ILogFlusher.Flush
+  nameWithType: ILogFlusher.Flush
+- uid: NekoLib.Core.Logging.ILogSink
+  name: ILogSink
+  href: api/NekoLib.Core.Logging.ILogSink.html
+  commentId: T:NekoLib.Core.Logging.ILogSink
+  fullName: NekoLib.Core.Logging.ILogSink
+  nameWithType: ILogSink
+- uid: NekoLib.Core.Logging.ILogSink.Write(NekoLib.Core.Logging.LogEntry)
+  name: Write(LogEntry)
+  href: api/NekoLib.Core.Logging.ILogSink.html#NekoLib_Core_Logging_ILogSink_Write_NekoLib_Core_Logging_LogEntry_
+  commentId: M:NekoLib.Core.Logging.ILogSink.Write(NekoLib.Core.Logging.LogEntry)
+  fullName: NekoLib.Core.Logging.ILogSink.Write(NekoLib.Core.Logging.LogEntry)
+  nameWithType: ILogSink.Write(LogEntry)
+- uid: NekoLib.Core.Logging.ILogSink.Write*
+  name: Write
+  href: api/NekoLib.Core.Logging.ILogSink.html#NekoLib_Core_Logging_ILogSink_Write_
+  commentId: Overload:NekoLib.Core.Logging.ILogSink.Write
+  fullName: NekoLib.Core.Logging.ILogSink.Write
+  nameWithType: ILogSink.Write
+- uid: NekoLib.Core.Logging.ILogSnapshotSource
+  name: ILogSnapshotSource
+  href: api/NekoLib.Core.Logging.ILogSnapshotSource.html
+  commentId: T:NekoLib.Core.Logging.ILogSnapshotSource
+  fullName: NekoLib.Core.Logging.ILogSnapshotSource
+  nameWithType: ILogSnapshotSource
+- uid: NekoLib.Core.Logging.ILogSnapshotSource.GetRecentEntries(System.Int32)
+  name: GetRecentEntries(int)
+  href: api/NekoLib.Core.Logging.ILogSnapshotSource.html#NekoLib_Core_Logging_ILogSnapshotSource_GetRecentEntries_System_Int32_
+  commentId: M:NekoLib.Core.Logging.ILogSnapshotSource.GetRecentEntries(System.Int32)
+  name.vb: GetRecentEntries(Integer)
+  fullName: NekoLib.Core.Logging.ILogSnapshotSource.GetRecentEntries(int)
+  fullName.vb: NekoLib.Core.Logging.ILogSnapshotSource.GetRecentEntries(Integer)
+  nameWithType: ILogSnapshotSource.GetRecentEntries(int)
+  nameWithType.vb: ILogSnapshotSource.GetRecentEntries(Integer)
+- uid: NekoLib.Core.Logging.ILogSnapshotSource.GetRecentEntries*
+  name: GetRecentEntries
+  href: api/NekoLib.Core.Logging.ILogSnapshotSource.html#NekoLib_Core_Logging_ILogSnapshotSource_GetRecentEntries_
+  commentId: Overload:NekoLib.Core.Logging.ILogSnapshotSource.GetRecentEntries
+  fullName: NekoLib.Core.Logging.ILogSnapshotSource.GetRecentEntries
+  nameWithType: ILogSnapshotSource.GetRecentEntries
+- uid: NekoLib.Core.Logging.ILogger
+  name: ILogger
+  href: api/NekoLib.Core.Logging.ILogger.html
+  commentId: T:NekoLib.Core.Logging.ILogger
+  fullName: NekoLib.Core.Logging.ILogger
+  nameWithType: ILogger
+- uid: NekoLib.Core.Logging.ILogger.Log(NekoLib.Core.Logging.LogLevel,System.String,System.Exception,System.String)
+  name: Log(LogLevel, string, Exception?, string?)
+  href: api/NekoLib.Core.Logging.ILogger.html#NekoLib_Core_Logging_ILogger_Log_NekoLib_Core_Logging_LogLevel_System_String_System_Exception_System_String_
+  commentId: M:NekoLib.Core.Logging.ILogger.Log(NekoLib.Core.Logging.LogLevel,System.String,System.Exception,System.String)
+  name.vb: Log(LogLevel, String, Exception, String)
+  fullName: NekoLib.Core.Logging.ILogger.Log(NekoLib.Core.Logging.LogLevel, string, System.Exception?, string?)
+  fullName.vb: NekoLib.Core.Logging.ILogger.Log(NekoLib.Core.Logging.LogLevel, String, System.Exception, String)
+  nameWithType: ILogger.Log(LogLevel, string, Exception?, string?)
+  nameWithType.vb: ILogger.Log(LogLevel, String, Exception, String)
+- uid: NekoLib.Core.Logging.ILogger.Log*
+  name: Log
+  href: api/NekoLib.Core.Logging.ILogger.html#NekoLib_Core_Logging_ILogger_Log_
+  commentId: Overload:NekoLib.Core.Logging.ILogger.Log
+  fullName: NekoLib.Core.Logging.ILogger.Log
+  nameWithType: ILogger.Log
+- uid: NekoLib.Core.Logging.LogEntry
+  name: LogEntry
+  href: api/NekoLib.Core.Logging.LogEntry.html
+  commentId: T:NekoLib.Core.Logging.LogEntry
+  fullName: NekoLib.Core.Logging.LogEntry
+  nameWithType: LogEntry
+- uid: NekoLib.Core.Logging.LogEntry.#ctor(System.DateTime,NekoLib.Core.Logging.LogLevel,System.String,System.Exception,System.String)
+  name: LogEntry(DateTime, LogLevel, string, Exception?, string?)
+  href: api/NekoLib.Core.Logging.LogEntry.html#NekoLib_Core_Logging_LogEntry__ctor_System_DateTime_NekoLib_Core_Logging_LogLevel_System_String_System_Exception_System_String_
+  commentId: M:NekoLib.Core.Logging.LogEntry.#ctor(System.DateTime,NekoLib.Core.Logging.LogLevel,System.String,System.Exception,System.String)
+  name.vb: New(Date, LogLevel, String, Exception, String)
+  fullName: NekoLib.Core.Logging.LogEntry.LogEntry(System.DateTime, NekoLib.Core.Logging.LogLevel, string, System.Exception?, string?)
+  fullName.vb: NekoLib.Core.Logging.LogEntry.New(Date, NekoLib.Core.Logging.LogLevel, String, System.Exception, String)
+  nameWithType: LogEntry.LogEntry(DateTime, LogLevel, string, Exception?, string?)
+  nameWithType.vb: LogEntry.New(Date, LogLevel, String, Exception, String)
+- uid: NekoLib.Core.Logging.LogEntry.#ctor*
+  name: LogEntry
+  href: api/NekoLib.Core.Logging.LogEntry.html#NekoLib_Core_Logging_LogEntry__ctor_
+  commentId: Overload:NekoLib.Core.Logging.LogEntry.#ctor
+  name.vb: New
+  fullName: NekoLib.Core.Logging.LogEntry.LogEntry
+  fullName.vb: NekoLib.Core.Logging.LogEntry.New
+  nameWithType: LogEntry.LogEntry
+  nameWithType.vb: LogEntry.New
+- uid: NekoLib.Core.Logging.LogEntry.Category
+  name: Category
+  href: api/NekoLib.Core.Logging.LogEntry.html#NekoLib_Core_Logging_LogEntry_Category
+  commentId: P:NekoLib.Core.Logging.LogEntry.Category
+  fullName: NekoLib.Core.Logging.LogEntry.Category
+  nameWithType: LogEntry.Category
+- uid: NekoLib.Core.Logging.LogEntry.Category*
+  name: Category
+  href: api/NekoLib.Core.Logging.LogEntry.html#NekoLib_Core_Logging_LogEntry_Category_
+  commentId: Overload:NekoLib.Core.Logging.LogEntry.Category
+  fullName: NekoLib.Core.Logging.LogEntry.Category
+  nameWithType: LogEntry.Category
+- uid: NekoLib.Core.Logging.LogEntry.Exception
+  name: Exception
+  href: api/NekoLib.Core.Logging.LogEntry.html#NekoLib_Core_Logging_LogEntry_Exception
+  commentId: P:NekoLib.Core.Logging.LogEntry.Exception
+  fullName: NekoLib.Core.Logging.LogEntry.Exception
+  nameWithType: LogEntry.Exception
+- uid: NekoLib.Core.Logging.LogEntry.Exception*
+  name: Exception
+  href: api/NekoLib.Core.Logging.LogEntry.html#NekoLib_Core_Logging_LogEntry_Exception_
+  commentId: Overload:NekoLib.Core.Logging.LogEntry.Exception
+  fullName: NekoLib.Core.Logging.LogEntry.Exception
+  nameWithType: LogEntry.Exception
+- uid: NekoLib.Core.Logging.LogEntry.Level
+  name: Level
+  href: api/NekoLib.Core.Logging.LogEntry.html#NekoLib_Core_Logging_LogEntry_Level
+  commentId: P:NekoLib.Core.Logging.LogEntry.Level
+  fullName: NekoLib.Core.Logging.LogEntry.Level
+  nameWithType: LogEntry.Level
+- uid: NekoLib.Core.Logging.LogEntry.Level*
+  name: Level
+  href: api/NekoLib.Core.Logging.LogEntry.html#NekoLib_Core_Logging_LogEntry_Level_
+  commentId: Overload:NekoLib.Core.Logging.LogEntry.Level
+  fullName: NekoLib.Core.Logging.LogEntry.Level
+  nameWithType: LogEntry.Level
+- uid: NekoLib.Core.Logging.LogEntry.Message
+  name: Message
+  href: api/NekoLib.Core.Logging.LogEntry.html#NekoLib_Core_Logging_LogEntry_Message
+  commentId: P:NekoLib.Core.Logging.LogEntry.Message
+  fullName: NekoLib.Core.Logging.LogEntry.Message
+  nameWithType: LogEntry.Message
+- uid: NekoLib.Core.Logging.LogEntry.Message*
+  name: Message
+  href: api/NekoLib.Core.Logging.LogEntry.html#NekoLib_Core_Logging_LogEntry_Message_
+  commentId: Overload:NekoLib.Core.Logging.LogEntry.Message
+  fullName: NekoLib.Core.Logging.LogEntry.Message
+  nameWithType: LogEntry.Message
+- uid: NekoLib.Core.Logging.LogEntry.TimestampUtc
+  name: TimestampUtc
+  href: api/NekoLib.Core.Logging.LogEntry.html#NekoLib_Core_Logging_LogEntry_TimestampUtc
+  commentId: P:NekoLib.Core.Logging.LogEntry.TimestampUtc
+  fullName: NekoLib.Core.Logging.LogEntry.TimestampUtc
+  nameWithType: LogEntry.TimestampUtc
+- uid: NekoLib.Core.Logging.LogEntry.TimestampUtc*
+  name: TimestampUtc
+  href: api/NekoLib.Core.Logging.LogEntry.html#NekoLib_Core_Logging_LogEntry_TimestampUtc_
+  commentId: Overload:NekoLib.Core.Logging.LogEntry.TimestampUtc
+  fullName: NekoLib.Core.Logging.LogEntry.TimestampUtc
+  nameWithType: LogEntry.TimestampUtc
+- uid: NekoLib.Core.Logging.LogEntry.ToString
+  name: ToString()
+  href: api/NekoLib.Core.Logging.LogEntry.html#NekoLib_Core_Logging_LogEntry_ToString
+  commentId: M:NekoLib.Core.Logging.LogEntry.ToString
+  fullName: NekoLib.Core.Logging.LogEntry.ToString()
+  nameWithType: LogEntry.ToString()
+- uid: NekoLib.Core.Logging.LogEntry.ToString*
+  name: ToString
+  href: api/NekoLib.Core.Logging.LogEntry.html#NekoLib_Core_Logging_LogEntry_ToString_
+  commentId: Overload:NekoLib.Core.Logging.LogEntry.ToString
+  fullName: NekoLib.Core.Logging.LogEntry.ToString
+  nameWithType: LogEntry.ToString
+- uid: NekoLib.Core.Logging.LogLevel
+  name: LogLevel
+  href: api/NekoLib.Core.Logging.LogLevel.html
+  commentId: T:NekoLib.Core.Logging.LogLevel
+  fullName: NekoLib.Core.Logging.LogLevel
+  nameWithType: LogLevel
+- uid: NekoLib.Core.Logging.LogLevel.Debug
+  name: Debug
+  href: api/NekoLib.Core.Logging.LogLevel.html#NekoLib_Core_Logging_LogLevel_Debug
+  commentId: F:NekoLib.Core.Logging.LogLevel.Debug
+  fullName: NekoLib.Core.Logging.LogLevel.Debug
+  nameWithType: LogLevel.Debug
+- uid: NekoLib.Core.Logging.LogLevel.Error
+  name: Error
+  href: api/NekoLib.Core.Logging.LogLevel.html#NekoLib_Core_Logging_LogLevel_Error
+  commentId: F:NekoLib.Core.Logging.LogLevel.Error
+  fullName: NekoLib.Core.Logging.LogLevel.Error
+  nameWithType: LogLevel.Error
+- uid: NekoLib.Core.Logging.LogLevel.Fatal
+  name: Fatal
+  href: api/NekoLib.Core.Logging.LogLevel.html#NekoLib_Core_Logging_LogLevel_Fatal
+  commentId: F:NekoLib.Core.Logging.LogLevel.Fatal
+  fullName: NekoLib.Core.Logging.LogLevel.Fatal
+  nameWithType: LogLevel.Fatal
+- uid: NekoLib.Core.Logging.LogLevel.Info
+  name: Info
+  href: api/NekoLib.Core.Logging.LogLevel.html#NekoLib_Core_Logging_LogLevel_Info
+  commentId: F:NekoLib.Core.Logging.LogLevel.Info
+  fullName: NekoLib.Core.Logging.LogLevel.Info
+  nameWithType: LogLevel.Info
+- uid: NekoLib.Core.Logging.LogLevel.Trace
+  name: Trace
+  href: api/NekoLib.Core.Logging.LogLevel.html#NekoLib_Core_Logging_LogLevel_Trace
+  commentId: F:NekoLib.Core.Logging.LogLevel.Trace
+  fullName: NekoLib.Core.Logging.LogLevel.Trace
+  nameWithType: LogLevel.Trace
+- uid: NekoLib.Core.Logging.LogLevel.Warn
+  name: Warn
+  href: api/NekoLib.Core.Logging.LogLevel.html#NekoLib_Core_Logging_LogLevel_Warn
+  commentId: F:NekoLib.Core.Logging.LogLevel.Warn
+  fullName: NekoLib.Core.Logging.LogLevel.Warn
+  nameWithType: LogLevel.Warn
+- uid: NekoLib.Core.Logging.LoggerExtensions
+  name: LoggerExtensions
+  href: api/NekoLib.Core.Logging.LoggerExtensions.html
+  commentId: T:NekoLib.Core.Logging.LoggerExtensions
+  fullName: NekoLib.Core.Logging.LoggerExtensions
+  nameWithType: LoggerExtensions
+- uid: NekoLib.Core.Logging.LoggerExtensions.Debug(NekoLib.Core.Logging.ILogger,System.String,System.String)
+  name: Debug(ILogger, string, string?)
+  href: api/NekoLib.Core.Logging.LoggerExtensions.html#NekoLib_Core_Logging_LoggerExtensions_Debug_NekoLib_Core_Logging_ILogger_System_String_System_String_
+  commentId: M:NekoLib.Core.Logging.LoggerExtensions.Debug(NekoLib.Core.Logging.ILogger,System.String,System.String)
+  name.vb: Debug(ILogger, String, String)
+  fullName: NekoLib.Core.Logging.LoggerExtensions.Debug(NekoLib.Core.Logging.ILogger, string, string?)
+  fullName.vb: NekoLib.Core.Logging.LoggerExtensions.Debug(NekoLib.Core.Logging.ILogger, String, String)
+  nameWithType: LoggerExtensions.Debug(ILogger, string, string?)
+  nameWithType.vb: LoggerExtensions.Debug(ILogger, String, String)
+- uid: NekoLib.Core.Logging.LoggerExtensions.Debug*
+  name: Debug
+  href: api/NekoLib.Core.Logging.LoggerExtensions.html#NekoLib_Core_Logging_LoggerExtensions_Debug_
+  commentId: Overload:NekoLib.Core.Logging.LoggerExtensions.Debug
+  fullName: NekoLib.Core.Logging.LoggerExtensions.Debug
+  nameWithType: LoggerExtensions.Debug
+- uid: NekoLib.Core.Logging.LoggerExtensions.Error(NekoLib.Core.Logging.ILogger,System.String,System.Exception,System.String)
+  name: Error(ILogger, string, Exception?, string?)
+  href: api/NekoLib.Core.Logging.LoggerExtensions.html#NekoLib_Core_Logging_LoggerExtensions_Error_NekoLib_Core_Logging_ILogger_System_String_System_Exception_System_String_
+  commentId: M:NekoLib.Core.Logging.LoggerExtensions.Error(NekoLib.Core.Logging.ILogger,System.String,System.Exception,System.String)
+  name.vb: Error(ILogger, String, Exception, String)
+  fullName: NekoLib.Core.Logging.LoggerExtensions.Error(NekoLib.Core.Logging.ILogger, string, System.Exception?, string?)
+  fullName.vb: NekoLib.Core.Logging.LoggerExtensions.Error(NekoLib.Core.Logging.ILogger, String, System.Exception, String)
+  nameWithType: LoggerExtensions.Error(ILogger, string, Exception?, string?)
+  nameWithType.vb: LoggerExtensions.Error(ILogger, String, Exception, String)
+- uid: NekoLib.Core.Logging.LoggerExtensions.Error*
+  name: Error
+  href: api/NekoLib.Core.Logging.LoggerExtensions.html#NekoLib_Core_Logging_LoggerExtensions_Error_
+  commentId: Overload:NekoLib.Core.Logging.LoggerExtensions.Error
+  fullName: NekoLib.Core.Logging.LoggerExtensions.Error
+  nameWithType: LoggerExtensions.Error
+- uid: NekoLib.Core.Logging.LoggerExtensions.Fatal(NekoLib.Core.Logging.ILogger,System.String,System.Exception,System.String)
+  name: Fatal(ILogger, string, Exception?, string?)
+  href: api/NekoLib.Core.Logging.LoggerExtensions.html#NekoLib_Core_Logging_LoggerExtensions_Fatal_NekoLib_Core_Logging_ILogger_System_String_System_Exception_System_String_
+  commentId: M:NekoLib.Core.Logging.LoggerExtensions.Fatal(NekoLib.Core.Logging.ILogger,System.String,System.Exception,System.String)
+  name.vb: Fatal(ILogger, String, Exception, String)
+  fullName: NekoLib.Core.Logging.LoggerExtensions.Fatal(NekoLib.Core.Logging.ILogger, string, System.Exception?, string?)
+  fullName.vb: NekoLib.Core.Logging.LoggerExtensions.Fatal(NekoLib.Core.Logging.ILogger, String, System.Exception, String)
+  nameWithType: LoggerExtensions.Fatal(ILogger, string, Exception?, string?)
+  nameWithType.vb: LoggerExtensions.Fatal(ILogger, String, Exception, String)
+- uid: NekoLib.Core.Logging.LoggerExtensions.Fatal*
+  name: Fatal
+  href: api/NekoLib.Core.Logging.LoggerExtensions.html#NekoLib_Core_Logging_LoggerExtensions_Fatal_
+  commentId: Overload:NekoLib.Core.Logging.LoggerExtensions.Fatal
+  fullName: NekoLib.Core.Logging.LoggerExtensions.Fatal
+  nameWithType: LoggerExtensions.Fatal
+- uid: NekoLib.Core.Logging.LoggerExtensions.Info(NekoLib.Core.Logging.ILogger,System.String,System.String)
+  name: Info(ILogger, string, string?)
+  href: api/NekoLib.Core.Logging.LoggerExtensions.html#NekoLib_Core_Logging_LoggerExtensions_Info_NekoLib_Core_Logging_ILogger_System_String_System_String_
+  commentId: M:NekoLib.Core.Logging.LoggerExtensions.Info(NekoLib.Core.Logging.ILogger,System.String,System.String)
+  name.vb: Info(ILogger, String, String)
+  fullName: NekoLib.Core.Logging.LoggerExtensions.Info(NekoLib.Core.Logging.ILogger, string, string?)
+  fullName.vb: NekoLib.Core.Logging.LoggerExtensions.Info(NekoLib.Core.Logging.ILogger, String, String)
+  nameWithType: LoggerExtensions.Info(ILogger, string, string?)
+  nameWithType.vb: LoggerExtensions.Info(ILogger, String, String)
+- uid: NekoLib.Core.Logging.LoggerExtensions.Info*
+  name: Info
+  href: api/NekoLib.Core.Logging.LoggerExtensions.html#NekoLib_Core_Logging_LoggerExtensions_Info_
+  commentId: Overload:NekoLib.Core.Logging.LoggerExtensions.Info
+  fullName: NekoLib.Core.Logging.LoggerExtensions.Info
+  nameWithType: LoggerExtensions.Info
+- uid: NekoLib.Core.Logging.LoggerExtensions.Trace(NekoLib.Core.Logging.ILogger,System.String,System.String)
+  name: Trace(ILogger, string, string?)
+  href: api/NekoLib.Core.Logging.LoggerExtensions.html#NekoLib_Core_Logging_LoggerExtensions_Trace_NekoLib_Core_Logging_ILogger_System_String_System_String_
+  commentId: M:NekoLib.Core.Logging.LoggerExtensions.Trace(NekoLib.Core.Logging.ILogger,System.String,System.String)
+  name.vb: Trace(ILogger, String, String)
+  fullName: NekoLib.Core.Logging.LoggerExtensions.Trace(NekoLib.Core.Logging.ILogger, string, string?)
+  fullName.vb: NekoLib.Core.Logging.LoggerExtensions.Trace(NekoLib.Core.Logging.ILogger, String, String)
+  nameWithType: LoggerExtensions.Trace(ILogger, string, string?)
+  nameWithType.vb: LoggerExtensions.Trace(ILogger, String, String)
+- uid: NekoLib.Core.Logging.LoggerExtensions.Trace*
+  name: Trace
+  href: api/NekoLib.Core.Logging.LoggerExtensions.html#NekoLib_Core_Logging_LoggerExtensions_Trace_
+  commentId: Overload:NekoLib.Core.Logging.LoggerExtensions.Trace
+  fullName: NekoLib.Core.Logging.LoggerExtensions.Trace
+  nameWithType: LoggerExtensions.Trace
+- uid: NekoLib.Core.Logging.LoggerExtensions.Warn(NekoLib.Core.Logging.ILogger,System.String,System.String)
+  name: Warn(ILogger, string, string?)
+  href: api/NekoLib.Core.Logging.LoggerExtensions.html#NekoLib_Core_Logging_LoggerExtensions_Warn_NekoLib_Core_Logging_ILogger_System_String_System_String_
+  commentId: M:NekoLib.Core.Logging.LoggerExtensions.Warn(NekoLib.Core.Logging.ILogger,System.String,System.String)
+  name.vb: Warn(ILogger, String, String)
+  fullName: NekoLib.Core.Logging.LoggerExtensions.Warn(NekoLib.Core.Logging.ILogger, string, string?)
+  fullName.vb: NekoLib.Core.Logging.LoggerExtensions.Warn(NekoLib.Core.Logging.ILogger, String, String)
+  nameWithType: LoggerExtensions.Warn(ILogger, string, string?)
+  nameWithType.vb: LoggerExtensions.Warn(ILogger, String, String)
+- uid: NekoLib.Core.Logging.LoggerExtensions.Warn*
+  name: Warn
+  href: api/NekoLib.Core.Logging.LoggerExtensions.html#NekoLib_Core_Logging_LoggerExtensions_Warn_
+  commentId: Overload:NekoLib.Core.Logging.LoggerExtensions.Warn
+  fullName: NekoLib.Core.Logging.LoggerExtensions.Warn
+  nameWithType: LoggerExtensions.Warn
+- uid: NekoLib.Core.Logging.NullLogger
+  name: NullLogger
+  href: api/NekoLib.Core.Logging.NullLogger.html
+  commentId: T:NekoLib.Core.Logging.NullLogger
+  fullName: NekoLib.Core.Logging.NullLogger
+  nameWithType: NullLogger
+- uid: NekoLib.Core.Logging.NullLogger.Flush(System.TimeSpan)
+  name: Flush(TimeSpan)
+  href: api/NekoLib.Core.Logging.NullLogger.html#NekoLib_Core_Logging_NullLogger_Flush_System_TimeSpan_
+  commentId: M:NekoLib.Core.Logging.NullLogger.Flush(System.TimeSpan)
+  fullName: NekoLib.Core.Logging.NullLogger.Flush(System.TimeSpan)
+  nameWithType: NullLogger.Flush(TimeSpan)
+- uid: NekoLib.Core.Logging.NullLogger.Flush*
+  name: Flush
+  href: api/NekoLib.Core.Logging.NullLogger.html#NekoLib_Core_Logging_NullLogger_Flush_
+  commentId: Overload:NekoLib.Core.Logging.NullLogger.Flush
+  fullName: NekoLib.Core.Logging.NullLogger.Flush
+  nameWithType: NullLogger.Flush
+- uid: NekoLib.Core.Logging.NullLogger.GetRecentEntries(System.Int32)
+  name: GetRecentEntries(int)
+  href: api/NekoLib.Core.Logging.NullLogger.html#NekoLib_Core_Logging_NullLogger_GetRecentEntries_System_Int32_
+  commentId: M:NekoLib.Core.Logging.NullLogger.GetRecentEntries(System.Int32)
+  name.vb: GetRecentEntries(Integer)
+  fullName: NekoLib.Core.Logging.NullLogger.GetRecentEntries(int)
+  fullName.vb: NekoLib.Core.Logging.NullLogger.GetRecentEntries(Integer)
+  nameWithType: NullLogger.GetRecentEntries(int)
+  nameWithType.vb: NullLogger.GetRecentEntries(Integer)
+- uid: NekoLib.Core.Logging.NullLogger.GetRecentEntries*
+  name: GetRecentEntries
+  href: api/NekoLib.Core.Logging.NullLogger.html#NekoLib_Core_Logging_NullLogger_GetRecentEntries_
+  commentId: Overload:NekoLib.Core.Logging.NullLogger.GetRecentEntries
+  fullName: NekoLib.Core.Logging.NullLogger.GetRecentEntries
+  nameWithType: NullLogger.GetRecentEntries
+- uid: NekoLib.Core.Logging.NullLogger.Instance
+  name: Instance
+  href: api/NekoLib.Core.Logging.NullLogger.html#NekoLib_Core_Logging_NullLogger_Instance
+  commentId: F:NekoLib.Core.Logging.NullLogger.Instance
+  fullName: NekoLib.Core.Logging.NullLogger.Instance
+  nameWithType: NullLogger.Instance
+- uid: NekoLib.Core.Logging.NullLogger.Log(NekoLib.Core.Logging.LogLevel,System.String,System.Exception,System.String)
+  name: Log(LogLevel, string, Exception?, string?)
+  href: api/NekoLib.Core.Logging.NullLogger.html#NekoLib_Core_Logging_NullLogger_Log_NekoLib_Core_Logging_LogLevel_System_String_System_Exception_System_String_
+  commentId: M:NekoLib.Core.Logging.NullLogger.Log(NekoLib.Core.Logging.LogLevel,System.String,System.Exception,System.String)
+  name.vb: Log(LogLevel, String, Exception, String)
+  fullName: NekoLib.Core.Logging.NullLogger.Log(NekoLib.Core.Logging.LogLevel, string, System.Exception?, string?)
+  fullName.vb: NekoLib.Core.Logging.NullLogger.Log(NekoLib.Core.Logging.LogLevel, String, System.Exception, String)
+  nameWithType: NullLogger.Log(LogLevel, string, Exception?, string?)
+  nameWithType.vb: NullLogger.Log(LogLevel, String, Exception, String)
+- uid: NekoLib.Core.Logging.NullLogger.Log*
+  name: Log
+  href: api/NekoLib.Core.Logging.NullLogger.html#NekoLib_Core_Logging_NullLogger_Log_
+  commentId: Overload:NekoLib.Core.Logging.NullLogger.Log
+  fullName: NekoLib.Core.Logging.NullLogger.Log
+  nameWithType: NullLogger.Log
+- uid: NekoLib.Core.Telemetry
+  name: NekoLib.Core.Telemetry
+  href: api/NekoLib.Core.Telemetry.html
+  commentId: N:NekoLib.Core.Telemetry
+  fullName: NekoLib.Core.Telemetry
+  nameWithType: NekoLib.Core.Telemetry
+- uid: NekoLib.Core.Telemetry.ITelemetry
+  name: ITelemetry
+  href: api/NekoLib.Core.Telemetry.ITelemetry.html
+  commentId: T:NekoLib.Core.Telemetry.ITelemetry
+  fullName: NekoLib.Core.Telemetry.ITelemetry
+  nameWithType: ITelemetry
+- uid: NekoLib.Core.Telemetry.ITelemetry.StartOperation(System.String,System.String,System.String,System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.Object})
+  name: StartOperation(string, string, string?, string?, IReadOnlyDictionary<string, object>?)
+  href: api/NekoLib.Core.Telemetry.ITelemetry.html#NekoLib_Core_Telemetry_ITelemetry_StartOperation_System_String_System_String_System_String_System_String_System_Collections_Generic_IReadOnlyDictionary_System_String_System_Object__
+  commentId: M:NekoLib.Core.Telemetry.ITelemetry.StartOperation(System.String,System.String,System.String,System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.Object})
+  name.vb: StartOperation(String, String, String, String, IReadOnlyDictionary(Of String, Object))
+  fullName: NekoLib.Core.Telemetry.ITelemetry.StartOperation(string, string, string?, string?, System.Collections.Generic.IReadOnlyDictionary<string, object>?)
+  fullName.vb: NekoLib.Core.Telemetry.ITelemetry.StartOperation(String, String, String, String, System.Collections.Generic.IReadOnlyDictionary(Of String, Object))
+  nameWithType: ITelemetry.StartOperation(string, string, string?, string?, IReadOnlyDictionary<string, object>?)
+  nameWithType.vb: ITelemetry.StartOperation(String, String, String, String, IReadOnlyDictionary(Of String, Object))
+- uid: NekoLib.Core.Telemetry.ITelemetry.StartOperation*
+  name: StartOperation
+  href: api/NekoLib.Core.Telemetry.ITelemetry.html#NekoLib_Core_Telemetry_ITelemetry_StartOperation_
+  commentId: Overload:NekoLib.Core.Telemetry.ITelemetry.StartOperation
+  fullName: NekoLib.Core.Telemetry.ITelemetry.StartOperation
+  nameWithType: ITelemetry.StartOperation
+- uid: NekoLib.Core.Telemetry.ITelemetryOperation
+  name: ITelemetryOperation
+  href: api/NekoLib.Core.Telemetry.ITelemetryOperation.html
+  commentId: T:NekoLib.Core.Telemetry.ITelemetryOperation
+  fullName: NekoLib.Core.Telemetry.ITelemetryOperation
+  nameWithType: ITelemetryOperation
+- uid: NekoLib.Core.Telemetry.ITelemetryOperation.Checkpoint(System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.Object})
+  name: Checkpoint(string, IReadOnlyDictionary<string, object>?)
+  href: api/NekoLib.Core.Telemetry.ITelemetryOperation.html#NekoLib_Core_Telemetry_ITelemetryOperation_Checkpoint_System_String_System_Collections_Generic_IReadOnlyDictionary_System_String_System_Object__
+  commentId: M:NekoLib.Core.Telemetry.ITelemetryOperation.Checkpoint(System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.Object})
+  name.vb: Checkpoint(String, IReadOnlyDictionary(Of String, Object))
+  fullName: NekoLib.Core.Telemetry.ITelemetryOperation.Checkpoint(string, System.Collections.Generic.IReadOnlyDictionary<string, object>?)
+  fullName.vb: NekoLib.Core.Telemetry.ITelemetryOperation.Checkpoint(String, System.Collections.Generic.IReadOnlyDictionary(Of String, Object))
+  nameWithType: ITelemetryOperation.Checkpoint(string, IReadOnlyDictionary<string, object>?)
+  nameWithType.vb: ITelemetryOperation.Checkpoint(String, IReadOnlyDictionary(Of String, Object))
+- uid: NekoLib.Core.Telemetry.ITelemetryOperation.Checkpoint*
+  name: Checkpoint
+  href: api/NekoLib.Core.Telemetry.ITelemetryOperation.html#NekoLib_Core_Telemetry_ITelemetryOperation_Checkpoint_
+  commentId: Overload:NekoLib.Core.Telemetry.ITelemetryOperation.Checkpoint
+  fullName: NekoLib.Core.Telemetry.ITelemetryOperation.Checkpoint
+  nameWithType: ITelemetryOperation.Checkpoint
+- uid: NekoLib.Core.Telemetry.ITelemetryOperation.Complete(NekoLib.Core.Telemetry.TelemetryOutcome,System.Collections.Generic.IReadOnlyDictionary{System.String,System.Object},System.Collections.Generic.IReadOnlyDictionary{System.String,System.Double})
+  name: Complete(TelemetryOutcome, IReadOnlyDictionary<string, object>?, IReadOnlyDictionary<string, double>?)
+  href: api/NekoLib.Core.Telemetry.ITelemetryOperation.html#NekoLib_Core_Telemetry_ITelemetryOperation_Complete_NekoLib_Core_Telemetry_TelemetryOutcome_System_Collections_Generic_IReadOnlyDictionary_System_String_System_Object__System_Collections_Generic_IReadOnlyDictionary_System_String_System_Double__
+  commentId: M:NekoLib.Core.Telemetry.ITelemetryOperation.Complete(NekoLib.Core.Telemetry.TelemetryOutcome,System.Collections.Generic.IReadOnlyDictionary{System.String,System.Object},System.Collections.Generic.IReadOnlyDictionary{System.String,System.Double})
+  name.vb: Complete(TelemetryOutcome, IReadOnlyDictionary(Of String, Object), IReadOnlyDictionary(Of String, Double))
+  fullName: NekoLib.Core.Telemetry.ITelemetryOperation.Complete(NekoLib.Core.Telemetry.TelemetryOutcome, System.Collections.Generic.IReadOnlyDictionary<string, object>?, System.Collections.Generic.IReadOnlyDictionary<string, double>?)
+  fullName.vb: NekoLib.Core.Telemetry.ITelemetryOperation.Complete(NekoLib.Core.Telemetry.TelemetryOutcome, System.Collections.Generic.IReadOnlyDictionary(Of String, Object), System.Collections.Generic.IReadOnlyDictionary(Of String, Double))
+  nameWithType: ITelemetryOperation.Complete(TelemetryOutcome, IReadOnlyDictionary<string, object>?, IReadOnlyDictionary<string, double>?)
+  nameWithType.vb: ITelemetryOperation.Complete(TelemetryOutcome, IReadOnlyDictionary(Of String, Object), IReadOnlyDictionary(Of String, Double))
+- uid: NekoLib.Core.Telemetry.ITelemetryOperation.Complete*
+  name: Complete
+  href: api/NekoLib.Core.Telemetry.ITelemetryOperation.html#NekoLib_Core_Telemetry_ITelemetryOperation_Complete_
+  commentId: Overload:NekoLib.Core.Telemetry.ITelemetryOperation.Complete
+  fullName: NekoLib.Core.Telemetry.ITelemetryOperation.Complete
+  nameWithType: ITelemetryOperation.Complete
+- uid: NekoLib.Core.Telemetry.ITelemetryOperation.IsCompleted
+  name: IsCompleted
+  href: api/NekoLib.Core.Telemetry.ITelemetryOperation.html#NekoLib_Core_Telemetry_ITelemetryOperation_IsCompleted
+  commentId: P:NekoLib.Core.Telemetry.ITelemetryOperation.IsCompleted
+  fullName: NekoLib.Core.Telemetry.ITelemetryOperation.IsCompleted
+  nameWithType: ITelemetryOperation.IsCompleted
+- uid: NekoLib.Core.Telemetry.ITelemetryOperation.IsCompleted*
+  name: IsCompleted
+  href: api/NekoLib.Core.Telemetry.ITelemetryOperation.html#NekoLib_Core_Telemetry_ITelemetryOperation_IsCompleted_
+  commentId: Overload:NekoLib.Core.Telemetry.ITelemetryOperation.IsCompleted
+  fullName: NekoLib.Core.Telemetry.ITelemetryOperation.IsCompleted
+  nameWithType: ITelemetryOperation.IsCompleted
+- uid: NekoLib.Core.Telemetry.ITelemetryOperation.OperationId
+  name: OperationId
+  href: api/NekoLib.Core.Telemetry.ITelemetryOperation.html#NekoLib_Core_Telemetry_ITelemetryOperation_OperationId
+  commentId: P:NekoLib.Core.Telemetry.ITelemetryOperation.OperationId
+  fullName: NekoLib.Core.Telemetry.ITelemetryOperation.OperationId
+  nameWithType: ITelemetryOperation.OperationId
+- uid: NekoLib.Core.Telemetry.ITelemetryOperation.OperationId*
+  name: OperationId
+  href: api/NekoLib.Core.Telemetry.ITelemetryOperation.html#NekoLib_Core_Telemetry_ITelemetryOperation_OperationId_
+  commentId: Overload:NekoLib.Core.Telemetry.ITelemetryOperation.OperationId
+  fullName: NekoLib.Core.Telemetry.ITelemetryOperation.OperationId
+  nameWithType: ITelemetryOperation.OperationId
+- uid: NekoLib.Core.Telemetry.ITelemetrySink
+  name: ITelemetrySink
+  href: api/NekoLib.Core.Telemetry.ITelemetrySink.html
+  commentId: T:NekoLib.Core.Telemetry.ITelemetrySink
+  fullName: NekoLib.Core.Telemetry.ITelemetrySink
+  nameWithType: ITelemetrySink
+- uid: NekoLib.Core.Telemetry.ITelemetrySink.Write(NekoLib.Core.Telemetry.TelemetryOperation)
+  name: Write(TelemetryOperation)
+  href: api/NekoLib.Core.Telemetry.ITelemetrySink.html#NekoLib_Core_Telemetry_ITelemetrySink_Write_NekoLib_Core_Telemetry_TelemetryOperation_
+  commentId: M:NekoLib.Core.Telemetry.ITelemetrySink.Write(NekoLib.Core.Telemetry.TelemetryOperation)
+  fullName: NekoLib.Core.Telemetry.ITelemetrySink.Write(NekoLib.Core.Telemetry.TelemetryOperation)
+  nameWithType: ITelemetrySink.Write(TelemetryOperation)
+- uid: NekoLib.Core.Telemetry.ITelemetrySink.Write*
+  name: Write
+  href: api/NekoLib.Core.Telemetry.ITelemetrySink.html#NekoLib_Core_Telemetry_ITelemetrySink_Write_
+  commentId: Overload:NekoLib.Core.Telemetry.ITelemetrySink.Write
+  fullName: NekoLib.Core.Telemetry.ITelemetrySink.Write
+  nameWithType: ITelemetrySink.Write
+- uid: NekoLib.Core.Telemetry.ITelemetrySnapshotSource
+  name: ITelemetrySnapshotSource
+  href: api/NekoLib.Core.Telemetry.ITelemetrySnapshotSource.html
+  commentId: T:NekoLib.Core.Telemetry.ITelemetrySnapshotSource
+  fullName: NekoLib.Core.Telemetry.ITelemetrySnapshotSource
+  nameWithType: ITelemetrySnapshotSource
+- uid: NekoLib.Core.Telemetry.ITelemetrySnapshotSource.GetRecentOperations(System.Int32)
+  name: GetRecentOperations(int)
+  href: api/NekoLib.Core.Telemetry.ITelemetrySnapshotSource.html#NekoLib_Core_Telemetry_ITelemetrySnapshotSource_GetRecentOperations_System_Int32_
+  commentId: M:NekoLib.Core.Telemetry.ITelemetrySnapshotSource.GetRecentOperations(System.Int32)
+  name.vb: GetRecentOperations(Integer)
+  fullName: NekoLib.Core.Telemetry.ITelemetrySnapshotSource.GetRecentOperations(int)
+  fullName.vb: NekoLib.Core.Telemetry.ITelemetrySnapshotSource.GetRecentOperations(Integer)
+  nameWithType: ITelemetrySnapshotSource.GetRecentOperations(int)
+  nameWithType.vb: ITelemetrySnapshotSource.GetRecentOperations(Integer)
+- uid: NekoLib.Core.Telemetry.ITelemetrySnapshotSource.GetRecentOperations*
+  name: GetRecentOperations
+  href: api/NekoLib.Core.Telemetry.ITelemetrySnapshotSource.html#NekoLib_Core_Telemetry_ITelemetrySnapshotSource_GetRecentOperations_
+  commentId: Overload:NekoLib.Core.Telemetry.ITelemetrySnapshotSource.GetRecentOperations
+  fullName: NekoLib.Core.Telemetry.ITelemetrySnapshotSource.GetRecentOperations
+  nameWithType: ITelemetrySnapshotSource.GetRecentOperations
+- uid: NekoLib.Core.Telemetry.NullTelemetry
+  name: NullTelemetry
+  href: api/NekoLib.Core.Telemetry.NullTelemetry.html
+  commentId: T:NekoLib.Core.Telemetry.NullTelemetry
+  fullName: NekoLib.Core.Telemetry.NullTelemetry
+  nameWithType: NullTelemetry
+- uid: NekoLib.Core.Telemetry.NullTelemetry.GetRecentOperations(System.Int32)
+  name: GetRecentOperations(int)
+  href: api/NekoLib.Core.Telemetry.NullTelemetry.html#NekoLib_Core_Telemetry_NullTelemetry_GetRecentOperations_System_Int32_
+  commentId: M:NekoLib.Core.Telemetry.NullTelemetry.GetRecentOperations(System.Int32)
+  name.vb: GetRecentOperations(Integer)
+  fullName: NekoLib.Core.Telemetry.NullTelemetry.GetRecentOperations(int)
+  fullName.vb: NekoLib.Core.Telemetry.NullTelemetry.GetRecentOperations(Integer)
+  nameWithType: NullTelemetry.GetRecentOperations(int)
+  nameWithType.vb: NullTelemetry.GetRecentOperations(Integer)
+- uid: NekoLib.Core.Telemetry.NullTelemetry.GetRecentOperations*
+  name: GetRecentOperations
+  href: api/NekoLib.Core.Telemetry.NullTelemetry.html#NekoLib_Core_Telemetry_NullTelemetry_GetRecentOperations_
+  commentId: Overload:NekoLib.Core.Telemetry.NullTelemetry.GetRecentOperations
+  fullName: NekoLib.Core.Telemetry.NullTelemetry.GetRecentOperations
+  nameWithType: NullTelemetry.GetRecentOperations
+- uid: NekoLib.Core.Telemetry.NullTelemetry.Instance
+  name: Instance
+  href: api/NekoLib.Core.Telemetry.NullTelemetry.html#NekoLib_Core_Telemetry_NullTelemetry_Instance
+  commentId: F:NekoLib.Core.Telemetry.NullTelemetry.Instance
+  fullName: NekoLib.Core.Telemetry.NullTelemetry.Instance
+  nameWithType: NullTelemetry.Instance
+- uid: NekoLib.Core.Telemetry.NullTelemetry.StartOperation(System.String,System.String,System.String,System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.Object})
+  name: StartOperation(string, string, string?, string?, IReadOnlyDictionary<string, object>?)
+  href: api/NekoLib.Core.Telemetry.NullTelemetry.html#NekoLib_Core_Telemetry_NullTelemetry_StartOperation_System_String_System_String_System_String_System_String_System_Collections_Generic_IReadOnlyDictionary_System_String_System_Object__
+  commentId: M:NekoLib.Core.Telemetry.NullTelemetry.StartOperation(System.String,System.String,System.String,System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.Object})
+  name.vb: StartOperation(String, String, String, String, IReadOnlyDictionary(Of String, Object))
+  fullName: NekoLib.Core.Telemetry.NullTelemetry.StartOperation(string, string, string?, string?, System.Collections.Generic.IReadOnlyDictionary<string, object>?)
+  fullName.vb: NekoLib.Core.Telemetry.NullTelemetry.StartOperation(String, String, String, String, System.Collections.Generic.IReadOnlyDictionary(Of String, Object))
+  nameWithType: NullTelemetry.StartOperation(string, string, string?, string?, IReadOnlyDictionary<string, object>?)
+  nameWithType.vb: NullTelemetry.StartOperation(String, String, String, String, IReadOnlyDictionary(Of String, Object))
+- uid: NekoLib.Core.Telemetry.NullTelemetry.StartOperation*
+  name: StartOperation
+  href: api/NekoLib.Core.Telemetry.NullTelemetry.html#NekoLib_Core_Telemetry_NullTelemetry_StartOperation_
+  commentId: Overload:NekoLib.Core.Telemetry.NullTelemetry.StartOperation
+  fullName: NekoLib.Core.Telemetry.NullTelemetry.StartOperation
+  nameWithType: NullTelemetry.StartOperation
+- uid: NekoLib.Core.Telemetry.TelemetryCheckpoint
+  name: TelemetryCheckpoint
+  href: api/NekoLib.Core.Telemetry.TelemetryCheckpoint.html
+  commentId: T:NekoLib.Core.Telemetry.TelemetryCheckpoint
+  fullName: NekoLib.Core.Telemetry.TelemetryCheckpoint
+  nameWithType: TelemetryCheckpoint
+- uid: NekoLib.Core.Telemetry.TelemetryCheckpoint.#ctor(System.String,System.TimeSpan,System.Collections.Generic.IReadOnlyDictionary{System.String,System.Object})
+  name: TelemetryCheckpoint(string, TimeSpan, IReadOnlyDictionary<string, object>?)
+  href: api/NekoLib.Core.Telemetry.TelemetryCheckpoint.html#NekoLib_Core_Telemetry_TelemetryCheckpoint__ctor_System_String_System_TimeSpan_System_Collections_Generic_IReadOnlyDictionary_System_String_System_Object__
+  commentId: M:NekoLib.Core.Telemetry.TelemetryCheckpoint.#ctor(System.String,System.TimeSpan,System.Collections.Generic.IReadOnlyDictionary{System.String,System.Object})
+  name.vb: New(String, TimeSpan, IReadOnlyDictionary(Of String, Object))
+  fullName: NekoLib.Core.Telemetry.TelemetryCheckpoint.TelemetryCheckpoint(string, System.TimeSpan, System.Collections.Generic.IReadOnlyDictionary<string, object>?)
+  fullName.vb: NekoLib.Core.Telemetry.TelemetryCheckpoint.New(String, System.TimeSpan, System.Collections.Generic.IReadOnlyDictionary(Of String, Object))
+  nameWithType: TelemetryCheckpoint.TelemetryCheckpoint(string, TimeSpan, IReadOnlyDictionary<string, object>?)
+  nameWithType.vb: TelemetryCheckpoint.New(String, TimeSpan, IReadOnlyDictionary(Of String, Object))
+- uid: NekoLib.Core.Telemetry.TelemetryCheckpoint.#ctor*
+  name: TelemetryCheckpoint
+  href: api/NekoLib.Core.Telemetry.TelemetryCheckpoint.html#NekoLib_Core_Telemetry_TelemetryCheckpoint__ctor_
+  commentId: Overload:NekoLib.Core.Telemetry.TelemetryCheckpoint.#ctor
+  name.vb: New
+  fullName: NekoLib.Core.Telemetry.TelemetryCheckpoint.TelemetryCheckpoint
+  fullName.vb: NekoLib.Core.Telemetry.TelemetryCheckpoint.New
+  nameWithType: TelemetryCheckpoint.TelemetryCheckpoint
+  nameWithType.vb: TelemetryCheckpoint.New
+- uid: NekoLib.Core.Telemetry.TelemetryCheckpoint.Dimensions
+  name: Dimensions
+  href: api/NekoLib.Core.Telemetry.TelemetryCheckpoint.html#NekoLib_Core_Telemetry_TelemetryCheckpoint_Dimensions
+  commentId: P:NekoLib.Core.Telemetry.TelemetryCheckpoint.Dimensions
+  fullName: NekoLib.Core.Telemetry.TelemetryCheckpoint.Dimensions
+  nameWithType: TelemetryCheckpoint.Dimensions
+- uid: NekoLib.Core.Telemetry.TelemetryCheckpoint.Dimensions*
+  name: Dimensions
+  href: api/NekoLib.Core.Telemetry.TelemetryCheckpoint.html#NekoLib_Core_Telemetry_TelemetryCheckpoint_Dimensions_
+  commentId: Overload:NekoLib.Core.Telemetry.TelemetryCheckpoint.Dimensions
+  fullName: NekoLib.Core.Telemetry.TelemetryCheckpoint.Dimensions
+  nameWithType: TelemetryCheckpoint.Dimensions
+- uid: NekoLib.Core.Telemetry.TelemetryCheckpoint.Elapsed
+  name: Elapsed
+  href: api/NekoLib.Core.Telemetry.TelemetryCheckpoint.html#NekoLib_Core_Telemetry_TelemetryCheckpoint_Elapsed
+  commentId: P:NekoLib.Core.Telemetry.TelemetryCheckpoint.Elapsed
+  fullName: NekoLib.Core.Telemetry.TelemetryCheckpoint.Elapsed
+  nameWithType: TelemetryCheckpoint.Elapsed
+- uid: NekoLib.Core.Telemetry.TelemetryCheckpoint.Elapsed*
+  name: Elapsed
+  href: api/NekoLib.Core.Telemetry.TelemetryCheckpoint.html#NekoLib_Core_Telemetry_TelemetryCheckpoint_Elapsed_
+  commentId: Overload:NekoLib.Core.Telemetry.TelemetryCheckpoint.Elapsed
+  fullName: NekoLib.Core.Telemetry.TelemetryCheckpoint.Elapsed
+  nameWithType: TelemetryCheckpoint.Elapsed
+- uid: NekoLib.Core.Telemetry.TelemetryCheckpoint.Name
+  name: Name
+  href: api/NekoLib.Core.Telemetry.TelemetryCheckpoint.html#NekoLib_Core_Telemetry_TelemetryCheckpoint_Name
+  commentId: P:NekoLib.Core.Telemetry.TelemetryCheckpoint.Name
+  fullName: NekoLib.Core.Telemetry.TelemetryCheckpoint.Name
+  nameWithType: TelemetryCheckpoint.Name
+- uid: NekoLib.Core.Telemetry.TelemetryCheckpoint.Name*
+  name: Name
+  href: api/NekoLib.Core.Telemetry.TelemetryCheckpoint.html#NekoLib_Core_Telemetry_TelemetryCheckpoint_Name_
+  commentId: Overload:NekoLib.Core.Telemetry.TelemetryCheckpoint.Name
+  fullName: NekoLib.Core.Telemetry.TelemetryCheckpoint.Name
+  nameWithType: TelemetryCheckpoint.Name
+- uid: NekoLib.Core.Telemetry.TelemetryOperation
+  name: TelemetryOperation
+  href: api/NekoLib.Core.Telemetry.TelemetryOperation.html
+  commentId: T:NekoLib.Core.Telemetry.TelemetryOperation
+  fullName: NekoLib.Core.Telemetry.TelemetryOperation
+  nameWithType: TelemetryOperation
+- uid: NekoLib.Core.Telemetry.TelemetryOperation.#ctor(System.DateTime,System.String,System.String,System.String,System.String,NekoLib.Core.Telemetry.TelemetryOutcome,System.TimeSpan,System.Collections.Generic.IReadOnlyList{NekoLib.Core.Telemetry.TelemetryCheckpoint},System.Collections.Generic.IReadOnlyDictionary{System.String,System.Object},System.Collections.Generic.IReadOnlyDictionary{System.String,System.Double})
+  name: TelemetryOperation(DateTime, string, string, string, string?, TelemetryOutcome, TimeSpan, IReadOnlyList<TelemetryCheckpoint>?, IReadOnlyDictionary<string, object>?, IReadOnlyDictionary<string, double>?)
+  href: api/NekoLib.Core.Telemetry.TelemetryOperation.html#NekoLib_Core_Telemetry_TelemetryOperation__ctor_System_DateTime_System_String_System_String_System_String_System_String_NekoLib_Core_Telemetry_TelemetryOutcome_System_TimeSpan_System_Collections_Generic_IReadOnlyList_NekoLib_Core_Telemetry_TelemetryCheckpoint__System_Collections_Generic_IReadOnlyDictionary_System_String_System_Object__System_Collections_Generic_IReadOnlyDictionary_System_String_System_Double__
+  commentId: M:NekoLib.Core.Telemetry.TelemetryOperation.#ctor(System.DateTime,System.String,System.String,System.String,System.String,NekoLib.Core.Telemetry.TelemetryOutcome,System.TimeSpan,System.Collections.Generic.IReadOnlyList{NekoLib.Core.Telemetry.TelemetryCheckpoint},System.Collections.Generic.IReadOnlyDictionary{System.String,System.Object},System.Collections.Generic.IReadOnlyDictionary{System.String,System.Double})
+  name.vb: New(Date, String, String, String, String, TelemetryOutcome, TimeSpan, IReadOnlyList(Of TelemetryCheckpoint), IReadOnlyDictionary(Of String, Object), IReadOnlyDictionary(Of String, Double))
+  fullName: NekoLib.Core.Telemetry.TelemetryOperation.TelemetryOperation(System.DateTime, string, string, string, string?, NekoLib.Core.Telemetry.TelemetryOutcome, System.TimeSpan, System.Collections.Generic.IReadOnlyList<NekoLib.Core.Telemetry.TelemetryCheckpoint>?, System.Collections.Generic.IReadOnlyDictionary<string, object>?, System.Collections.Generic.IReadOnlyDictionary<string, double>?)
+  fullName.vb: NekoLib.Core.Telemetry.TelemetryOperation.New(Date, String, String, String, String, NekoLib.Core.Telemetry.TelemetryOutcome, System.TimeSpan, System.Collections.Generic.IReadOnlyList(Of NekoLib.Core.Telemetry.TelemetryCheckpoint), System.Collections.Generic.IReadOnlyDictionary(Of String, Object), System.Collections.Generic.IReadOnlyDictionary(Of String, Double))
+  nameWithType: TelemetryOperation.TelemetryOperation(DateTime, string, string, string, string?, TelemetryOutcome, TimeSpan, IReadOnlyList<TelemetryCheckpoint>?, IReadOnlyDictionary<string, object>?, IReadOnlyDictionary<string, double>?)
+  nameWithType.vb: TelemetryOperation.New(Date, String, String, String, String, TelemetryOutcome, TimeSpan, IReadOnlyList(Of TelemetryCheckpoint), IReadOnlyDictionary(Of String, Object), IReadOnlyDictionary(Of String, Double))
+- uid: NekoLib.Core.Telemetry.TelemetryOperation.#ctor*
+  name: TelemetryOperation
+  href: api/NekoLib.Core.Telemetry.TelemetryOperation.html#NekoLib_Core_Telemetry_TelemetryOperation__ctor_
+  commentId: Overload:NekoLib.Core.Telemetry.TelemetryOperation.#ctor
+  name.vb: New
+  fullName: NekoLib.Core.Telemetry.TelemetryOperation.TelemetryOperation
+  fullName.vb: NekoLib.Core.Telemetry.TelemetryOperation.New
+  nameWithType: TelemetryOperation.TelemetryOperation
+  nameWithType.vb: TelemetryOperation.New
+- uid: NekoLib.Core.Telemetry.TelemetryOperation.Checkpoints
+  name: Checkpoints
+  href: api/NekoLib.Core.Telemetry.TelemetryOperation.html#NekoLib_Core_Telemetry_TelemetryOperation_Checkpoints
+  commentId: P:NekoLib.Core.Telemetry.TelemetryOperation.Checkpoints
+  fullName: NekoLib.Core.Telemetry.TelemetryOperation.Checkpoints
+  nameWithType: TelemetryOperation.Checkpoints
+- uid: NekoLib.Core.Telemetry.TelemetryOperation.Checkpoints*
+  name: Checkpoints
+  href: api/NekoLib.Core.Telemetry.TelemetryOperation.html#NekoLib_Core_Telemetry_TelemetryOperation_Checkpoints_
+  commentId: Overload:NekoLib.Core.Telemetry.TelemetryOperation.Checkpoints
+  fullName: NekoLib.Core.Telemetry.TelemetryOperation.Checkpoints
+  nameWithType: TelemetryOperation.Checkpoints
+- uid: NekoLib.Core.Telemetry.TelemetryOperation.Dimensions
+  name: Dimensions
+  href: api/NekoLib.Core.Telemetry.TelemetryOperation.html#NekoLib_Core_Telemetry_TelemetryOperation_Dimensions
+  commentId: P:NekoLib.Core.Telemetry.TelemetryOperation.Dimensions
+  fullName: NekoLib.Core.Telemetry.TelemetryOperation.Dimensions
+  nameWithType: TelemetryOperation.Dimensions
+- uid: NekoLib.Core.Telemetry.TelemetryOperation.Dimensions*
+  name: Dimensions
+  href: api/NekoLib.Core.Telemetry.TelemetryOperation.html#NekoLib_Core_Telemetry_TelemetryOperation_Dimensions_
+  commentId: Overload:NekoLib.Core.Telemetry.TelemetryOperation.Dimensions
+  fullName: NekoLib.Core.Telemetry.TelemetryOperation.Dimensions
+  nameWithType: TelemetryOperation.Dimensions
+- uid: NekoLib.Core.Telemetry.TelemetryOperation.Duration
+  name: Duration
+  href: api/NekoLib.Core.Telemetry.TelemetryOperation.html#NekoLib_Core_Telemetry_TelemetryOperation_Duration
+  commentId: P:NekoLib.Core.Telemetry.TelemetryOperation.Duration
+  fullName: NekoLib.Core.Telemetry.TelemetryOperation.Duration
+  nameWithType: TelemetryOperation.Duration
+- uid: NekoLib.Core.Telemetry.TelemetryOperation.Duration*
+  name: Duration
+  href: api/NekoLib.Core.Telemetry.TelemetryOperation.html#NekoLib_Core_Telemetry_TelemetryOperation_Duration_
+  commentId: Overload:NekoLib.Core.Telemetry.TelemetryOperation.Duration
+  fullName: NekoLib.Core.Telemetry.TelemetryOperation.Duration
+  nameWithType: TelemetryOperation.Duration
+- uid: NekoLib.Core.Telemetry.TelemetryOperation.Measurements
+  name: Measurements
+  href: api/NekoLib.Core.Telemetry.TelemetryOperation.html#NekoLib_Core_Telemetry_TelemetryOperation_Measurements
+  commentId: P:NekoLib.Core.Telemetry.TelemetryOperation.Measurements
+  fullName: NekoLib.Core.Telemetry.TelemetryOperation.Measurements
+  nameWithType: TelemetryOperation.Measurements
+- uid: NekoLib.Core.Telemetry.TelemetryOperation.Measurements*
+  name: Measurements
+  href: api/NekoLib.Core.Telemetry.TelemetryOperation.html#NekoLib_Core_Telemetry_TelemetryOperation_Measurements_
+  commentId: Overload:NekoLib.Core.Telemetry.TelemetryOperation.Measurements
+  fullName: NekoLib.Core.Telemetry.TelemetryOperation.Measurements
+  nameWithType: TelemetryOperation.Measurements
+- uid: NekoLib.Core.Telemetry.TelemetryOperation.Module
+  name: Module
+  href: api/NekoLib.Core.Telemetry.TelemetryOperation.html#NekoLib_Core_Telemetry_TelemetryOperation_Module
+  commentId: P:NekoLib.Core.Telemetry.TelemetryOperation.Module
+  fullName: NekoLib.Core.Telemetry.TelemetryOperation.Module
+  nameWithType: TelemetryOperation.Module
+- uid: NekoLib.Core.Telemetry.TelemetryOperation.Module*
+  name: Module
+  href: api/NekoLib.Core.Telemetry.TelemetryOperation.html#NekoLib_Core_Telemetry_TelemetryOperation_Module_
+  commentId: Overload:NekoLib.Core.Telemetry.TelemetryOperation.Module
+  fullName: NekoLib.Core.Telemetry.TelemetryOperation.Module
+  nameWithType: TelemetryOperation.Module
+- uid: NekoLib.Core.Telemetry.TelemetryOperation.Name
+  name: Name
+  href: api/NekoLib.Core.Telemetry.TelemetryOperation.html#NekoLib_Core_Telemetry_TelemetryOperation_Name
+  commentId: P:NekoLib.Core.Telemetry.TelemetryOperation.Name
+  fullName: NekoLib.Core.Telemetry.TelemetryOperation.Name
+  nameWithType: TelemetryOperation.Name
+- uid: NekoLib.Core.Telemetry.TelemetryOperation.Name*
+  name: Name
+  href: api/NekoLib.Core.Telemetry.TelemetryOperation.html#NekoLib_Core_Telemetry_TelemetryOperation_Name_
+  commentId: Overload:NekoLib.Core.Telemetry.TelemetryOperation.Name
+  fullName: NekoLib.Core.Telemetry.TelemetryOperation.Name
+  nameWithType: TelemetryOperation.Name
+- uid: NekoLib.Core.Telemetry.TelemetryOperation.OperationId
+  name: OperationId
+  href: api/NekoLib.Core.Telemetry.TelemetryOperation.html#NekoLib_Core_Telemetry_TelemetryOperation_OperationId
+  commentId: P:NekoLib.Core.Telemetry.TelemetryOperation.OperationId
+  fullName: NekoLib.Core.Telemetry.TelemetryOperation.OperationId
+  nameWithType: TelemetryOperation.OperationId
+- uid: NekoLib.Core.Telemetry.TelemetryOperation.OperationId*
+  name: OperationId
+  href: api/NekoLib.Core.Telemetry.TelemetryOperation.html#NekoLib_Core_Telemetry_TelemetryOperation_OperationId_
+  commentId: Overload:NekoLib.Core.Telemetry.TelemetryOperation.OperationId
+  fullName: NekoLib.Core.Telemetry.TelemetryOperation.OperationId
+  nameWithType: TelemetryOperation.OperationId
+- uid: NekoLib.Core.Telemetry.TelemetryOperation.Outcome
+  name: Outcome
+  href: api/NekoLib.Core.Telemetry.TelemetryOperation.html#NekoLib_Core_Telemetry_TelemetryOperation_Outcome
+  commentId: P:NekoLib.Core.Telemetry.TelemetryOperation.Outcome
+  fullName: NekoLib.Core.Telemetry.TelemetryOperation.Outcome
+  nameWithType: TelemetryOperation.Outcome
+- uid: NekoLib.Core.Telemetry.TelemetryOperation.Outcome*
+  name: Outcome
+  href: api/NekoLib.Core.Telemetry.TelemetryOperation.html#NekoLib_Core_Telemetry_TelemetryOperation_Outcome_
+  commentId: Overload:NekoLib.Core.Telemetry.TelemetryOperation.Outcome
+  fullName: NekoLib.Core.Telemetry.TelemetryOperation.Outcome
+  nameWithType: TelemetryOperation.Outcome
+- uid: NekoLib.Core.Telemetry.TelemetryOperation.ParentOperationId
+  name: ParentOperationId
+  href: api/NekoLib.Core.Telemetry.TelemetryOperation.html#NekoLib_Core_Telemetry_TelemetryOperation_ParentOperationId
+  commentId: P:NekoLib.Core.Telemetry.TelemetryOperation.ParentOperationId
+  fullName: NekoLib.Core.Telemetry.TelemetryOperation.ParentOperationId
+  nameWithType: TelemetryOperation.ParentOperationId
+- uid: NekoLib.Core.Telemetry.TelemetryOperation.ParentOperationId*
+  name: ParentOperationId
+  href: api/NekoLib.Core.Telemetry.TelemetryOperation.html#NekoLib_Core_Telemetry_TelemetryOperation_ParentOperationId_
+  commentId: Overload:NekoLib.Core.Telemetry.TelemetryOperation.ParentOperationId
+  fullName: NekoLib.Core.Telemetry.TelemetryOperation.ParentOperationId
+  nameWithType: TelemetryOperation.ParentOperationId
+- uid: NekoLib.Core.Telemetry.TelemetryOperation.StartedUtc
+  name: StartedUtc
+  href: api/NekoLib.Core.Telemetry.TelemetryOperation.html#NekoLib_Core_Telemetry_TelemetryOperation_StartedUtc
+  commentId: P:NekoLib.Core.Telemetry.TelemetryOperation.StartedUtc
+  fullName: NekoLib.Core.Telemetry.TelemetryOperation.StartedUtc
+  nameWithType: TelemetryOperation.StartedUtc
+- uid: NekoLib.Core.Telemetry.TelemetryOperation.StartedUtc*
+  name: StartedUtc
+  href: api/NekoLib.Core.Telemetry.TelemetryOperation.html#NekoLib_Core_Telemetry_TelemetryOperation_StartedUtc_
+  commentId: Overload:NekoLib.Core.Telemetry.TelemetryOperation.StartedUtc
+  fullName: NekoLib.Core.Telemetry.TelemetryOperation.StartedUtc
+  nameWithType: TelemetryOperation.StartedUtc
+- uid: NekoLib.Core.Telemetry.TelemetryOutcome
+  name: TelemetryOutcome
+  href: api/NekoLib.Core.Telemetry.TelemetryOutcome.html
+  commentId: T:NekoLib.Core.Telemetry.TelemetryOutcome
+  fullName: NekoLib.Core.Telemetry.TelemetryOutcome
+  nameWithType: TelemetryOutcome
+- uid: NekoLib.Core.Telemetry.TelemetryOutcome.Cancelled
+  name: Cancelled
+  href: api/NekoLib.Core.Telemetry.TelemetryOutcome.html#NekoLib_Core_Telemetry_TelemetryOutcome_Cancelled
+  commentId: F:NekoLib.Core.Telemetry.TelemetryOutcome.Cancelled
+  fullName: NekoLib.Core.Telemetry.TelemetryOutcome.Cancelled
+  nameWithType: TelemetryOutcome.Cancelled
+- uid: NekoLib.Core.Telemetry.TelemetryOutcome.Failed
+  name: Failed
+  href: api/NekoLib.Core.Telemetry.TelemetryOutcome.html#NekoLib_Core_Telemetry_TelemetryOutcome_Failed
+  commentId: F:NekoLib.Core.Telemetry.TelemetryOutcome.Failed
+  fullName: NekoLib.Core.Telemetry.TelemetryOutcome.Failed
+  nameWithType: TelemetryOutcome.Failed
+- uid: NekoLib.Core.Telemetry.TelemetryOutcome.Succeeded
+  name: Succeeded
+  href: api/NekoLib.Core.Telemetry.TelemetryOutcome.html#NekoLib_Core_Telemetry_TelemetryOutcome_Succeeded
+  commentId: F:NekoLib.Core.Telemetry.TelemetryOutcome.Succeeded
+  fullName: NekoLib.Core.Telemetry.TelemetryOutcome.Succeeded
+  nameWithType: TelemetryOutcome.Succeeded
+- uid: NekoLib.Core.Telemetry.TelemetryOutcome.Unknown
+  name: Unknown
+  href: api/NekoLib.Core.Telemetry.TelemetryOutcome.html#NekoLib_Core_Telemetry_TelemetryOutcome_Unknown
+  commentId: F:NekoLib.Core.Telemetry.TelemetryOutcome.Unknown
+  fullName: NekoLib.Core.Telemetry.TelemetryOutcome.Unknown
+  nameWithType: TelemetryOutcome.Unknown

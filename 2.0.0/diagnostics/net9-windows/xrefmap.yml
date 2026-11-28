@@ -1,0 +1,72 @@
+### YamlMime:XRefMap
+sorted: true
+references:
+- uid: NekoLib.Diagnostics.Windows
+  name: NekoLib.Diagnostics.Windows
+  href: api/NekoLib.Diagnostics.Windows.html
+  commentId: N:NekoLib.Diagnostics.Windows
+  fullName: NekoLib.Diagnostics.Windows
+  nameWithType: NekoLib.Diagnostics.Windows
+- uid: NekoLib.Diagnostics.Windows.CrashSuppressor
+  name: CrashSuppressor
+  href: api/NekoLib.Diagnostics.Windows.CrashSuppressor.html
+  commentId: T:NekoLib.Diagnostics.Windows.CrashSuppressor
+  fullName: NekoLib.Diagnostics.Windows.CrashSuppressor
+  nameWithType: CrashSuppressor
+- uid: NekoLib.Diagnostics.Windows.CrashSuppressor.Enable
+  name: Enable()
+  href: api/NekoLib.Diagnostics.Windows.CrashSuppressor.html#NekoLib_Diagnostics_Windows_CrashSuppressor_Enable
+  commentId: M:NekoLib.Diagnostics.Windows.CrashSuppressor.Enable
+  fullName: NekoLib.Diagnostics.Windows.CrashSuppressor.Enable()
+  nameWithType: CrashSuppressor.Enable()
+- uid: NekoLib.Diagnostics.Windows.CrashSuppressor.Enable*
+  name: Enable
+  href: api/NekoLib.Diagnostics.Windows.CrashSuppressor.html#NekoLib_Diagnostics_Windows_CrashSuppressor_Enable_
+  commentId: Overload:NekoLib.Diagnostics.Windows.CrashSuppressor.Enable
+  fullName: NekoLib.Diagnostics.Windows.CrashSuppressor.Enable
+  nameWithType: CrashSuppressor.Enable
+- uid: NekoLib.Diagnostics.Windows.WindowsCrash
+  name: WindowsCrash
+  href: api/NekoLib.Diagnostics.Windows.WindowsCrash.html
+  commentId: T:NekoLib.Diagnostics.Windows.WindowsCrash
+  fullName: NekoLib.Diagnostics.Windows.WindowsCrash
+  nameWithType: WindowsCrash
+- uid: NekoLib.Diagnostics.Windows.WindowsCrash.HookWinForms
+  name: HookWinForms()
+  href: api/NekoLib.Diagnostics.Windows.WindowsCrash.html#NekoLib_Diagnostics_Windows_WindowsCrash_HookWinForms
+  commentId: M:NekoLib.Diagnostics.Windows.WindowsCrash.HookWinForms
+  fullName: NekoLib.Diagnostics.Windows.WindowsCrash.HookWinForms()
+  nameWithType: WindowsCrash.HookWinForms()
+- uid: NekoLib.Diagnostics.Windows.WindowsCrash.HookWinForms*
+  name: HookWinForms
+  href: api/NekoLib.Diagnostics.Windows.WindowsCrash.html#NekoLib_Diagnostics_Windows_WindowsCrash_HookWinForms_
+  commentId: Overload:NekoLib.Diagnostics.Windows.WindowsCrash.HookWinForms
+  fullName: NekoLib.Diagnostics.Windows.WindowsCrash.HookWinForms
+  nameWithType: WindowsCrash.HookWinForms
+- uid: NekoLib.Diagnostics.Windows.WindowsCrash.HookWpf(System.Windows.Threading.Dispatcher,System.Boolean)
+  name: HookWpf(Dispatcher, bool)
+  href: api/NekoLib.Diagnostics.Windows.WindowsCrash.html#NekoLib_Diagnostics_Windows_WindowsCrash_HookWpf_System_Windows_Threading_Dispatcher_System_Boolean_
+  commentId: M:NekoLib.Diagnostics.Windows.WindowsCrash.HookWpf(System.Windows.Threading.Dispatcher,System.Boolean)
+  name.vb: HookWpf(Dispatcher, Boolean)
+  fullName: NekoLib.Diagnostics.Windows.WindowsCrash.HookWpf(System.Windows.Threading.Dispatcher, bool)
+  fullName.vb: NekoLib.Diagnostics.Windows.WindowsCrash.HookWpf(System.Windows.Threading.Dispatcher, Boolean)
+  nameWithType: WindowsCrash.HookWpf(Dispatcher, bool)
+  nameWithType.vb: WindowsCrash.HookWpf(Dispatcher, Boolean)
+- uid: NekoLib.Diagnostics.Windows.WindowsCrash.HookWpf*
+  name: HookWpf
+  href: api/NekoLib.Diagnostics.Windows.WindowsCrash.html#NekoLib_Diagnostics_Windows_WindowsCrash_HookWpf_
+  commentId: Overload:NekoLib.Diagnostics.Windows.WindowsCrash.HookWpf
+  fullName: NekoLib.Diagnostics.Windows.WindowsCrash.HookWpf
+  nameWithType: WindowsCrash.HookWpf
+- uid: NekoLib.Diagnostics.Windows.WindowsCrash.UseMiniDump(NekoLib.Diagnostics.CrashHandlerOptions)
+  name: UseMiniDump(CrashHandlerOptions)
+  href: api/NekoLib.Diagnostics.Windows.WindowsCrash.html#NekoLib_Diagnostics_Windows_WindowsCrash_UseMiniDump_NekoLib_Diagnostics_CrashHandlerOptions_
+  commentId: M:NekoLib.Diagnostics.Windows.WindowsCrash.UseMiniDump(NekoLib.Diagnostics.CrashHandlerOptions)
+  fullName: NekoLib.Diagnostics.Windows.WindowsCrash.UseMiniDump(NekoLib.Diagnostics.CrashHandlerOptions)
+  nameWithType: WindowsCrash.UseMiniDump(CrashHandlerOptions)
+- uid: NekoLib.Diagnostics.Windows.WindowsCrash.UseMiniDump*
+  name: UseMiniDump
+  href: api/NekoLib.Diagnostics.Windows.WindowsCrash.html#NekoLib_Diagnostics_Windows_WindowsCrash_UseMiniDump_
+  commentId: Overload:NekoLib.Diagnostics.Windows.WindowsCrash.UseMiniDump
+  fullName: NekoLib.Diagnostics.Windows.WindowsCrash.UseMiniDump
+  nameWithType: WindowsCrash.UseMiniDump

@@ -1,0 +1,1536 @@
+### YamlMime:XRefMap
+sorted: true
+references:
+- uid: NekoLib.Devices.Core.Abstractions
+  name: NekoLib.Devices.Core.Abstractions
+  href: api/NekoLib.Devices.Core.Abstractions.html
+  commentId: N:NekoLib.Devices.Core.Abstractions
+  fullName: NekoLib.Devices.Core.Abstractions
+  nameWithType: NekoLib.Devices.Core.Abstractions
+- uid: NekoLib.Devices.Core.Abstractions.Checksum
+  name: Checksum
+  href: api/NekoLib.Devices.Core.Abstractions.Checksum.html
+  commentId: T:NekoLib.Devices.Core.Abstractions.Checksum
+  fullName: NekoLib.Devices.Core.Abstractions.Checksum
+  nameWithType: Checksum
+- uid: NekoLib.Devices.Core.Abstractions.Checksum.Sum(System.Byte[])
+  name: Sum(params byte[])
+  href: api/NekoLib.Devices.Core.Abstractions.Checksum.html#NekoLib_Devices_Core_Abstractions_Checksum_Sum_System_Byte___
+  commentId: M:NekoLib.Devices.Core.Abstractions.Checksum.Sum(System.Byte[])
+  name.vb: Sum(ParamArray Byte())
+  fullName: NekoLib.Devices.Core.Abstractions.Checksum.Sum(params byte[])
+  fullName.vb: NekoLib.Devices.Core.Abstractions.Checksum.Sum(ParamArray Byte())
+  nameWithType: Checksum.Sum(params byte[])
+  nameWithType.vb: Checksum.Sum(ParamArray Byte())
+- uid: NekoLib.Devices.Core.Abstractions.Checksum.Sum*
+  name: Sum
+  href: api/NekoLib.Devices.Core.Abstractions.Checksum.html#NekoLib_Devices_Core_Abstractions_Checksum_Sum_
+  commentId: Overload:NekoLib.Devices.Core.Abstractions.Checksum.Sum
+  fullName: NekoLib.Devices.Core.Abstractions.Checksum.Sum
+  nameWithType: Checksum.Sum
+- uid: NekoLib.Devices.Core.Abstractions.Checksum.Xor(System.Byte[])
+  name: Xor(params byte[])
+  href: api/NekoLib.Devices.Core.Abstractions.Checksum.html#NekoLib_Devices_Core_Abstractions_Checksum_Xor_System_Byte___
+  commentId: M:NekoLib.Devices.Core.Abstractions.Checksum.Xor(System.Byte[])
+  name.vb: Xor(ParamArray Byte())
+  fullName: NekoLib.Devices.Core.Abstractions.Checksum.Xor(params byte[])
+  fullName.vb: NekoLib.Devices.Core.Abstractions.Checksum.Xor(ParamArray Byte())
+  nameWithType: Checksum.Xor(params byte[])
+  nameWithType.vb: Checksum.Xor(ParamArray Byte())
+- uid: NekoLib.Devices.Core.Abstractions.Checksum.Xor*
+  name: Xor
+  href: api/NekoLib.Devices.Core.Abstractions.Checksum.html#NekoLib_Devices_Core_Abstractions_Checksum_Xor_
+  commentId: Overload:NekoLib.Devices.Core.Abstractions.Checksum.Xor
+  fullName: NekoLib.Devices.Core.Abstractions.Checksum.Xor
+  nameWithType: Checksum.Xor
+- uid: NekoLib.Devices.Core.Abstractions.ControllerModel
+  name: ControllerModel
+  href: api/NekoLib.Devices.Core.Abstractions.ControllerModel.html
+  commentId: T:NekoLib.Devices.Core.Abstractions.ControllerModel
+  fullName: NekoLib.Devices.Core.Abstractions.ControllerModel
+  nameWithType: ControllerModel
+- uid: NekoLib.Devices.Core.Abstractions.ControllerModel.Controller2018
+  name: Controller2018
+  href: api/NekoLib.Devices.Core.Abstractions.ControllerModel.html#NekoLib_Devices_Core_Abstractions_ControllerModel_Controller2018
+  commentId: F:NekoLib.Devices.Core.Abstractions.ControllerModel.Controller2018
+  fullName: NekoLib.Devices.Core.Abstractions.ControllerModel.Controller2018
+  nameWithType: ControllerModel.Controller2018
+- uid: NekoLib.Devices.Core.Abstractions.ControllerModel.Controller2023
+  name: Controller2023
+  href: api/NekoLib.Devices.Core.Abstractions.ControllerModel.html#NekoLib_Devices_Core_Abstractions_ControllerModel_Controller2023
+  commentId: F:NekoLib.Devices.Core.Abstractions.ControllerModel.Controller2023
+  fullName: NekoLib.Devices.Core.Abstractions.ControllerModel.Controller2023
+  nameWithType: ControllerModel.Controller2023
+- uid: NekoLib.Devices.Core.Abstractions.ControllerModel.ControllerBalanca
+  name: ControllerBalanca
+  href: api/NekoLib.Devices.Core.Abstractions.ControllerModel.html#NekoLib_Devices_Core_Abstractions_ControllerModel_ControllerBalanca
+  commentId: F:NekoLib.Devices.Core.Abstractions.ControllerModel.ControllerBalanca
+  fullName: NekoLib.Devices.Core.Abstractions.ControllerModel.ControllerBalanca
+  nameWithType: ControllerModel.ControllerBalanca
+- uid: NekoLib.Devices.Core.Abstractions.ControllerModel.ControllerLocker
+  name: ControllerLocker
+  href: api/NekoLib.Devices.Core.Abstractions.ControllerModel.html#NekoLib_Devices_Core_Abstractions_ControllerModel_ControllerLocker
+  commentId: F:NekoLib.Devices.Core.Abstractions.ControllerModel.ControllerLocker
+  fullName: NekoLib.Devices.Core.Abstractions.ControllerModel.ControllerLocker
+  nameWithType: ControllerModel.ControllerLocker
+- uid: NekoLib.Devices.Core.Abstractions.ControllerModel.ControllerLockerKer
+  name: ControllerLockerKer
+  href: api/NekoLib.Devices.Core.Abstractions.ControllerModel.html#NekoLib_Devices_Core_Abstractions_ControllerModel_ControllerLockerKer
+  commentId: F:NekoLib.Devices.Core.Abstractions.ControllerModel.ControllerLockerKer
+  fullName: NekoLib.Devices.Core.Abstractions.ControllerModel.ControllerLockerKer
+  nameWithType: ControllerModel.ControllerLockerKer
+- uid: NekoLib.Devices.Core.Abstractions.ControllerModel.ControllerRaw
+  name: ControllerRaw
+  href: api/NekoLib.Devices.Core.Abstractions.ControllerModel.html#NekoLib_Devices_Core_Abstractions_ControllerModel_ControllerRaw
+  commentId: F:NekoLib.Devices.Core.Abstractions.ControllerModel.ControllerRaw
+  fullName: NekoLib.Devices.Core.Abstractions.ControllerModel.ControllerRaw
+  nameWithType: ControllerModel.ControllerRaw
+- uid: NekoLib.Devices.Core.Abstractions.ControllerModel.ControllerUpus
+  name: ControllerUpus
+  href: api/NekoLib.Devices.Core.Abstractions.ControllerModel.html#NekoLib_Devices_Core_Abstractions_ControllerModel_ControllerUpus
+  commentId: F:NekoLib.Devices.Core.Abstractions.ControllerModel.ControllerUpus
+  fullName: NekoLib.Devices.Core.Abstractions.ControllerModel.ControllerUpus
+  nameWithType: ControllerModel.ControllerUpus
+- uid: NekoLib.Devices.Core.Abstractions.HardwareLogHandler
+  name: HardwareLogHandler
+  href: api/NekoLib.Devices.Core.Abstractions.HardwareLogHandler.html
+  commentId: T:NekoLib.Devices.Core.Abstractions.HardwareLogHandler
+  fullName: NekoLib.Devices.Core.Abstractions.HardwareLogHandler
+  nameWithType: HardwareLogHandler
+- uid: NekoLib.Devices.Core.Abstractions.HardwareLogHandler.#ctor(System.Object,System.IntPtr)
+  name: HardwareLogHandler(object, IntPtr)
+  href: api/NekoLib.Devices.Core.Abstractions.HardwareLogHandler.html#NekoLib_Devices_Core_Abstractions_HardwareLogHandler__ctor_System_Object_System_IntPtr_
+  commentId: M:NekoLib.Devices.Core.Abstractions.HardwareLogHandler.#ctor(System.Object,System.IntPtr)
+  name.vb: New(Object, IntPtr)
+  fullName: NekoLib.Devices.Core.Abstractions.HardwareLogHandler.HardwareLogHandler(object, System.IntPtr)
+  fullName.vb: NekoLib.Devices.Core.Abstractions.HardwareLogHandler.New(Object, System.IntPtr)
+  nameWithType: HardwareLogHandler.HardwareLogHandler(object, IntPtr)
+  nameWithType.vb: HardwareLogHandler.New(Object, IntPtr)
+- uid: NekoLib.Devices.Core.Abstractions.HardwareLogHandler.#ctor*
+  name: HardwareLogHandler
+  href: api/NekoLib.Devices.Core.Abstractions.HardwareLogHandler.html#NekoLib_Devices_Core_Abstractions_HardwareLogHandler__ctor_
+  commentId: Overload:NekoLib.Devices.Core.Abstractions.HardwareLogHandler.#ctor
+  name.vb: New
+  fullName: NekoLib.Devices.Core.Abstractions.HardwareLogHandler.HardwareLogHandler
+  fullName.vb: NekoLib.Devices.Core.Abstractions.HardwareLogHandler.New
+  nameWithType: HardwareLogHandler.HardwareLogHandler
+  nameWithType.vb: HardwareLogHandler.New
+- uid: NekoLib.Devices.Core.Abstractions.HardwareLogHandler.BeginInvoke(NekoLib.Devices.Core.Abstractions.LogLevel,System.String,System.AsyncCallback,System.Object)
+  name: BeginInvoke(LogLevel, string, AsyncCallback, object)
+  href: api/NekoLib.Devices.Core.Abstractions.HardwareLogHandler.html#NekoLib_Devices_Core_Abstractions_HardwareLogHandler_BeginInvoke_NekoLib_Devices_Core_Abstractions_LogLevel_System_String_System_AsyncCallback_System_Object_
+  commentId: M:NekoLib.Devices.Core.Abstractions.HardwareLogHandler.BeginInvoke(NekoLib.Devices.Core.Abstractions.LogLevel,System.String,System.AsyncCallback,System.Object)
+  name.vb: BeginInvoke(LogLevel, String, AsyncCallback, Object)
+  fullName: NekoLib.Devices.Core.Abstractions.HardwareLogHandler.BeginInvoke(NekoLib.Devices.Core.Abstractions.LogLevel, string, System.AsyncCallback, object)
+  fullName.vb: NekoLib.Devices.Core.Abstractions.HardwareLogHandler.BeginInvoke(NekoLib.Devices.Core.Abstractions.LogLevel, String, System.AsyncCallback, Object)
+  nameWithType: HardwareLogHandler.BeginInvoke(LogLevel, string, AsyncCallback, object)
+  nameWithType.vb: HardwareLogHandler.BeginInvoke(LogLevel, String, AsyncCallback, Object)
+- uid: NekoLib.Devices.Core.Abstractions.HardwareLogHandler.BeginInvoke*
+  name: BeginInvoke
+  href: api/NekoLib.Devices.Core.Abstractions.HardwareLogHandler.html#NekoLib_Devices_Core_Abstractions_HardwareLogHandler_BeginInvoke_
+  commentId: Overload:NekoLib.Devices.Core.Abstractions.HardwareLogHandler.BeginInvoke
+  fullName: NekoLib.Devices.Core.Abstractions.HardwareLogHandler.BeginInvoke
+  nameWithType: HardwareLogHandler.BeginInvoke
+- uid: NekoLib.Devices.Core.Abstractions.HardwareLogHandler.EndInvoke(System.IAsyncResult)
+  name: EndInvoke(IAsyncResult)
+  href: api/NekoLib.Devices.Core.Abstractions.HardwareLogHandler.html#NekoLib_Devices_Core_Abstractions_HardwareLogHandler_EndInvoke_System_IAsyncResult_
+  commentId: M:NekoLib.Devices.Core.Abstractions.HardwareLogHandler.EndInvoke(System.IAsyncResult)
+  fullName: NekoLib.Devices.Core.Abstractions.HardwareLogHandler.EndInvoke(System.IAsyncResult)
+  nameWithType: HardwareLogHandler.EndInvoke(IAsyncResult)
+- uid: NekoLib.Devices.Core.Abstractions.HardwareLogHandler.EndInvoke*
+  name: EndInvoke
+  href: api/NekoLib.Devices.Core.Abstractions.HardwareLogHandler.html#NekoLib_Devices_Core_Abstractions_HardwareLogHandler_EndInvoke_
+  commentId: Overload:NekoLib.Devices.Core.Abstractions.HardwareLogHandler.EndInvoke
+  fullName: NekoLib.Devices.Core.Abstractions.HardwareLogHandler.EndInvoke
+  nameWithType: HardwareLogHandler.EndInvoke
+- uid: NekoLib.Devices.Core.Abstractions.HardwareLogHandler.Invoke(NekoLib.Devices.Core.Abstractions.LogLevel,System.String)
+  name: Invoke(LogLevel, string)
+  href: api/NekoLib.Devices.Core.Abstractions.HardwareLogHandler.html#NekoLib_Devices_Core_Abstractions_HardwareLogHandler_Invoke_NekoLib_Devices_Core_Abstractions_LogLevel_System_String_
+  commentId: M:NekoLib.Devices.Core.Abstractions.HardwareLogHandler.Invoke(NekoLib.Devices.Core.Abstractions.LogLevel,System.String)
+  name.vb: Invoke(LogLevel, String)
+  fullName: NekoLib.Devices.Core.Abstractions.HardwareLogHandler.Invoke(NekoLib.Devices.Core.Abstractions.LogLevel, string)
+  fullName.vb: NekoLib.Devices.Core.Abstractions.HardwareLogHandler.Invoke(NekoLib.Devices.Core.Abstractions.LogLevel, String)
+  nameWithType: HardwareLogHandler.Invoke(LogLevel, string)
+  nameWithType.vb: HardwareLogHandler.Invoke(LogLevel, String)
+- uid: NekoLib.Devices.Core.Abstractions.HardwareLogHandler.Invoke*
+  name: Invoke
+  href: api/NekoLib.Devices.Core.Abstractions.HardwareLogHandler.html#NekoLib_Devices_Core_Abstractions_HardwareLogHandler_Invoke_
+  commentId: Overload:NekoLib.Devices.Core.Abstractions.HardwareLogHandler.Invoke
+  fullName: NekoLib.Devices.Core.Abstractions.HardwareLogHandler.Invoke
+  nameWithType: HardwareLogHandler.Invoke
+- uid: NekoLib.Devices.Core.Abstractions.HardwareOperation
+  name: HardwareOperation
+  href: api/NekoLib.Devices.Core.Abstractions.HardwareOperation.html
+  commentId: T:NekoLib.Devices.Core.Abstractions.HardwareOperation
+  fullName: NekoLib.Devices.Core.Abstractions.HardwareOperation
+  nameWithType: HardwareOperation
+- uid: NekoLib.Devices.Core.Abstractions.HardwareOperation.#ctor
+  name: HardwareOperation()
+  href: api/NekoLib.Devices.Core.Abstractions.HardwareOperation.html#NekoLib_Devices_Core_Abstractions_HardwareOperation__ctor
+  commentId: M:NekoLib.Devices.Core.Abstractions.HardwareOperation.#ctor
+  name.vb: New()
+  fullName: NekoLib.Devices.Core.Abstractions.HardwareOperation.HardwareOperation()
+  fullName.vb: NekoLib.Devices.Core.Abstractions.HardwareOperation.New()
+  nameWithType: HardwareOperation.HardwareOperation()
+  nameWithType.vb: HardwareOperation.New()
+- uid: NekoLib.Devices.Core.Abstractions.HardwareOperation.#ctor*
+  name: HardwareOperation
+  href: api/NekoLib.Devices.Core.Abstractions.HardwareOperation.html#NekoLib_Devices_Core_Abstractions_HardwareOperation__ctor_
+  commentId: Overload:NekoLib.Devices.Core.Abstractions.HardwareOperation.#ctor
+  name.vb: New
+  fullName: NekoLib.Devices.Core.Abstractions.HardwareOperation.HardwareOperation
+  fullName.vb: NekoLib.Devices.Core.Abstractions.HardwareOperation.New
+  nameWithType: HardwareOperation.HardwareOperation
+  nameWithType.vb: HardwareOperation.New
+- uid: NekoLib.Devices.Core.Abstractions.HardwareOperation.Args
+  name: Args
+  href: api/NekoLib.Devices.Core.Abstractions.HardwareOperation.html#NekoLib_Devices_Core_Abstractions_HardwareOperation_Args
+  commentId: F:NekoLib.Devices.Core.Abstractions.HardwareOperation.Args
+  fullName: NekoLib.Devices.Core.Abstractions.HardwareOperation.Args
+  nameWithType: HardwareOperation.Args
+- uid: NekoLib.Devices.Core.Abstractions.HardwareOperation.Operation
+  name: Operation
+  href: api/NekoLib.Devices.Core.Abstractions.HardwareOperation.html#NekoLib_Devices_Core_Abstractions_HardwareOperation_Operation
+  commentId: F:NekoLib.Devices.Core.Abstractions.HardwareOperation.Operation
+  fullName: NekoLib.Devices.Core.Abstractions.HardwareOperation.Operation
+  nameWithType: HardwareOperation.Operation
+- uid: NekoLib.Devices.Core.Abstractions.HardwareResponse
+  name: HardwareResponse
+  href: api/NekoLib.Devices.Core.Abstractions.HardwareResponse.html
+  commentId: T:NekoLib.Devices.Core.Abstractions.HardwareResponse
+  fullName: NekoLib.Devices.Core.Abstractions.HardwareResponse
+  nameWithType: HardwareResponse
+- uid: NekoLib.Devices.Core.Abstractions.HardwareResponse.#ctor
+  name: HardwareResponse()
+  href: api/NekoLib.Devices.Core.Abstractions.HardwareResponse.html#NekoLib_Devices_Core_Abstractions_HardwareResponse__ctor
+  commentId: M:NekoLib.Devices.Core.Abstractions.HardwareResponse.#ctor
+  name.vb: New()
+  fullName: NekoLib.Devices.Core.Abstractions.HardwareResponse.HardwareResponse()
+  fullName.vb: NekoLib.Devices.Core.Abstractions.HardwareResponse.New()
+  nameWithType: HardwareResponse.HardwareResponse()
+  nameWithType.vb: HardwareResponse.New()
+- uid: NekoLib.Devices.Core.Abstractions.HardwareResponse.#ctor*
+  name: HardwareResponse
+  href: api/NekoLib.Devices.Core.Abstractions.HardwareResponse.html#NekoLib_Devices_Core_Abstractions_HardwareResponse__ctor_
+  commentId: Overload:NekoLib.Devices.Core.Abstractions.HardwareResponse.#ctor
+  name.vb: New
+  fullName: NekoLib.Devices.Core.Abstractions.HardwareResponse.HardwareResponse
+  fullName.vb: NekoLib.Devices.Core.Abstractions.HardwareResponse.New
+  nameWithType: HardwareResponse.HardwareResponse
+  nameWithType.vb: HardwareResponse.New
+- uid: NekoLib.Devices.Core.Abstractions.HardwareResponse.Elapsed
+  name: Elapsed
+  href: api/NekoLib.Devices.Core.Abstractions.HardwareResponse.html#NekoLib_Devices_Core_Abstractions_HardwareResponse_Elapsed
+  commentId: F:NekoLib.Devices.Core.Abstractions.HardwareResponse.Elapsed
+  fullName: NekoLib.Devices.Core.Abstractions.HardwareResponse.Elapsed
+  nameWithType: HardwareResponse.Elapsed
+- uid: NekoLib.Devices.Core.Abstractions.HardwareResponse.Failure
+  name: Failure
+  href: api/NekoLib.Devices.Core.Abstractions.HardwareResponse.html#NekoLib_Devices_Core_Abstractions_HardwareResponse_Failure
+  commentId: F:NekoLib.Devices.Core.Abstractions.HardwareResponse.Failure
+  fullName: NekoLib.Devices.Core.Abstractions.HardwareResponse.Failure
+  nameWithType: HardwareResponse.Failure
+- uid: NekoLib.Devices.Core.Abstractions.HardwareResponse.PrettyText
+  name: PrettyText
+  href: api/NekoLib.Devices.Core.Abstractions.HardwareResponse.html#NekoLib_Devices_Core_Abstractions_HardwareResponse_PrettyText
+  commentId: F:NekoLib.Devices.Core.Abstractions.HardwareResponse.PrettyText
+  fullName: NekoLib.Devices.Core.Abstractions.HardwareResponse.PrettyText
+  nameWithType: HardwareResponse.PrettyText
+- uid: NekoLib.Devices.Core.Abstractions.HardwareResponse.RawBytes
+  name: RawBytes
+  href: api/NekoLib.Devices.Core.Abstractions.HardwareResponse.html#NekoLib_Devices_Core_Abstractions_HardwareResponse_RawBytes
+  commentId: F:NekoLib.Devices.Core.Abstractions.HardwareResponse.RawBytes
+  fullName: NekoLib.Devices.Core.Abstractions.HardwareResponse.RawBytes
+  nameWithType: HardwareResponse.RawBytes
+- uid: NekoLib.Devices.Core.Abstractions.HardwareResponse.RawText
+  name: RawText
+  href: api/NekoLib.Devices.Core.Abstractions.HardwareResponse.html#NekoLib_Devices_Core_Abstractions_HardwareResponse_RawText
+  commentId: F:NekoLib.Devices.Core.Abstractions.HardwareResponse.RawText
+  fullName: NekoLib.Devices.Core.Abstractions.HardwareResponse.RawText
+  nameWithType: HardwareResponse.RawText
+- uid: NekoLib.Devices.Core.Abstractions.HardwareResponse.Request
+  name: Request
+  href: api/NekoLib.Devices.Core.Abstractions.HardwareResponse.html#NekoLib_Devices_Core_Abstractions_HardwareResponse_Request
+  commentId: F:NekoLib.Devices.Core.Abstractions.HardwareResponse.Request
+  fullName: NekoLib.Devices.Core.Abstractions.HardwareResponse.Request
+  nameWithType: HardwareResponse.Request
+- uid: NekoLib.Devices.Core.Abstractions.HardwareResponse.Status
+  name: Status
+  href: api/NekoLib.Devices.Core.Abstractions.HardwareResponse.html#NekoLib_Devices_Core_Abstractions_HardwareResponse_Status
+  commentId: F:NekoLib.Devices.Core.Abstractions.HardwareResponse.Status
+  fullName: NekoLib.Devices.Core.Abstractions.HardwareResponse.Status
+  nameWithType: HardwareResponse.Status
+- uid: NekoLib.Devices.Core.Abstractions.HardwareResponse.Success
+  name: Success
+  href: api/NekoLib.Devices.Core.Abstractions.HardwareResponse.html#NekoLib_Devices_Core_Abstractions_HardwareResponse_Success
+  commentId: F:NekoLib.Devices.Core.Abstractions.HardwareResponse.Success
+  fullName: NekoLib.Devices.Core.Abstractions.HardwareResponse.Success
+  nameWithType: HardwareResponse.Success
+- uid: NekoLib.Devices.Core.Abstractions.IHardwareProtocol
+  name: IHardwareProtocol
+  href: api/NekoLib.Devices.Core.Abstractions.IHardwareProtocol.html
+  commentId: T:NekoLib.Devices.Core.Abstractions.IHardwareProtocol
+  fullName: NekoLib.Devices.Core.Abstractions.IHardwareProtocol
+  nameWithType: IHardwareProtocol
+- uid: NekoLib.Devices.Core.Abstractions.IHardwareProtocol.BuildCommand(NekoLib.Devices.Core.Abstractions.HardwareOperation)
+  name: BuildCommand(HardwareOperation)
+  href: api/NekoLib.Devices.Core.Abstractions.IHardwareProtocol.html#NekoLib_Devices_Core_Abstractions_IHardwareProtocol_BuildCommand_NekoLib_Devices_Core_Abstractions_HardwareOperation_
+  commentId: M:NekoLib.Devices.Core.Abstractions.IHardwareProtocol.BuildCommand(NekoLib.Devices.Core.Abstractions.HardwareOperation)
+  fullName: NekoLib.Devices.Core.Abstractions.IHardwareProtocol.BuildCommand(NekoLib.Devices.Core.Abstractions.HardwareOperation)
+  nameWithType: IHardwareProtocol.BuildCommand(HardwareOperation)
+- uid: NekoLib.Devices.Core.Abstractions.IHardwareProtocol.BuildCommand*
+  name: BuildCommand
+  href: api/NekoLib.Devices.Core.Abstractions.IHardwareProtocol.html#NekoLib_Devices_Core_Abstractions_IHardwareProtocol_BuildCommand_
+  commentId: Overload:NekoLib.Devices.Core.Abstractions.IHardwareProtocol.BuildCommand
+  fullName: NekoLib.Devices.Core.Abstractions.IHardwareProtocol.BuildCommand
+  nameWithType: IHardwareProtocol.BuildCommand
+- uid: NekoLib.Devices.Core.Abstractions.IHardwareProtocol.Model
+  name: Model
+  href: api/NekoLib.Devices.Core.Abstractions.IHardwareProtocol.html#NekoLib_Devices_Core_Abstractions_IHardwareProtocol_Model
+  commentId: P:NekoLib.Devices.Core.Abstractions.IHardwareProtocol.Model
+  fullName: NekoLib.Devices.Core.Abstractions.IHardwareProtocol.Model
+  nameWithType: IHardwareProtocol.Model
+- uid: NekoLib.Devices.Core.Abstractions.IHardwareProtocol.Model*
+  name: Model
+  href: api/NekoLib.Devices.Core.Abstractions.IHardwareProtocol.html#NekoLib_Devices_Core_Abstractions_IHardwareProtocol_Model_
+  commentId: Overload:NekoLib.Devices.Core.Abstractions.IHardwareProtocol.Model
+  fullName: NekoLib.Devices.Core.Abstractions.IHardwareProtocol.Model
+  nameWithType: IHardwareProtocol.Model
+- uid: NekoLib.Devices.Core.Abstractions.IHardwareProtocol.ParseResponse(System.Byte[],NekoLib.Devices.Core.Abstractions.HardwareOperation)
+  name: ParseResponse(byte[]?, HardwareOperation)
+  href: api/NekoLib.Devices.Core.Abstractions.IHardwareProtocol.html#NekoLib_Devices_Core_Abstractions_IHardwareProtocol_ParseResponse_System_Byte___NekoLib_Devices_Core_Abstractions_HardwareOperation_
+  commentId: M:NekoLib.Devices.Core.Abstractions.IHardwareProtocol.ParseResponse(System.Byte[],NekoLib.Devices.Core.Abstractions.HardwareOperation)
+  name.vb: ParseResponse(Byte(), HardwareOperation)
+  fullName: NekoLib.Devices.Core.Abstractions.IHardwareProtocol.ParseResponse(byte[]?, NekoLib.Devices.Core.Abstractions.HardwareOperation)
+  fullName.vb: NekoLib.Devices.Core.Abstractions.IHardwareProtocol.ParseResponse(Byte(), NekoLib.Devices.Core.Abstractions.HardwareOperation)
+  nameWithType: IHardwareProtocol.ParseResponse(byte[]?, HardwareOperation)
+  nameWithType.vb: IHardwareProtocol.ParseResponse(Byte(), HardwareOperation)
+- uid: NekoLib.Devices.Core.Abstractions.IHardwareProtocol.ParseResponse*
+  name: ParseResponse
+  href: api/NekoLib.Devices.Core.Abstractions.IHardwareProtocol.html#NekoLib_Devices_Core_Abstractions_IHardwareProtocol_ParseResponse_
+  commentId: Overload:NekoLib.Devices.Core.Abstractions.IHardwareProtocol.ParseResponse
+  fullName: NekoLib.Devices.Core.Abstractions.IHardwareProtocol.ParseResponse
+  nameWithType: IHardwareProtocol.ParseResponse
+- uid: NekoLib.Devices.Core.Abstractions.IHardwareProtocol.PortConfig
+  name: PortConfig
+  href: api/NekoLib.Devices.Core.Abstractions.IHardwareProtocol.html#NekoLib_Devices_Core_Abstractions_IHardwareProtocol_PortConfig
+  commentId: P:NekoLib.Devices.Core.Abstractions.IHardwareProtocol.PortConfig
+  fullName: NekoLib.Devices.Core.Abstractions.IHardwareProtocol.PortConfig
+  nameWithType: IHardwareProtocol.PortConfig
+- uid: NekoLib.Devices.Core.Abstractions.IHardwareProtocol.PortConfig*
+  name: PortConfig
+  href: api/NekoLib.Devices.Core.Abstractions.IHardwareProtocol.html#NekoLib_Devices_Core_Abstractions_IHardwareProtocol_PortConfig_
+  commentId: Overload:NekoLib.Devices.Core.Abstractions.IHardwareProtocol.PortConfig
+  fullName: NekoLib.Devices.Core.Abstractions.IHardwareProtocol.PortConfig
+  nameWithType: IHardwareProtocol.PortConfig
+- uid: NekoLib.Devices.Core.Abstractions.IProtocolWithLogging
+  name: IProtocolWithLogging
+  href: api/NekoLib.Devices.Core.Abstractions.IProtocolWithLogging.html
+  commentId: T:NekoLib.Devices.Core.Abstractions.IProtocolWithLogging
+  fullName: NekoLib.Devices.Core.Abstractions.IProtocolWithLogging
+  nameWithType: IProtocolWithLogging
+- uid: NekoLib.Devices.Core.Abstractions.IProtocolWithLogging.Log
+  name: Log
+  href: api/NekoLib.Devices.Core.Abstractions.IProtocolWithLogging.html#NekoLib_Devices_Core_Abstractions_IProtocolWithLogging_Log
+  commentId: P:NekoLib.Devices.Core.Abstractions.IProtocolWithLogging.Log
+  fullName: NekoLib.Devices.Core.Abstractions.IProtocolWithLogging.Log
+  nameWithType: IProtocolWithLogging.Log
+- uid: NekoLib.Devices.Core.Abstractions.IProtocolWithLogging.Log*
+  name: Log
+  href: api/NekoLib.Devices.Core.Abstractions.IProtocolWithLogging.html#NekoLib_Devices_Core_Abstractions_IProtocolWithLogging_Log_
+  commentId: Overload:NekoLib.Devices.Core.Abstractions.IProtocolWithLogging.Log
+  fullName: NekoLib.Devices.Core.Abstractions.IProtocolWithLogging.Log
+  nameWithType: IProtocolWithLogging.Log
+- uid: NekoLib.Devices.Core.Abstractions.LogLevel
+  name: LogLevel
+  href: api/NekoLib.Devices.Core.Abstractions.LogLevel.html
+  commentId: T:NekoLib.Devices.Core.Abstractions.LogLevel
+  fullName: NekoLib.Devices.Core.Abstractions.LogLevel
+  nameWithType: LogLevel
+- uid: NekoLib.Devices.Core.Abstractions.LogLevel.Debug
+  name: Debug
+  href: api/NekoLib.Devices.Core.Abstractions.LogLevel.html#NekoLib_Devices_Core_Abstractions_LogLevel_Debug
+  commentId: F:NekoLib.Devices.Core.Abstractions.LogLevel.Debug
+  fullName: NekoLib.Devices.Core.Abstractions.LogLevel.Debug
+  nameWithType: LogLevel.Debug
+- uid: NekoLib.Devices.Core.Abstractions.LogLevel.Error
+  name: Error
+  href: api/NekoLib.Devices.Core.Abstractions.LogLevel.html#NekoLib_Devices_Core_Abstractions_LogLevel_Error
+  commentId: F:NekoLib.Devices.Core.Abstractions.LogLevel.Error
+  fullName: NekoLib.Devices.Core.Abstractions.LogLevel.Error
+  nameWithType: LogLevel.Error
+- uid: NekoLib.Devices.Core.Abstractions.LogLevel.Info
+  name: Info
+  href: api/NekoLib.Devices.Core.Abstractions.LogLevel.html#NekoLib_Devices_Core_Abstractions_LogLevel_Info
+  commentId: F:NekoLib.Devices.Core.Abstractions.LogLevel.Info
+  fullName: NekoLib.Devices.Core.Abstractions.LogLevel.Info
+  nameWithType: LogLevel.Info
+- uid: NekoLib.Devices.Core.Abstractions.LogLevel.Raw
+  name: Raw
+  href: api/NekoLib.Devices.Core.Abstractions.LogLevel.html#NekoLib_Devices_Core_Abstractions_LogLevel_Raw
+  commentId: F:NekoLib.Devices.Core.Abstractions.LogLevel.Raw
+  fullName: NekoLib.Devices.Core.Abstractions.LogLevel.Raw
+  nameWithType: LogLevel.Raw
+- uid: NekoLib.Devices.Core.Abstractions.LogUtil
+  name: LogUtil
+  href: api/NekoLib.Devices.Core.Abstractions.LogUtil.html
+  commentId: T:NekoLib.Devices.Core.Abstractions.LogUtil
+  fullName: NekoLib.Devices.Core.Abstractions.LogUtil
+  nameWithType: LogUtil
+- uid: NekoLib.Devices.Core.Abstractions.LogUtil.Clean(System.String)
+  name: Clean(string)
+  href: api/NekoLib.Devices.Core.Abstractions.LogUtil.html#NekoLib_Devices_Core_Abstractions_LogUtil_Clean_System_String_
+  commentId: M:NekoLib.Devices.Core.Abstractions.LogUtil.Clean(System.String)
+  name.vb: Clean(String)
+  fullName: NekoLib.Devices.Core.Abstractions.LogUtil.Clean(string)
+  fullName.vb: NekoLib.Devices.Core.Abstractions.LogUtil.Clean(String)
+  nameWithType: LogUtil.Clean(string)
+  nameWithType.vb: LogUtil.Clean(String)
+- uid: NekoLib.Devices.Core.Abstractions.LogUtil.Clean*
+  name: Clean
+  href: api/NekoLib.Devices.Core.Abstractions.LogUtil.html#NekoLib_Devices_Core_Abstractions_LogUtil_Clean_
+  commentId: Overload:NekoLib.Devices.Core.Abstractions.LogUtil.Clean
+  fullName: NekoLib.Devices.Core.Abstractions.LogUtil.Clean
+  nameWithType: LogUtil.Clean
+- uid: NekoLib.Devices.Core.Abstractions.LogUtil.Hex(System.Byte[])
+  name: Hex(byte[])
+  href: api/NekoLib.Devices.Core.Abstractions.LogUtil.html#NekoLib_Devices_Core_Abstractions_LogUtil_Hex_System_Byte___
+  commentId: M:NekoLib.Devices.Core.Abstractions.LogUtil.Hex(System.Byte[])
+  name.vb: Hex(Byte())
+  fullName: NekoLib.Devices.Core.Abstractions.LogUtil.Hex(byte[])
+  fullName.vb: NekoLib.Devices.Core.Abstractions.LogUtil.Hex(Byte())
+  nameWithType: LogUtil.Hex(byte[])
+  nameWithType.vb: LogUtil.Hex(Byte())
+- uid: NekoLib.Devices.Core.Abstractions.LogUtil.Hex*
+  name: Hex
+  href: api/NekoLib.Devices.Core.Abstractions.LogUtil.html#NekoLib_Devices_Core_Abstractions_LogUtil_Hex_
+  commentId: Overload:NekoLib.Devices.Core.Abstractions.LogUtil.Hex
+  fullName: NekoLib.Devices.Core.Abstractions.LogUtil.Hex
+  nameWithType: LogUtil.Hex
+- uid: NekoLib.Devices.Core.Abstractions.SerialConfig
+  name: SerialConfig
+  href: api/NekoLib.Devices.Core.Abstractions.SerialConfig.html
+  commentId: T:NekoLib.Devices.Core.Abstractions.SerialConfig
+  fullName: NekoLib.Devices.Core.Abstractions.SerialConfig
+  nameWithType: SerialConfig
+- uid: NekoLib.Devices.Core.Abstractions.SerialConfig.#ctor
+  name: SerialConfig()
+  href: api/NekoLib.Devices.Core.Abstractions.SerialConfig.html#NekoLib_Devices_Core_Abstractions_SerialConfig__ctor
+  commentId: M:NekoLib.Devices.Core.Abstractions.SerialConfig.#ctor
+  name.vb: New()
+  fullName: NekoLib.Devices.Core.Abstractions.SerialConfig.SerialConfig()
+  fullName.vb: NekoLib.Devices.Core.Abstractions.SerialConfig.New()
+  nameWithType: SerialConfig.SerialConfig()
+  nameWithType.vb: SerialConfig.New()
+- uid: NekoLib.Devices.Core.Abstractions.SerialConfig.#ctor*
+  name: SerialConfig
+  href: api/NekoLib.Devices.Core.Abstractions.SerialConfig.html#NekoLib_Devices_Core_Abstractions_SerialConfig__ctor_
+  commentId: Overload:NekoLib.Devices.Core.Abstractions.SerialConfig.#ctor
+  name.vb: New
+  fullName: NekoLib.Devices.Core.Abstractions.SerialConfig.SerialConfig
+  fullName.vb: NekoLib.Devices.Core.Abstractions.SerialConfig.New
+  nameWithType: SerialConfig.SerialConfig
+  nameWithType.vb: SerialConfig.New
+- uid: NekoLib.Devices.Core.Abstractions.SerialConfig.BaudRate
+  name: BaudRate
+  href: api/NekoLib.Devices.Core.Abstractions.SerialConfig.html#NekoLib_Devices_Core_Abstractions_SerialConfig_BaudRate
+  commentId: F:NekoLib.Devices.Core.Abstractions.SerialConfig.BaudRate
+  fullName: NekoLib.Devices.Core.Abstractions.SerialConfig.BaudRate
+  nameWithType: SerialConfig.BaudRate
+- uid: NekoLib.Devices.Core.Abstractions.SerialConfig.DataBits
+  name: DataBits
+  href: api/NekoLib.Devices.Core.Abstractions.SerialConfig.html#NekoLib_Devices_Core_Abstractions_SerialConfig_DataBits
+  commentId: F:NekoLib.Devices.Core.Abstractions.SerialConfig.DataBits
+  fullName: NekoLib.Devices.Core.Abstractions.SerialConfig.DataBits
+  nameWithType: SerialConfig.DataBits
+- uid: NekoLib.Devices.Core.Abstractions.SerialConfig.DtrEnable
+  name: DtrEnable
+  href: api/NekoLib.Devices.Core.Abstractions.SerialConfig.html#NekoLib_Devices_Core_Abstractions_SerialConfig_DtrEnable
+  commentId: F:NekoLib.Devices.Core.Abstractions.SerialConfig.DtrEnable
+  fullName: NekoLib.Devices.Core.Abstractions.SerialConfig.DtrEnable
+  nameWithType: SerialConfig.DtrEnable
+- uid: NekoLib.Devices.Core.Abstractions.SerialConfig.Handshake
+  name: Handshake
+  href: api/NekoLib.Devices.Core.Abstractions.SerialConfig.html#NekoLib_Devices_Core_Abstractions_SerialConfig_Handshake
+  commentId: F:NekoLib.Devices.Core.Abstractions.SerialConfig.Handshake
+  fullName: NekoLib.Devices.Core.Abstractions.SerialConfig.Handshake
+  nameWithType: SerialConfig.Handshake
+- uid: NekoLib.Devices.Core.Abstractions.SerialConfig.NewLine
+  name: NewLine
+  href: api/NekoLib.Devices.Core.Abstractions.SerialConfig.html#NekoLib_Devices_Core_Abstractions_SerialConfig_NewLine
+  commentId: F:NekoLib.Devices.Core.Abstractions.SerialConfig.NewLine
+  fullName: NekoLib.Devices.Core.Abstractions.SerialConfig.NewLine
+  nameWithType: SerialConfig.NewLine
+- uid: NekoLib.Devices.Core.Abstractions.SerialConfig.Parity
+  name: Parity
+  href: api/NekoLib.Devices.Core.Abstractions.SerialConfig.html#NekoLib_Devices_Core_Abstractions_SerialConfig_Parity
+  commentId: F:NekoLib.Devices.Core.Abstractions.SerialConfig.Parity
+  fullName: NekoLib.Devices.Core.Abstractions.SerialConfig.Parity
+  nameWithType: SerialConfig.Parity
+- uid: NekoLib.Devices.Core.Abstractions.SerialConfig.PortName
+  name: PortName
+  href: api/NekoLib.Devices.Core.Abstractions.SerialConfig.html#NekoLib_Devices_Core_Abstractions_SerialConfig_PortName
+  commentId: F:NekoLib.Devices.Core.Abstractions.SerialConfig.PortName
+  fullName: NekoLib.Devices.Core.Abstractions.SerialConfig.PortName
+  nameWithType: SerialConfig.PortName
+- uid: NekoLib.Devices.Core.Abstractions.SerialConfig.ReadTimeout
+  name: ReadTimeout
+  href: api/NekoLib.Devices.Core.Abstractions.SerialConfig.html#NekoLib_Devices_Core_Abstractions_SerialConfig_ReadTimeout
+  commentId: F:NekoLib.Devices.Core.Abstractions.SerialConfig.ReadTimeout
+  fullName: NekoLib.Devices.Core.Abstractions.SerialConfig.ReadTimeout
+  nameWithType: SerialConfig.ReadTimeout
+- uid: NekoLib.Devices.Core.Abstractions.SerialConfig.RtsEnable
+  name: RtsEnable
+  href: api/NekoLib.Devices.Core.Abstractions.SerialConfig.html#NekoLib_Devices_Core_Abstractions_SerialConfig_RtsEnable
+  commentId: F:NekoLib.Devices.Core.Abstractions.SerialConfig.RtsEnable
+  fullName: NekoLib.Devices.Core.Abstractions.SerialConfig.RtsEnable
+  nameWithType: SerialConfig.RtsEnable
+- uid: NekoLib.Devices.Core.Abstractions.SerialConfig.StopBits
+  name: StopBits
+  href: api/NekoLib.Devices.Core.Abstractions.SerialConfig.html#NekoLib_Devices_Core_Abstractions_SerialConfig_StopBits
+  commentId: F:NekoLib.Devices.Core.Abstractions.SerialConfig.StopBits
+  fullName: NekoLib.Devices.Core.Abstractions.SerialConfig.StopBits
+  nameWithType: SerialConfig.StopBits
+- uid: NekoLib.Devices.Core.Abstractions.SerialConfig.WriteTimeout
+  name: WriteTimeout
+  href: api/NekoLib.Devices.Core.Abstractions.SerialConfig.html#NekoLib_Devices_Core_Abstractions_SerialConfig_WriteTimeout
+  commentId: F:NekoLib.Devices.Core.Abstractions.SerialConfig.WriteTimeout
+  fullName: NekoLib.Devices.Core.Abstractions.SerialConfig.WriteTimeout
+  nameWithType: SerialConfig.WriteTimeout
+- uid: NekoLib.Devices.Core.Engine
+  name: NekoLib.Devices.Core.Engine
+  href: api/NekoLib.Devices.Core.Engine.html
+  commentId: N:NekoLib.Devices.Core.Engine
+  fullName: NekoLib.Devices.Core.Engine
+  nameWithType: NekoLib.Devices.Core.Engine
+- uid: NekoLib.Devices.Core.Engine.HardwareEngine
+  name: HardwareEngine
+  href: api/NekoLib.Devices.Core.Engine.HardwareEngine.html
+  commentId: T:NekoLib.Devices.Core.Engine.HardwareEngine
+  fullName: NekoLib.Devices.Core.Engine.HardwareEngine
+  nameWithType: HardwareEngine
+- uid: NekoLib.Devices.Core.Engine.HardwareEngine.#ctor(NekoLib.Devices.Core.Transport.ICommTransport,NekoLib.Devices.Core.Abstractions.IHardwareProtocol)
+  name: HardwareEngine(ICommTransport, IHardwareProtocol)
+  href: api/NekoLib.Devices.Core.Engine.HardwareEngine.html#NekoLib_Devices_Core_Engine_HardwareEngine__ctor_NekoLib_Devices_Core_Transport_ICommTransport_NekoLib_Devices_Core_Abstractions_IHardwareProtocol_
+  commentId: M:NekoLib.Devices.Core.Engine.HardwareEngine.#ctor(NekoLib.Devices.Core.Transport.ICommTransport,NekoLib.Devices.Core.Abstractions.IHardwareProtocol)
+  name.vb: New(ICommTransport, IHardwareProtocol)
+  fullName: NekoLib.Devices.Core.Engine.HardwareEngine.HardwareEngine(NekoLib.Devices.Core.Transport.ICommTransport, NekoLib.Devices.Core.Abstractions.IHardwareProtocol)
+  fullName.vb: NekoLib.Devices.Core.Engine.HardwareEngine.New(NekoLib.Devices.Core.Transport.ICommTransport, NekoLib.Devices.Core.Abstractions.IHardwareProtocol)
+  nameWithType: HardwareEngine.HardwareEngine(ICommTransport, IHardwareProtocol)
+  nameWithType.vb: HardwareEngine.New(ICommTransport, IHardwareProtocol)
+- uid: NekoLib.Devices.Core.Engine.HardwareEngine.#ctor*
+  name: HardwareEngine
+  href: api/NekoLib.Devices.Core.Engine.HardwareEngine.html#NekoLib_Devices_Core_Engine_HardwareEngine__ctor_
+  commentId: Overload:NekoLib.Devices.Core.Engine.HardwareEngine.#ctor
+  name.vb: New
+  fullName: NekoLib.Devices.Core.Engine.HardwareEngine.HardwareEngine
+  fullName.vb: NekoLib.Devices.Core.Engine.HardwareEngine.New
+  nameWithType: HardwareEngine.HardwareEngine
+  nameWithType.vb: HardwareEngine.New
+- uid: NekoLib.Devices.Core.Engine.HardwareEngine.CloseTransportOnNoResponse
+  name: CloseTransportOnNoResponse
+  href: api/NekoLib.Devices.Core.Engine.HardwareEngine.html#NekoLib_Devices_Core_Engine_HardwareEngine_CloseTransportOnNoResponse
+  commentId: P:NekoLib.Devices.Core.Engine.HardwareEngine.CloseTransportOnNoResponse
+  fullName: NekoLib.Devices.Core.Engine.HardwareEngine.CloseTransportOnNoResponse
+  nameWithType: HardwareEngine.CloseTransportOnNoResponse
+- uid: NekoLib.Devices.Core.Engine.HardwareEngine.CloseTransportOnNoResponse*
+  name: CloseTransportOnNoResponse
+  href: api/NekoLib.Devices.Core.Engine.HardwareEngine.html#NekoLib_Devices_Core_Engine_HardwareEngine_CloseTransportOnNoResponse_
+  commentId: Overload:NekoLib.Devices.Core.Engine.HardwareEngine.CloseTransportOnNoResponse
+  fullName: NekoLib.Devices.Core.Engine.HardwareEngine.CloseTransportOnNoResponse
+  nameWithType: HardwareEngine.CloseTransportOnNoResponse
+- uid: NekoLib.Devices.Core.Engine.HardwareEngine.Log
+  name: Log
+  href: api/NekoLib.Devices.Core.Engine.HardwareEngine.html#NekoLib_Devices_Core_Engine_HardwareEngine_Log
+  commentId: P:NekoLib.Devices.Core.Engine.HardwareEngine.Log
+  fullName: NekoLib.Devices.Core.Engine.HardwareEngine.Log
+  nameWithType: HardwareEngine.Log
+- uid: NekoLib.Devices.Core.Engine.HardwareEngine.Log*
+  name: Log
+  href: api/NekoLib.Devices.Core.Engine.HardwareEngine.html#NekoLib_Devices_Core_Engine_HardwareEngine_Log_
+  commentId: Overload:NekoLib.Devices.Core.Engine.HardwareEngine.Log
+  fullName: NekoLib.Devices.Core.Engine.HardwareEngine.Log
+  nameWithType: HardwareEngine.Log
+- uid: NekoLib.Devices.Core.Engine.HardwareEngine.SendAsync(NekoLib.Devices.Core.Abstractions.HardwareOperation,System.Int32,System.Threading.CancellationToken)
+  name: SendAsync(HardwareOperation, int, CancellationToken)
+  href: api/NekoLib.Devices.Core.Engine.HardwareEngine.html#NekoLib_Devices_Core_Engine_HardwareEngine_SendAsync_NekoLib_Devices_Core_Abstractions_HardwareOperation_System_Int32_System_Threading_CancellationToken_
+  commentId: M:NekoLib.Devices.Core.Engine.HardwareEngine.SendAsync(NekoLib.Devices.Core.Abstractions.HardwareOperation,System.Int32,System.Threading.CancellationToken)
+  name.vb: SendAsync(HardwareOperation, Integer, CancellationToken)
+  fullName: NekoLib.Devices.Core.Engine.HardwareEngine.SendAsync(NekoLib.Devices.Core.Abstractions.HardwareOperation, int, System.Threading.CancellationToken)
+  fullName.vb: NekoLib.Devices.Core.Engine.HardwareEngine.SendAsync(NekoLib.Devices.Core.Abstractions.HardwareOperation, Integer, System.Threading.CancellationToken)
+  nameWithType: HardwareEngine.SendAsync(HardwareOperation, int, CancellationToken)
+  nameWithType.vb: HardwareEngine.SendAsync(HardwareOperation, Integer, CancellationToken)
+- uid: NekoLib.Devices.Core.Engine.HardwareEngine.SendAsync(System.String,NekoLib.Devices.Core.Abstractions.HardwareOperation,System.Int32,System.Threading.CancellationToken)
+  name: SendAsync(string, HardwareOperation, int, CancellationToken)
+  href: api/NekoLib.Devices.Core.Engine.HardwareEngine.html#NekoLib_Devices_Core_Engine_HardwareEngine_SendAsync_System_String_NekoLib_Devices_Core_Abstractions_HardwareOperation_System_Int32_System_Threading_CancellationToken_
+  commentId: M:NekoLib.Devices.Core.Engine.HardwareEngine.SendAsync(System.String,NekoLib.Devices.Core.Abstractions.HardwareOperation,System.Int32,System.Threading.CancellationToken)
+  name.vb: SendAsync(String, HardwareOperation, Integer, CancellationToken)
+  fullName: NekoLib.Devices.Core.Engine.HardwareEngine.SendAsync(string, NekoLib.Devices.Core.Abstractions.HardwareOperation, int, System.Threading.CancellationToken)
+  fullName.vb: NekoLib.Devices.Core.Engine.HardwareEngine.SendAsync(String, NekoLib.Devices.Core.Abstractions.HardwareOperation, Integer, System.Threading.CancellationToken)
+  nameWithType: HardwareEngine.SendAsync(string, HardwareOperation, int, CancellationToken)
+  nameWithType.vb: HardwareEngine.SendAsync(String, HardwareOperation, Integer, CancellationToken)
+- uid: NekoLib.Devices.Core.Engine.HardwareEngine.SendAsync*
+  name: SendAsync
+  href: api/NekoLib.Devices.Core.Engine.HardwareEngine.html#NekoLib_Devices_Core_Engine_HardwareEngine_SendAsync_
+  commentId: Overload:NekoLib.Devices.Core.Engine.HardwareEngine.SendAsync
+  fullName: NekoLib.Devices.Core.Engine.HardwareEngine.SendAsync
+  nameWithType: HardwareEngine.SendAsync
+- uid: NekoLib.Devices.Core.Protocols
+  name: NekoLib.Devices.Core.Protocols
+  href: api/NekoLib.Devices.Core.Protocols.html
+  commentId: N:NekoLib.Devices.Core.Protocols
+  fullName: NekoLib.Devices.Core.Protocols
+  nameWithType: NekoLib.Devices.Core.Protocols
+- uid: NekoLib.Devices.Core.Protocols.ProtocolRaw
+  name: ProtocolRaw
+  href: api/NekoLib.Devices.Core.Protocols.ProtocolRaw.html
+  commentId: T:NekoLib.Devices.Core.Protocols.ProtocolRaw
+  fullName: NekoLib.Devices.Core.Protocols.ProtocolRaw
+  nameWithType: ProtocolRaw
+- uid: NekoLib.Devices.Core.Protocols.ProtocolRaw.#ctor
+  name: ProtocolRaw()
+  href: api/NekoLib.Devices.Core.Protocols.ProtocolRaw.html#NekoLib_Devices_Core_Protocols_ProtocolRaw__ctor
+  commentId: M:NekoLib.Devices.Core.Protocols.ProtocolRaw.#ctor
+  name.vb: New()
+  fullName: NekoLib.Devices.Core.Protocols.ProtocolRaw.ProtocolRaw()
+  fullName.vb: NekoLib.Devices.Core.Protocols.ProtocolRaw.New()
+  nameWithType: ProtocolRaw.ProtocolRaw()
+  nameWithType.vb: ProtocolRaw.New()
+- uid: NekoLib.Devices.Core.Protocols.ProtocolRaw.#ctor(NekoLib.Devices.Core.Abstractions.SerialConfig)
+  name: ProtocolRaw(SerialConfig)
+  href: api/NekoLib.Devices.Core.Protocols.ProtocolRaw.html#NekoLib_Devices_Core_Protocols_ProtocolRaw__ctor_NekoLib_Devices_Core_Abstractions_SerialConfig_
+  commentId: M:NekoLib.Devices.Core.Protocols.ProtocolRaw.#ctor(NekoLib.Devices.Core.Abstractions.SerialConfig)
+  name.vb: New(SerialConfig)
+  fullName: NekoLib.Devices.Core.Protocols.ProtocolRaw.ProtocolRaw(NekoLib.Devices.Core.Abstractions.SerialConfig)
+  fullName.vb: NekoLib.Devices.Core.Protocols.ProtocolRaw.New(NekoLib.Devices.Core.Abstractions.SerialConfig)
+  nameWithType: ProtocolRaw.ProtocolRaw(SerialConfig)
+  nameWithType.vb: ProtocolRaw.New(SerialConfig)
+- uid: NekoLib.Devices.Core.Protocols.ProtocolRaw.#ctor(NekoLib.Devices.Core.Abstractions.SerialConfig,System.Text.Encoding)
+  name: ProtocolRaw(SerialConfig?, Encoding?)
+  href: api/NekoLib.Devices.Core.Protocols.ProtocolRaw.html#NekoLib_Devices_Core_Protocols_ProtocolRaw__ctor_NekoLib_Devices_Core_Abstractions_SerialConfig_System_Text_Encoding_
+  commentId: M:NekoLib.Devices.Core.Protocols.ProtocolRaw.#ctor(NekoLib.Devices.Core.Abstractions.SerialConfig,System.Text.Encoding)
+  name.vb: New(SerialConfig, Encoding)
+  fullName: NekoLib.Devices.Core.Protocols.ProtocolRaw.ProtocolRaw(NekoLib.Devices.Core.Abstractions.SerialConfig?, System.Text.Encoding?)
+  fullName.vb: NekoLib.Devices.Core.Protocols.ProtocolRaw.New(NekoLib.Devices.Core.Abstractions.SerialConfig, System.Text.Encoding)
+  nameWithType: ProtocolRaw.ProtocolRaw(SerialConfig?, Encoding?)
+  nameWithType.vb: ProtocolRaw.New(SerialConfig, Encoding)
+- uid: NekoLib.Devices.Core.Protocols.ProtocolRaw.#ctor*
+  name: ProtocolRaw
+  href: api/NekoLib.Devices.Core.Protocols.ProtocolRaw.html#NekoLib_Devices_Core_Protocols_ProtocolRaw__ctor_
+  commentId: Overload:NekoLib.Devices.Core.Protocols.ProtocolRaw.#ctor
+  name.vb: New
+  fullName: NekoLib.Devices.Core.Protocols.ProtocolRaw.ProtocolRaw
+  fullName.vb: NekoLib.Devices.Core.Protocols.ProtocolRaw.New
+  nameWithType: ProtocolRaw.ProtocolRaw
+  nameWithType.vb: ProtocolRaw.New
+- uid: NekoLib.Devices.Core.Protocols.ProtocolRaw.BuildCommand(NekoLib.Devices.Core.Abstractions.HardwareOperation)
+  name: BuildCommand(HardwareOperation)
+  href: api/NekoLib.Devices.Core.Protocols.ProtocolRaw.html#NekoLib_Devices_Core_Protocols_ProtocolRaw_BuildCommand_NekoLib_Devices_Core_Abstractions_HardwareOperation_
+  commentId: M:NekoLib.Devices.Core.Protocols.ProtocolRaw.BuildCommand(NekoLib.Devices.Core.Abstractions.HardwareOperation)
+  fullName: NekoLib.Devices.Core.Protocols.ProtocolRaw.BuildCommand(NekoLib.Devices.Core.Abstractions.HardwareOperation)
+  nameWithType: ProtocolRaw.BuildCommand(HardwareOperation)
+- uid: NekoLib.Devices.Core.Protocols.ProtocolRaw.BuildCommand*
+  name: BuildCommand
+  href: api/NekoLib.Devices.Core.Protocols.ProtocolRaw.html#NekoLib_Devices_Core_Protocols_ProtocolRaw_BuildCommand_
+  commentId: Overload:NekoLib.Devices.Core.Protocols.ProtocolRaw.BuildCommand
+  fullName: NekoLib.Devices.Core.Protocols.ProtocolRaw.BuildCommand
+  nameWithType: ProtocolRaw.BuildCommand
+- uid: NekoLib.Devices.Core.Protocols.ProtocolRaw.Log
+  name: Log
+  href: api/NekoLib.Devices.Core.Protocols.ProtocolRaw.html#NekoLib_Devices_Core_Protocols_ProtocolRaw_Log
+  commentId: P:NekoLib.Devices.Core.Protocols.ProtocolRaw.Log
+  fullName: NekoLib.Devices.Core.Protocols.ProtocolRaw.Log
+  nameWithType: ProtocolRaw.Log
+- uid: NekoLib.Devices.Core.Protocols.ProtocolRaw.Log*
+  name: Log
+  href: api/NekoLib.Devices.Core.Protocols.ProtocolRaw.html#NekoLib_Devices_Core_Protocols_ProtocolRaw_Log_
+  commentId: Overload:NekoLib.Devices.Core.Protocols.ProtocolRaw.Log
+  fullName: NekoLib.Devices.Core.Protocols.ProtocolRaw.Log
+  nameWithType: ProtocolRaw.Log
+- uid: NekoLib.Devices.Core.Protocols.ProtocolRaw.Model
+  name: Model
+  href: api/NekoLib.Devices.Core.Protocols.ProtocolRaw.html#NekoLib_Devices_Core_Protocols_ProtocolRaw_Model
+  commentId: P:NekoLib.Devices.Core.Protocols.ProtocolRaw.Model
+  fullName: NekoLib.Devices.Core.Protocols.ProtocolRaw.Model
+  nameWithType: ProtocolRaw.Model
+- uid: NekoLib.Devices.Core.Protocols.ProtocolRaw.Model*
+  name: Model
+  href: api/NekoLib.Devices.Core.Protocols.ProtocolRaw.html#NekoLib_Devices_Core_Protocols_ProtocolRaw_Model_
+  commentId: Overload:NekoLib.Devices.Core.Protocols.ProtocolRaw.Model
+  fullName: NekoLib.Devices.Core.Protocols.ProtocolRaw.Model
+  nameWithType: ProtocolRaw.Model
+- uid: NekoLib.Devices.Core.Protocols.ProtocolRaw.ParseResponse(System.Byte[],NekoLib.Devices.Core.Abstractions.HardwareOperation)
+  name: ParseResponse(byte[]?, HardwareOperation)
+  href: api/NekoLib.Devices.Core.Protocols.ProtocolRaw.html#NekoLib_Devices_Core_Protocols_ProtocolRaw_ParseResponse_System_Byte___NekoLib_Devices_Core_Abstractions_HardwareOperation_
+  commentId: M:NekoLib.Devices.Core.Protocols.ProtocolRaw.ParseResponse(System.Byte[],NekoLib.Devices.Core.Abstractions.HardwareOperation)
+  name.vb: ParseResponse(Byte(), HardwareOperation)
+  fullName: NekoLib.Devices.Core.Protocols.ProtocolRaw.ParseResponse(byte[]?, NekoLib.Devices.Core.Abstractions.HardwareOperation)
+  fullName.vb: NekoLib.Devices.Core.Protocols.ProtocolRaw.ParseResponse(Byte(), NekoLib.Devices.Core.Abstractions.HardwareOperation)
+  nameWithType: ProtocolRaw.ParseResponse(byte[]?, HardwareOperation)
+  nameWithType.vb: ProtocolRaw.ParseResponse(Byte(), HardwareOperation)
+- uid: NekoLib.Devices.Core.Protocols.ProtocolRaw.ParseResponse*
+  name: ParseResponse
+  href: api/NekoLib.Devices.Core.Protocols.ProtocolRaw.html#NekoLib_Devices_Core_Protocols_ProtocolRaw_ParseResponse_
+  commentId: Overload:NekoLib.Devices.Core.Protocols.ProtocolRaw.ParseResponse
+  fullName: NekoLib.Devices.Core.Protocols.ProtocolRaw.ParseResponse
+  nameWithType: ProtocolRaw.ParseResponse
+- uid: NekoLib.Devices.Core.Protocols.ProtocolRaw.PortConfig
+  name: PortConfig
+  href: api/NekoLib.Devices.Core.Protocols.ProtocolRaw.html#NekoLib_Devices_Core_Protocols_ProtocolRaw_PortConfig
+  commentId: P:NekoLib.Devices.Core.Protocols.ProtocolRaw.PortConfig
+  fullName: NekoLib.Devices.Core.Protocols.ProtocolRaw.PortConfig
+  nameWithType: ProtocolRaw.PortConfig
+- uid: NekoLib.Devices.Core.Protocols.ProtocolRaw.PortConfig*
+  name: PortConfig
+  href: api/NekoLib.Devices.Core.Protocols.ProtocolRaw.html#NekoLib_Devices_Core_Protocols_ProtocolRaw_PortConfig_
+  commentId: Overload:NekoLib.Devices.Core.Protocols.ProtocolRaw.PortConfig
+  fullName: NekoLib.Devices.Core.Protocols.ProtocolRaw.PortConfig
+  nameWithType: ProtocolRaw.PortConfig
+- uid: NekoLib.Devices.Core.Protocols.ProtocolRaw.TextEncoding
+  name: TextEncoding
+  href: api/NekoLib.Devices.Core.Protocols.ProtocolRaw.html#NekoLib_Devices_Core_Protocols_ProtocolRaw_TextEncoding
+  commentId: P:NekoLib.Devices.Core.Protocols.ProtocolRaw.TextEncoding
+  fullName: NekoLib.Devices.Core.Protocols.ProtocolRaw.TextEncoding
+  nameWithType: ProtocolRaw.TextEncoding
+- uid: NekoLib.Devices.Core.Protocols.ProtocolRaw.TextEncoding*
+  name: TextEncoding
+  href: api/NekoLib.Devices.Core.Protocols.ProtocolRaw.html#NekoLib_Devices_Core_Protocols_ProtocolRaw_TextEncoding_
+  commentId: Overload:NekoLib.Devices.Core.Protocols.ProtocolRaw.TextEncoding
+  fullName: NekoLib.Devices.Core.Protocols.ProtocolRaw.TextEncoding
+  nameWithType: ProtocolRaw.TextEncoding
+- uid: NekoLib.Devices.Core.Transport
+  name: NekoLib.Devices.Core.Transport
+  href: api/NekoLib.Devices.Core.Transport.html
+  commentId: N:NekoLib.Devices.Core.Transport
+  fullName: NekoLib.Devices.Core.Transport
+  nameWithType: NekoLib.Devices.Core.Transport
+- uid: NekoLib.Devices.Core.Transport.ICommTransport
+  name: ICommTransport
+  href: api/NekoLib.Devices.Core.Transport.ICommTransport.html
+  commentId: T:NekoLib.Devices.Core.Transport.ICommTransport
+  fullName: NekoLib.Devices.Core.Transport.ICommTransport
+  nameWithType: ICommTransport
+- uid: NekoLib.Devices.Core.Transport.ICommTransport.Close
+  name: Close()
+  href: api/NekoLib.Devices.Core.Transport.ICommTransport.html#NekoLib_Devices_Core_Transport_ICommTransport_Close
+  commentId: M:NekoLib.Devices.Core.Transport.ICommTransport.Close
+  fullName: NekoLib.Devices.Core.Transport.ICommTransport.Close()
+  nameWithType: ICommTransport.Close()
+- uid: NekoLib.Devices.Core.Transport.ICommTransport.Close*
+  name: Close
+  href: api/NekoLib.Devices.Core.Transport.ICommTransport.html#NekoLib_Devices_Core_Transport_ICommTransport_Close_
+  commentId: Overload:NekoLib.Devices.Core.Transport.ICommTransport.Close
+  fullName: NekoLib.Devices.Core.Transport.ICommTransport.Close
+  nameWithType: ICommTransport.Close
+- uid: NekoLib.Devices.Core.Transport.ICommTransport.Configure(NekoLib.Devices.Core.Abstractions.SerialConfig)
+  name: Configure(SerialConfig)
+  href: api/NekoLib.Devices.Core.Transport.ICommTransport.html#NekoLib_Devices_Core_Transport_ICommTransport_Configure_NekoLib_Devices_Core_Abstractions_SerialConfig_
+  commentId: M:NekoLib.Devices.Core.Transport.ICommTransport.Configure(NekoLib.Devices.Core.Abstractions.SerialConfig)
+  fullName: NekoLib.Devices.Core.Transport.ICommTransport.Configure(NekoLib.Devices.Core.Abstractions.SerialConfig)
+  nameWithType: ICommTransport.Configure(SerialConfig)
+- uid: NekoLib.Devices.Core.Transport.ICommTransport.Configure*
+  name: Configure
+  href: api/NekoLib.Devices.Core.Transport.ICommTransport.html#NekoLib_Devices_Core_Transport_ICommTransport_Configure_
+  commentId: Overload:NekoLib.Devices.Core.Transport.ICommTransport.Configure
+  fullName: NekoLib.Devices.Core.Transport.ICommTransport.Configure
+  nameWithType: ICommTransport.Configure
+- uid: NekoLib.Devices.Core.Transport.ICommTransport.IsOpen
+  name: IsOpen
+  href: api/NekoLib.Devices.Core.Transport.ICommTransport.html#NekoLib_Devices_Core_Transport_ICommTransport_IsOpen
+  commentId: P:NekoLib.Devices.Core.Transport.ICommTransport.IsOpen
+  fullName: NekoLib.Devices.Core.Transport.ICommTransport.IsOpen
+  nameWithType: ICommTransport.IsOpen
+- uid: NekoLib.Devices.Core.Transport.ICommTransport.IsOpen*
+  name: IsOpen
+  href: api/NekoLib.Devices.Core.Transport.ICommTransport.html#NekoLib_Devices_Core_Transport_ICommTransport_IsOpen_
+  commentId: Overload:NekoLib.Devices.Core.Transport.ICommTransport.IsOpen
+  fullName: NekoLib.Devices.Core.Transport.ICommTransport.IsOpen
+  nameWithType: ICommTransport.IsOpen
+- uid: NekoLib.Devices.Core.Transport.ICommTransport.Log
+  name: Log
+  href: api/NekoLib.Devices.Core.Transport.ICommTransport.html#NekoLib_Devices_Core_Transport_ICommTransport_Log
+  commentId: P:NekoLib.Devices.Core.Transport.ICommTransport.Log
+  fullName: NekoLib.Devices.Core.Transport.ICommTransport.Log
+  nameWithType: ICommTransport.Log
+- uid: NekoLib.Devices.Core.Transport.ICommTransport.Log*
+  name: Log
+  href: api/NekoLib.Devices.Core.Transport.ICommTransport.html#NekoLib_Devices_Core_Transport_ICommTransport_Log_
+  commentId: Overload:NekoLib.Devices.Core.Transport.ICommTransport.Log
+  fullName: NekoLib.Devices.Core.Transport.ICommTransport.Log
+  nameWithType: ICommTransport.Log
+- uid: NekoLib.Devices.Core.Transport.ICommTransport.Open(System.String,System.Threading.CancellationToken)
+  name: Open(string, CancellationToken)
+  href: api/NekoLib.Devices.Core.Transport.ICommTransport.html#NekoLib_Devices_Core_Transport_ICommTransport_Open_System_String_System_Threading_CancellationToken_
+  commentId: M:NekoLib.Devices.Core.Transport.ICommTransport.Open(System.String,System.Threading.CancellationToken)
+  name.vb: Open(String, CancellationToken)
+  fullName: NekoLib.Devices.Core.Transport.ICommTransport.Open(string, System.Threading.CancellationToken)
+  fullName.vb: NekoLib.Devices.Core.Transport.ICommTransport.Open(String, System.Threading.CancellationToken)
+  nameWithType: ICommTransport.Open(string, CancellationToken)
+  nameWithType.vb: ICommTransport.Open(String, CancellationToken)
+- uid: NekoLib.Devices.Core.Transport.ICommTransport.Open(System.Threading.CancellationToken)
+  name: Open(CancellationToken)
+  href: api/NekoLib.Devices.Core.Transport.ICommTransport.html#NekoLib_Devices_Core_Transport_ICommTransport_Open_System_Threading_CancellationToken_
+  commentId: M:NekoLib.Devices.Core.Transport.ICommTransport.Open(System.Threading.CancellationToken)
+  fullName: NekoLib.Devices.Core.Transport.ICommTransport.Open(System.Threading.CancellationToken)
+  nameWithType: ICommTransport.Open(CancellationToken)
+- uid: NekoLib.Devices.Core.Transport.ICommTransport.Open*
+  name: Open
+  href: api/NekoLib.Devices.Core.Transport.ICommTransport.html#NekoLib_Devices_Core_Transport_ICommTransport_Open_
+  commentId: Overload:NekoLib.Devices.Core.Transport.ICommTransport.Open
+  fullName: NekoLib.Devices.Core.Transport.ICommTransport.Open
+  nameWithType: ICommTransport.Open
+- uid: NekoLib.Devices.Core.Transport.ICommTransport.PortInfo
+  name: PortInfo
+  href: api/NekoLib.Devices.Core.Transport.ICommTransport.html#NekoLib_Devices_Core_Transport_ICommTransport_PortInfo
+  commentId: P:NekoLib.Devices.Core.Transport.ICommTransport.PortInfo
+  fullName: NekoLib.Devices.Core.Transport.ICommTransport.PortInfo
+  nameWithType: ICommTransport.PortInfo
+- uid: NekoLib.Devices.Core.Transport.ICommTransport.PortInfo*
+  name: PortInfo
+  href: api/NekoLib.Devices.Core.Transport.ICommTransport.html#NekoLib_Devices_Core_Transport_ICommTransport_PortInfo_
+  commentId: Overload:NekoLib.Devices.Core.Transport.ICommTransport.PortInfo
+  fullName: NekoLib.Devices.Core.Transport.ICommTransport.PortInfo
+  nameWithType: ICommTransport.PortInfo
+- uid: NekoLib.Devices.Core.Transport.ICommTransport.PortName
+  name: PortName
+  href: api/NekoLib.Devices.Core.Transport.ICommTransport.html#NekoLib_Devices_Core_Transport_ICommTransport_PortName
+  commentId: P:NekoLib.Devices.Core.Transport.ICommTransport.PortName
+  fullName: NekoLib.Devices.Core.Transport.ICommTransport.PortName
+  nameWithType: ICommTransport.PortName
+- uid: NekoLib.Devices.Core.Transport.ICommTransport.PortName*
+  name: PortName
+  href: api/NekoLib.Devices.Core.Transport.ICommTransport.html#NekoLib_Devices_Core_Transport_ICommTransport_PortName_
+  commentId: Overload:NekoLib.Devices.Core.Transport.ICommTransport.PortName
+  fullName: NekoLib.Devices.Core.Transport.ICommTransport.PortName
+  nameWithType: ICommTransport.PortName
+- uid: NekoLib.Devices.Core.Transport.ICommTransport.ReadAll(System.Int32,System.Int32,System.Threading.CancellationToken)
+  name: ReadAll(int, int, CancellationToken)
+  href: api/NekoLib.Devices.Core.Transport.ICommTransport.html#NekoLib_Devices_Core_Transport_ICommTransport_ReadAll_System_Int32_System_Int32_System_Threading_CancellationToken_
+  commentId: M:NekoLib.Devices.Core.Transport.ICommTransport.ReadAll(System.Int32,System.Int32,System.Threading.CancellationToken)
+  name.vb: ReadAll(Integer, Integer, CancellationToken)
+  fullName: NekoLib.Devices.Core.Transport.ICommTransport.ReadAll(int, int, System.Threading.CancellationToken)
+  fullName.vb: NekoLib.Devices.Core.Transport.ICommTransport.ReadAll(Integer, Integer, System.Threading.CancellationToken)
+  nameWithType: ICommTransport.ReadAll(int, int, CancellationToken)
+  nameWithType.vb: ICommTransport.ReadAll(Integer, Integer, CancellationToken)
+- uid: NekoLib.Devices.Core.Transport.ICommTransport.ReadAll*
+  name: ReadAll
+  href: api/NekoLib.Devices.Core.Transport.ICommTransport.html#NekoLib_Devices_Core_Transport_ICommTransport_ReadAll_
+  commentId: Overload:NekoLib.Devices.Core.Transport.ICommTransport.ReadAll
+  fullName: NekoLib.Devices.Core.Transport.ICommTransport.ReadAll
+  nameWithType: ICommTransport.ReadAll
+- uid: NekoLib.Devices.Core.Transport.ICommTransport.ReadExact(System.Int32,System.Int32,System.Threading.CancellationToken)
+  name: ReadExact(int, int, CancellationToken)
+  href: api/NekoLib.Devices.Core.Transport.ICommTransport.html#NekoLib_Devices_Core_Transport_ICommTransport_ReadExact_System_Int32_System_Int32_System_Threading_CancellationToken_
+  commentId: M:NekoLib.Devices.Core.Transport.ICommTransport.ReadExact(System.Int32,System.Int32,System.Threading.CancellationToken)
+  name.vb: ReadExact(Integer, Integer, CancellationToken)
+  fullName: NekoLib.Devices.Core.Transport.ICommTransport.ReadExact(int, int, System.Threading.CancellationToken)
+  fullName.vb: NekoLib.Devices.Core.Transport.ICommTransport.ReadExact(Integer, Integer, System.Threading.CancellationToken)
+  nameWithType: ICommTransport.ReadExact(int, int, CancellationToken)
+  nameWithType.vb: ICommTransport.ReadExact(Integer, Integer, CancellationToken)
+- uid: NekoLib.Devices.Core.Transport.ICommTransport.ReadExact*
+  name: ReadExact
+  href: api/NekoLib.Devices.Core.Transport.ICommTransport.html#NekoLib_Devices_Core_Transport_ICommTransport_ReadExact_
+  commentId: Overload:NekoLib.Devices.Core.Transport.ICommTransport.ReadExact
+  fullName: NekoLib.Devices.Core.Transport.ICommTransport.ReadExact
+  nameWithType: ICommTransport.ReadExact
+- uid: NekoLib.Devices.Core.Transport.ICommTransport.ReadLine(System.Int32,System.Threading.CancellationToken)
+  name: ReadLine(int, CancellationToken)
+  href: api/NekoLib.Devices.Core.Transport.ICommTransport.html#NekoLib_Devices_Core_Transport_ICommTransport_ReadLine_System_Int32_System_Threading_CancellationToken_
+  commentId: M:NekoLib.Devices.Core.Transport.ICommTransport.ReadLine(System.Int32,System.Threading.CancellationToken)
+  name.vb: ReadLine(Integer, CancellationToken)
+  fullName: NekoLib.Devices.Core.Transport.ICommTransport.ReadLine(int, System.Threading.CancellationToken)
+  fullName.vb: NekoLib.Devices.Core.Transport.ICommTransport.ReadLine(Integer, System.Threading.CancellationToken)
+  nameWithType: ICommTransport.ReadLine(int, CancellationToken)
+  nameWithType.vb: ICommTransport.ReadLine(Integer, CancellationToken)
+- uid: NekoLib.Devices.Core.Transport.ICommTransport.ReadLine*
+  name: ReadLine
+  href: api/NekoLib.Devices.Core.Transport.ICommTransport.html#NekoLib_Devices_Core_Transport_ICommTransport_ReadLine_
+  commentId: Overload:NekoLib.Devices.Core.Transport.ICommTransport.ReadLine
+  fullName: NekoLib.Devices.Core.Transport.ICommTransport.ReadLine
+  nameWithType: ICommTransport.ReadLine
+- uid: NekoLib.Devices.Core.Transport.ICommTransport.Write(System.Byte[],System.Int32,System.Int32,System.Threading.CancellationToken)
+  name: Write(byte[], int, int, CancellationToken)
+  href: api/NekoLib.Devices.Core.Transport.ICommTransport.html#NekoLib_Devices_Core_Transport_ICommTransport_Write_System_Byte___System_Int32_System_Int32_System_Threading_CancellationToken_
+  commentId: M:NekoLib.Devices.Core.Transport.ICommTransport.Write(System.Byte[],System.Int32,System.Int32,System.Threading.CancellationToken)
+  name.vb: Write(Byte(), Integer, Integer, CancellationToken)
+  fullName: NekoLib.Devices.Core.Transport.ICommTransport.Write(byte[], int, int, System.Threading.CancellationToken)
+  fullName.vb: NekoLib.Devices.Core.Transport.ICommTransport.Write(Byte(), Integer, Integer, System.Threading.CancellationToken)
+  nameWithType: ICommTransport.Write(byte[], int, int, CancellationToken)
+  nameWithType.vb: ICommTransport.Write(Byte(), Integer, Integer, CancellationToken)
+- uid: NekoLib.Devices.Core.Transport.ICommTransport.Write(System.String,System.Threading.CancellationToken)
+  name: Write(string, CancellationToken)
+  href: api/NekoLib.Devices.Core.Transport.ICommTransport.html#NekoLib_Devices_Core_Transport_ICommTransport_Write_System_String_System_Threading_CancellationToken_
+  commentId: M:NekoLib.Devices.Core.Transport.ICommTransport.Write(System.String,System.Threading.CancellationToken)
+  name.vb: Write(String, CancellationToken)
+  fullName: NekoLib.Devices.Core.Transport.ICommTransport.Write(string, System.Threading.CancellationToken)
+  fullName.vb: NekoLib.Devices.Core.Transport.ICommTransport.Write(String, System.Threading.CancellationToken)
+  nameWithType: ICommTransport.Write(string, CancellationToken)
+  nameWithType.vb: ICommTransport.Write(String, CancellationToken)
+- uid: NekoLib.Devices.Core.Transport.ICommTransport.Write*
+  name: Write
+  href: api/NekoLib.Devices.Core.Transport.ICommTransport.html#NekoLib_Devices_Core_Transport_ICommTransport_Write_
+  commentId: Overload:NekoLib.Devices.Core.Transport.ICommTransport.Write
+  fullName: NekoLib.Devices.Core.Transport.ICommTransport.Write
+  nameWithType: ICommTransport.Write
+- uid: NekoLib.Devices.Core.Transport.NamedPipeCommTransport
+  name: NamedPipeCommTransport
+  href: api/NekoLib.Devices.Core.Transport.NamedPipeCommTransport.html
+  commentId: T:NekoLib.Devices.Core.Transport.NamedPipeCommTransport
+  fullName: NekoLib.Devices.Core.Transport.NamedPipeCommTransport
+  nameWithType: NamedPipeCommTransport
+- uid: NekoLib.Devices.Core.Transport.NamedPipeCommTransport.#ctor
+  name: NamedPipeCommTransport()
+  href: api/NekoLib.Devices.Core.Transport.NamedPipeCommTransport.html#NekoLib_Devices_Core_Transport_NamedPipeCommTransport__ctor
+  commentId: M:NekoLib.Devices.Core.Transport.NamedPipeCommTransport.#ctor
+  name.vb: New()
+  fullName: NekoLib.Devices.Core.Transport.NamedPipeCommTransport.NamedPipeCommTransport()
+  fullName.vb: NekoLib.Devices.Core.Transport.NamedPipeCommTransport.New()
+  nameWithType: NamedPipeCommTransport.NamedPipeCommTransport()
+  nameWithType.vb: NamedPipeCommTransport.New()
+- uid: NekoLib.Devices.Core.Transport.NamedPipeCommTransport.#ctor(System.String)
+  name: NamedPipeCommTransport(string)
+  href: api/NekoLib.Devices.Core.Transport.NamedPipeCommTransport.html#NekoLib_Devices_Core_Transport_NamedPipeCommTransport__ctor_System_String_
+  commentId: M:NekoLib.Devices.Core.Transport.NamedPipeCommTransport.#ctor(System.String)
+  name.vb: New(String)
+  fullName: NekoLib.Devices.Core.Transport.NamedPipeCommTransport.NamedPipeCommTransport(string)
+  fullName.vb: NekoLib.Devices.Core.Transport.NamedPipeCommTransport.New(String)
+  nameWithType: NamedPipeCommTransport.NamedPipeCommTransport(string)
+  nameWithType.vb: NamedPipeCommTransport.New(String)
+- uid: NekoLib.Devices.Core.Transport.NamedPipeCommTransport.#ctor(System.String,System.String)
+  name: NamedPipeCommTransport(string, string)
+  href: api/NekoLib.Devices.Core.Transport.NamedPipeCommTransport.html#NekoLib_Devices_Core_Transport_NamedPipeCommTransport__ctor_System_String_System_String_
+  commentId: M:NekoLib.Devices.Core.Transport.NamedPipeCommTransport.#ctor(System.String,System.String)
+  name.vb: New(String, String)
+  fullName: NekoLib.Devices.Core.Transport.NamedPipeCommTransport.NamedPipeCommTransport(string, string)
+  fullName.vb: NekoLib.Devices.Core.Transport.NamedPipeCommTransport.New(String, String)
+  nameWithType: NamedPipeCommTransport.NamedPipeCommTransport(string, string)
+  nameWithType.vb: NamedPipeCommTransport.New(String, String)
+- uid: NekoLib.Devices.Core.Transport.NamedPipeCommTransport.#ctor*
+  name: NamedPipeCommTransport
+  href: api/NekoLib.Devices.Core.Transport.NamedPipeCommTransport.html#NekoLib_Devices_Core_Transport_NamedPipeCommTransport__ctor_
+  commentId: Overload:NekoLib.Devices.Core.Transport.NamedPipeCommTransport.#ctor
+  name.vb: New
+  fullName: NekoLib.Devices.Core.Transport.NamedPipeCommTransport.NamedPipeCommTransport
+  fullName.vb: NekoLib.Devices.Core.Transport.NamedPipeCommTransport.New
+  nameWithType: NamedPipeCommTransport.NamedPipeCommTransport
+  nameWithType.vb: NamedPipeCommTransport.New
+- uid: NekoLib.Devices.Core.Transport.NamedPipeCommTransport.ConnectStream(System.String,System.Threading.CancellationToken)
+  name: ConnectStream(string, CancellationToken)
+  href: api/NekoLib.Devices.Core.Transport.NamedPipeCommTransport.html#NekoLib_Devices_Core_Transport_NamedPipeCommTransport_ConnectStream_System_String_System_Threading_CancellationToken_
+  commentId: M:NekoLib.Devices.Core.Transport.NamedPipeCommTransport.ConnectStream(System.String,System.Threading.CancellationToken)
+  name.vb: ConnectStream(String, CancellationToken)
+  fullName: NekoLib.Devices.Core.Transport.NamedPipeCommTransport.ConnectStream(string, System.Threading.CancellationToken)
+  fullName.vb: NekoLib.Devices.Core.Transport.NamedPipeCommTransport.ConnectStream(String, System.Threading.CancellationToken)
+  nameWithType: NamedPipeCommTransport.ConnectStream(string, CancellationToken)
+  nameWithType.vb: NamedPipeCommTransport.ConnectStream(String, CancellationToken)
+- uid: NekoLib.Devices.Core.Transport.NamedPipeCommTransport.ConnectStream*
+  name: ConnectStream
+  href: api/NekoLib.Devices.Core.Transport.NamedPipeCommTransport.html#NekoLib_Devices_Core_Transport_NamedPipeCommTransport_ConnectStream_
+  commentId: Overload:NekoLib.Devices.Core.Transport.NamedPipeCommTransport.ConnectStream
+  fullName: NekoLib.Devices.Core.Transport.NamedPipeCommTransport.ConnectStream
+  nameWithType: NamedPipeCommTransport.ConnectStream
+- uid: NekoLib.Devices.Core.Transport.NamedPipeCommTransport.ConnectTimeout
+  name: ConnectTimeout
+  href: api/NekoLib.Devices.Core.Transport.NamedPipeCommTransport.html#NekoLib_Devices_Core_Transport_NamedPipeCommTransport_ConnectTimeout
+  commentId: P:NekoLib.Devices.Core.Transport.NamedPipeCommTransport.ConnectTimeout
+  fullName: NekoLib.Devices.Core.Transport.NamedPipeCommTransport.ConnectTimeout
+  nameWithType: NamedPipeCommTransport.ConnectTimeout
+- uid: NekoLib.Devices.Core.Transport.NamedPipeCommTransport.ConnectTimeout*
+  name: ConnectTimeout
+  href: api/NekoLib.Devices.Core.Transport.NamedPipeCommTransport.html#NekoLib_Devices_Core_Transport_NamedPipeCommTransport_ConnectTimeout_
+  commentId: Overload:NekoLib.Devices.Core.Transport.NamedPipeCommTransport.ConnectTimeout
+  fullName: NekoLib.Devices.Core.Transport.NamedPipeCommTransport.ConnectTimeout
+  nameWithType: NamedPipeCommTransport.ConnectTimeout
+- uid: NekoLib.Devices.Core.Transport.NamedPipeCommTransport.NormalizeEndpoint(System.String)
+  name: NormalizeEndpoint(string)
+  href: api/NekoLib.Devices.Core.Transport.NamedPipeCommTransport.html#NekoLib_Devices_Core_Transport_NamedPipeCommTransport_NormalizeEndpoint_System_String_
+  commentId: M:NekoLib.Devices.Core.Transport.NamedPipeCommTransport.NormalizeEndpoint(System.String)
+  name.vb: NormalizeEndpoint(String)
+  fullName: NekoLib.Devices.Core.Transport.NamedPipeCommTransport.NormalizeEndpoint(string)
+  fullName.vb: NekoLib.Devices.Core.Transport.NamedPipeCommTransport.NormalizeEndpoint(String)
+  nameWithType: NamedPipeCommTransport.NormalizeEndpoint(string)
+  nameWithType.vb: NamedPipeCommTransport.NormalizeEndpoint(String)
+- uid: NekoLib.Devices.Core.Transport.NamedPipeCommTransport.NormalizeEndpoint*
+  name: NormalizeEndpoint
+  href: api/NekoLib.Devices.Core.Transport.NamedPipeCommTransport.html#NekoLib_Devices_Core_Transport_NamedPipeCommTransport_NormalizeEndpoint_
+  commentId: Overload:NekoLib.Devices.Core.Transport.NamedPipeCommTransport.NormalizeEndpoint
+  fullName: NekoLib.Devices.Core.Transport.NamedPipeCommTransport.NormalizeEndpoint
+  nameWithType: NamedPipeCommTransport.NormalizeEndpoint
+- uid: NekoLib.Devices.Core.Transport.NamedPipeCommTransport.TransportName
+  name: TransportName
+  href: api/NekoLib.Devices.Core.Transport.NamedPipeCommTransport.html#NekoLib_Devices_Core_Transport_NamedPipeCommTransport_TransportName
+  commentId: P:NekoLib.Devices.Core.Transport.NamedPipeCommTransport.TransportName
+  fullName: NekoLib.Devices.Core.Transport.NamedPipeCommTransport.TransportName
+  nameWithType: NamedPipeCommTransport.TransportName
+- uid: NekoLib.Devices.Core.Transport.NamedPipeCommTransport.TransportName*
+  name: TransportName
+  href: api/NekoLib.Devices.Core.Transport.NamedPipeCommTransport.html#NekoLib_Devices_Core_Transport_NamedPipeCommTransport_TransportName_
+  commentId: Overload:NekoLib.Devices.Core.Transport.NamedPipeCommTransport.TransportName
+  fullName: NekoLib.Devices.Core.Transport.NamedPipeCommTransport.TransportName
+  nameWithType: NamedPipeCommTransport.TransportName
+- uid: NekoLib.Devices.Core.Transport.SerialCommTransport
+  name: SerialCommTransport
+  href: api/NekoLib.Devices.Core.Transport.SerialCommTransport.html
+  commentId: T:NekoLib.Devices.Core.Transport.SerialCommTransport
+  fullName: NekoLib.Devices.Core.Transport.SerialCommTransport
+  nameWithType: SerialCommTransport
+- uid: NekoLib.Devices.Core.Transport.SerialCommTransport.#ctor(System.String)
+  name: SerialCommTransport(string?)
+  href: api/NekoLib.Devices.Core.Transport.SerialCommTransport.html#NekoLib_Devices_Core_Transport_SerialCommTransport__ctor_System_String_
+  commentId: M:NekoLib.Devices.Core.Transport.SerialCommTransport.#ctor(System.String)
+  name.vb: New(String)
+  fullName: NekoLib.Devices.Core.Transport.SerialCommTransport.SerialCommTransport(string?)
+  fullName.vb: NekoLib.Devices.Core.Transport.SerialCommTransport.New(String)
+  nameWithType: SerialCommTransport.SerialCommTransport(string?)
+  nameWithType.vb: SerialCommTransport.New(String)
+- uid: NekoLib.Devices.Core.Transport.SerialCommTransport.#ctor*
+  name: SerialCommTransport
+  href: api/NekoLib.Devices.Core.Transport.SerialCommTransport.html#NekoLib_Devices_Core_Transport_SerialCommTransport__ctor_
+  commentId: Overload:NekoLib.Devices.Core.Transport.SerialCommTransport.#ctor
+  name.vb: New
+  fullName: NekoLib.Devices.Core.Transport.SerialCommTransport.SerialCommTransport
+  fullName.vb: NekoLib.Devices.Core.Transport.SerialCommTransport.New
+  nameWithType: SerialCommTransport.SerialCommTransport
+  nameWithType.vb: SerialCommTransport.New
+- uid: NekoLib.Devices.Core.Transport.SerialCommTransport.Close
+  name: Close()
+  href: api/NekoLib.Devices.Core.Transport.SerialCommTransport.html#NekoLib_Devices_Core_Transport_SerialCommTransport_Close
+  commentId: M:NekoLib.Devices.Core.Transport.SerialCommTransport.Close
+  fullName: NekoLib.Devices.Core.Transport.SerialCommTransport.Close()
+  nameWithType: SerialCommTransport.Close()
+- uid: NekoLib.Devices.Core.Transport.SerialCommTransport.Close*
+  name: Close
+  href: api/NekoLib.Devices.Core.Transport.SerialCommTransport.html#NekoLib_Devices_Core_Transport_SerialCommTransport_Close_
+  commentId: Overload:NekoLib.Devices.Core.Transport.SerialCommTransport.Close
+  fullName: NekoLib.Devices.Core.Transport.SerialCommTransport.Close
+  nameWithType: SerialCommTransport.Close
+- uid: NekoLib.Devices.Core.Transport.SerialCommTransport.Configure(NekoLib.Devices.Core.Abstractions.SerialConfig)
+  name: Configure(SerialConfig)
+  href: api/NekoLib.Devices.Core.Transport.SerialCommTransport.html#NekoLib_Devices_Core_Transport_SerialCommTransport_Configure_NekoLib_Devices_Core_Abstractions_SerialConfig_
+  commentId: M:NekoLib.Devices.Core.Transport.SerialCommTransport.Configure(NekoLib.Devices.Core.Abstractions.SerialConfig)
+  fullName: NekoLib.Devices.Core.Transport.SerialCommTransport.Configure(NekoLib.Devices.Core.Abstractions.SerialConfig)
+  nameWithType: SerialCommTransport.Configure(SerialConfig)
+- uid: NekoLib.Devices.Core.Transport.SerialCommTransport.Configure*
+  name: Configure
+  href: api/NekoLib.Devices.Core.Transport.SerialCommTransport.html#NekoLib_Devices_Core_Transport_SerialCommTransport_Configure_
+  commentId: Overload:NekoLib.Devices.Core.Transport.SerialCommTransport.Configure
+  fullName: NekoLib.Devices.Core.Transport.SerialCommTransport.Configure
+  nameWithType: SerialCommTransport.Configure
+- uid: NekoLib.Devices.Core.Transport.SerialCommTransport.Dispose
+  name: Dispose()
+  href: api/NekoLib.Devices.Core.Transport.SerialCommTransport.html#NekoLib_Devices_Core_Transport_SerialCommTransport_Dispose
+  commentId: M:NekoLib.Devices.Core.Transport.SerialCommTransport.Dispose
+  fullName: NekoLib.Devices.Core.Transport.SerialCommTransport.Dispose()
+  nameWithType: SerialCommTransport.Dispose()
+- uid: NekoLib.Devices.Core.Transport.SerialCommTransport.Dispose*
+  name: Dispose
+  href: api/NekoLib.Devices.Core.Transport.SerialCommTransport.html#NekoLib_Devices_Core_Transport_SerialCommTransport_Dispose_
+  commentId: Overload:NekoLib.Devices.Core.Transport.SerialCommTransport.Dispose
+  fullName: NekoLib.Devices.Core.Transport.SerialCommTransport.Dispose
+  nameWithType: SerialCommTransport.Dispose
+- uid: NekoLib.Devices.Core.Transport.SerialCommTransport.DisposeAsync
+  name: DisposeAsync()
+  href: api/NekoLib.Devices.Core.Transport.SerialCommTransport.html#NekoLib_Devices_Core_Transport_SerialCommTransport_DisposeAsync
+  commentId: M:NekoLib.Devices.Core.Transport.SerialCommTransport.DisposeAsync
+  fullName: NekoLib.Devices.Core.Transport.SerialCommTransport.DisposeAsync()
+  nameWithType: SerialCommTransport.DisposeAsync()
+- uid: NekoLib.Devices.Core.Transport.SerialCommTransport.DisposeAsync*
+  name: DisposeAsync
+  href: api/NekoLib.Devices.Core.Transport.SerialCommTransport.html#NekoLib_Devices_Core_Transport_SerialCommTransport_DisposeAsync_
+  commentId: Overload:NekoLib.Devices.Core.Transport.SerialCommTransport.DisposeAsync
+  fullName: NekoLib.Devices.Core.Transport.SerialCommTransport.DisposeAsync
+  nameWithType: SerialCommTransport.DisposeAsync
+- uid: NekoLib.Devices.Core.Transport.SerialCommTransport.IsOpen
+  name: IsOpen
+  href: api/NekoLib.Devices.Core.Transport.SerialCommTransport.html#NekoLib_Devices_Core_Transport_SerialCommTransport_IsOpen
+  commentId: P:NekoLib.Devices.Core.Transport.SerialCommTransport.IsOpen
+  fullName: NekoLib.Devices.Core.Transport.SerialCommTransport.IsOpen
+  nameWithType: SerialCommTransport.IsOpen
+- uid: NekoLib.Devices.Core.Transport.SerialCommTransport.IsOpen*
+  name: IsOpen
+  href: api/NekoLib.Devices.Core.Transport.SerialCommTransport.html#NekoLib_Devices_Core_Transport_SerialCommTransport_IsOpen_
+  commentId: Overload:NekoLib.Devices.Core.Transport.SerialCommTransport.IsOpen
+  fullName: NekoLib.Devices.Core.Transport.SerialCommTransport.IsOpen
+  nameWithType: SerialCommTransport.IsOpen
+- uid: NekoLib.Devices.Core.Transport.SerialCommTransport.Log
+  name: Log
+  href: api/NekoLib.Devices.Core.Transport.SerialCommTransport.html#NekoLib_Devices_Core_Transport_SerialCommTransport_Log
+  commentId: P:NekoLib.Devices.Core.Transport.SerialCommTransport.Log
+  fullName: NekoLib.Devices.Core.Transport.SerialCommTransport.Log
+  nameWithType: SerialCommTransport.Log
+- uid: NekoLib.Devices.Core.Transport.SerialCommTransport.Log*
+  name: Log
+  href: api/NekoLib.Devices.Core.Transport.SerialCommTransport.html#NekoLib_Devices_Core_Transport_SerialCommTransport_Log_
+  commentId: Overload:NekoLib.Devices.Core.Transport.SerialCommTransport.Log
+  fullName: NekoLib.Devices.Core.Transport.SerialCommTransport.Log
+  nameWithType: SerialCommTransport.Log
+- uid: NekoLib.Devices.Core.Transport.SerialCommTransport.Open(System.String,System.Threading.CancellationToken)
+  name: Open(string, CancellationToken)
+  href: api/NekoLib.Devices.Core.Transport.SerialCommTransport.html#NekoLib_Devices_Core_Transport_SerialCommTransport_Open_System_String_System_Threading_CancellationToken_
+  commentId: M:NekoLib.Devices.Core.Transport.SerialCommTransport.Open(System.String,System.Threading.CancellationToken)
+  name.vb: Open(String, CancellationToken)
+  fullName: NekoLib.Devices.Core.Transport.SerialCommTransport.Open(string, System.Threading.CancellationToken)
+  fullName.vb: NekoLib.Devices.Core.Transport.SerialCommTransport.Open(String, System.Threading.CancellationToken)
+  nameWithType: SerialCommTransport.Open(string, CancellationToken)
+  nameWithType.vb: SerialCommTransport.Open(String, CancellationToken)
+- uid: NekoLib.Devices.Core.Transport.SerialCommTransport.Open(System.Threading.CancellationToken)
+  name: Open(CancellationToken)
+  href: api/NekoLib.Devices.Core.Transport.SerialCommTransport.html#NekoLib_Devices_Core_Transport_SerialCommTransport_Open_System_Threading_CancellationToken_
+  commentId: M:NekoLib.Devices.Core.Transport.SerialCommTransport.Open(System.Threading.CancellationToken)
+  fullName: NekoLib.Devices.Core.Transport.SerialCommTransport.Open(System.Threading.CancellationToken)
+  nameWithType: SerialCommTransport.Open(CancellationToken)
+- uid: NekoLib.Devices.Core.Transport.SerialCommTransport.Open*
+  name: Open
+  href: api/NekoLib.Devices.Core.Transport.SerialCommTransport.html#NekoLib_Devices_Core_Transport_SerialCommTransport_Open_
+  commentId: Overload:NekoLib.Devices.Core.Transport.SerialCommTransport.Open
+  fullName: NekoLib.Devices.Core.Transport.SerialCommTransport.Open
+  nameWithType: SerialCommTransport.Open
+- uid: NekoLib.Devices.Core.Transport.SerialCommTransport.PortInfo
+  name: PortInfo
+  href: api/NekoLib.Devices.Core.Transport.SerialCommTransport.html#NekoLib_Devices_Core_Transport_SerialCommTransport_PortInfo
+  commentId: P:NekoLib.Devices.Core.Transport.SerialCommTransport.PortInfo
+  fullName: NekoLib.Devices.Core.Transport.SerialCommTransport.PortInfo
+  nameWithType: SerialCommTransport.PortInfo
+- uid: NekoLib.Devices.Core.Transport.SerialCommTransport.PortInfo*
+  name: PortInfo
+  href: api/NekoLib.Devices.Core.Transport.SerialCommTransport.html#NekoLib_Devices_Core_Transport_SerialCommTransport_PortInfo_
+  commentId: Overload:NekoLib.Devices.Core.Transport.SerialCommTransport.PortInfo
+  fullName: NekoLib.Devices.Core.Transport.SerialCommTransport.PortInfo
+  nameWithType: SerialCommTransport.PortInfo
+- uid: NekoLib.Devices.Core.Transport.SerialCommTransport.PortName
+  name: PortName
+  href: api/NekoLib.Devices.Core.Transport.SerialCommTransport.html#NekoLib_Devices_Core_Transport_SerialCommTransport_PortName
+  commentId: P:NekoLib.Devices.Core.Transport.SerialCommTransport.PortName
+  fullName: NekoLib.Devices.Core.Transport.SerialCommTransport.PortName
+  nameWithType: SerialCommTransport.PortName
+- uid: NekoLib.Devices.Core.Transport.SerialCommTransport.PortName*
+  name: PortName
+  href: api/NekoLib.Devices.Core.Transport.SerialCommTransport.html#NekoLib_Devices_Core_Transport_SerialCommTransport_PortName_
+  commentId: Overload:NekoLib.Devices.Core.Transport.SerialCommTransport.PortName
+  fullName: NekoLib.Devices.Core.Transport.SerialCommTransport.PortName
+  nameWithType: SerialCommTransport.PortName
+- uid: NekoLib.Devices.Core.Transport.SerialCommTransport.ReadAll(System.Int32,System.Int32,System.Threading.CancellationToken)
+  name: ReadAll(int, int, CancellationToken)
+  href: api/NekoLib.Devices.Core.Transport.SerialCommTransport.html#NekoLib_Devices_Core_Transport_SerialCommTransport_ReadAll_System_Int32_System_Int32_System_Threading_CancellationToken_
+  commentId: M:NekoLib.Devices.Core.Transport.SerialCommTransport.ReadAll(System.Int32,System.Int32,System.Threading.CancellationToken)
+  name.vb: ReadAll(Integer, Integer, CancellationToken)
+  fullName: NekoLib.Devices.Core.Transport.SerialCommTransport.ReadAll(int, int, System.Threading.CancellationToken)
+  fullName.vb: NekoLib.Devices.Core.Transport.SerialCommTransport.ReadAll(Integer, Integer, System.Threading.CancellationToken)
+  nameWithType: SerialCommTransport.ReadAll(int, int, CancellationToken)
+  nameWithType.vb: SerialCommTransport.ReadAll(Integer, Integer, CancellationToken)
+- uid: NekoLib.Devices.Core.Transport.SerialCommTransport.ReadAll*
+  name: ReadAll
+  href: api/NekoLib.Devices.Core.Transport.SerialCommTransport.html#NekoLib_Devices_Core_Transport_SerialCommTransport_ReadAll_
+  commentId: Overload:NekoLib.Devices.Core.Transport.SerialCommTransport.ReadAll
+  fullName: NekoLib.Devices.Core.Transport.SerialCommTransport.ReadAll
+  nameWithType: SerialCommTransport.ReadAll
+- uid: NekoLib.Devices.Core.Transport.SerialCommTransport.ReadExact(System.Int32,System.Int32,System.Threading.CancellationToken)
+  name: ReadExact(int, int, CancellationToken)
+  href: api/NekoLib.Devices.Core.Transport.SerialCommTransport.html#NekoLib_Devices_Core_Transport_SerialCommTransport_ReadExact_System_Int32_System_Int32_System_Threading_CancellationToken_
+  commentId: M:NekoLib.Devices.Core.Transport.SerialCommTransport.ReadExact(System.Int32,System.Int32,System.Threading.CancellationToken)
+  name.vb: ReadExact(Integer, Integer, CancellationToken)
+  fullName: NekoLib.Devices.Core.Transport.SerialCommTransport.ReadExact(int, int, System.Threading.CancellationToken)
+  fullName.vb: NekoLib.Devices.Core.Transport.SerialCommTransport.ReadExact(Integer, Integer, System.Threading.CancellationToken)
+  nameWithType: SerialCommTransport.ReadExact(int, int, CancellationToken)
+  nameWithType.vb: SerialCommTransport.ReadExact(Integer, Integer, CancellationToken)
+- uid: NekoLib.Devices.Core.Transport.SerialCommTransport.ReadExact*
+  name: ReadExact
+  href: api/NekoLib.Devices.Core.Transport.SerialCommTransport.html#NekoLib_Devices_Core_Transport_SerialCommTransport_ReadExact_
+  commentId: Overload:NekoLib.Devices.Core.Transport.SerialCommTransport.ReadExact
+  fullName: NekoLib.Devices.Core.Transport.SerialCommTransport.ReadExact
+  nameWithType: SerialCommTransport.ReadExact
+- uid: NekoLib.Devices.Core.Transport.SerialCommTransport.ReadLine(System.Int32,System.Threading.CancellationToken)
+  name: ReadLine(int, CancellationToken)
+  href: api/NekoLib.Devices.Core.Transport.SerialCommTransport.html#NekoLib_Devices_Core_Transport_SerialCommTransport_ReadLine_System_Int32_System_Threading_CancellationToken_
+  commentId: M:NekoLib.Devices.Core.Transport.SerialCommTransport.ReadLine(System.Int32,System.Threading.CancellationToken)
+  name.vb: ReadLine(Integer, CancellationToken)
+  fullName: NekoLib.Devices.Core.Transport.SerialCommTransport.ReadLine(int, System.Threading.CancellationToken)
+  fullName.vb: NekoLib.Devices.Core.Transport.SerialCommTransport.ReadLine(Integer, System.Threading.CancellationToken)
+  nameWithType: SerialCommTransport.ReadLine(int, CancellationToken)
+  nameWithType.vb: SerialCommTransport.ReadLine(Integer, CancellationToken)
+- uid: NekoLib.Devices.Core.Transport.SerialCommTransport.ReadLine*
+  name: ReadLine
+  href: api/NekoLib.Devices.Core.Transport.SerialCommTransport.html#NekoLib_Devices_Core_Transport_SerialCommTransport_ReadLine_
+  commentId: Overload:NekoLib.Devices.Core.Transport.SerialCommTransport.ReadLine
+  fullName: NekoLib.Devices.Core.Transport.SerialCommTransport.ReadLine
+  nameWithType: SerialCommTransport.ReadLine
+- uid: NekoLib.Devices.Core.Transport.SerialCommTransport.Write(System.Byte[],System.Int32,System.Int32,System.Threading.CancellationToken)
+  name: Write(byte[], int, int, CancellationToken)
+  href: api/NekoLib.Devices.Core.Transport.SerialCommTransport.html#NekoLib_Devices_Core_Transport_SerialCommTransport_Write_System_Byte___System_Int32_System_Int32_System_Threading_CancellationToken_
+  commentId: M:NekoLib.Devices.Core.Transport.SerialCommTransport.Write(System.Byte[],System.Int32,System.Int32,System.Threading.CancellationToken)
+  name.vb: Write(Byte(), Integer, Integer, CancellationToken)
+  fullName: NekoLib.Devices.Core.Transport.SerialCommTransport.Write(byte[], int, int, System.Threading.CancellationToken)
+  fullName.vb: NekoLib.Devices.Core.Transport.SerialCommTransport.Write(Byte(), Integer, Integer, System.Threading.CancellationToken)
+  nameWithType: SerialCommTransport.Write(byte[], int, int, CancellationToken)
+  nameWithType.vb: SerialCommTransport.Write(Byte(), Integer, Integer, CancellationToken)
+- uid: NekoLib.Devices.Core.Transport.SerialCommTransport.Write(System.String,System.Threading.CancellationToken)
+  name: Write(string, CancellationToken)
+  href: api/NekoLib.Devices.Core.Transport.SerialCommTransport.html#NekoLib_Devices_Core_Transport_SerialCommTransport_Write_System_String_System_Threading_CancellationToken_
+  commentId: M:NekoLib.Devices.Core.Transport.SerialCommTransport.Write(System.String,System.Threading.CancellationToken)
+  name.vb: Write(String, CancellationToken)
+  fullName: NekoLib.Devices.Core.Transport.SerialCommTransport.Write(string, System.Threading.CancellationToken)
+  fullName.vb: NekoLib.Devices.Core.Transport.SerialCommTransport.Write(String, System.Threading.CancellationToken)
+  nameWithType: SerialCommTransport.Write(string, CancellationToken)
+  nameWithType.vb: SerialCommTransport.Write(String, CancellationToken)
+- uid: NekoLib.Devices.Core.Transport.SerialCommTransport.Write*
+  name: Write
+  href: api/NekoLib.Devices.Core.Transport.SerialCommTransport.html#NekoLib_Devices_Core_Transport_SerialCommTransport_Write_
+  commentId: Overload:NekoLib.Devices.Core.Transport.SerialCommTransport.Write
+  fullName: NekoLib.Devices.Core.Transport.SerialCommTransport.Write
+  nameWithType: SerialCommTransport.Write
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport
+  name: StreamCommTransport
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html
+  commentId: T:NekoLib.Devices.Core.Transport.StreamCommTransport
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport
+  nameWithType: StreamCommTransport
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.#ctor
+  name: StreamCommTransport()
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport__ctor
+  commentId: M:NekoLib.Devices.Core.Transport.StreamCommTransport.#ctor
+  name.vb: New()
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.StreamCommTransport()
+  fullName.vb: NekoLib.Devices.Core.Transport.StreamCommTransport.New()
+  nameWithType: StreamCommTransport.StreamCommTransport()
+  nameWithType.vb: StreamCommTransport.New()
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.#ctor(System.String)
+  name: StreamCommTransport(string)
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport__ctor_System_String_
+  commentId: M:NekoLib.Devices.Core.Transport.StreamCommTransport.#ctor(System.String)
+  name.vb: New(String)
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.StreamCommTransport(string)
+  fullName.vb: NekoLib.Devices.Core.Transport.StreamCommTransport.New(String)
+  nameWithType: StreamCommTransport.StreamCommTransport(string)
+  nameWithType.vb: StreamCommTransport.New(String)
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.#ctor*
+  name: StreamCommTransport
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport__ctor_
+  commentId: Overload:NekoLib.Devices.Core.Transport.StreamCommTransport.#ctor
+  name.vb: New
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.StreamCommTransport
+  fullName.vb: NekoLib.Devices.Core.Transport.StreamCommTransport.New
+  nameWithType: StreamCommTransport.StreamCommTransport
+  nameWithType.vb: StreamCommTransport.New
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.Close
+  name: Close()
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_Close
+  commentId: M:NekoLib.Devices.Core.Transport.StreamCommTransport.Close
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.Close()
+  nameWithType: StreamCommTransport.Close()
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.Close*
+  name: Close
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_Close_
+  commentId: Overload:NekoLib.Devices.Core.Transport.StreamCommTransport.Close
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.Close
+  nameWithType: StreamCommTransport.Close
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.Configure(NekoLib.Devices.Core.Abstractions.SerialConfig)
+  name: Configure(SerialConfig)
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_Configure_NekoLib_Devices_Core_Abstractions_SerialConfig_
+  commentId: M:NekoLib.Devices.Core.Transport.StreamCommTransport.Configure(NekoLib.Devices.Core.Abstractions.SerialConfig)
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.Configure(NekoLib.Devices.Core.Abstractions.SerialConfig)
+  nameWithType: StreamCommTransport.Configure(SerialConfig)
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.Configure*
+  name: Configure
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_Configure_
+  commentId: Overload:NekoLib.Devices.Core.Transport.StreamCommTransport.Configure
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.Configure
+  nameWithType: StreamCommTransport.Configure
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.ConnectStream(System.String,System.Threading.CancellationToken)
+  name: ConnectStream(string, CancellationToken)
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_ConnectStream_System_String_System_Threading_CancellationToken_
+  commentId: M:NekoLib.Devices.Core.Transport.StreamCommTransport.ConnectStream(System.String,System.Threading.CancellationToken)
+  name.vb: ConnectStream(String, CancellationToken)
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.ConnectStream(string, System.Threading.CancellationToken)
+  fullName.vb: NekoLib.Devices.Core.Transport.StreamCommTransport.ConnectStream(String, System.Threading.CancellationToken)
+  nameWithType: StreamCommTransport.ConnectStream(string, CancellationToken)
+  nameWithType.vb: StreamCommTransport.ConnectStream(String, CancellationToken)
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.ConnectStream*
+  name: ConnectStream
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_ConnectStream_
+  commentId: Overload:NekoLib.Devices.Core.Transport.StreamCommTransport.ConnectStream
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.ConnectStream
+  nameWithType: StreamCommTransport.ConnectStream
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.Dispose
+  name: Dispose()
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_Dispose
+  commentId: M:NekoLib.Devices.Core.Transport.StreamCommTransport.Dispose
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.Dispose()
+  nameWithType: StreamCommTransport.Dispose()
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.Dispose*
+  name: Dispose
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_Dispose_
+  commentId: Overload:NekoLib.Devices.Core.Transport.StreamCommTransport.Dispose
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.Dispose
+  nameWithType: StreamCommTransport.Dispose
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.DisposeAsync
+  name: DisposeAsync()
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_DisposeAsync
+  commentId: M:NekoLib.Devices.Core.Transport.StreamCommTransport.DisposeAsync
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.DisposeAsync()
+  nameWithType: StreamCommTransport.DisposeAsync()
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.DisposeAsync*
+  name: DisposeAsync
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_DisposeAsync_
+  commentId: Overload:NekoLib.Devices.Core.Transport.StreamCommTransport.DisposeAsync
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.DisposeAsync
+  nameWithType: StreamCommTransport.DisposeAsync
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.IsOpen
+  name: IsOpen
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_IsOpen
+  commentId: P:NekoLib.Devices.Core.Transport.StreamCommTransport.IsOpen
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.IsOpen
+  nameWithType: StreamCommTransport.IsOpen
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.IsOpen*
+  name: IsOpen
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_IsOpen_
+  commentId: Overload:NekoLib.Devices.Core.Transport.StreamCommTransport.IsOpen
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.IsOpen
+  nameWithType: StreamCommTransport.IsOpen
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.Log
+  name: Log
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_Log
+  commentId: P:NekoLib.Devices.Core.Transport.StreamCommTransport.Log
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.Log
+  nameWithType: StreamCommTransport.Log
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.Log*
+  name: Log
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_Log_
+  commentId: Overload:NekoLib.Devices.Core.Transport.StreamCommTransport.Log
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.Log
+  nameWithType: StreamCommTransport.Log
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.NormalizeEndpoint(System.String)
+  name: NormalizeEndpoint(string)
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_NormalizeEndpoint_System_String_
+  commentId: M:NekoLib.Devices.Core.Transport.StreamCommTransport.NormalizeEndpoint(System.String)
+  name.vb: NormalizeEndpoint(String)
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.NormalizeEndpoint(string)
+  fullName.vb: NekoLib.Devices.Core.Transport.StreamCommTransport.NormalizeEndpoint(String)
+  nameWithType: StreamCommTransport.NormalizeEndpoint(string)
+  nameWithType.vb: StreamCommTransport.NormalizeEndpoint(String)
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.NormalizeEndpoint*
+  name: NormalizeEndpoint
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_NormalizeEndpoint_
+  commentId: Overload:NekoLib.Devices.Core.Transport.StreamCommTransport.NormalizeEndpoint
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.NormalizeEndpoint
+  nameWithType: StreamCommTransport.NormalizeEndpoint
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.Open(System.String,System.Threading.CancellationToken)
+  name: Open(string, CancellationToken)
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_Open_System_String_System_Threading_CancellationToken_
+  commentId: M:NekoLib.Devices.Core.Transport.StreamCommTransport.Open(System.String,System.Threading.CancellationToken)
+  name.vb: Open(String, CancellationToken)
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.Open(string, System.Threading.CancellationToken)
+  fullName.vb: NekoLib.Devices.Core.Transport.StreamCommTransport.Open(String, System.Threading.CancellationToken)
+  nameWithType: StreamCommTransport.Open(string, CancellationToken)
+  nameWithType.vb: StreamCommTransport.Open(String, CancellationToken)
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.Open(System.Threading.CancellationToken)
+  name: Open(CancellationToken)
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_Open_System_Threading_CancellationToken_
+  commentId: M:NekoLib.Devices.Core.Transport.StreamCommTransport.Open(System.Threading.CancellationToken)
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.Open(System.Threading.CancellationToken)
+  nameWithType: StreamCommTransport.Open(CancellationToken)
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.Open*
+  name: Open
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_Open_
+  commentId: Overload:NekoLib.Devices.Core.Transport.StreamCommTransport.Open
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.Open
+  nameWithType: StreamCommTransport.Open
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.PortInfo
+  name: PortInfo
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_PortInfo
+  commentId: P:NekoLib.Devices.Core.Transport.StreamCommTransport.PortInfo
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.PortInfo
+  nameWithType: StreamCommTransport.PortInfo
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.PortInfo*
+  name: PortInfo
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_PortInfo_
+  commentId: Overload:NekoLib.Devices.Core.Transport.StreamCommTransport.PortInfo
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.PortInfo
+  nameWithType: StreamCommTransport.PortInfo
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.PortName
+  name: PortName
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_PortName
+  commentId: P:NekoLib.Devices.Core.Transport.StreamCommTransport.PortName
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.PortName
+  nameWithType: StreamCommTransport.PortName
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.PortName*
+  name: PortName
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_PortName_
+  commentId: Overload:NekoLib.Devices.Core.Transport.StreamCommTransport.PortName
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.PortName
+  nameWithType: StreamCommTransport.PortName
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.ReadAll(System.Int32,System.Int32,System.Threading.CancellationToken)
+  name: ReadAll(int, int, CancellationToken)
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_ReadAll_System_Int32_System_Int32_System_Threading_CancellationToken_
+  commentId: M:NekoLib.Devices.Core.Transport.StreamCommTransport.ReadAll(System.Int32,System.Int32,System.Threading.CancellationToken)
+  name.vb: ReadAll(Integer, Integer, CancellationToken)
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.ReadAll(int, int, System.Threading.CancellationToken)
+  fullName.vb: NekoLib.Devices.Core.Transport.StreamCommTransport.ReadAll(Integer, Integer, System.Threading.CancellationToken)
+  nameWithType: StreamCommTransport.ReadAll(int, int, CancellationToken)
+  nameWithType.vb: StreamCommTransport.ReadAll(Integer, Integer, CancellationToken)
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.ReadAll*
+  name: ReadAll
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_ReadAll_
+  commentId: Overload:NekoLib.Devices.Core.Transport.StreamCommTransport.ReadAll
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.ReadAll
+  nameWithType: StreamCommTransport.ReadAll
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.ReadExact(System.Int32,System.Int32,System.Threading.CancellationToken)
+  name: ReadExact(int, int, CancellationToken)
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_ReadExact_System_Int32_System_Int32_System_Threading_CancellationToken_
+  commentId: M:NekoLib.Devices.Core.Transport.StreamCommTransport.ReadExact(System.Int32,System.Int32,System.Threading.CancellationToken)
+  name.vb: ReadExact(Integer, Integer, CancellationToken)
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.ReadExact(int, int, System.Threading.CancellationToken)
+  fullName.vb: NekoLib.Devices.Core.Transport.StreamCommTransport.ReadExact(Integer, Integer, System.Threading.CancellationToken)
+  nameWithType: StreamCommTransport.ReadExact(int, int, CancellationToken)
+  nameWithType.vb: StreamCommTransport.ReadExact(Integer, Integer, CancellationToken)
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.ReadExact*
+  name: ReadExact
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_ReadExact_
+  commentId: Overload:NekoLib.Devices.Core.Transport.StreamCommTransport.ReadExact
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.ReadExact
+  nameWithType: StreamCommTransport.ReadExact
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.ReadLine(System.Int32,System.Threading.CancellationToken)
+  name: ReadLine(int, CancellationToken)
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_ReadLine_System_Int32_System_Threading_CancellationToken_
+  commentId: M:NekoLib.Devices.Core.Transport.StreamCommTransport.ReadLine(System.Int32,System.Threading.CancellationToken)
+  name.vb: ReadLine(Integer, CancellationToken)
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.ReadLine(int, System.Threading.CancellationToken)
+  fullName.vb: NekoLib.Devices.Core.Transport.StreamCommTransport.ReadLine(Integer, System.Threading.CancellationToken)
+  nameWithType: StreamCommTransport.ReadLine(int, CancellationToken)
+  nameWithType.vb: StreamCommTransport.ReadLine(Integer, CancellationToken)
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.ReadLine*
+  name: ReadLine
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_ReadLine_
+  commentId: Overload:NekoLib.Devices.Core.Transport.StreamCommTransport.ReadLine
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.ReadLine
+  nameWithType: StreamCommTransport.ReadLine
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.TransportName
+  name: TransportName
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_TransportName
+  commentId: P:NekoLib.Devices.Core.Transport.StreamCommTransport.TransportName
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.TransportName
+  nameWithType: StreamCommTransport.TransportName
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.TransportName*
+  name: TransportName
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_TransportName_
+  commentId: Overload:NekoLib.Devices.Core.Transport.StreamCommTransport.TransportName
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.TransportName
+  nameWithType: StreamCommTransport.TransportName
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.Write(System.Byte[],System.Int32,System.Int32,System.Threading.CancellationToken)
+  name: Write(byte[], int, int, CancellationToken)
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_Write_System_Byte___System_Int32_System_Int32_System_Threading_CancellationToken_
+  commentId: M:NekoLib.Devices.Core.Transport.StreamCommTransport.Write(System.Byte[],System.Int32,System.Int32,System.Threading.CancellationToken)
+  name.vb: Write(Byte(), Integer, Integer, CancellationToken)
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.Write(byte[], int, int, System.Threading.CancellationToken)
+  fullName.vb: NekoLib.Devices.Core.Transport.StreamCommTransport.Write(Byte(), Integer, Integer, System.Threading.CancellationToken)
+  nameWithType: StreamCommTransport.Write(byte[], int, int, CancellationToken)
+  nameWithType.vb: StreamCommTransport.Write(Byte(), Integer, Integer, CancellationToken)
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.Write(System.String,System.Threading.CancellationToken)
+  name: Write(string, CancellationToken)
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_Write_System_String_System_Threading_CancellationToken_
+  commentId: M:NekoLib.Devices.Core.Transport.StreamCommTransport.Write(System.String,System.Threading.CancellationToken)
+  name.vb: Write(String, CancellationToken)
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.Write(string, System.Threading.CancellationToken)
+  fullName.vb: NekoLib.Devices.Core.Transport.StreamCommTransport.Write(String, System.Threading.CancellationToken)
+  nameWithType: StreamCommTransport.Write(string, CancellationToken)
+  nameWithType.vb: StreamCommTransport.Write(String, CancellationToken)
+- uid: NekoLib.Devices.Core.Transport.StreamCommTransport.Write*
+  name: Write
+  href: api/NekoLib.Devices.Core.Transport.StreamCommTransport.html#NekoLib_Devices_Core_Transport_StreamCommTransport_Write_
+  commentId: Overload:NekoLib.Devices.Core.Transport.StreamCommTransport.Write
+  fullName: NekoLib.Devices.Core.Transport.StreamCommTransport.Write
+  nameWithType: StreamCommTransport.Write
+- uid: NekoLib.Devices.Core.Transport.TcpCommTransport
+  name: TcpCommTransport
+  href: api/NekoLib.Devices.Core.Transport.TcpCommTransport.html
+  commentId: T:NekoLib.Devices.Core.Transport.TcpCommTransport
+  fullName: NekoLib.Devices.Core.Transport.TcpCommTransport
+  nameWithType: TcpCommTransport
+- uid: NekoLib.Devices.Core.Transport.TcpCommTransport.#ctor
+  name: TcpCommTransport()
+  href: api/NekoLib.Devices.Core.Transport.TcpCommTransport.html#NekoLib_Devices_Core_Transport_TcpCommTransport__ctor
+  commentId: M:NekoLib.Devices.Core.Transport.TcpCommTransport.#ctor
+  name.vb: New()
+  fullName: NekoLib.Devices.Core.Transport.TcpCommTransport.TcpCommTransport()
+  fullName.vb: NekoLib.Devices.Core.Transport.TcpCommTransport.New()
+  nameWithType: TcpCommTransport.TcpCommTransport()
+  nameWithType.vb: TcpCommTransport.New()
+- uid: NekoLib.Devices.Core.Transport.TcpCommTransport.#ctor(System.String)
+  name: TcpCommTransport(string)
+  href: api/NekoLib.Devices.Core.Transport.TcpCommTransport.html#NekoLib_Devices_Core_Transport_TcpCommTransport__ctor_System_String_
+  commentId: M:NekoLib.Devices.Core.Transport.TcpCommTransport.#ctor(System.String)
+  name.vb: New(String)
+  fullName: NekoLib.Devices.Core.Transport.TcpCommTransport.TcpCommTransport(string)
+  fullName.vb: NekoLib.Devices.Core.Transport.TcpCommTransport.New(String)
+  nameWithType: TcpCommTransport.TcpCommTransport(string)
+  nameWithType.vb: TcpCommTransport.New(String)
+- uid: NekoLib.Devices.Core.Transport.TcpCommTransport.#ctor(System.String,System.Int32)
+  name: TcpCommTransport(string, int)
+  href: api/NekoLib.Devices.Core.Transport.TcpCommTransport.html#NekoLib_Devices_Core_Transport_TcpCommTransport__ctor_System_String_System_Int32_
+  commentId: M:NekoLib.Devices.Core.Transport.TcpCommTransport.#ctor(System.String,System.Int32)
+  name.vb: New(String, Integer)
+  fullName: NekoLib.Devices.Core.Transport.TcpCommTransport.TcpCommTransport(string, int)
+  fullName.vb: NekoLib.Devices.Core.Transport.TcpCommTransport.New(String, Integer)
+  nameWithType: TcpCommTransport.TcpCommTransport(string, int)
+  nameWithType.vb: TcpCommTransport.New(String, Integer)
+- uid: NekoLib.Devices.Core.Transport.TcpCommTransport.#ctor*
+  name: TcpCommTransport
+  href: api/NekoLib.Devices.Core.Transport.TcpCommTransport.html#NekoLib_Devices_Core_Transport_TcpCommTransport__ctor_
+  commentId: Overload:NekoLib.Devices.Core.Transport.TcpCommTransport.#ctor
+  name.vb: New
+  fullName: NekoLib.Devices.Core.Transport.TcpCommTransport.TcpCommTransport
+  fullName.vb: NekoLib.Devices.Core.Transport.TcpCommTransport.New
+  nameWithType: TcpCommTransport.TcpCommTransport
+  nameWithType.vb: TcpCommTransport.New
+- uid: NekoLib.Devices.Core.Transport.TcpCommTransport.ConnectStream(System.String,System.Threading.CancellationToken)
+  name: ConnectStream(string, CancellationToken)
+  href: api/NekoLib.Devices.Core.Transport.TcpCommTransport.html#NekoLib_Devices_Core_Transport_TcpCommTransport_ConnectStream_System_String_System_Threading_CancellationToken_
+  commentId: M:NekoLib.Devices.Core.Transport.TcpCommTransport.ConnectStream(System.String,System.Threading.CancellationToken)
+  name.vb: ConnectStream(String, CancellationToken)
+  fullName: NekoLib.Devices.Core.Transport.TcpCommTransport.ConnectStream(string, System.Threading.CancellationToken)
+  fullName.vb: NekoLib.Devices.Core.Transport.TcpCommTransport.ConnectStream(String, System.Threading.CancellationToken)
+  nameWithType: TcpCommTransport.ConnectStream(string, CancellationToken)
+  nameWithType.vb: TcpCommTransport.ConnectStream(String, CancellationToken)
+- uid: NekoLib.Devices.Core.Transport.TcpCommTransport.ConnectStream*
+  name: ConnectStream
+  href: api/NekoLib.Devices.Core.Transport.TcpCommTransport.html#NekoLib_Devices_Core_Transport_TcpCommTransport_ConnectStream_
+  commentId: Overload:NekoLib.Devices.Core.Transport.TcpCommTransport.ConnectStream
+  fullName: NekoLib.Devices.Core.Transport.TcpCommTransport.ConnectStream
+  nameWithType: TcpCommTransport.ConnectStream
+- uid: NekoLib.Devices.Core.Transport.TcpCommTransport.ConnectTimeout
+  name: ConnectTimeout
+  href: api/NekoLib.Devices.Core.Transport.TcpCommTransport.html#NekoLib_Devices_Core_Transport_TcpCommTransport_ConnectTimeout
+  commentId: P:NekoLib.Devices.Core.Transport.TcpCommTransport.ConnectTimeout
+  fullName: NekoLib.Devices.Core.Transport.TcpCommTransport.ConnectTimeout
+  nameWithType: TcpCommTransport.ConnectTimeout
+- uid: NekoLib.Devices.Core.Transport.TcpCommTransport.ConnectTimeout*
+  name: ConnectTimeout
+  href: api/NekoLib.Devices.Core.Transport.TcpCommTransport.html#NekoLib_Devices_Core_Transport_TcpCommTransport_ConnectTimeout_
+  commentId: Overload:NekoLib.Devices.Core.Transport.TcpCommTransport.ConnectTimeout
+  fullName: NekoLib.Devices.Core.Transport.TcpCommTransport.ConnectTimeout
+  nameWithType: TcpCommTransport.ConnectTimeout
+- uid: NekoLib.Devices.Core.Transport.TcpCommTransport.NormalizeEndpoint(System.String)
+  name: NormalizeEndpoint(string)
+  href: api/NekoLib.Devices.Core.Transport.TcpCommTransport.html#NekoLib_Devices_Core_Transport_TcpCommTransport_NormalizeEndpoint_System_String_
+  commentId: M:NekoLib.Devices.Core.Transport.TcpCommTransport.NormalizeEndpoint(System.String)
+  name.vb: NormalizeEndpoint(String)
+  fullName: NekoLib.Devices.Core.Transport.TcpCommTransport.NormalizeEndpoint(string)
+  fullName.vb: NekoLib.Devices.Core.Transport.TcpCommTransport.NormalizeEndpoint(String)
+  nameWithType: TcpCommTransport.NormalizeEndpoint(string)
+  nameWithType.vb: TcpCommTransport.NormalizeEndpoint(String)
+- uid: NekoLib.Devices.Core.Transport.TcpCommTransport.NormalizeEndpoint*
+  name: NormalizeEndpoint
+  href: api/NekoLib.Devices.Core.Transport.TcpCommTransport.html#NekoLib_Devices_Core_Transport_TcpCommTransport_NormalizeEndpoint_
+  commentId: Overload:NekoLib.Devices.Core.Transport.TcpCommTransport.NormalizeEndpoint
+  fullName: NekoLib.Devices.Core.Transport.TcpCommTransport.NormalizeEndpoint
+  nameWithType: TcpCommTransport.NormalizeEndpoint
+- uid: NekoLib.Devices.Core.Transport.TcpCommTransport.TransportName
+  name: TransportName
+  href: api/NekoLib.Devices.Core.Transport.TcpCommTransport.html#NekoLib_Devices_Core_Transport_TcpCommTransport_TransportName
+  commentId: P:NekoLib.Devices.Core.Transport.TcpCommTransport.TransportName
+  fullName: NekoLib.Devices.Core.Transport.TcpCommTransport.TransportName
+  nameWithType: TcpCommTransport.TransportName
+- uid: NekoLib.Devices.Core.Transport.TcpCommTransport.TransportName*
+  name: TransportName
+  href: api/NekoLib.Devices.Core.Transport.TcpCommTransport.html#NekoLib_Devices_Core_Transport_TcpCommTransport_TransportName_
+  commentId: Overload:NekoLib.Devices.Core.Transport.TcpCommTransport.TransportName
+  fullName: NekoLib.Devices.Core.Transport.TcpCommTransport.TransportName
+  nameWithType: TcpCommTransport.TransportName
