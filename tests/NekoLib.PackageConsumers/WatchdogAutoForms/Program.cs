@@ -29,8 +29,17 @@ namespace WatchdogAutoForms
                     using (var modalTimer = new Timer { Interval = 3200 })
                     {
                         modal.HandleCreated += (s, args2) => QualificationWindowPlacement.Apply(modal.Handle);
-                        modal.Shown += (s, args2) => QualificationWindowPlacement.Apply(modal.Handle);
-                        modalTimer.Tick += (s, args2) => { modalTimer.Stop(); modal.Close(); };
+                        modal.Shown += (s, args2) =>
+                        {
+                            QualificationWindowPlacement.Apply(modal.Handle);
+                            WatchdogAutoProbe.ModalShown(window.Handle, modal.Handle);
+                        };
+                        modalTimer.Tick += (s, args2) =>
+                        {
+                            modalTimer.Stop();
+                            WatchdogAutoProbe.ModalTimerFired(modal.Handle);
+                            modal.Close();
+                        };
                         modalTimer.Start();
                         modal.ShowDialog(window);
                     }

@@ -16,7 +16,10 @@ New-Item -ItemType Directory -Force -Path $root | Out-Null
 if ($Resume -and (Test-Path (Join-Path $root results.json))) {
     $retained = @(Get-Content (Join-Path $root results.json) -Raw | ConvertFrom-Json)
     if (@($retained | Where-Object result -ne 'passed').Count) { throw 'Only passed automatic scenarios may be resumed.' }
-    foreach ($item in $retained) { $results.Add($item) }
+    foreach ($item in $retained) {
+        if ($item.mode -eq 'ui-modal' -and -not (Test-Path (Join-Path $item.evidence 'ui-modal-tick.hwnd'))) { continue }
+        $results.Add($item)
+    }
 }
 
 function Test-Passed([string]$Exe, [string]$Hosting, [string]$Mode) {
@@ -45,6 +48,53 @@ function Invoke-Control([string]$Exe, [string]$Command) {
     $value = & $Exe --control $Command 2>&1 | Out-String
     if ($LASTEXITCODE) { throw "Control invocation failed: $value" }
     return $value.Trim()
+}
+function Wait-ModalHandoff([string]$Exe, [string]$Directory, [int]$InitialPid, $Process, $Clock, [int]$BudgetMs) {
+    $windowsPath = Join-Path $Directory 'ui-modal.windows'
+    $closedPath = Join-Path $Directory 'ui-action.completed'
+    $livePath = Join-Path $Directory 'ui-live-status.json'
+    $phase = 'open dialog'
+    $last = 'no sample'
+    $handles = $null
+    $liveObserved = $false
+    while ($Clock.ElapsedMilliseconds -lt $BudgetMs) {
+        if ($Process.HasExited) { throw "Application exited during modal qualification ($phase, $last). See stderr.txt." }
+        if (!$handles -and (Test-Path -LiteralPath $windowsPath)) {
+            $handles = @(Get-Content -LiteralPath $windowsPath)
+            if ($handles.Count -ne 2 -or $handles[0] -notmatch '^[1-9A-F][0-9A-F]*$' -or
+                $handles[1] -notmatch '^[1-9A-F][0-9A-F]*$' -or $handles[0] -eq $handles[1]) { throw 'Invalid main/modal HWND evidence.' }
+            $mainHwnd, $modalHwnd = $handles
+        }
+        $closed = Test-Path -LiteralPath $closedPath
+        if ($closed -and !$liveObserved) { throw 'Missing responsive observation while the dialog was open.' }
+        if ($handles -and (!$liveObserved -or $closed)) {
+            $raw = Invoke-Control $Exe 'status'
+            $sample = $raw | ConvertFrom-Json
+            $ui = $sample.uiResponsiveness
+            $last = "state=$($ui.state) HWND=$($ui.windowHandle) PID=$($ui.pid)"
+            Add-Content -LiteralPath (Join-Path $Directory 'ui-modal-samples.log') -Value "$($Clock.ElapsedMilliseconds) ms | $phase | $last"
+            if ($Clock.ElapsedMilliseconds -ge $BudgetMs) { break }
+            if ($sample.childPid -ne $InitialPid -or $sample.restartCount -ne 0 -or !$ui.enabled) {
+                throw "Unexpected supervision during modal qualification ($last, restarts=$($sample.restartCount))."
+            }
+            if ($ui.pid -eq $InitialPid -and $ui.state -eq 'responsive') {
+                if (!$closed -and $ui.windowHandle -in $handles -and !(Test-Path -LiteralPath $closedPath)) {
+                    # The probe may retain the owner. The dialog's own timer must also acknowledge this live read.
+                    [IO.File]::WriteAllText($livePath, $raw)
+                    $liveObserved = $true
+                    $phase = "main HWND $mainHwnd after dialog dismissal"
+                }
+                elseif ($closed -and $ui.windowHandle -eq $mainHwnd) {
+                    $tick = Get-Content (Join-Path $Directory 'ui-modal-tick.hwnd') -Raw
+                    if ($tick -ne $modalHwnd) { throw 'The expected open dialog did not dispatch its timer.' }
+                    [IO.File]::WriteAllText((Join-Path $Directory 'ui-final-status.json'), $raw)
+                    return
+                }
+            }
+        }
+        Start-Sleep -Milliseconds 50
+    }
+    throw "Timed out waiting for $phase ($last)."
 }
 function Get-Owned([string]$Exe, [string]$HostPath) {
     return @(Get-CimInstance Win32_Process -Filter "Name='WatchdogAutoForms.exe' OR Name='WatchdogAutoWpf.exe' OR Name='NekoLib.Watchdog.Host.exe'" | Where-Object {
@@ -95,7 +145,13 @@ function Invoke-Case([string]$Exe, [string]$Hosting, [string]$Mode) {
             if ($Mode -eq 'kill') { Stop-Process -Id $initialPid -Force }
             if ($Mode -in @('restart', 'restart-soft') -and (Invoke-Control $Exe 'restart') -ne 'True') { throw 'Restart was rejected.' }
             if ($Mode -eq 'stop' -and (Invoke-Control $Exe 'stop') -ne 'True') { throw 'Stop was rejected.' }
-            if ($Mode -like 'ui-*') {
+            $exitBudgetMs = 15000
+            if ($Mode -eq 'ui-modal') {
+                $clock = [Diagnostics.Stopwatch]::StartNew()
+                Wait-ModalHandoff $Exe $directory $initialPid $process $clock $exitBudgetMs
+                $exitBudgetMs = [int][Math]::Max(0L, $exitBudgetMs - $clock.ElapsedMilliseconds)
+            }
+            elseif ($Mode -like 'ui-*') {
                 if ($Mode -eq 'ui-paused') { Wait-File (Join-Path $directory ui-paused.ready) }
                 $status = Invoke-Control $Exe 'status'
                 $status | Set-Content (Join-Path $directory ui-live-status.json) -Encoding utf8
@@ -112,7 +168,7 @@ function Invoke-Case([string]$Exe, [string]$Hosting, [string]$Mode) {
                 if (($expectedArgs -join '|') -cne (@(Get-Content (Join-Path $directory replacement.args)) -join '|')) { throw 'Restart arguments were changed.' }
                 Wait-File (Join-Path $directory replacement.done)
             }
-            if (-not $process.WaitForExit(15000)) { throw 'Initial application did not complete its scenario.' }
+            if (-not $process.WaitForExit($exitBudgetMs)) { throw 'Initial application did not complete its scenario.' }
             if ($Mode -eq 'crash' -and $process.ExitCode -ne 71) { throw 'Fatal qualification exit code was not preserved.' }
             if ($Mode -in @('shutdown', 'shutdown-disabled') -and $process.ExitCode -ne 23) { throw 'Global disable-and-exit did not preserve its requested exit code.' }
             if ($Mode -in @('toggle', 'crash') -and (-not (Test-Path (Join-Path $directory reenabled-alive.txt)) -or -not (Test-Path (Join-Path $directory watchdog-reenabled.log)))) { throw 'Global disable/reconfigure/enable did not preserve the application or start a new configured supervisor.' }

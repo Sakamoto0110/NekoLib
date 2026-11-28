@@ -71,6 +71,23 @@ internal static class WatchdogAutoProbe
 
     internal static bool VetoClose => Initial && Mode == "restart";
 
+    internal static void ModalShown(IntPtr main, IntPtr modal)
+    {
+        if (main == IntPtr.Zero || modal == IntPtr.Zero || main == modal)
+            throw new InvalidOperationException("Expected distinct main and modal windows.");
+        var path = Path.Combine(DirectoryPath, "ui-modal.windows");
+        File.WriteAllLines(path + ".tmp", new[] { main.ToInt64().ToString("X"), modal.ToInt64().ToString("X") });
+        File.Move(path + ".tmp", path);
+    }
+
+    internal static void ModalTimerFired(IntPtr modal)
+    {
+        // The dialog must still be pumping messages after the live supervisor observation.
+        if (!File.Exists(Path.Combine(DirectoryPath, "ui-live-status.json")))
+            throw new InvalidOperationException("The modal closed before a live responsive sample was observed.");
+        File.WriteAllText(Path.Combine(DirectoryPath, "ui-modal-tick.hwnd"), modal.ToInt64().ToString("X"));
+    }
+
     internal static void Tick(int windowCount, Action close, Action showModal = null)
     {
         if (_finished || _uiActionInProgress) return;
@@ -115,6 +132,8 @@ internal static class WatchdogAutoProbe
 
     private static bool RunUiScenario(Action showModal)
     {
+        if (Mode == "ui-modal" && !Initial)
+            throw new InvalidOperationException("The modal scenario unexpectedly restarted.");
         if (_uiWatch == null)
         {
             _uiWatch = Stopwatch.StartNew();
@@ -150,6 +169,8 @@ internal static class WatchdogAutoProbe
         }
         var duration = Mode == "ui-grace" || Mode == "ui-paused" ? 4500 : 3500;
         if (_uiWatch.ElapsedMilliseconds < duration) return false;
+        // Keep dispatching messages until the external observer sees the owner's HWND.
+        if (Mode == "ui-modal") return File.Exists(Path.Combine(DirectoryPath, "ui-final-status.json"));
         File.WriteAllText(Path.Combine(DirectoryPath, "ui-final-status.json"), WatchdogController.Status());
         return true;
     }

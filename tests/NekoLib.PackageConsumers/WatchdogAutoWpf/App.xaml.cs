@@ -29,9 +29,19 @@ namespace WatchdogAutoWpf
             {
                 var modal = new Window { Owner = window, Title = "Responsive modal qualification", ShowInTaskbar = false, Left = QualificationWindowPlacement.X(-20000), Top = QualificationWindowPlacement.Y(-20000), Width = 200, Height = 100 };
                 modal.SourceInitialized += (s, args2) => QualificationWindowPlacement.Apply(new System.Windows.Interop.WindowInteropHelper(modal).Handle);
-                modal.Loaded += (s, args2) => QualificationWindowPlacement.Apply(new System.Windows.Interop.WindowInteropHelper(modal).Handle);
+                var modalInterop = new System.Windows.Interop.WindowInteropHelper(modal);
+                modal.Loaded += (s, args2) =>
+                {
+                    QualificationWindowPlacement.Apply(modalInterop.Handle);
+                    WatchdogAutoProbe.ModalShown(new System.Windows.Interop.WindowInteropHelper(window).Handle, modalInterop.Handle);
+                };
                 var modalTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(3200) };
-                modalTimer.Tick += (s, args2) => { modalTimer.Stop(); modal.Close(); };
+                modalTimer.Tick += (s, args2) =>
+                {
+                    modalTimer.Stop();
+                    WatchdogAutoProbe.ModalTimerFired(modalInterop.Handle);
+                    modal.Close();
+                };
                 modalTimer.Start();
                 modal.ShowDialog();
             });
