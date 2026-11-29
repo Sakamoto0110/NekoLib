@@ -16,7 +16,7 @@
       <meta name="docfx:rel" content="">
       
       
-      <meta name="docfx:docurl" content="https://github.com/Sakamoto0110/NekoLib/blob/master/artifacts/docs/reference/_work/2.0.0/diagnostics/net481/index.md/#L1">
+      
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -105,11 +105,11 @@ crashes.Install();
 WindowsCrash.HookWinForms();                    // before creating any window
 </code></pre>
 <p>WinForms consumers call <code>WindowsCrash.HookWinForms()</code> before creating a window. WPF consumers call <code>WindowsCrash.HookWpf(dispatcher)</code> on the owning thread and dispose the returned lease there. By default the hook reports the exception and leaves it unhandled. See <a class="xref" href="api/NekoLib.Diagnostics.Windows.WindowsCrash.html">WindowsCrash</a> and <a class="xref" href="api/NekoLib.Diagnostics.Windows.CrashSuppressor.html">CrashSuppressor</a>.</p>
-<p>The 2.0.0 qualification inspected twelve real dump files. Whether a partially written dump is removed when the native writer fails mid-write remains unverified, so do not treat a file's presence as proof that the dump is complete. See the <a href="https://github.com/Sakamoto0110/NekoLib/blob/91c7974/docs/release-notes-2.0.0.md#cleanup-of-a-partially-written-native-dump-remains-unverified">known issue</a>.</p>
+<p>During 2.0.0 qualification on both target frameworks, a full destination interrupted the native writer after it started writing. The partial file was removed before <code>DumpWritten=false</code> was reported. <a href="https://github.com/Sakamoto0110/NekoLib/blob/a4472d2/docs/release-notes-2.0.0.md#partial-native-dump-cleanup">Partial native dump cleanup</a></p>
 <h2 id="read-next">Read next</h2>
 <ul>
-<li><a href="https://github.com/Sakamoto0110/NekoLib/blob/91c7974/docs/modules/Diagnostics/REFERENCE.md">Diagnostics technical reference</a></li>
-<li><a href="https://github.com/Sakamoto0110/NekoLib/blob/91c7974/docs/release-notes-2.0.0.md#other-consumer-visible-changes">Changes in 2.0</a></li>
+<li><a href="https://github.com/Sakamoto0110/NekoLib/blob/a4472d2/docs/modules/Diagnostics/REFERENCE.md">Diagnostics technical reference</a></li>
+<li><a href="https://github.com/Sakamoto0110/NekoLib/blob/a4472d2/docs/release-notes-2.0.0.md#other-consumer-visible-changes">Changes in 2.0</a></li>
 </ul>
 
 </article>
@@ -129,7 +129,7 @@ WindowsCrash.HookWinForms();                    // before creating any window
     <footer class="border-top text-secondary">
       <div class="container-xxl">
         <div class="flex-fill">
-          NekoLib.Diagnostics 2.0.0 candidate · Package base ff56696
+          NekoLib.Diagnostics 2.0.0 · Package base 8f31843
         </div>
       </div>
     </footer>

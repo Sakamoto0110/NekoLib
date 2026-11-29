@@ -16,7 +16,7 @@
       <meta name="docfx:rel" content="">
       
       
-      <meta name="docfx:docurl" content="https://github.com/Sakamoto0110/NekoLib/blob/master/artifacts/docs/reference/_work/2.0.0/data/net9/migration.md/#L1">
+      
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -183,10 +183,10 @@ the same trusted SQL expression, call <code>JoinTrusted(&quot;Warehouses w&quot;
 Map <code>INNER</code>, <code>LEFT</code>, <code>RIGHT</code>, and <code>FULL</code> to <code>Inner</code>, <code>Left</code>, <code>Right</code>,
 and <code>Full</code>. <code>LEFT OUTER</code>, <code>RIGHT OUTER</code>, and <code>FULL OUTER</code> map to those same
 outer join values. Provider-specific join types outside that enum require the gateway's
-<a href="https://github.com/Sakamoto0110/NekoLib/blob/91c7974/docs/modules/Data/REFERENCE.md#raw-sql-and-explicit-parameter-binding">raw SQL surface</a>.</p>
+<a href="https://github.com/Sakamoto0110/NekoLib/blob/a4472d2/docs/modules/Data/REFERENCE.md#raw-sql-and-explicit-parameter-binding">raw SQL surface</a>.</p>
 <h2 id="completed-compatibility-window">Completed compatibility window</h2>
 <p>These overloads emitted warning-only deprecations starting in the released
-<code>1.1.0</code> family. They are removed from the upcoming <code>2.0.0</code> family:</p>
+<code>1.1.0</code> family. They are removed from the <code>2.0.0</code> family:</p>
 <table>
 <thead>
 <tr>
@@ -215,8 +215,7 @@ outer join values. Provider-specific join types outside that enum require the ga
 </table>
 <p>The warning-only window spanned the released <code>1.x</code> minors before this major.
 An existing binary compiled against a removed member also needs a source
-migration and rebuild. The coordinated <code>2.0.0</code> family stays unreleased until
-its release qualification and publication complete.</p>
+migration and rebuild. Upgrade all NekoLib package references together.</p>
 <h2 id="provider-binding-boundary">Provider binding boundary</h2>
 <p>The fluent API does not expose named versus positional binding. It creates the
 same logical placeholders for every provider. Named binders retain logical
@@ -228,7 +227,7 @@ type-adaptation intent. A structured comparison records the column on its
 logical parameter. A trusted condition binds its values without inferring
 column names from the SQL text. Promotion, provider adaptation, schema discovery,
 decay/loss policy, and the observational hook are documented separately in the
-<a href="https://github.com/Sakamoto0110/NekoLib/blob/91c7974/docs/modules/Data/migrations/data-type-adaptation.md">Data type-adaptation migration guide</a>. Existing calls
+<a href="https://github.com/Sakamoto0110/NekoLib/blob/a4472d2/docs/modules/Data/migrations/data-type-adaptation.md">Data type-adaptation migration guide</a>. Existing calls
 without configuration retain their exact supplied values unless the consumer
 opts into <code>SchemaValidated</code> promotion.</p>
 <p>Table names, column names, projections, grouping, ordering, and every explicitly
@@ -252,7 +251,7 @@ it does not quote or validate identifiers.</p>
     <footer class="border-top text-secondary">
       <div class="container-xxl">
         <div class="flex-fill">
-          NekoLib.Data 2.0.0 candidate · Package base ff56696
+          NekoLib.Data 2.0.0 · Package base 8f31843
         </div>
       </div>
     </footer>

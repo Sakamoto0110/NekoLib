@@ -16,7 +16,7 @@
       <meta name="docfx:rel" content="">
       
       
-      <meta name="docfx:docurl" content="https://github.com/Sakamoto0110/NekoLib/blob/master/artifacts/docs/reference/_work/2.0.0/watchdoghost/deploy/index.md/#L1">
+      
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -74,7 +74,7 @@
         <article data-uid="">
 <h1 id="deploy-the-watchdog-sidecar">Deploy the Watchdog sidecar</h1>
 
-<p><code>NekoLib.Watchdog.Host</code> is the optional deployment package for Sidecar supervision. Automatic startup defaults to SameExecutable, which runs the application's own executable as a second, headless process and needs no Host package. That setup belongs to <a href="https://github.com/Sakamoto0110/NekoLib/blob/91c7974/docs/modules/Watchdog/REFERENCE.md#automatic-application-startup">NekoLib.Watchdog</a>.</p>
+<p><code>NekoLib.Watchdog.Host</code> is the optional deployment package for Sidecar supervision. Automatic startup defaults to SameExecutable, which runs the application's own executable as a second, headless process and needs no Host package. That setup belongs to <a href="https://github.com/Sakamoto0110/NekoLib/blob/a4472d2/docs/modules/Watchdog/REFERENCE.md#automatic-application-startup">NekoLib.Watchdog</a>.</p>
 <p>The package exports no API. Its contract is the payload layout, the consumer MSBuild properties, the deployment directory, the launch protocol, the exit codes and the fatal-evidence path.</p>
 <h2 id="reference-the-package-from-each-executable">Reference the package from each executable</h2>
 <p>Add a direct reference to every executable that should carry a sidecar. Use the same version as <code>NekoLib.Watchdog</code>.</p>
@@ -125,11 +125,11 @@
 <p>Set <code>NekoLibWatchdogHostDeploy</code> to <code>false</code> to stop deployment. For a modern consumer, <code>NekoLibWatchdogHostRid</code> selects <code>win-x86</code> or <code>win-x64</code>. Without it, selection follows a <code>RuntimeIdentifier</code> ending in <code>-x86</code> or <code>-x64</code>, then an x86 platform setting, and otherwise defaults to <code>win-x64</code>. ARM64 is rejected. A <code>net481</code> consumer always takes the single AnyCPU payload.</p>
 <h2 id="keep-versions-aligned">Keep versions aligned</h2>
 <p>The Host and <code>NekoLib.Watchdog</code> speak an internal protocol. Upgrade both together and rebuild, or bootstrap fails with an explicit protocol-mismatch error.</p>
-<p><strong>Known limit in 2.0.0.</strong> <code>Clean</code> removes the Host from the build output, but a copy previously published to a custom <code>PublishDir</code> stays there. Package from a fresh publish directory so an old helper is not carried into a later deployment. See the <a href="https://github.com/Sakamoto0110/NekoLib/blob/91c7974/docs/release-notes-2.0.0.md#clean-leaves-a-published-watchdoghost-in-a-custom-directory">known issue</a>.</p>
+<p><code>Clean</code> removes the Host child directory from build output and from the configured publish directory. If you used <code>dotnet publish -o</code>, pass that same directory to <code>dotnet clean -p:PublishDir=...</code>. Files beside the published Host directory are preserved.</p>
 <h2 id="read-next">Read next</h2>
 <ul>
-<li><a href="https://github.com/Sakamoto0110/NekoLib/blob/91c7974/docs/modules/WatchdogHost/REFERENCE.md">Watchdog.Host technical reference</a></li>
-<li><a href="https://github.com/Sakamoto0110/NekoLib/blob/91c7974/docs/modules/Watchdog/REFERENCE.md#manual-sidecar-startup">Manual sidecar startup</a></li>
+<li><a href="https://github.com/Sakamoto0110/NekoLib/blob/a4472d2/docs/modules/WatchdogHost/REFERENCE.md">Watchdog.Host technical reference</a></li>
+<li><a href="https://github.com/Sakamoto0110/NekoLib/blob/a4472d2/docs/modules/Watchdog/REFERENCE.md#manual-sidecar-startup">Manual sidecar startup</a></li>
 </ul>
 
 </article>
@@ -149,7 +149,7 @@
     <footer class="border-top text-secondary">
       <div class="container-xxl">
         <div class="flex-fill">
-          NekoLib.Watchdog.Host 2.0.0 candidate · Package base ff56696
+          NekoLib.Watchdog.Host 2.0.0 · Package base 8f31843
         </div>
       </div>
     </footer>

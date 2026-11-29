@@ -16,7 +16,7 @@
       <meta name="docfx:rel" content="">
       
       
-      <meta name="docfx:docurl" content="https://github.com/Sakamoto0110/NekoLib/blob/master/artifacts/docs/reference/_work/2.0.0/inspection/net9/index.md/#L1">
+      
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -88,11 +88,11 @@ var snapshot = inspection.CaptureSnapshot(
     timeout: TimeSpan.FromMilliseconds(250));
 Console.WriteLine(snapshot.Operations[0].Operation); // Opened
 </code></pre>
-<p><strong>Changed in 2.0.</strong> Providers share one budget per snapshot. Once a provider wait times out, <code>CaptureSnapshot</code> skips the remaining callbacks and records a timeout marker for each remaining provider. A qualification run measured 212 ms end to end against a 200 ms budget, so allow for latency beyond the configured budget. See the <a href="https://github.com/Sakamoto0110/NekoLib/blob/91c7974/docs/release-notes-2.0.0.md#an-inspection-capture-exceeded-the-requested-budget">2.0.0 release notes</a>.</p>
+<p><strong>Changed in 2.0.</strong> <code>CaptureSnapshot</code> shares the caller's wait budget across all state providers. A timed-out provider can continue running. Later callbacks are skipped and receive timeout markers. Preparation, finalization, and scheduling can extend the whole call beyond the budget. <a href="https://github.com/Sakamoto0110/NekoLib/blob/a4472d2/docs/release-notes-2.0.0.md#inspection-snapshot-timing">Upgrade guidance</a></p>
 <p>Concrete action registration and invocation remain experimental under <code>NEKOEXP0001</code>. The marker is release signaling, not access control.</p>
 <h2 id="read-next">Read next</h2>
 <ul>
-<li><a href="https://github.com/Sakamoto0110/NekoLib/blob/91c7974/docs/modules/Inspection/REFERENCE.md">Inspection technical reference</a></li>
+<li><a href="https://github.com/Sakamoto0110/NekoLib/blob/a4472d2/docs/modules/Inspection/REFERENCE.md">Inspection technical reference</a></li>
 <li><a class="xref" href="api/NekoLib.Inspection.InspectionRuntime.html">InspectionRuntime</a> and <a class="xref" href="api/NekoLib.Inspection.InspectionOptions.html">InspectionOptions</a></li>
 <li><a class="xref" href="api/NekoLib.Inspection.InspectionRuntimeDiagnostics.html">InspectionRuntimeDiagnostics</a></li>
 </ul>
@@ -114,7 +114,7 @@ Console.WriteLine(snapshot.Operations[0].Operation); // Opened
     <footer class="border-top text-secondary">
       <div class="container-xxl">
         <div class="flex-fill">
-          NekoLib.Inspection 2.0.0 candidate · Package base ff56696
+          NekoLib.Inspection 2.0.0 · Package base 8f31843
         </div>
       </div>
     </footer>

@@ -283,8 +283,10 @@ public IReadOnlyList&lt;string&gt; ActionKeys()</code></pre>
   </h3>
 
   <div class="markdown level1 summary"><p>Captures the newest operation window and invokes state providers in
-registration order under one shared completion budget. The budget
-bounds caller completion but does not cancel provider code.</p>
+registration order under one shared wait budget. The budget starts
+after copying operations and sorting registrations. On expiry,
+remaining providers receive timeout markers. An outstanding callback
+can continue running while the caller receives the partial snapshot.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -298,7 +300,8 @@ bounds caller completion but does not cancel provider code.</p>
     <dd><p>Maximum newest operations to include; zero is valid.</p>
 </dd>
     <dt><code>timeout</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a></dt>
-    <dd><p>Shared non-negative provider completion budget.</p>
+    <dd><p>Non-negative total time budget for provider waits. Zero skips all callbacks.
+Snapshot preparation, finalization, and scheduling can extend the elapsed time of the call.</p>
 </dd>
   </dl>
 
@@ -827,7 +830,7 @@ public bool TryInvokeAction(string module, string name, object? argument, out ob
     <footer class="border-top text-secondary">
       <div class="container-xxl">
         <div class="flex-fill">
-          NekoLib.Inspection 2.0.0 candidate · Package base ff56696
+          NekoLib.Inspection 2.0.0 · Package base 8f31843
         </div>
       </div>
     </footer>
