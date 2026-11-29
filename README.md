@@ -6,20 +6,30 @@ Runtime libraries support **.NET Framework 4.8.1** and **.NET 9**, with Windows-
 
 Already using 1.x? The [2.0 migration guide](https://github.com/Sakamoto0110/NekoLib/blob/master/docs/modules/Data/migrations/querybuilder-structured-api.md) maps each removed QueryBuilder call to its replacement.
 
+[API Reference 2.0.0](https://sakamoto0110.github.io/NekoLib/2.0.0/) · [DungeonMarketplace repository](https://github.com/Sakamoto0110/DungeonMarketplace) · [Consumer walkthroughs and test reports](#dungeonmarketplace) · [Library qualification and known limits](docs/release-notes-2.0.0.md#known-issues-and-qualification-limits)
+
 ## DungeonMarketplace
 
 DungeonMarketplace is a separately versioned Windows x64 WPF kiosk that consumes the published NekoLib NuGet packages. A customer can choose supplies from 16 Spring channels or collect a specific item from one of 25 Locker doors. The application uses NekoLib for page navigation, serial communication, database access, telemetry and Watchdog supervision. It records stock and wallet transactions locally in Access and synchronizes them to SQL Server. [Native WPF screenshot from the 2.0.0 consumer](docs/assets/dungeonmarketplace-supervision-2.0.jpg)
 
-The consumer repository contains the 1.4.0 baseline at `38612cb` and the 2.0.0 migration at `c764245` on `migration/nekolib-2.0`. Its README gives the build and first-run commands. Reviewers can also open `docs/Nekolib-2.0-walkthrough/FINAL-REPORT.md` in that checkout for the resolved packages, runtime checks and five test cases that failed on both baselines.
+DungeonMarketplace v0.1.0 ships the NekoLib 2.0.0 consumer and both walkthroughs. To run it on Windows x64, extract the ZIP, run `Initialize.cmd` once to provision a fresh installation, then open `Start.cmd`. [Download v0.1.0](https://github.com/Sakamoto0110/DungeonMarketplace/releases/tag/v0.1.0) · [Prerequisites and first-run instructions](https://github.com/Sakamoto0110/DungeonMarketplace/blob/v0.1.0/README.md)
+
+| What to inspect | Record in DungeonMarketplace v0.1.0 |
+| --- | --- |
+| How the kiosk used NekoLib 1.4 | [1.4 adoption walkthrough](https://github.com/Sakamoto0110/DungeonMarketplace/blob/v0.1.0/docs/nekolib-v1.4-walkthrough/README.md) |
+| How the same kiosk migrated to NekoLib 2.0 | [2.0 migration walkthrough](https://github.com/Sakamoto0110/DungeonMarketplace/blob/v0.1.0/docs/Nekolib-2.0-walkthrough/README.md) |
+| Independent execution of the 1.4 fresh-install demo with WPF, ACE, SQL Server and emulated boards | [1.4 independent verdict](https://github.com/Sakamoto0110/DungeonMarketplace/blob/v0.1.0/docs/nekolib-v1.4-walkthrough/03-outputs/fresh-demo-final-02/independent-review.md) |
+| Resolved packages, runtime checks and five cases that failed on both baselines | [2.0 qualification report](https://github.com/Sakamoto0110/DungeonMarketplace/blob/v0.1.0/docs/Nekolib-2.0-walkthrough/FINAL-REPORT.md) |
+| Independent read-only assessment of the recorded 2.0 results | [2.0 independent review](https://github.com/Sakamoto0110/DungeonMarketplace/blob/v0.1.0/docs/Nekolib-2.0-walkthrough/independent-review.md) |
 
 | What to try | Requirements for this consumer |
 | --- | --- |
 | Open the kiosk and browse | Windows x64, .NET 9 Desktop Runtime x64 and ACE 16 x64. Provision the demo under the local Windows account with a SQL Server development instance on port 1433. Browsing a provisioned catalog works with the controllers disconnected. |
 | Import catalog items | Internet access to the D&D 5e SRD API and a demo Superuser account. |
-| Try the two boards on their own, without a serial driver | NekoPcbEmulator and its bundled TestClient support loopback TCP (default) and Windows named pipes (`--pipe`). Both modes run without com0com. |
+| Connect the updated 2.0 kiosk without a serial driver | In Supervision, choose TCP or named pipes for each board, save and reopen. The kiosk identified both emulated boards over each transport. The emulator's TestClient can also exercise the protocols independently. |
 | Test a withdrawal through virtual serial ports in consumer build 19 | The **NekoPcbEmulator 1.2.1** release simulates both boards. **com0com** supplies the two virtual null-modem pairs. Spring uses COM6 in the kiosk and COM5 in the emulator. Locker uses COM3 in the kiosk and COM4 in the emulator. [Emulator release](https://github.com/Sakamoto0110/NekoPcbEmulator/releases/tag/v1.2.1) · [com0com](https://sourceforge.net/projects/com0com/) |
 
-In the compact demo distribution, run `Start-Emulator.cmd` first and then `Start.cmd` from the same package. An empty installation needs an allocated product and stock before a customer can make a withdrawal. The recorded hardware evidence uses the emulator.
+The release includes a launcher for each emulator mode. Run `Start-Emulator-Tcp.cmd`, `Start-Emulator-Pipe.cmd` or `Start-Emulator.cmd` (serial), then open `Start.cmd` with the corresponding transport saved in Supervision. To make a purchase on a fresh installation, allocate a product to a position and replenish its stock. [Controller configuration and test scope](https://github.com/Sakamoto0110/DungeonMarketplace/blob/v0.1.0/docs/Nekolib-2.0-walkthrough/controller-configuration.md)
 
 ## Quickstart: open a catalog page in WinForms
 
@@ -106,7 +116,7 @@ After migrating the calls, upgrade the package references together and rebuild e
 
 **Navigation timeouts are a separate choice.** The 1.x call `UseIdleTimeout(300_000)` still expresses five minutes of inactivity. In 2.0, `UseIdleTimeout(TimeSpan.FromMinutes(5))` expresses the same interval. Adding `UseSessionTimeout(TimeSpan.FromMinutes(30))` sets a maximum lifetime from sign-in, even during continuous use. See the versioned notes for release status, session behavior and qualification limits. [2.0.0 release notes](https://github.com/Sakamoto0110/NekoLib/blob/master/docs/release-notes-2.0.0.md)
 
-**Tutorials (work in progress).** The walkthrough will follow the same demo app from 1.x to 2.0. For upgrade steps you can use today, see the [2.0.0 migration checklist](https://github.com/Sakamoto0110/NekoLib/blob/master/docs/release-notes-2.0.0.md).
+The [DungeonMarketplace walkthroughs](#dungeonmarketplace) trace one consumer from 1.4 to 2.0, including its implementation, package migration and independent review.
 
 ## Optional modules
 
