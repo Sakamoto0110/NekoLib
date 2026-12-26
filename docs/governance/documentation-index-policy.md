@@ -55,8 +55,8 @@ every result.
 ### Generated XML API guidance
 
 The refresh first runs the accepted public API verifier. It then discovers the
-15 packable managed-library projects and requires exactly one generated XML
-document for each of the 30 accepted package/target baselines. The Watchdog Host
+18 managed libraries and the Navigation analyzer. Each of the 37 compiled
+package and target baselines requires its own generated XML document. The Watchdog Host
 deployment package has no managed API layer and remains excluded by design.
 
 Each XML member retains:

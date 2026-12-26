@@ -31,8 +31,10 @@ namespace NekoLib.Navigation.Diagnostics
         internal event Action<NavigationStartedEvent>? NavigationStarted;
         internal event Action<NavigationTraceEvent>? NavigationTrace;
 
+        internal bool HasNavigationLogSubscribers => NavigationLogged != null;
+
         internal bool HasAnySubscribers =>
-            NavigationLogged != null ||
+            HasNavigationLogSubscribers ||
             GuardDenied != null ||
             NavigationStarted != null ||
             NavigationTrace != null;
@@ -76,7 +78,11 @@ namespace NekoLib.Navigation.Diagnostics
             if (subscribers is null)
                 return;
 
+#if NET9_0_OR_GREATER
+            foreach (Action<T> subscriber in Delegate.EnumerateInvocationList(subscribers))
+#else
             foreach (Action<T> subscriber in subscribers.GetInvocationList())
+#endif
             {
                 try { subscriber(value); }
                 catch { /* never break navigation or later subscribers */ }

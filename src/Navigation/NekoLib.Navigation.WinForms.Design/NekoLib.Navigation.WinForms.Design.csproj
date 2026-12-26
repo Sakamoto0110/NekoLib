@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net481;net9.0-windows</TargetFrameworks>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>true</IsPackable>
+    <PackageId>NekoLib.Navigation.WinForms.Design</PackageId>
+    <Title>NekoLib Navigation WinForms controls</Title>
+    <PackageTags>nekolib;navigation;winforms;controls</PackageTags>
+    <Description>Optional WinForms Navigation host and loading mask with native design-time previews.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../NekoLib.Navigation.WinForms/NekoLib.Navigation.WinForms.csproj" />
+  </ItemGroup>
+</Project>

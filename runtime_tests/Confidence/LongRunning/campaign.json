@@ -170,6 +170,48 @@
     },
 
     {
+      "id": "E3-NAV-wpf-net481",
+      "workerId": "E3-NAV-wpf-net481",
+      "artifactLayoutVersion": 2,
+      "enabled": false,
+      "description": "NekoLib Navigation recovery on WPF net481. Requires an interactive Windows desktop and remains opt-in because campaign preflight cannot prove that prerequisite.",
+      "project": "runtime_tests/Navigation/LongRunningRecovery/NekoLib.Navigation.RuntimeTests.LongRunningRecovery.Wpf/NekoLib.Navigation.RuntimeTests.LongRunningRecovery.Wpf.csproj",
+      "targetFramework": "net481",
+      "executable": "runtime_tests/Navigation/LongRunningRecovery/NekoLib.Navigation.RuntimeTests.LongRunningRecovery.Wpf/bin/Debug/net481/NekoLib.Navigation.RuntimeTests.LongRunningRecovery.Wpf.exe",
+
+      "prerequisites": [],
+      "adopts": [],
+
+      "faultKinds": [
+        "registry-lookup-failure",
+        "page-creation-failure",
+        "page-load-failure",
+        "enter-lifecycle-failure",
+        "leave-lifecycle-failure",
+        "background-load-failure",
+        "guard-timeout",
+        "guard-throws",
+        "redirect-cycle",
+        "redirect-depth",
+        "surface-binding-failure",
+        "surface-show-failure",
+        "surface-cleanup-failure",
+        "dispatcher-unavailable"
+      ],
+
+      "modes": {
+        "smoke": {
+          "arguments": ["--smoke", "--smoke-duration", "{duration}", "--scenario-id", "E3-NAV-wpf-net481", "--seed", "{seed}", "--artifacts", "{artifacts}", "--campaign-id", "{campaignId}", "--worker-id", "{workerId}", "--fault-schedule", "{schedule}"]
+        },
+        "recovery": {
+          "arguments": ["--recovery-rehearsal", "--rehearsal-duration", "{duration}", "--scenario-id", "E3-NAV-wpf-net481", "--seed", "{seed}", "--artifacts", "{artifacts}", "--campaign-id", "{campaignId}", "--worker-id", "{workerId}", "--fault-schedule", "{schedule}"]
+        },
+        "soak": {
+          "arguments": ["--soak", "{duration}", "--scenario-id", "E3-NAV-wpf-net481", "--seed", "{seed}", "--artifacts", "{artifacts}", "--campaign-id", "{campaignId}", "--worker-id", "{workerId}", "--fault-schedule", "{schedule}"]
+        }
+      }
+    },
+    {
       "id": "E3-NAV-wpf-net9.0",
       "workerId": "E3-NAV-wpf-net9.0",
       "artifactLayoutVersion": 2,

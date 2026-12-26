@@ -137,7 +137,7 @@ namespace NekoLib.Navigation.Bootstrap
 
             foreach (var asm in _assemblies)
             {
-                foreach (var type in GetLoadableTypes(asm))
+                foreach (var type in AssemblyTypeScanner.GetLoadableTypes(asm))
                 {
                     if (!IsPageType(type))
                         continue;
@@ -149,7 +149,7 @@ namespace NekoLib.Navigation.Bootstrap
                     descriptors[type] = desc;
                 }
             }
-            // 2. Build Explicitly Registered Types (This saves our Default Mask!)
+            // Generated and manual registrations share descriptors with scanned pages.
             foreach (var type in _explicitTypes)
             {
                 if (descriptors.ContainsKey(type)) continue;
@@ -173,11 +173,6 @@ namespace NekoLib.Navigation.Bootstrap
 
         private static bool IsPageType(Type t)
             => typeof(IPageView).IsAssignableFrom(t) && !t.IsAbstract;
-
-        // Shared with the bootstrap's custom-loading-mask probe so both tolerate a
-        // partially loadable assembly the same way (NAV-008(b)).
-        private static IEnumerable<Type> GetLoadableTypes(Assembly assembly)
-            => AssemblyTypeScanner.GetLoadableTypes(assembly);
 
         private static void ApplyAttributes(Type type, PageDescriptorBuilder builder)
         {

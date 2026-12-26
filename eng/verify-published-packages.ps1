@@ -15,7 +15,22 @@ $feed = Join-Path $root 'feed'
 New-Item -ItemType Directory -Path $feed -Force | Out-Null
 $candidate = (Resolve-Path -LiteralPath $CandidateFeed).Path
 $packages = @(Get-ChildItem -LiteralPath $candidate -Filter "NekoLib.*.$PackageVersion.nupkg" -File | Sort-Object Name)
-if ($packages.Count -ne 16) { throw "Expected 16 qualified main packages, found $($packages.Count)." }
+$ids = @(
+    'NekoLib.Core', 'NekoLib.Data', 'NekoLib.Inspection', 'NekoLib.Devices',
+    'NekoLib.Diagnostics', 'NekoLib.Diagnostics.Windows', 'NekoLib.Http',
+    'NekoLib.Logging', 'NekoLib.Mvvm', 'NekoLib.Navigation', 'NekoLib.Navigation.WinForms',
+    'NekoLib.Navigation.Wpf', 'NekoLib.Pipes', 'NekoLib.Telemetry', 'NekoLib.Watchdog',
+    'NekoLib.Watchdog.Host'
+)
+if ($PackageVersion -notmatch '^[12]\.') {
+    $ids += @('NekoLib.Mcp', 'NekoLib.Navigation.WinForms.Design',
+        'NekoLib.Navigation.Wpf.Design', 'NekoLib.Navigation.Generators')
+}
+$expected = @($ids | ForEach-Object { "$_.$PackageVersion.nupkg" })
+if ($packages.Count -ne $expected.Count -or
+    (Compare-Object $expected @($packages.Name) -CaseSensitive)) {
+    throw "Expected the exact set of $($expected.Count) qualified main packages for $PackageVersion."
+}
 $results = [Collections.Generic.List[object]]::new()
 $availabilityDeadline = [DateTime]::UtcNow.AddMinutes(10)
 

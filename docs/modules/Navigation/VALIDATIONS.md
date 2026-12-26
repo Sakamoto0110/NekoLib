@@ -280,3 +280,81 @@ audit, scenario, and release record remains the detailed owner of each result.
 **Gaps:** The native runtime proof covers WinForms. WPF has package build evidence. Broader publication qualification remains tracked in the release work.
 
 **Supersedes:** The `2.0.0-sessiontimeout.1` probe that failed to dispatch expiry before the native WinForms host handle was created
+
+## NAV-VALEVID-20261128-002
+
+**Requirement IDs:** `NAV-VALREQ-005`
+
+**Version:** Local NekoLib `2.0.0` release packages
+
+**Commit:** `8f3184371148d70fe65736f74718adef05059fc7` (packaged product)
+
+**Tree state:** The four hosts used uncommitted scenario corrections on this commit. Each loaded NekoLib product DLL matched its staged NuGet entry byte for byte.
+
+**Environment:** Windows x64, Release, isolated local NuGet cache. Each process owned a separate Windows desktop and native UI message loop.
+
+**Targets:** WinForms and WPF, each on `net481` and `net9.0-windows`
+
+**Command or scenario:** E3-NAV with `--smoke --smoke-duration 20m --idle-timeout-ms 120000 --seed 20260810`. The release owner accepted these four runs for the 2.0.0 decision.
+
+**Execution:** automated
+
+**Evidence level:** automated-runtime
+
+**Result:** PASS
+
+**Artifacts:** Local bundle `artifacts/nav005-20261128-154004/`. Its `README.md` indexes the diagnostic controls. `qualified-results.json` identifies each raw result, timings, cleanup counters and resource samples. `final-identity.json` records the 16 product DLL comparisons. The package-set manifest SHA-256 is `7DFE108B34D68BAE9A3E77D21E2D9BB1D401E86E1CF06450EA28DAC1A363342F`.
+
+**Observed:** Each host received a premature tick after a fresh interaction. The denied idle attempt preserved the current page and rearmed the timer. After a second full interval, the admitted transition reached Idle and signed out the session. Times below are elapsed at observation. All four processes exited 0 with zero skipped checks, unexpected failures, live page probes, attached pages, native children or cleanup problems.
+
+| Host | Target | Elapsed seconds | Denied idle (ms) | Admitted idle (ms) | Checks |
+|---|---|---:|---:|---:|---:|
+| WinForms | `net481` | 1203.1 | 120024 | 120086 | 11/11 |
+| WinForms | `net9.0-windows` | 1203.3 | 120038 | 120076 | 11/11 |
+| WPF | `net481` | 1201.3 | 120013 | 120027 | 11/11 |
+| WPF | `net9.0-windows` | 1201.1 | 120058 | 120040 | 11/11 |
+
+WinForms traces on both targets separated the overlapping application and timer requests by runtime ID, request ID and trigger. Each request had one start and one terminal. WPF traces on both targets followed the same weak page across a blocked collection, its `Unloaded` event and collection after dispatcher progress. The next visit created a new instance. The same dispatcher control at shutdown reduced the remaining live probe count from two to zero on `net481` and from four to zero on .NET 9.
+
+**Gaps:** The release owner stopped the 70-minute rehearsals. Neither supplied a completed recovery result or contributed to this verdict. The four smokes cover native runtime behavior and cleanup. Human visual observations are tracked under `NAV-VALREQ-004`.
+
+**Supersedes:** The NAV-005 preflight findings for this package set concerning early ticks, overlapping WinForms request counts and collection timing on WPF.
+
+## NAV-VALEVID-20261128-003
+
+**Requirement IDs:** `NAV-VALREQ-004`
+
+**Version:** Local NekoLib `2.0.0` release packages
+
+**Commit:** `8f3184371148d70fe65736f74718adef05059fc7` (packaged product)
+
+**Tree state:** External copies of the WinForms and WPF smoke projects referenced the staged packages and mirrored their UI logs to disk. The WPF smoke copy included a `net481` target and recorded changes to the Dashboard counter's effective `IsEnabled` value. All twelve deployed NekoLib DLLs across the four hosts matched their package entries.
+
+**Environment:** Windows x64 interactive desktop, Release, local NuGet feed.
+
+**Targets:** WinForms and WPF on `net481` and `net9.0-windows`
+
+**Command or scenario:** An operator drove one native window at a time using the WinForms and WPF smoke walkthroughs, then closed each window with its X. The launcher captured each process exit. A read-only observer sampled native WinForms buttons while the operator opened and closed the dialog.
+
+**Execution:** manual
+
+**Evidence level:** interactive
+
+**Result:** PASS
+
+**Artifacts:** Local bundle `artifacts/nav004-8f31843-mx0ssdxx/`. Its `matrix.json` maps each target to its human receipt, UI log line numbers, process receipts and evidence hashes. The WinForms directories also contain `modal-enabled.jsonl`.
+
+**Observed:** The operator verified page visibility and Back navigation, keyboard focus and text entry in the prompt, modal blocking and restored input, toast dismissal, popover dismissal, session controls, and idle navigation with the popover gone when Idle appeared. Each log records history cleared on Reset, awaited Shutdown, expected rejection while unmounted, and successful navigation after Start.
+
+| Host | Target | Verified prompt return | Modal evidence | Window-X exit |
+|---|---|---|---|---:|
+| WinForms | `net481` | `teste481` on the visually checked repeat | Native counter disabled, then re-enabled | 0 |
+| WinForms | `net9.0-windows` | `teste9` | Native counter disabled, then re-enabled | 0 |
+| WPF | `net481` | `wpf481` | Effective counter state changed on both modal runs | 0 |
+| WPF | `net9.0-windows` | `wpf9` | Effective counter state changed for the dialog and prompt | 0 |
+
+On the final WPF target the operator repeated several actions. Both logged unmounted-call errors occurred after Shutdown and before Start. The new bootstrap reached Idle and the next navigation reached Dashboard. The operator reported a normal window close, and the same process exited 0.
+
+**Gaps:** Focus, visual placement and toast disappearance rely on human observation. The WinForms .NET 9 log records dialog confirmation and the modal block/restore cycle. It does not contain a separate cancellation result. On WinForms `net481`, the earlier prompt attempt returned `teste` and the visually verified repeat returned `teste481`. Both attempts are preserved.
+
+**Supersedes:** The missing current four-target interactive evidence for NAV-004 in the 2.0.0 qualification at `8f31843`.

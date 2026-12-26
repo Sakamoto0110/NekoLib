@@ -192,23 +192,54 @@ namespace NekoLib.Data
             {
                 throw new ArgumentOutOfRangeException(nameof(DefaultCommandTimeoutSeconds));
             }
-            if (!Enum.IsDefined(typeof(DbParameterBindingMode), ParameterBindingMode))
+            if (!IsDefined(ParameterBindingMode))
                 throw new ArgumentOutOfRangeException(nameof(ParameterBindingMode));
-            if (!Enum.IsDefined(typeof(TypePromotionPolicy), TypePromotionPolicy))
+            if (!IsDefined(TypePromotionPolicy))
                 throw new ArgumentOutOfRangeException(nameof(TypePromotionPolicy));
-            if (!Enum.IsDefined(typeof(TypeDecayPolicy), TypeDecayPolicy))
+            if (!IsDefined(TypeDecayPolicy))
                 throw new ArgumentOutOfRangeException(nameof(TypeDecayPolicy));
-            if (!Enum.IsDefined(typeof(TypeLossPolicy), TypeLossPolicy))
+            if (!IsDefined(TypeLossPolicy))
                 throw new ArgumentOutOfRangeException(nameof(TypeLossPolicy));
-            if (!Enum.IsDefined(typeof(SchemaDiscoveryMode), SchemaDiscoveryMode))
+            if (!IsDefined(SchemaDiscoveryMode))
                 throw new ArgumentOutOfRangeException(nameof(SchemaDiscoveryMode));
-            if (!Enum.IsDefined(typeof(DbSynchronousFallbackMode), SynchronousFallbackMode))
+            if (!IsDefined(SynchronousFallbackMode))
                 throw new ArgumentOutOfRangeException(nameof(SynchronousFallbackMode));
 
-            ValidateRuleCollection(AutomaticPromotionRules, nameof(AutomaticPromotionRules));
-            ValidateRuleCollection(AutomaticDecayRules, nameof(AutomaticDecayRules));
-            ValidateMaterializationRules();
-            ValidateReadTypeAdaptationRules();
+            bool defaults = UsesBuiltIns(AutomaticPromotionRules, TypePromotions.BuiltInRules) &&
+                UsesBuiltIns(AutomaticDecayRules, TypeDecays.BuiltInRules) &&
+                UsesBuiltIns(AutomaticMaterializationRules, TypeMaterializations.BuiltInRules);
+            if (!_validatedDefaults || !defaults)
+            {
+                ValidateRuleCollection(AutomaticPromotionRules, nameof(AutomaticPromotionRules));
+                ValidateRuleCollection(AutomaticDecayRules, nameof(AutomaticDecayRules));
+                ValidateMaterializationRules();
+                _validatedDefaults = defaults;
+            }
+            if (ReadTypeAdaptationRules.Count > 0)
+                ValidateReadTypeAdaptationRules();
+        }
+
+        private bool _validatedDefaults;
+
+        private static bool IsDefined<T>(T value) where T : struct, Enum
+        {
+#if NET9_0_OR_GREATER
+            return Enum.IsDefined(value);
+#else
+            return Enum.IsDefined(typeof(T), value);
+#endif
+        }
+
+        // The built-in rules are immutable and prevalidated. Detect changes by identity,
+        // including replacement in place. Modified collections still get full validation.
+        internal static bool UsesBuiltIns<T>(IList<T> rules, IReadOnlyList<T> defaults) where T : class
+        {
+            if (rules.Count != defaults.Count)
+                return false;
+            for (int i = 0; i < rules.Count; i++)
+                if (!ReferenceEquals(rules[i], defaults[i]))
+                    return false;
+            return true;
         }
 
         private static void ValidateRuleCollection<T>(IList<T> rules, string parameterName)

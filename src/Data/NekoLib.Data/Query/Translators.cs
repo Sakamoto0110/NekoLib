@@ -36,8 +36,7 @@ namespace NekoLib.Data.Query
                 }
             }
 
-            Dictionary<string, object?> parameters = new Dictionary<string, object?>(Model.Parameters.ToDictionary(k=>k.Key,k=>k.Value));
-            return new DatabaseQuery(sql, parameters, Model.LogicalParameters, Model.CommandPolicy);
+            return new DatabaseQuery(Model, sql);
         }
     }
 
@@ -73,8 +72,7 @@ namespace NekoLib.Data.Query
                 }
             }
 
-            Dictionary<string, object?> parameters = new Dictionary<string, object?>(Model.Parameters.ToDictionary(k => k.Key, k => k.Value));
-            return new DatabaseQuery(sql, parameters, Model.LogicalParameters, Model.CommandPolicy);
+            return new DatabaseQuery(Model, sql);
         }
 
         /// <summary>
@@ -137,8 +135,7 @@ namespace NekoLib.Data.Query
                 sql = sql + " LIMIT " + Model.Top.Value;
             }
 
-            Dictionary<string, object?> parameters = new Dictionary<string, object?>(Model.Parameters.ToDictionary(k => k.Key, k => k.Value));
-            return new DatabaseQuery(sql, parameters, Model.LogicalParameters, Model.CommandPolicy);
+            return new DatabaseQuery(Model, sql);
         }
     }
 }

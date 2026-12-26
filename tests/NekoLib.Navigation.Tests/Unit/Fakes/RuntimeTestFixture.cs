@@ -19,6 +19,22 @@ namespace NekoLib.Navigation.Tests.Unit.Fakes
     /// </summary>
     internal sealed class RuntimeTestFixture
     {
+        internal NavigationEntry Entry { get; private set; }
+
+        internal NavigationHost Mount(IDisposable lifetime = null, object surface = null)
+        {
+            Entry = MountRuntime(Runtime, surface ?? Host, lifetime);
+            return Entry.Host;
+        }
+
+        internal static NavigationEntry MountRuntime(NavigationRuntime runtime, object surface, IDisposable lifetime = null)
+        {
+            var reservation = NavigationService.TargetHost.Reserve(surface);
+            var entry = new NavigationEntry(reservation, runtime, e => new NavigationHost(e), lifetime);
+            entry.Activate(null);
+            return entry;
+        }
+
         public FakePageHost Host { get; }
         public ServiceLocator Services { get; }
         public PageRegistry Registry { get; }
@@ -153,7 +169,8 @@ namespace NekoLib.Navigation.Tests.Unit.Fakes
             services.Lock();
 
             var platform = new FakePlatformAdapter();
-            var ctx = new NavigationContext(host, services, registry, platform);
+            var maskType = GlobalLoadingMaskSelector.Select(registry.AllDescriptors(), platform.GetDefaultLoadingMaskType(), null);
+            var ctx = new NavigationContext(host, services, registry, platform, globalLoadingMaskType: maskType);
             var runtime = new NavigationRuntime(ctx);
 
             return new RuntimeTestFixture(

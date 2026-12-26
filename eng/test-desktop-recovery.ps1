@@ -38,13 +38,14 @@ function Invoke-Control([string]$Exe, [string]$Command) {
 foreach ($executable in $ExecutablePath) {
     $exe = (Resolve-Path -LiteralPath $executable).Path
     $identity = Split-Path (Split-Path $exe -Parent) -Leaf
-    # Include executable name and unique scenario token to avoid evidence collisions.
+    # The results file stores the executable and target. Leave room for nested
+    # incident directories under the .NET Framework path limit in worktrees.
     foreach ($mode in @('ui-fatal', 'worker-fatal', 'kill', 'restart', 'recoverable', 'clean-stop')) {
         if (@($previous | Where-Object { [IO.Path]::GetFileName($_.executable) -eq [IO.Path]::GetFileName($exe) -and (Split-Path (Split-Path $_.executable -Parent) -Leaf) -eq $identity -and $_.mode -eq $mode }).Count) {
             Write-Host "SKIP previously passed $exe $mode"
             continue
         }
-        $directory = Join-Path $root (([IO.Path]::GetFileNameWithoutExtension($exe)) + '-' + $identity + '-' + $mode + '-' + [Guid]::NewGuid().ToString('N'))
+        $directory = Join-Path $root ($mode + '-' + [Guid]::NewGuid().ToString('N'))
         New-Item -ItemType Directory -Path $directory | Out-Null
         $process = $null
         $status = ''

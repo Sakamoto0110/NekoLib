@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net481;net9.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>true</IsPackable>
+    <PackageId>NekoLib.Mcp</PackageId>
+    <Title>NekoLib MCP</Title>
+    <Description>Typed Model Context Protocol tools, clients and servers over standard streams with opt-in request observations.</Description>
+    <PackageTags>nekolib;mcp;stdio;tools</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="ModelContextProtocol.Core" Version="[2.4.1]" />
+  </ItemGroup>
+</Project>

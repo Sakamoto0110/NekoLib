@@ -60,7 +60,8 @@ namespace NekoLib.Data
             if (Size.HasValue && Size.Value < -1)
                 throw new ArgumentOutOfRangeException(parameterName, "Parameter size must be -1 or greater.");
 
-            if (!Enum.IsDefined(typeof(ParameterDirection), Direction))
+            if (Direction is not (ParameterDirection.Input or ParameterDirection.Output or
+                ParameterDirection.InputOutput or ParameterDirection.ReturnValue))
                 throw new ArgumentOutOfRangeException(parameterName, "Parameter direction is invalid.");
         }
     }

@@ -31,7 +31,7 @@ namespace NekoLib.Navigation.Tests.Unit
             var fixture = RuntimeTestFixture.Build<StubIdle>(typeof(StubA));
             var debug = new InspectionRuntime();
 
-            NavigationService.UseContext(fixture.Context);
+            fixture.Mount();
             try
             {
                 using (InspectionNavigationObserver.Attach(fixture.Context, debug))
@@ -64,12 +64,12 @@ namespace NekoLib.Navigation.Tests.Unit
             var debug = new InspectionRuntime();
             var publicNavigatingCalls = 0;
 
-            NavigationService.UseContext(fixture.Context);
+            fixture.Mount();
             try
             {
                 using (InspectionNavigationObserver.Attach(fixture.Context, debug))
                 {
-                    NavigationService.Navigating += (_, _, _) => publicNavigatingCalls++;
+                    NavigationService.Navigating += (_, _) => publicNavigatingCalls++;
 
                     await NavigationService.SwitchPage<StubAuthenticated>();
 
@@ -83,9 +83,9 @@ namespace NekoLib.Navigation.Tests.Unit
                         },
                         debug.GetOperations().Select(o => o.Operation).ToArray());
                     Assert.Equal(1, publicNavigatingCalls);
-                    Assert.Null(NavigationService.Current);
+                    Assert.Null(NavigationService.CurrentPage);
 
-                    var stats = debug.CaptureState()["Navigation::stats"];
+                    var stats = debug.CaptureState()[$"Navigation::{fixture.Context.BindingId:N}.stats"];
                     Assert.Equal(1, Prop(stats, "started"));
                     Assert.Equal(1, Prop(stats, "guardDenied"));
                     Assert.Equal(0, Prop(stats, "navigated"));
@@ -104,17 +104,17 @@ namespace NekoLib.Navigation.Tests.Unit
             var fixture = RuntimeTestFixture.Build<StubIdle>(typeof(StubA));
             var debug = new InspectionRuntime();
 
-            NavigationService.UseContext(fixture.Context);
+            fixture.Mount();
             try
             {
                 using (InspectionNavigationObserver.Attach(fixture.Context, debug))
                 {
-                    NavigationService.Navigating += (_, _, _) =>
+                    NavigationService.Navigating += (_, _) =>
                         throw new System.InvalidOperationException("observer failure");
 
                     await NavigationService.SwitchPage<StubA>();
 
-                    Assert.IsType<StubA>(NavigationService.Current);
+                    Assert.IsType<StubA>(NavigationService.CurrentPage);
                     var operations = debug.GetOperations()
                         .Select(o => o.Operation)
                         .ToArray();
@@ -136,7 +136,7 @@ namespace NekoLib.Navigation.Tests.Unit
             var fixture = RuntimeTestFixture.Build<StubIdle>();
             var debug = new InspectionRuntime();
 
-            NavigationService.UseContext(fixture.Context);
+            fixture.Mount();
             try
             {
                 using (InspectionNavigationObserver.Attach(fixture.Context, debug))
@@ -153,9 +153,9 @@ namespace NekoLib.Navigation.Tests.Unit
                             "ShellBlankDetected"
                         },
                         debug.GetOperations().Select(o => o.Operation).ToArray());
-                    Assert.Null(NavigationService.Current);
+                    Assert.Null(NavigationService.CurrentPage);
 
-                    var stats = debug.CaptureState()["Navigation::stats"];
+                    var stats = debug.CaptureState()[$"Navigation::{fixture.Context.BindingId:N}.stats"];
                     Assert.Equal(1, Prop(stats, "started"));
                     Assert.Equal(1, Prop(stats, "failed"));
                 }
@@ -172,7 +172,7 @@ namespace NekoLib.Navigation.Tests.Unit
             var fixture = RuntimeTestFixture.Build<StubIdle>(typeof(StubA), typeof(StubB));
             var debug = new InspectionRuntime();
 
-            NavigationService.UseContext(fixture.Context);
+            fixture.Mount();
             try
             {
                 using (InspectionNavigationObserver.Attach(fixture.Context, debug))
@@ -180,22 +180,22 @@ namespace NekoLib.Navigation.Tests.Unit
                     Assert.Equal(
                         new[]
                         {
-                            "Navigation::activeAttempts",
-                            "Navigation::backgroundLoads",
-                            "Navigation::cache",
-                            "Navigation::current",
-                            "Navigation::currentPage",
-                            "Navigation::history",
-                            "Navigation::idle",
-                            "Navigation::inFlight",
-                            "Navigation::lastNavigation",
-                            "Navigation::overlays",
-                            "Navigation::pages",
-                            "Navigation::queue",
-                            "Navigation::registry",
-                            "Navigation::runtime",
-                            "Navigation::session",
-                            "Navigation::stats"
+                            $"Navigation::{fixture.Context.BindingId:N}.activeAttempts",
+                            $"Navigation::{fixture.Context.BindingId:N}.backgroundLoads",
+                            $"Navigation::{fixture.Context.BindingId:N}.cache",
+                            $"Navigation::{fixture.Context.BindingId:N}.current",
+                            $"Navigation::{fixture.Context.BindingId:N}.currentPage",
+                            $"Navigation::{fixture.Context.BindingId:N}.history",
+                            $"Navigation::{fixture.Context.BindingId:N}.idle",
+                            $"Navigation::{fixture.Context.BindingId:N}.inFlight",
+                            $"Navigation::{fixture.Context.BindingId:N}.lastNavigation",
+                            $"Navigation::{fixture.Context.BindingId:N}.overlays",
+                            $"Navigation::{fixture.Context.BindingId:N}.pages",
+                            $"Navigation::{fixture.Context.BindingId:N}.queue",
+                            $"Navigation::{fixture.Context.BindingId:N}.registry",
+                            $"Navigation::{fixture.Context.BindingId:N}.runtime",
+                            $"Navigation::{fixture.Context.BindingId:N}.session",
+                            $"Navigation::{fixture.Context.BindingId:N}.stats"
                         },
                         debug.StateKeys().OrderBy(k => k).ToArray());
 
@@ -206,7 +206,7 @@ namespace NekoLib.Navigation.Tests.Unit
                     // Session.Changed refreshes the immutable mirror immediately;
                     // a navigation is not required to make authentication visible.
                     var sessionBeforeNavigation =
-                        debug.CaptureState()["Navigation::session"];
+                        debug.CaptureState()[$"Navigation::{fixture.Context.BindingId:N}.session"];
                     Assert.True((bool)Prop(
                         sessionBeforeNavigation,
                         "authenticated"));
@@ -225,14 +225,14 @@ namespace NekoLib.Navigation.Tests.Unit
 
                     // Forward navigation records the page being left, so the first
                     // navigation (from nothing) records nothing.
-                    var history = state["Navigation::history"];
+                    var history = state[$"Navigation::{fixture.Context.BindingId:N}.history"];
                     Assert.True((bool)Prop(history, "canGoBack"));
                     Assert.Contains(
                         nameof(StubA),
                         (System.Collections.Generic.IEnumerable<string>)
                             Prop(history, "back"));
 
-                    var session = state["Navigation::session"];
+                    var session = state[$"Navigation::{fixture.Context.BindingId:N}.session"];
                     Assert.True((bool)Prop(session, "authenticated"));
                     Assert.Equal(1, Prop(session, "roleCount"));
                     Assert.Equal(1, Prop(session, "permissionCount"));
@@ -240,14 +240,14 @@ namespace NekoLib.Navigation.Tests.Unit
                     Assert.Null(session.GetType().GetProperty("permissions"));
                     Assert.DoesNotContain("admin", session.ToString());
 
-                    var current = state["Navigation::current"];
-                    var last = state["Navigation::lastNavigation"];
+                    var current = state[$"Navigation::{fixture.Context.BindingId:N}.current"];
+                    var last = state[$"Navigation::{fixture.Context.BindingId:N}.lastNavigation"];
                     Assert.Equal(nameof(StubB), Prop(current, "name"));
                     Assert.Equal(nameof(StubB), Prop(last, "to"));
                     Assert.NotNull(Prop(last, "requestId"));
                     Assert.True((long)Prop(last, "durationMs") >= 0);
 
-                    var stats = state["Navigation::stats"];
+                    var stats = state[$"Navigation::{fixture.Context.BindingId:N}.stats"];
                     Assert.Equal(2, Prop(stats, "started"));
                     Assert.Equal(2, Prop(stats, "navigated"));
                     Assert.Equal(typeof(StubB).FullName, Prop(stats, "lastStarted"));
@@ -257,7 +257,7 @@ namespace NekoLib.Navigation.Tests.Unit
                     // history mirror updated by HistoryChanged, never the live
                     // UI-thread-affine NavigationHistory object.
                     var workerState = await Task.Run(() => debug.CaptureState());
-                    var workerHistory = workerState["Navigation::history"];
+                    var workerHistory = workerState[$"Navigation::{fixture.Context.BindingId:N}.history"];
                     Assert.True((bool)Prop(workerHistory, "canGoBack"));
                     Assert.Equal(1, Prop(workerHistory, "backCount"));
                 }
@@ -269,12 +269,12 @@ namespace NekoLib.Navigation.Tests.Unit
         }
 
         [Fact]
-        public async Task Dispose_UnsubscribesFromTheStaticFacade()
+        public async Task Dispose_UnsubscribesFromTheOriginatingHost()
         {
             var fixture = RuntimeTestFixture.Build<StubIdle>(typeof(StubA), typeof(StubB));
             var debug = new InspectionRuntime();
 
-            NavigationService.UseContext(fixture.Context);
+            fixture.Mount();
             try
             {
                 InspectionNavigationObserver.Attach(fixture.Context, debug).Dispose();

@@ -67,8 +67,8 @@ namespace NekoLib.PackageConsumers.Wpf9
                             .Start();
                         await NavigationService.GoIdleAsync();
                         var result = await NavigationService.SwitchPage<WorkPage>();
-                        ModuleProbe.Require(result.Succeeded && NavigationService.Current is WorkPage, "WPF navigates between native pages");
-                        var page = (WorkPage)NavigationService.Current!;
+                        ModuleProbe.Require(result.Succeeded && NavigationService.CurrentPage is WorkPage, "WPF navigates between native pages");
+                        var page = (WorkPage)NavigationService.CurrentPage!;
                         var changes = 0;
                         activity.InteractionDetected += () => changes++;
                         page.Input.Text = "background update";

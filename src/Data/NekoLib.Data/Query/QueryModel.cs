@@ -22,7 +22,10 @@ namespace NekoLib.Data.Query
         /// <summary>
         /// Gets a read-only view of command parameters.
         /// </summary>
-        public IReadOnlyDictionary<string, object?> Parameters { get; }
+        public IReadOnlyDictionary<string, object?> Parameters => _values;
+        private readonly Dictionary<string, object?> _values;
+        internal Dictionary<string, object?> CopyValues() => new Dictionary<string, object?>(_values);
+        internal Dictionary<string, LogicalParameter> LogicalIndex { get; }
 
         /// <summary>
         /// Gets immutable logical parameter identities and structured
@@ -57,35 +60,37 @@ namespace NekoLib.Data.Query
                 Parameters,
                 CreateUnscopedParameters(Parameters),
                 Top,
-                CommandPolicy)
+                CommandPolicy,
+                takeOwnership: false)
         {
         }
 
         internal QueryModel(
             string Sql,
             Dictionary<string, object?> Parameters,
-            IEnumerable<LogicalParameter> logicalParameters,
+            List<LogicalParameter> logicalParameters,
             int? Top = null,
-            DbCommandPolicy? CommandPolicy = null)
+            DbCommandPolicy? CommandPolicy = null,
+            bool takeOwnership = false)
         {
             if (Sql == null) throw new ArgumentNullException(nameof(Sql));
             if (Parameters == null) throw new ArgumentNullException(nameof(Parameters));
             if (logicalParameters == null) throw new ArgumentNullException(nameof(logicalParameters));
 
             this.Sql = Sql;
-            this.Parameters = new Dictionary<string, object?>(Parameters);
-            LogicalParameters = new ReadOnlyCollection<LogicalParameter>(
-                ValidateAndCopyLogicalParameters(Parameters, logicalParameters));
+            _values = takeOwnership ? Parameters : new Dictionary<string, object?>(Parameters);
+            LogicalIndex = ValidateAndIndexLogicalParameters(Parameters, logicalParameters);
+            LogicalParameters = new ReadOnlyCollection<LogicalParameter>(logicalParameters);
             this.Top = Top;
-            this.CommandPolicy = CommandPolicy?.Copy() ?? new DbCommandPolicy();
+            this.CommandPolicy = (takeOwnership ? CommandPolicy : CommandPolicy?.Copy()) ?? new DbCommandPolicy();
             this.CommandPolicy.Validate(nameof(CommandPolicy));
         }
 
-        private static IEnumerable<LogicalParameter> CreateUnscopedParameters(
+        private static List<LogicalParameter> CreateUnscopedParameters(
             Dictionary<string, object?>? parameters)
         {
             if (parameters == null)
-                return Array.Empty<LogicalParameter>();
+                return new List<LogicalParameter>();
 
             List<LogicalParameter> logical = new List<LogicalParameter>();
             foreach (KeyValuePair<string, object?> parameter in parameters)
@@ -102,9 +107,9 @@ namespace NekoLib.Data.Query
             return logical;
         }
 
-        private static List<LogicalParameter> ValidateAndCopyLogicalParameters(
+        private static Dictionary<string, LogicalParameter> ValidateAndIndexLogicalParameters(
             Dictionary<string, object?> parameters,
-            IEnumerable<LogicalParameter> logicalParameters)
+            List<LogicalParameter> logicalParameters)
         {
             Dictionary<string, LogicalParameter> byName =
                 new Dictionary<string, LogicalParameter>(StringComparer.Ordinal);
@@ -122,7 +127,7 @@ namespace NekoLib.Data.Query
             if (byName.Count != parameters.Count)
                 throw new ArgumentException("Every parameter value must have a logical descriptor.", nameof(logicalParameters));
 
-            return new List<LogicalParameter>(byName.Values);
+            return byName;
         }
     }
 

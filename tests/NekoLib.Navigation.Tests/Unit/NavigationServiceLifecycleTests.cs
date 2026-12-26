@@ -30,10 +30,10 @@ namespace NekoLib.Navigation.Tests.Unit
 
             try
             {
-                NavigationService.UseContext(mounted.Context);
+                mounted.Mount();
                 await NavigationService.SwitchPage<StubBlockingShutdownPage>();
                 page = Assert.IsType<StubBlockingShutdownPage>(
-                    NavigationService.Current);
+                    NavigationService.CurrentPage);
 
                 var firstShutdown = NavigationService.Shutdown();
                 await AwaitSignal(page.LeaveStarted);
@@ -41,7 +41,7 @@ namespace NekoLib.Navigation.Tests.Unit
 
                 Assert.Same(firstShutdown, concurrentShutdown);
                 Assert.Throws<InvalidOperationException>(
-                    () => NavigationService.UseContext(replacement.Context));
+                    () => replacement.Mount(surface: mounted.Host));
 
                 page.ReleaseLeave();
                 await Task.WhenAll(firstShutdown, concurrentShutdown);
@@ -50,9 +50,9 @@ namespace NekoLib.Navigation.Tests.Unit
                 Assert.Same(page, Assert.Single(mounted.Host.Detached));
                 Assert.True(page.IsDisposed);
 
-                NavigationService.UseContext(replacement.Context);
+                replacement.Mount(surface: mounted.Host);
                 await NavigationService.SwitchPage<StubA>();
-                Assert.IsType<StubA>(NavigationService.Current);
+                Assert.IsType<StubA>(NavigationService.CurrentPage);
             }
             finally
             {
@@ -82,10 +82,10 @@ namespace NekoLib.Navigation.Tests.Unit
 
             try
             {
-                NavigationService.UseContext(fixture.Context);
+                fixture.Mount();
                 await NavigationService.SwitchPage<StubControllableBackground>();
                 page = Assert.IsType<StubControllableBackground>(
-                    NavigationService.Current);
+                    NavigationService.CurrentPage);
                 await AwaitSignal(page.Started);
                 var mask = Assert.Single(
                     fixture.CreatedPages.OfType<StubLoadingMask>());
@@ -104,7 +104,7 @@ namespace NekoLib.Navigation.Tests.Unit
                 Assert.True(mask.IsDisposed);
                 Assert.True(page.IsDisposed);
                 Assert.Equal(0, page.ApplyCount);
-                Assert.Null(NavigationService.Current);
+                Assert.Null(NavigationService.CurrentPage);
 
                 page.FailLoad(new InvalidOperationException("late failure"));
                 await Task.Yield();
@@ -130,7 +130,7 @@ namespace NekoLib.Navigation.Tests.Unit
 
                 try
                 {
-                    NavigationService.UseContext(fixture.Context);
+                    fixture.Mount();
 
                     var navigation = Task.Run(
                         () => NavigationService.SwitchPage<StubA>());
@@ -151,7 +151,7 @@ namespace NekoLib.Navigation.Tests.Unit
                     dispatcher.RunNext();
                     await AwaitSignal(navigation);
 
-                    var page = Assert.IsType<StubA>(NavigationService.Current);
+                    var page = Assert.IsType<StubA>(NavigationService.CurrentPage);
                     await AwaitSignal(dispatcher.SecondBeginInvokeQueued);
 
                     Assert.False(shutdown.IsCompleted);
@@ -161,7 +161,7 @@ namespace NekoLib.Navigation.Tests.Unit
                     await AwaitSignal(shutdown);
 
                     Assert.True(page.IsDisposed);
-                    Assert.Null(NavigationService.Current);
+                    Assert.Null(NavigationService.CurrentPage);
                 }
                 finally
                 {
@@ -198,7 +198,7 @@ namespace NekoLib.Navigation.Tests.Unit
 
                 try
                 {
-                    NavigationService.UseContext(context);
+                    RuntimeTestFixture.MountRuntime(new NavigationRuntime(context), context.Host);
                     var showCall = Task.Run(() =>
                         NavigationService.ShowToast<StubToastView>(
                             durationMs: Timeout.Infinite));
@@ -262,7 +262,7 @@ namespace NekoLib.Navigation.Tests.Unit
 
                 try
                 {
-                    NavigationService.UseContext(context);
+                    RuntimeTestFixture.MountRuntime(new NavigationRuntime(context), context.Host);
                     var invocation = Task.Factory.StartNew(
                         () => NavigationService
                             .ShowDialogAsync<StubDialogView>(),

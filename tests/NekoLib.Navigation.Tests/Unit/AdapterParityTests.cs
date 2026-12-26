@@ -274,7 +274,7 @@ namespace NekoLib.Navigation.Tests.Unit
             Dispatcher.PushFrame(frame);
         }
 
-        private static void PumpUntil(Func<bool> done)
+        internal static void PumpUntil(Func<bool> done)
         {
             var deadline = DateTime.UtcNow.AddSeconds(5);
             while (!done() && DateTime.UtcNow < deadline) { Pump(); Thread.Sleep(1); }

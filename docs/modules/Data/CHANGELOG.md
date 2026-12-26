@@ -24,6 +24,20 @@ The [coordinated family changelog](../../../CHANGELOG.md) remains the release
 summary. This file records Data-specific consumer impact without duplicating
 package hashes or treating local candidates as public releases.
 
+## Unreleased
+
+**Packages:** `NekoLib.Data`
+
+**Compatibility class:** additive batch capability and reusable templates in the local 3.0 candidate
+
+**Consumer impact:** Applications can execute a transaction of ordered writes, reuse compiled query shapes and benefit from bounded DTO binding-plan reuse. Query event payloads are prepared only for subscribed events. SQL stays redacted and results are omitted by default.
+
+**Migration:** Existing gateway implementations can keep their interfaces. Implement `IBatchGateway` to support the batch extensions.
+
+- The portable path is the default. `PreferNative` permits a portable fallback before dispatch. `RequireNative` fails when a native batch is unavailable.
+- A gateway-owned transaction commits on success and rolls back on failure. A caller-owned transaction remains the caller's responsibility after either result.
+- Templates are scoped to the originating context and work with the built-in translators. Continue using ordinary builders for custom translators. [Batch and template contract](REFERENCE.md#transactional-batches-and-templates)
+
 ## 2.0.0
 
 **Packages:** `NekoLib.Data`

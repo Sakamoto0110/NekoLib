@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net481;net9.0-windows</TargetFrameworks>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>true</IsPackable>
+    <PackageId>NekoLib.Navigation.Wpf.Design</PackageId>
+    <Title>NekoLib Navigation WPF controls</Title>
+    <PackageTags>nekolib;navigation;wpf;controls</PackageTags>
+    <Description>Optional WPF Navigation host and loading mask with native design-time previews.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../NekoLib.Navigation.Wpf/NekoLib.Navigation.Wpf.csproj" />
+    <!-- The outer multi-target pack build does not populate the default None items. -->
+    <None Remove="VisualStudioToolsManifest.xml" />
+    <None Include="VisualStudioToolsManifest.xml" Pack="true" PackagePath="tools/" />
+  </ItemGroup>
+</Project>

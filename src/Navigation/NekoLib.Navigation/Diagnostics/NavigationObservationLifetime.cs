@@ -1,3 +1,4 @@
+using NekoLib.Navigation.Runtime.Core;
 using System;
 using System.Threading;
 
@@ -21,11 +22,14 @@ namespace NekoLib.Navigation.Diagnostics
             if (handles == null)
                 return;
 
+            var cleanup = new NavigationCleanup();
             for (int i = handles.Length - 1; i >= 0; i--)
             {
-                try { handles[i]?.Dispose(); }
-                catch { }
+                var handle = handles[i];
+                if (handle != null)
+                    cleanup.Attempt(handle.Dispose);
             }
+            cleanup.ThrowIfFailed();
         }
     }
 }

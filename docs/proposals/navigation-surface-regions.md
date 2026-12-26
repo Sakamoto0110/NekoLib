@@ -30,9 +30,10 @@
 
 **Constraints:** No participation in `Current`, history, guards, page reuse, or page lifecycle; keep current single/replacement toast behavior as default; preserve UI-thread ownership, bounded queues, teardown, hit testing, DPI, and native z-order in adapters; no nested `NavigationContext`.
 
-**Promotion target:** A bounded Navigation design review that finalizes ownership, handles, capacity/overflow, timers, movement, adapter behavior, and any narrow frozen-core impact.
+**Promotion target:** A bounded Navigation design review that finalizes ownership, handles, capacity/overflow, timers, movement, adapter behavior, and any required runtime changes.
 
 **Aliases:** F7
 
-Any required change to `NavigationContext`, `NavigationRuntime`, `PageRegistry`,
-or `PageFactory` also requires a separate explicit unfreeze.
+The [roadmap](../../ROADMAP.md#investigation-horizon) covers child navigation
+and independent histories under `NAV-CHILD-NAVIGATION`. Toast regions stay
+outside that lifecycle.

@@ -110,3 +110,13 @@
   before signing out, so a queued expiry cannot end a replacement session.
 
 **Evidence:** [Promoted proposal](../../proposals/navigation-session-timeout.md#nav-proposal-002), [local qualification](VALIDATIONS.md#nav-valevid-20261128-001).
+
+## 2026-12-22 — NAV-HISTORY-009 — Qualification freeze lifted
+
+**Release:** none
+
+- The owner ended the freeze that protected the stable Navigation core during
+  qualification. Normal promotion, lifecycle, validation, and public API rules
+  continue to apply. The separate Inspection rollout freeze remains in force.
+
+**Evidence:** [Owner decision](../../../ROADMAP.md#navigation-stability-sensitive-core)

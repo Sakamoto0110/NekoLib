@@ -1,6 +1,7 @@
 #nullable enable
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
 using NekoLib.Inspection;
@@ -50,13 +51,14 @@ namespace NekoLib.Navigation.RuntimeTests.LongRunningRecovery
                     check.Equal(strongId, CurrentProbe().InstanceId, "strong singleton identity");
 
                     await context.NavigateSuccessAsync(context.Platform.Pages.Weak);
+                    await context.Platform.YieldUiAsync();
                     int weakId = CurrentProbe().InstanceId;
                     await context.NavigateSuccessAsync(context.Platform.Pages.Weak);
                     check.Equal(weakId, CurrentProbe().InstanceId,
                         "weak singleton identity while the current page roots it");
-                    WeakReference weak = new WeakReference(NavigationService.Current);
+                    WeakReference weak = new WeakReference(NavigationService.CurrentPage);
                     await context.NavigateSuccessAsync(context.Platform.Pages.Idle);
-                    ForceCollection(weak);
+                    await context.CollectReleasedPagesAsync(weak);
                     check.That(!weak.IsAlive, "the weak singleton stayed alive after every scenario root was released");
 
                     long before = context.State.Metrics(context.Platform.Pages.Weak).Constructed;
@@ -122,13 +124,13 @@ namespace NekoLib.Navigation.RuntimeTests.LongRunningRecovery
                 {
                     await NavigationService.ResetAsync();
                     await context.NavigateSuccessAsync(context.Platform.Pages.Idle);
-                    Type initial = NavigationService.Current.GetType();
+                    Type initial = NavigationService.CurrentPage.GetType();
                     int backBefore = NavigationService.History.HistoryBack.Count();
 
                     NavigationService.Session.SignOut();
                     await context.ExecuteRequestAsync(
                         () => NavigationService.SwitchPage(context.Platform.Pages.Authenticated), true);
-                    check.Equal(initial.FullName, NavigationService.Current.GetType().FullName,
+                    check.Equal(initial.FullName, NavigationService.CurrentPage.GetType().FullName,
                         "current page after authentication denial");
                     check.Equal(backBefore, NavigationService.History.HistoryBack.Count(),
                         "back history after authentication denial");
@@ -136,13 +138,13 @@ namespace NekoLib.Navigation.RuntimeTests.LongRunningRecovery
                     NavigationService.Session.SignIn("viewer");
                     await context.ExecuteRequestAsync(
                         () => NavigationService.SwitchPage(context.Platform.Pages.Role), true);
-                    check.Equal(initial.FullName, NavigationService.Current.GetType().FullName,
+                    check.Equal(initial.FullName, NavigationService.CurrentPage.GetType().FullName,
                         "current page after role denial");
 
                     await context.ExecuteRequestAsync(
                         () => NavigationService.SwitchPage(context.Platform.Pages.Permission), true);
                     check.Equal(context.Platform.Pages.Idle.FullName,
-                        NavigationService.Current.GetType().FullName,
+                        NavigationService.CurrentPage.GetType().FullName,
                         "permission-denial redirect target");
 
                     NavigationService.Session.SignIn(
@@ -158,7 +160,7 @@ namespace NekoLib.Navigation.RuntimeTests.LongRunningRecovery
                     await context.ExecuteRequestAsync(
                         () => NavigationService.SwitchPage(context.Platform.Pages.RedirectToIdle), false);
                     check.Equal(context.Platform.Pages.Idle.FullName,
-                        NavigationService.Current.GetType().FullName,
+                        NavigationService.CurrentPage.GetType().FullName,
                         "redirect target");
                     var backAfterRedirect = NavigationService.History.HistoryBack.ToArray();
                     check.Equal(backBeforeRedirect + 1, backAfterRedirect.Length,
@@ -283,33 +285,45 @@ namespace NekoLib.Navigation.RuntimeTests.LongRunningRecovery
                     NavigationService.Session.SignIn("operator");
                     await context.NavigateSuccessAsync(context.Platform.Pages.Strong);
 
-                    long starts = context.Platform.Controls.Metrics.TimerStarts;
                     long guardDenials = context.State.GuardDenials;
                     context.State.DenyIdle = true;
-                    context.Platform.Controls.FireIdleTick();
-                    await WaitUntilAsync(() => context.State.GuardDenials > guardDenials,
-                        TimeSpan.FromSeconds(5), context.Ct);
-                    await WaitUntilAsync(() => context.Platform.Controls.Metrics.TimerStarts > starts,
-                        TimeSpan.FromSeconds(5), context.Ct);
+                    try
+                    {
+                        await ObserveIdleWindowAsync(context, () =>
+                            context.State.GuardDenials > guardDenials && context.Platform.Controls.TimerIsRunning);
+                    }
+                    finally { context.State.DenyIdle = false; }
                     check.Equal(context.Platform.Pages.Strong.FullName,
-                        NavigationService.Current.GetType().FullName,
+                        NavigationService.CurrentPage.GetType().FullName,
                         "current page after denied idle navigation");
 
-                    long afterDenial = context.Platform.Controls.Metrics.TimerStarts;
-                    context.Platform.Controls.PulseInteraction();
-                    check.That(context.Platform.Controls.Metrics.TimerStarts > afterDenial,
-                        "scenario-owned native interaction pulse did not rearm the timer");
-
-                    context.State.DenyIdle = false;
                     NavigationService.Session.SignIn("operator");
-                    context.Platform.Controls.FireIdleTick();
-                    await WaitUntilAsync(() =>
-                        NavigationService.Current != null &&
-                        NavigationService.Current.GetType() == context.Platform.Pages.Idle,
-                        TimeSpan.FromSeconds(5), context.Ct);
+                    await ObserveIdleWindowAsync(context, () =>
+                        NavigationService.CurrentPage?.GetType() == context.Platform.Pages.Idle &&
+                        context.Platform.Controls.TimerIsRunning);
                     check.That(!NavigationService.Session.IsAuthenticated,
                         "the admitted idle transition did not sign out the session");
                 });
+        }
+
+        private static async Task ObserveIdleWindowAsync(NavigationRunContext context, Func<bool> observed)
+        {
+            var controls = context.Platform.Controls;
+            var interval = TimeSpan.FromMilliseconds(context.Options.IdleTimeoutMilliseconds);
+            long starts = controls.Metrics.TimerStarts;
+            var elapsed = Stopwatch.StartNew();
+            controls.PulseInteraction();
+            if (controls.Metrics.TimerStarts <= starts)
+                throw new CheckFailure("The native interaction pulse did not rearm the idle timer.");
+
+            // A tick queued before the reset must respect the new deadline. The real native timer
+            // delivers the due tick while the scenario yields to the message loop.
+            controls.FireIdleTick();
+            await WaitUntilAsync(observed, interval + TimeSpan.FromSeconds(5), context.Ct);
+            if (elapsed.Elapsed < interval)
+                throw new CheckFailure("The idle transition occurred before the renewed inactivity interval elapsed.");
+            context.Artifacts.Out("  idle window: configured " + interval.TotalMilliseconds +
+                " ms, observed after " + elapsed.ElapsedMilliseconds + " ms");
         }
 
         private static async Task RunMountAndShutdownAsync(NavigationRunContext context)
@@ -454,7 +468,7 @@ namespace NekoLib.Navigation.RuntimeTests.LongRunningRecovery
                 async check =>
                 {
                     await NavigationService.ResetAsync();
-                    context.State.ForceCollection();
+                    await context.CollectReleasedPagesAsync();
                     check.Equal(0, context.State.AttachedPageCount, "attached scenario pages after reset");
                     check.Equal(0, context.State.VisiblePageCount, "visible scenario pages after reset");
                     check.Equal(0, context.State.ActiveBackground, "active scenario background loads after reset");
@@ -465,14 +479,15 @@ namespace NekoLib.Navigation.RuntimeTests.LongRunningRecovery
 
                     IReadOnlyDictionary<string, object> passiveState =
                         context.Inspection.CaptureState();
+                    var prefix = "Navigation::" + context.Host.BindingId.ToString("N") + ".";
                     foreach (string provider in new[]
                     {
-                        "Navigation::activeAttempts",
-                        "Navigation::queue",
-                        "Navigation::cache",
-                        "Navigation::backgroundLoads",
-                        "Navigation::overlays",
-                        "Navigation::idle"
+                        prefix + "activeAttempts",
+                        prefix + "queue",
+                        prefix + "cache",
+                        prefix + "backgroundLoads",
+                        prefix + "overlays",
+                        prefix + "idle"
                     })
                     {
                         check.That(passiveState.ContainsKey(provider),
@@ -496,7 +511,7 @@ namespace NekoLib.Navigation.RuntimeTests.LongRunningRecovery
 
         internal static PageProbe CurrentProbe()
         {
-            if (NavigationService.Current is IScenarioProbedPage page) return page.Probe;
+            if (NavigationService.CurrentPage is IScenarioProbedPage page) return page.Probe;
             throw new CheckFailure("the current page does not expose its scenario probe");
         }
 
@@ -505,11 +520,11 @@ namespace NekoLib.Navigation.RuntimeTests.LongRunningRecovery
             TimeSpan timeout,
             System.Threading.CancellationToken cancellationToken)
         {
-            DateTime deadline = DateTime.UtcNow + timeout;
+            var elapsed = Stopwatch.StartNew();
             while (!condition())
             {
                 cancellationToken.ThrowIfCancellationRequested();
-                if (DateTime.UtcNow >= deadline)
+                if (elapsed.Elapsed >= timeout)
                     throw new CheckFailure("the expected state was not reached within " + timeout);
                 await Task.Delay(20, cancellationToken);
             }
@@ -521,15 +536,5 @@ namespace NekoLib.Navigation.RuntimeTests.LongRunningRecovery
             catch (Exception ex) { return ex; }
         }
 
-        private static void ForceCollection(WeakReference weak)
-        {
-            for (int i = 0; i < 5 && weak.IsAlive; i++)
-            {
-                GC.Collect();
-                GC.WaitForPendingFinalizers();
-                GC.Collect();
-                System.Threading.Thread.Sleep(20);
-            }
-        }
     }
 }

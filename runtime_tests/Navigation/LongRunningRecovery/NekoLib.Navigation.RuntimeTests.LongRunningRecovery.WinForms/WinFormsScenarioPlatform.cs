@@ -32,7 +32,7 @@ namespace NekoLib.Navigation.RuntimeTests.LongRunningRecovery.WinForms
         public ScenarioPlatformControls Controls { get; }
         public int NativeChildCount => _root.Controls.Count;
 
-        public NavigationContext Start(
+        public NavigationHost Start(
             ScenarioState state,
             InspectionRuntime inspection,
             ScenarioOptions options)

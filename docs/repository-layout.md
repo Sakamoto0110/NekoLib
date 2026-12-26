@@ -38,7 +38,7 @@ current file is actually clean-clone evidence.
 | `src/Tools/` | Source code for executables maintained by this repository | yes |
 | `tools/` | Locally restored or copied executable payloads; never source authority | no |
 | `eng/` | Build, validation, packaging, and repository-maintenance automation | yes |
-| `.github/workflows/` | Manual remote publication transport; no automatic build or validation trigger | yes |
+| `.github/workflows/` | Windows build and test CI plus a manually dispatched publication workflow | yes |
 | `artifacts/` | Generated, disposable build/package/tool output | no |
 | `.local/` | Machine-only experiments, active work-campaign manifests/state, the generated documentation search database, configuration, private prerequisites, and scratch data | no |
 
@@ -126,13 +126,14 @@ commit/tree state, project hash, and executable hash. An ignored
 versioned source's behavior.
 
 The packaging workflow remains separate:
-[`eng/pack-local.ps1`](../eng/pack-local.ps1) owns library and Watchdog Host
-packages under `artifacts/`.
+[`eng/pack-local.ps1`](../eng/pack-local.ps1) produces 18 library packages,
+the Navigation analyzer and the Watchdog Host deployment package in `artifacts/`.
 
 Remote NuGet.org publication is deliberately narrower than packaging.
 `.github/workflows/publish-nuget.yml` runs only through an explicit manual
 dispatch from `master`. It downloads the approved assets attached to the GitHub
-release, verifies their recorded aggregate SHA-256, and then uses NuGet.org
+draft release. It verifies all 20 packages and 18 symbol archives against the
+expected IDs, version, source commit and aggregate SHA-256 before using NuGet.org
 trusted publishing to obtain a short-lived OIDC credential. It does not rebuild,
 retest, or silently replace the canonical local package evidence.
 
@@ -146,7 +147,7 @@ deliberately outside `NekoLib.sln` and is built and invoked through:
 .\eng\verify-public-api.ps1
 ```
 
-The script discovers the 15 packable library projects, builds the source tree,
+The script discovers 18 libraries and one analyzer, builds the source tree,
 runs the tool on each target-specific DLL, and compares the received manifests
 under `artifacts/public-api/` with the versioned snapshots under
 `eng/public-api/`. `-UpdateBaseline` changes those snapshots and therefore

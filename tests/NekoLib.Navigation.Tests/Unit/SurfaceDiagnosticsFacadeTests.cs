@@ -41,7 +41,7 @@ namespace NekoLib.Navigation.Tests.Unit
                 new FakePlatformAdapter());
             var traces = new List<NavigationTraceEvent>();
             context.Events.NavigationTrace += traces.Add;
-            NavigationService.UseContext(context);
+            RuntimeTestFixture.MountRuntime(new NavigationRuntime(context), context.Host);
 
             try
             {

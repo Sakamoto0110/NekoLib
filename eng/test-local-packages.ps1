@@ -353,10 +353,13 @@ $packageTfms = [ordered]@{
     "NekoLib.Diagnostics.Windows" = "net9.0-windows7.0"
     "NekoLib.Http" = "net9.0"
     "NekoLib.Logging" = "net9.0"
+    "NekoLib.Mcp" = "net9.0"
     "NekoLib.Mvvm" = "net9.0"
     "NekoLib.Navigation" = "net9.0"
     "NekoLib.Navigation.WinForms" = "net9.0-windows7.0"
     "NekoLib.Navigation.Wpf" = "net9.0-windows7.0"
+    "NekoLib.Navigation.WinForms.Design" = "net9.0-windows7.0"
+    "NekoLib.Navigation.Wpf.Design" = "net9.0-windows7.0"
     "NekoLib.Pipes" = "net9.0"
     "NekoLib.Telemetry" = "net9.0"
     "NekoLib.Watchdog" = "net9.0-windows7.0"
@@ -379,6 +382,12 @@ foreach ($entry in $packageTfms.GetEnumerator()) {
     if ($entries -notcontains $net9Assembly) {
         throw "$($entry.Key) is missing $net9Assembly."
     }
+}
+
+$generatorEntries = Get-PackageEntries -PackagePath (Join-Path $FeedPath "NekoLib.Navigation.Generators.$PackageVersion.nupkg")
+if ($generatorEntries -notcontains 'analyzers/dotnet/cs/NekoLib.Navigation.Generators.dll' -or
+    $generatorEntries -match '^(lib|ref|runtimes)/') {
+    throw 'Navigation discovery must ship as a C# analyzer only.'
 }
 
 $hostPackagePath = Join-Path $FeedPath "NekoLib.Watchdog.Host.$PackageVersion.nupkg"
@@ -538,6 +547,7 @@ $previousCache = $env:NEKOLIB_PACKAGE_CACHE
 $env:NEKOLIB_LOCAL_FEED = $combinedFeed
 $env:NEKOLIB_PACKAGE_CACHE = $cachePath
 
+$completed = $false
 try {
     $wrapperBuildProperties = @(
         Get-ConsumerBuildProperties -ProjectPath $wrapperProject
@@ -614,6 +624,38 @@ try {
             $Configuration,
             "--no-build"
         ) + $buildProperties)
+    }
+
+    # Exercise fixed host identity, two UI dispatchers, mask election and cleanup
+    # using the same isolated, package-only restore as the single-host consumers.
+    foreach ($platform in 'WinForms', 'Wpf') {
+        $name = "NavigationHosts.$platform"
+        $project = Join-Path $consumerRoot "NavigationHosts\$platform\$name.csproj"
+        $properties = @(Get-ConsumerBuildProperties -ProjectPath $project)
+        Invoke-DotNet -Arguments (@(
+            "restore", $project, "--configfile", $nugetConfig, "--force-evaluate", "--no-http-cache"
+        ) + $properties)
+        Invoke-DotNet -Arguments (@(
+            "build", $project, "-c", $Configuration, "--no-restore"
+        ) + $properties)
+        foreach ($tfm in 'net481', 'net9.0-windows') {
+            $directory = Join-Path $outputRoot "$name\$Configuration\$tfm"
+            $exe = Join-Path $directory "$name.exe"
+            $process = Start-Process -FilePath $exe -WorkingDirectory $directory -WindowStyle Hidden -PassThru `
+                -RedirectStandardOutput "$exe.stdout.log" -RedirectStandardError "$exe.stderr.log"
+            try {
+                if (!$process.WaitForExit(30000)) {
+                    $process.Kill()
+                    throw "$name on $tfm exceeded 30 seconds."
+                }
+                $process.WaitForExit()
+                Get-Content -LiteralPath "$exe.stdout.log" | Write-Host
+                if ($process.ExitCode -ne 0) {
+                    throw "$name on $tfm failed. $(Get-Content -LiteralPath "$exe.stderr.log" -Raw)"
+                }
+            }
+            finally { $process.Dispose() }
+        }
     }
 
     if ([int]($PackageVersion.Split('.')[0]) -ge 2) {
@@ -915,12 +957,14 @@ try {
         -BuildDirectory (Split-Path -Parent $net481HostOutput) -PublishDirectory (Join-Path $publishRoot "net481")
     Assert-WatchdogHostClean -ProjectPath $winForms9Project `
         -BuildDirectory (Split-Path -Parent $net9HostOutput) -PublishDirectory $net9PublishOutput
+    $completed = $true
 }
 finally {
     $env:NEKOLIB_LOCAL_FEED = $previousFeed
     $env:NEKOLIB_PACKAGE_CACHE = $previousCache
 
-    if ($KeepArtifacts) {
+    # Preserve the original exception and the logs when a probe fails.
+    if ($KeepArtifacts -or !$completed) {
         Write-Host "Smoke-test artifacts kept at $smokeSessionRoot"
     }
     elseif (Test-Path -LiteralPath $smokeSessionRoot) {

@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <IsRoslynComponent>true</IsRoslynComponent>
+    <!-- Keep Roslyn resolvable by the compiled API inspector. Pack only the analyzer below. -->
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+    <IsPackable>true</IsPackable>
+    <PackageId>NekoLib.Navigation.Generators</PackageId>
+    <Title>NekoLib Navigation page discovery</Title>
+    <PackageTags>nekolib;navigation;roslyn;generator</PackageTags>
+    <Description>Opt-in C# discovery of Navigation page types in one assembly.</Description>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <IncludeSymbols>false</IncludeSymbols>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <EnablePackageValidation>false</EnablePackageValidation>
+    <DevelopmentDependency>true</DevelopmentDependency>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.12.0" PrivateAssets="all" />
+    <None Include="bin/$(Configuration)/$(TargetFramework)/$(AssemblyName).dll" Pack="true" PackagePath="analyzers/dotnet/cs" />
+  </ItemGroup>
+  <Target Name="PrepareAnalyzerReleaseTracking" BeforeTargets="CoreCompile">
+    <Copy SourceFiles="AnalyzerReleases.Shipped.txt" DestinationFiles="$(IntermediateOutputPath)AnalyzerReleases.Shipped.md" />
+    <Copy SourceFiles="AnalyzerReleases.Unshipped.txt" DestinationFiles="$(IntermediateOutputPath)AnalyzerReleases.Unshipped.md" />
+    <ItemGroup>
+      <AdditionalFiles Include="$(IntermediateOutputPath)AnalyzerReleases.Shipped.md" />
+      <AdditionalFiles Include="$(IntermediateOutputPath)AnalyzerReleases.Unshipped.md" />
+    </ItemGroup>
+  </Target>
+</Project>

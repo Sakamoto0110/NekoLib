@@ -68,7 +68,7 @@ namespace NekoLib.Navigation.Tests.Unit
         {
             await NavigationService.Shutdown();
             var fixture = RuntimeTestFixture.Build<StubIdle>(typeof(StubA));
-            NavigationService.UseContext(fixture.Context);
+            fixture.Mount();
 
             try
             {
@@ -77,7 +77,7 @@ namespace NekoLib.Navigation.Tests.Unit
 
                 var result = await NavigationService.SwitchPage<StubA>(request);
 
-                var page = Assert.IsType<StubA>(NavigationService.Current);
+                var page = Assert.IsType<StubA>(NavigationService.CurrentPage);
                 Assert.True(result.Succeeded);
                 Assert.Equal("payload", page.LastNavArgs.Payload);
                 Assert.Same(timing, page.LastNavArgs.Timing);

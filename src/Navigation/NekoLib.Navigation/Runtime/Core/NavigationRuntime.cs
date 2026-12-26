@@ -20,6 +20,14 @@ namespace NekoLib.Navigation.Runtime.Core
     internal sealed class NavigationRuntime : IAsyncDisposable
     {
         private readonly NavigationContext _ctx;
+        internal NavigationContext Context => _ctx;
+        private NavigationHost? _host;
+
+        internal void ClaimEntry(NavigationHost host)
+        {
+            if (Interlocked.CompareExchange(ref _host, host, null) != null)
+                throw new InvalidOperationException("This runtime already belongs to a navigation binding.");
+        }
         private readonly PageDescriptor? _idleDescriptor;
         private readonly object _runtimeServicesSync = new object();
 
@@ -40,6 +48,9 @@ namespace NekoLib.Navigation.Runtime.Core
         private readonly HashSet<IPageView> _visiblePages = new HashSet<IPageView>();
         private readonly NavigationDiagnostics _diagnostics;
         private readonly object _backgroundLoadSync = new object();
+        // A discarded wrapper still owns native mask cleanup. Preserve a failed release
+        // across reset so shutdown cannot authorize reuse of an unconfirmed surface.
+        private readonly NavigationCleanup _backgroundCleanup = new NavigationCleanup();
         private readonly HashSet<Task> _backgroundLoadWrappers =
             new HashSet<Task>();
         private TaskCompletionSource<string> _backgroundLoadCancellation =
@@ -80,14 +91,17 @@ namespace NekoLib.Navigation.Runtime.Core
         // ---------------------------------------------------------------------
         // EVENTS
         // ---------------------------------------------------------------------
-        public event Action<IPageView, Type, NavigationArgs> Navigating;
-        public event Action<IPageView, IPageView, NavigationArgs> Navigated;
-        public event Action<IPageView, Type, Exception> NavigationFailed;
-        public event Action<IPageView> CurrentChanged;
-        public event Action HistoryChanged;
-        public event Action<IPageView> OnFirstPageAttached;
-        public event Action OnNoPageAttached;
-        public event Action OnNoPageVisible;
+        private long _eventSequence;
+        private long NextSequence() => Interlocked.Increment(ref _eventSequence);
+
+        public event Action<NavigatingEventArgs>? Navigating;
+        public event Action<NavigatedEventArgs>? Navigated;
+        public event Action<NavigationFailedEventArgs>? NavigationFailed;
+        public event Action<NavigationPageEventArgs>? CurrentChanged;
+        public event Action<NavigationHostEventArgs>? HistoryChanged;
+        public event Action<NavigationPageEventArgs>? OnFirstPageAttached;
+        public event Action<NavigationHostEventArgs>? OnNoPageAttached;
+        public event Action<NavigationHostEventArgs>? OnNoPageVisible;
 
         // ---------------------------------------------------------------------
         // CTOR
@@ -95,6 +109,7 @@ namespace NekoLib.Navigation.Runtime.Core
         public NavigationRuntime(NavigationContext ctx)
         {
             _ctx = ctx ?? throw new ArgumentNullException(nameof(ctx));
+            _ctx.ClaimRuntime();
             _idleDescriptor = IdlePageRules.Resolve(_ctx.Registry.AllDescriptors());
 
             // Share the context's diagnostics channel rather than building a second,
@@ -140,11 +155,8 @@ namespace NekoLib.Navigation.Runtime.Core
                 NavigationTraceTrigger.Idle);
         }
 
-        internal Task ExpireIdleAsync(NavigationContext context, Func<bool> tryBegin)
+        internal Task ExpireIdleAsync(Func<bool> tryBegin)
         {
-            if (!ReferenceEquals(_ctx, context))
-                return Task.CompletedTask;
-
             if (_idleDescriptor != null)
                 return StartNavigateRequest(
                     _idleDescriptor.PageType,
@@ -834,7 +846,7 @@ namespace NekoLib.Navigation.Runtime.Core
                         _visiblePages.Count != 0 ||
                         Current != null;
 
-                    await CancelBackgroundLoadsAsync(
+                    var backgroundError = await CancelBackgroundLoadsAsync(
                         NavigationTraceCloseReasons.Reset,
                         renewGeneration: true);
 
@@ -845,20 +857,20 @@ namespace NekoLib.Navigation.Runtime.Core
 
                     var teardownError = await DetachAndDisposeTrackedPagesAsync("Reset");
                     Current = null;
-                    RaiseSafely(CurrentChanged, Current!, nameof(CurrentChanged));
+                    RaiseSafely(CurrentChanged, new NavigationPageEventArgs(_ctx.BindingId, NextSequence(), Current), nameof(CurrentChanged));
                     var cacheError = DisposeCachedPages("Reset");
 
                     RaiseBlankStateIfNeeded(hadAttached, hadVisible);
 
                     _ctx.History.Clear();
-                    RaiseSafely(HistoryChanged, nameof(HistoryChanged));
+                    RaiseSafely(HistoryChanged, new NavigationHostEventArgs(_ctx.BindingId, NextSequence()), nameof(HistoryChanged));
 
-                    var teardownFailure =
-                        overlayError ??
-                        teardownError ??
-                        cacheError;
-                    if (teardownFailure != null)
-                        throw teardownFailure;
+                    var cleanup = new NavigationCleanup();
+                    cleanup.Record(backgroundError);
+                    cleanup.Record(overlayError);
+                    cleanup.Record(teardownError);
+                    cleanup.Record(cacheError);
+                    cleanup.ThrowIfFailed();
 
                     EmitRuntimeState(
                         "ResetCompleted",
@@ -897,26 +909,24 @@ namespace NekoLib.Navigation.Runtime.Core
 
                 try
                 {
-                    await CancelBackgroundLoadsAsync(
-                        NavigationTraceCloseReasons.RuntimeTeardown,
-                        renewGeneration: false);
+                    var cleanup = new NavigationCleanup();
+                    try
+                    {
+                        cleanup.Record(await CancelBackgroundLoadsAsync(
+                            NavigationTraceCloseReasons.RuntimeTeardown,
+                            renewGeneration: false));
+                    }
+                    catch (Exception ex) { cleanup.Record(ex); }
 
-                    var overlayError = TeardownOverlayServices(
-                        NavigationTraceCloseReasons.RuntimeTeardown);
-
-                    var teardownError = await DetachAndDisposeTrackedPagesAsync("Dispose");
+                    cleanup.Record(TeardownOverlayServices(NavigationTraceCloseReasons.RuntimeTeardown));
+                    try { cleanup.Record(await DetachAndDisposeTrackedPagesAsync("Dispose")); }
+                    catch (Exception ex) { cleanup.Record(ex); }
                     Current = null;
-                    var cacheError = DisposeCachedPages("Dispose");
-
+                    cleanup.Attempt(() => cleanup.Record(DisposeCachedPages("Dispose")));
+                    cleanup.Attempt(_ctx.History.Clear);
                     if (_interactionObserver != null)
-                        _interactionObserver.InteractionDetected -= OnInteractionDetected;
-
-                    var teardownFailure =
-                        overlayError ??
-                        teardownError ??
-                        cacheError;
-                    if (teardownFailure != null)
-                        throw teardownFailure;
+                        cleanup.Attempt(() => _interactionObserver.InteractionDetected -= OnInteractionDetected);
+                    cleanup.ThrowIfFailed();
 
                     EmitRuntimeState(
                         "DisposeCompleted",
@@ -940,7 +950,7 @@ namespace NekoLib.Navigation.Runtime.Core
 
         private Exception? TeardownOverlayServices(string closeReason)
         {
-            Exception? firstError = null;
+            var cleanup = new NavigationCleanup();
 
             void TryClose(Action action)
             {
@@ -950,7 +960,7 @@ namespace NekoLib.Navigation.Runtime.Core
                 }
                 catch (Exception ex)
                 {
-                    firstError ??= ex;
+                    cleanup.Record(ex);
                     System.Diagnostics.Debug.WriteLine(
                         "[NavigationRuntime] Surface teardown failed: " + ex);
                 }
@@ -977,7 +987,7 @@ namespace NekoLib.Navigation.Runtime.Core
                     _popoverService.CloseAll,
                     closeReason));
 
-            return firstError;
+            return cleanup.Failure;
         }
 
         private static void TeardownService(
@@ -1039,7 +1049,7 @@ namespace NekoLib.Navigation.Runtime.Core
             // transition that another callback superseded.
             if (!_ctx.History.TryPopExpectedBack(entry, out _))
             {
-                RaiseSafely(HistoryChanged, nameof(HistoryChanged));
+                RaiseSafely(HistoryChanged, new NavigationHostEventArgs(_ctx.BindingId, NextSequence()), nameof(HistoryChanged));
                 EmitRuntimeState(
                     "BackHistoryChangedDuringNavigation",
                     success: false);
@@ -1052,7 +1062,7 @@ namespace NekoLib.Navigation.Runtime.Core
             // SwitchInternalAsync intentionally skips its Record/HistoryChanged on
             // back-navigation (see fix there); the back-path manages history itself,
             // so fire the notification once from here.
-            RaiseSafely(HistoryChanged, nameof(HistoryChanged));
+            RaiseSafely(HistoryChanged, new NavigationHostEventArgs(_ctx.BindingId, NextSequence()), nameof(HistoryChanged));
             EmitRuntimeState("HistoryChanged");
 
             return result;
@@ -1366,7 +1376,7 @@ namespace NekoLib.Navigation.Runtime.Core
                 if (!targetWasAlreadyAttached && !_firstPageAttachedRaised)
                 {
                     _firstPageAttachedRaised = true;
-                    RaiseSafely(OnFirstPageAttached, to, nameof(OnFirstPageAttached));
+                    RaiseSafely(OnFirstPageAttached, new NavigationPageEventArgs(_ctx.BindingId, NextSequence(), to), nameof(OnFirstPageAttached));
                 }
 
                 EmitPageDecision(
@@ -1390,7 +1400,7 @@ namespace NekoLib.Navigation.Runtime.Core
                     Interlocked.Increment(ref _idlePromptGeneration);
                     closingPromptsForIdle = false;
                 }
-                RaiseSafely(CurrentChanged, Current, nameof(CurrentChanged));
+                RaiseSafely(CurrentChanged, new NavigationPageEventArgs(_ctx.BindingId, NextSequence(), Current), nameof(CurrentChanged));
                 EmitPageDecision(attemptTrace, to, "CurrentChanged");
 
                 if (toDesc.LoadMode == NavigationLoadMode.ShowImmediately)
@@ -1451,11 +1461,11 @@ namespace NekoLib.Navigation.Runtime.Core
                         fromDesc?.Name ?? from.Name,
                         fromState));
 
-                    RaiseSafely(HistoryChanged, nameof(HistoryChanged));
+                    RaiseSafely(HistoryChanged, new NavigationHostEventArgs(_ctx.BindingId, NextSequence()), nameof(HistoryChanged));
                     EmitRuntimeState("HistoryChanged");
                 }
 
-                RaiseSafely(Navigated, from!, to, effectiveArgs, nameof(Navigated));
+                RaiseSafely(Navigated, new NavigatedEventArgs(_ctx.BindingId, NextSequence(), from, to, effectiveArgs), nameof(Navigated));
                 _diagnostics.EmitSuccess(
                     from,
                     to,
@@ -1506,12 +1516,7 @@ namespace NekoLib.Navigation.Runtime.Core
 
                 if (!attemptTerminal)
                 {
-                    RaiseSafely(
-                        NavigationFailed,
-                        from!,
-                        pageType,
-                        ex,
-                        nameof(NavigationFailed));
+                    RaiseSafely(NavigationFailed, new NavigationFailedEventArgs(_ctx.BindingId, NextSequence(), from, pageType, ex), nameof(NavigationFailed));
                     _diagnostics.EmitFailure(
                         from,
                         to,
@@ -1742,7 +1747,7 @@ namespace NekoLib.Navigation.Runtime.Core
 
             if (currentChangedToTarget || currentChanged)
             {
-                RaiseSafely(CurrentChanged, Current!, nameof(CurrentChanged));
+                RaiseSafely(CurrentChanged, new NavigationPageEventArgs(_ctx.BindingId, NextSequence(), Current), nameof(CurrentChanged));
                 if (Current != null)
                 {
                     EmitPageDecision(
@@ -1775,7 +1780,7 @@ namespace NekoLib.Navigation.Runtime.Core
             Type target,
             NavigationArgs args)
         {
-            RaiseSafely(Navigating, from, target, args, nameof(Navigating));
+            RaiseSafely(Navigating, new NavigatingEventArgs(_ctx.BindingId, NextSequence(), from, target, args), nameof(Navigating));
         }
 
         private static TaskCompletionSource<string>
@@ -1812,7 +1817,7 @@ namespace NekoLib.Navigation.Runtime.Core
             }
         }
 
-        private async Task CancelBackgroundLoadsAsync(
+        private async Task<Exception?> CancelBackgroundLoadsAsync(
             string reason,
             bool renewGeneration)
         {
@@ -1831,23 +1836,16 @@ namespace NekoLib.Navigation.Runtime.Core
                 }
             }
 
-            if (wrappers.Length == 0)
-                return;
+            // The wrappers stop waiting for arbitrary page work at cancellation.
+            // Their terminal diagnostics and mask cleanup complete before we return.
+            var all = Task.WhenAll(wrappers);
+            try { await all; }
+            catch (Exception error)
+            {
+                lock (_backgroundLoadSync) _backgroundCleanup.Record(all.Exception ?? error);
+            }
 
-            try
-            {
-                // These are runtime wrappers which stop waiting as soon as their
-                // generation is canceled. The arbitrary page-owned work is not
-                // included in this set and is observed separately if it finishes late.
-                await Task.WhenAll(wrappers);
-            }
-            catch (Exception ex)
-            {
-                // Every wrapper owns its terminal and catches user-code failures.
-                // A defensive catch keeps Reset/Dispose cleanup progressing.
-                System.Diagnostics.Debug.WriteLine(
-                    "[NavigationRuntime] Background drain failed: " + ex);
-            }
+            lock (_backgroundLoadSync) return _backgroundCleanup.Failure;
         }
 
         private BackgroundLoadRegistration StartBackgroundLoad(
@@ -2018,8 +2016,7 @@ namespace NekoLib.Navigation.Runtime.Core
             {
                 // The loading mask is system infrastructure, not a user toast/dialog.
                 // Drive it through IViewHost directly to avoid coupling to the user-facing services.
-                var maskDesc = _ctx.Registry.AllDescriptors()
-                    .FirstOrDefault(d => typeof(IGlobalLoadingMask).IsAssignableFrom(d.PageType));
+                var maskType = _ctx.GlobalLoadingMaskType;
 
                 var viewHost = _ctx.Host as IViewHost;
                 IPageView mask = null;
@@ -2032,9 +2029,9 @@ namespace NekoLib.Navigation.Runtime.Core
 
                 try
                 {
-                    if (maskDesc != null && viewHost != null && _pageFactory != null)
+                    if (maskType != null && viewHost != null && _pageFactory != null)
                     {
-                        mask = _pageFactory.Create(maskDesc.PageType);
+                        mask = CreatePage(maskType);
                         viewHost.AddView(mask.NativeView);
                         if (_pageAwareInteractionBlocker != null)
                         {
@@ -2102,64 +2099,29 @@ namespace NekoLib.Navigation.Runtime.Core
                 {
                     if (mask != null && viewHost != null)
                     {
-                        Exception? cleanupError = null;
-
+                        var cleanup = new NavigationCleanup();
                         try
                         {
                             if (mask is IPageOverlay overlay)
                                 await overlay.OnOverlayClosingAsync();
                         }
-                        catch (Exception ex)
-                        {
-                            cleanupError = ex;
-                        }
+                        catch (Exception ex) { cleanup.Record(ex); }
 
-                        try
+                        cleanup.Attempt(() =>
                         {
                             viewHost.RemoveView(mask.NativeView);
-                            EmitPageDecision(
-                                attemptTrace,
-                                mask,
-                                "LoadingMaskRemoved");
-                        }
-                        catch (Exception ex)
-                        {
-                            if (cleanupError == null)
-                                cleanupError = ex;
-                        }
-
+                            EmitPageDecision(attemptTrace, mask, "LoadingMaskRemoved");
+                        });
                         if (maskTrackedByBlocker)
+                            cleanup.Attempt(() => _pageAwareInteractionBlocker?.OnViewRemoved(mask.NativeView));
+                        cleanup.Record(DisposePage(mask, attemptTrace, "LoadingMaskDisposed"));
+                        if (!cleanup.Succeeded)
                         {
-                            maskTrackedByBlocker = false;
-                            try
-                            {
-                                _pageAwareInteractionBlocker?.OnViewRemoved(
-                                    mask.NativeView);
-                            }
-                            catch (Exception ex)
-                            {
-                                if (cleanupError == null)
-                                    cleanupError = ex;
-                            }
-                        }
-
-                        DisposePage(mask, attemptTrace, "LoadingMaskDisposed");
-                        canceled = canceled ||
-                            (cancellation?.IsCompleted ?? false);
-
-                        // Preserve the original load/open/apply exception. If the
-                        // operation itself succeeded, a close/remove failure remains
-                        // observable as the navigation failure it was before this fix.
-                        // Cancellation teardown must still resolve as Discarded, so a
-                        // mask hook failure is logged without replacing that terminal.
-                        if (operationError == null && cleanupError != null)
-                        {
-                            if (!canceled)
-                                throw cleanupError;
-
-                            System.Diagnostics.Debug.WriteLine(
-                                "[NavigationRuntime] Loading mask cleanup failed " +
-                                "during background cancellation: " + cleanupError);
+                            // A cancellation still produces one Discarded terminal. Report
+                            // cleanup failure to the owner independently of the load result.
+                            lock (_backgroundLoadSync) _backgroundCleanup.Record(cleanup.Failure);
+                            if (operationError == null && !canceled && cancellation?.IsCompleted != true)
+                                cleanup.ThrowIfFailed();
                         }
                     }
                 }
@@ -2219,16 +2181,39 @@ namespace NekoLib.Navigation.Runtime.Core
         // PAGE RESOLUTION (reuse policy caches)
         // ---------------------------------------------------------------------
 
+        private IPageView CreatePage(Type pageType)
+        {
+            var page = _pageFactory.Create(pageType);
+            if (_host == null || !(page is INavigationHostAware aware)) return page;
+            if (aware.NavigationHost != null)
+            {
+                if (!ReferenceEquals(aware.NavigationHost, _host))
+                    throw new InvalidOperationException("A factory returned a page belonging to another host.");
+                return page;
+            }
+
+            try
+            {
+                aware.AttachNavigationHost(_host);
+                return page;
+            }
+            catch (Exception error)
+            {
+                var cleanup = new NavigationCleanup();
+                cleanup.Attempt(page.Dispose);
+                cleanup.ThrowIfRollbackFailed(error);
+                throw;
+            }
+        }
+
         private IPageView ResolvePage(
             PageDescriptor d,
             NavigationAttemptTraceScope? attemptTrace)
         {
-            var factory = _pageFactory;
-
             switch (d.ReusePolicy)
             {
                 case PageReusePolicy.Transient:
-                    var transient = factory.Create(d.PageType);
+                    var transient = CreatePage(d.PageType);
                     EmitPageDecision(attemptTrace, transient, "TransientCreated");
                     return transient;
 
@@ -2241,7 +2226,7 @@ namespace NekoLib.Navigation.Runtime.Core
                         return strong;
                     }
 
-                    strong = factory.Create(d.PageType);
+                    strong = CreatePage(d.PageType);
                     _strongCache[d.PageType] = strong;
                     EmitPageDecision(attemptTrace, strong, "StrongCacheCreated");
                     return strong;
@@ -2260,13 +2245,13 @@ namespace NekoLib.Navigation.Runtime.Core
                     // slots don't accumulate over the app's lifetime (L-5).
                     CompactWeakCache();
 
-                    var newPage = factory.Create(d.PageType);
+                    var newPage = CreatePage(d.PageType);
                     _weakCache[d.PageType] = new WeakReference<IPageView>(newPage);
                     EmitPageDecision(attemptTrace, newPage, "WeakCacheCreated");
                     return newPage;
 
                 default:
-                    var created = factory.Create(d.PageType);
+                    var created = CreatePage(d.PageType);
                     EmitPageDecision(attemptTrace, created, "PageCreated");
                     return created;
             }
@@ -2347,7 +2332,7 @@ namespace NekoLib.Navigation.Runtime.Core
         private async Task<Exception?> DetachAndDisposeTrackedPagesAsync(
             string reason)
         {
-            Exception? firstError = null;
+            var cleanup = new NavigationCleanup();
             var active = Current;
 
             // Only the active page receives the exit lifecycle. Pages retained
@@ -2361,7 +2346,7 @@ namespace NekoLib.Navigation.Runtime.Core
                 }
                 catch (Exception ex)
                 {
-                    firstError ??= ex;
+                    cleanup.Record(ex);
                 }
             }
 
@@ -2373,7 +2358,7 @@ namespace NekoLib.Navigation.Runtime.Core
                 }
                 catch (Exception ex)
                 {
-                    firstError ??= ex;
+                    cleanup.Record(ex);
                 }
             }
 
@@ -2399,7 +2384,7 @@ namespace NekoLib.Navigation.Runtime.Core
 
                 if (detachError != null)
                 {
-                    firstError ??= detachError;
+                    cleanup.Record(detachError);
                     System.Diagnostics.Debug.WriteLine(
                         "[NavigationRuntime] Page detach failed during teardown: " +
                         detachError);
@@ -2422,30 +2407,12 @@ namespace NekoLib.Navigation.Runtime.Core
                         null,
                         reason + "Disposed");
 
-                firstError ??= disposeError;
+                cleanup.Record(disposeError);
             }
 
             _attachedPages.Clear();
             _visiblePages.Clear();
-            return firstError;
-        }
-
-        private static void RaiseSafely(Action? subscribers, string eventName)
-        {
-            if (subscribers == null)
-                return;
-
-            foreach (Action subscriber in subscribers.GetInvocationList())
-            {
-                try
-                {
-                    subscriber();
-                }
-                catch (Exception ex)
-                {
-                    WriteSubscriberFailure(eventName, ex);
-                }
-            }
+            return cleanup.Failure;
         }
 
         private static void RaiseSafely<T>(
@@ -2461,29 +2428,6 @@ namespace NekoLib.Navigation.Runtime.Core
                 try
                 {
                     subscriber(value);
-                }
-                catch (Exception ex)
-                {
-                    WriteSubscriberFailure(eventName, ex);
-                }
-            }
-        }
-
-        private static void RaiseSafely<T1, T2, T3>(
-            Action<T1, T2, T3>? subscribers,
-            T1 value1,
-            T2 value2,
-            T3 value3,
-            string eventName)
-        {
-            if (subscribers == null)
-                return;
-
-            foreach (Action<T1, T2, T3> subscriber in subscribers.GetInvocationList())
-            {
-                try
-                {
-                    subscriber(value1, value2, value3);
                 }
                 catch (Exception ex)
                 {
@@ -2597,10 +2541,10 @@ namespace NekoLib.Navigation.Runtime.Core
             bool hadVisibleAtStart)
         {
             if (hadAttachedAtStart && _attachedPages.Count == 0)
-                RaiseSafely(OnNoPageAttached, nameof(OnNoPageAttached));
+                RaiseSafely(OnNoPageAttached, new NavigationHostEventArgs(_ctx.BindingId, NextSequence()), nameof(OnNoPageAttached));
 
             if (hadVisibleAtStart && _visiblePages.Count == 0)
-                RaiseSafely(OnNoPageVisible, nameof(OnNoPageVisible));
+                RaiseSafely(OnNoPageVisible, new NavigationHostEventArgs(_ctx.BindingId, NextSequence()), nameof(OnNoPageVisible));
 
             if ((hadAttachedAtStart && _attachedPages.Count == 0) ||
                 (hadVisibleAtStart && _visiblePages.Count == 0))
@@ -2742,7 +2686,7 @@ namespace NekoLib.Navigation.Runtime.Core
         // unmanaged resources don't outlive the runtime.
         private Exception? DisposeCachedPages(string reason)
         {
-            Exception? firstError = null;
+            var cleanup = new NavigationCleanup();
 
             foreach (var page in _strongCache.Values)
             {
@@ -2750,7 +2694,7 @@ namespace NekoLib.Navigation.Runtime.Core
                     page,
                     null,
                     reason + "StrongCacheDisposed");
-                firstError ??= disposeError;
+                cleanup.Record(disposeError);
             }
             _strongCache.Clear();
 
@@ -2762,12 +2706,12 @@ namespace NekoLib.Navigation.Runtime.Core
                         page,
                         null,
                         reason + "WeakCacheDisposed");
-                    firstError ??= disposeError;
+                    cleanup.Record(disposeError);
                 }
             }
             _weakCache.Clear();
             EmitRuntimeState(reason + "CachesCleared");
-            return firstError;
+            return cleanup.Failure;
         }
     }
 }

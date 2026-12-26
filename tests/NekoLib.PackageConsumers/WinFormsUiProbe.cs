@@ -56,8 +56,8 @@ namespace NekoLib.PackageConsumers
                             .Start();
                         await NavigationService.GoIdleAsync();
                         var result = await NavigationService.SwitchPage<FormsWorkPage>();
-                        ModuleProbe.Require(result.Succeeded && NavigationService.Current is FormsWorkPage, "WinForms navigates between native pages");
-                        var page = (FormsWorkPage)NavigationService.Current!;
+                        ModuleProbe.Require(result.Succeeded && NavigationService.CurrentPage is FormsWorkPage, "WinForms navigates between native pages");
+                        var page = (FormsWorkPage)NavigationService.CurrentPage!;
                         var changes = 0;
                         activity.InteractionDetected += () => changes++;
                         page.Input.Text = "background update";

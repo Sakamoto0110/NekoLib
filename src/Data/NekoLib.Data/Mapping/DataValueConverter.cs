@@ -313,10 +313,21 @@ namespace NekoLib.Data.Mapping
             CorrelationId = correlationId;
             _report = report ?? throw new ArgumentNullException(nameof(report));
             LossPolicy = options.TypeLossPolicy;
-            _automaticRules = new ReadOnlyCollection<TypeMaterializationRule>(
-                new List<TypeMaterializationRule>(options.AutomaticMaterializationRules));
-            _explicitRules = new ReadOnlyCollection<ReadTypeAdaptationRule>(
-                new List<ReadTypeAdaptationRule>(options.ReadTypeAdaptationRules));
+            // Reuse only immutable defaults. Custom rules stay fixed for this read.
+            _automaticRules = DatabaseGatewayOptions.UsesBuiltIns(
+                options.AutomaticMaterializationRules, TypeMaterializations.BuiltInRules)
+                ? TypeMaterializations.BuiltInRules
+                : Snapshot(options.AutomaticMaterializationRules);
+            _explicitRules = Snapshot(options.ReadTypeAdaptationRules);
+        }
+
+        private static T[] Snapshot<T>(IList<T> rules)
+        {
+            if (rules.Count == 0)
+                return Array.Empty<T>();
+            var result = new T[rules.Count];
+            rules.CopyTo(result, 0);
+            return result;
         }
 
         public TypeLossPolicy LossPolicy { get; }

@@ -81,7 +81,7 @@ namespace NekoLib.Navigation.RuntimeTests.LongRunningRecovery
                                     check.That(error is ScenarioInjectedException,
                                         "leave failure did not propagate the scenario exception");
                                     check.Equal(context.Platform.Pages.Fault.FullName,
-                                        NavigationService.Current.GetType().FullName,
+                                        NavigationService.CurrentPage.GetType().FullName,
                                         "current page after leave failure");
                                 }
                                 break;
@@ -110,22 +110,22 @@ namespace NekoLib.Navigation.RuntimeTests.LongRunningRecovery
 
                         case FaultKinds.GuardTimeout:
                             {
-                                Type before = NavigationService.Current.GetType();
+                                Type before = NavigationService.CurrentPage.GetType();
                                 Exception? error = await context.ExecuteRequestAsync(
                                     () => NavigationService.SwitchPage(context.Platform.Pages.GuardTimeout), true);
                                 check.That(error == null, "a timed-out guard escaped as an exception");
-                                check.Equal(before.FullName, NavigationService.Current.GetType().FullName,
+                                check.Equal(before.FullName, NavigationService.CurrentPage.GetType().FullName,
                                     "current page after guard timeout");
                                 break;
                             }
 
                         case FaultKinds.GuardThrow:
                             {
-                                Type before = NavigationService.Current.GetType();
+                                Type before = NavigationService.CurrentPage.GetType();
                                 Exception? error = await context.ExecuteRequestAsync(
                                     () => NavigationService.SwitchPage(context.Platform.Pages.GuardThrow), true);
                                 check.That(error == null, "a throwing guard escaped as an exception");
-                                check.Equal(before.FullName, NavigationService.Current.GetType().FullName,
+                                check.Equal(before.FullName, NavigationService.CurrentPage.GetType().FullName,
                                     "current page after throwing guard");
                                 break;
                             }
@@ -228,11 +228,11 @@ namespace NekoLib.Navigation.RuntimeTests.LongRunningRecovery
             Type page,
             string name)
         {
-            Type before = NavigationService.Current.GetType();
+            Type before = NavigationService.CurrentPage.GetType();
             Exception? error = await context.ExecuteRequestAsync(
                 () => NavigationService.SwitchPage(page), true);
             check.That(error == null, "redirect " + name + " escaped as an exception");
-            check.Equal(before.FullName, NavigationService.Current.GetType().FullName,
+            check.Equal(before.FullName, NavigationService.CurrentPage.GetType().FullName,
                 "current page after redirect " + name + " rejection");
         }
 

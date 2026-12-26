@@ -1,16 +1,55 @@
 # NekoLib
 
-NekoLib is a family of C# libraries for Windows kiosks, point-of-sale systems and dispensing terminals. A WinForms or WPF shell can keep its pages in one window, return to an idle screen when an operator walks away, and use Watchdog to recover an unattended application. Each feature has its own NuGet package. Applications can also use Data, Devices or Pipes independently.
+NekoLib is a family of C# libraries for Windows kiosks, point-of-sale systems and dispensing terminals. A WinForms or WPF application can navigate between pages, return to an idle screen when an operator walks away, and use Watchdog to recover an unattended terminal. Data, Devices and Pipes also work independently.
 
-Runtime libraries support **.NET Framework 4.8.1** and **.NET 9**, with Windows-specific targets for desktop integrations. Start with the adapter for your UI: `NekoLib.Navigation.WinForms` or `NekoLib.Navigation.Wpf`. Either brings in Navigation and Core. Keep all NekoLib references in an application on the same family version. [Published releases](https://github.com/Sakamoto0110/NekoLib/releases)
+Runtime libraries support **.NET Framework 4.8.1** and **.NET 9**, with Windows-specific targets for desktop integrations. Choose `NekoLib.Navigation.WinForms` or `NekoLib.Navigation.Wpf` for your UI. Both adapters bring in Navigation and Core. Keep all NekoLib packages on the same family version.
+
+| Version | Start here |
+| --- | --- |
+| **2.0.0 · Published** | [WinForms quickstart](#quickstart-open-a-catalog-page-in-winforms) · [API reference](https://sakamoto0110.github.io/NekoLib/2.0.0/) · [Release notes and limits](docs/release-notes-2.0.0.md#known-issues-and-qualification-limits) |
+| **3.0 · Local candidate** | [Independent navigation hosts](#navigation-in-30) · [Data and MCP](#data-and-mcp-in-30) · [Family changelog](CHANGELOG.md#unreleased) |
 
 Already using 1.x? The [2.0 migration guide](https://github.com/Sakamoto0110/NekoLib/blob/master/docs/modules/Data/migrations/querybuilder-structured-api.md) maps each removed QueryBuilder call to its replacement.
 
-[API Reference 2.0.0](https://sakamoto0110.github.io/NekoLib/2.0.0/) · [DungeonMarketplace repository](https://github.com/Sakamoto0110/DungeonMarketplace) · [Consumer walkthroughs and test reports](#dungeonmarketplace) · [Library qualification and known limits](docs/release-notes-2.0.0.md#known-issues-and-qualification-limits)
+## Navigation in 3.0
+
+A checkout window and a customer display can now navigate independently in the same process. Each window or panel has its own current page, history, session, timers, overlays and page cache. Closing the display leaves the checkout running.
+
+In the **local 3.0 candidate**, run the following on the form's UI thread once both WinForms panels have handles. The panels display the pages. The form owns both hosts. Keep the returned references for as long as the panels are in use.
+
+```csharp
+var checkout = PageNavBootstrap.Use<WinFormsPlatformAdapter>(checkoutPanel)
+    .ConfigurePages(p => p.Register<CartPage>())
+    .Start(this, out var checkoutId);
+
+var display = PageNavBootstrap.Use<WinFormsPlatformAdapter>(displayPanel)
+    .ConfigurePages(p => p.Register<ReceiptPage>())
+    .Start(this);
+
+await checkout.SwitchPage<CartPage>();
+await display.SwitchPage<ReceiptPage>();
+```
+
+| What you want to do | Which API to use |
+| --- | --- |
+| Keep a button on the page's own host | Use the page's `NavigationHost` in its click handler. A fixed host keeps its destination across awaits. |
+| Find the checkout without changing the selection | Call `NavigationService.TargetHost.TryGetHost(checkoutId, out var host)`. |
+| Make checkout the default for later static calls | Read `NavigationService.TargetHost[checkoutId]`. This also returns the fixed checkout host. The last successful start initially selected the display. |
+| Track the visible page | Read `checkout.Current` for the checkout or `NavigationService.CurrentPage` for the selected host. |
+| Close just the display | Await `display.Shutdown()` before destroying its panel. If the form closes both panels, await both hosts while the UI loop is running. |
+
+**Upgrading from 2.0 requires a rebuild.** `Start()` now returns a `NavigationHost`. Replace `NavigationService.Current` with `NavigationService.CurrentPage` and update event handlers to accept `(sender, e)`. If the host discovers multiple custom global loading masks, choose one with `UseGlobalLoadingMask<TMask>()` before startup. [Event and shutdown migration](docs/modules/Navigation/migrations/host-binding.md)
+
+The optional WinForms and WPF Design packages provide `NavigationPanel` and `LoadingMask` controls. The C# generator supplies page discovery for a single assembly through `ConfigurePages(AppPages.Register)`. Native panels, reflection and explicit page registration remain available. [Optional Navigation packages](docs/modules/Navigation/REFERENCE.md#optional-authoring-packages)
+
+## Data and MCP in 3.0
+
+- **Data.** Execute ordered writes through `IBatchGateway`, or reuse fixed write and read shapes with a compiled template. Portable execution remains the default. Opt into native batching where the target and provider support it. [Data reference](docs/modules/Data/REFERENCE.md#transactional-batches-and-templates)
+- **MCP.** Share typed tool contracts between a local client and server over standard streams. Register tools directly or by attributes, apply cooperative timeouts and opt into correlated timing events. The application owns the child process and its streams. [MCP quickstart](docs/modules/Mcp/README.md)
 
 ## DungeonMarketplace
 
-DungeonMarketplace is a separately versioned Windows x64 WPF kiosk that consumes the published NekoLib NuGet packages. A customer can choose supplies from 16 Spring channels or collect a specific item from one of 25 Locker doors. The application uses NekoLib for page navigation, serial communication, database access, telemetry and Watchdog supervision. It records stock and wallet transactions locally in Access and synchronizes them to SQL Server. [Native WPF screenshot from the 2.0.0 consumer](docs/assets/dungeonmarketplace-supervision-2.0.jpg)
+[DungeonMarketplace](https://github.com/Sakamoto0110/DungeonMarketplace) is a separately versioned Windows x64 WPF kiosk that consumes the published NekoLib NuGet packages. A customer can choose supplies from 16 Spring channels or collect a specific item from one of 25 Locker doors. The application uses NekoLib for page navigation, serial communication, database access, telemetry and Watchdog supervision. It records stock and wallet transactions locally in Access and synchronizes them to SQL Server. [Native WPF screenshot from the 2.0.0 consumer](docs/assets/dungeonmarketplace-supervision-2.0.jpg)
 
 DungeonMarketplace v0.1.0 ships the NekoLib 2.0.0 consumer and both walkthroughs. To run it on Windows x64, extract the ZIP, run `Initialize.cmd` once to provision a fresh installation, then open `Start.cmd`. [Download v0.1.0](https://github.com/Sakamoto0110/DungeonMarketplace/releases/tag/v0.1.0) · [Prerequisites and first-run instructions](https://github.com/Sakamoto0110/DungeonMarketplace/blob/v0.1.0/README.md)
 
@@ -133,7 +172,9 @@ optional unless one of their documented dependents brings them transitively.
 | [`NekoLib.Diagnostics`](docs/modules/Diagnostics/REFERENCE.md) | Incident orchestration: records a fatal event, requests a bounded log flush, captures supplied recent evidence, and writes a partial crash bundle. Dump writing remains pluggable. |
 | [`NekoLib.Diagnostics.Windows`](docs/modules/Diagnostics/REFERENCE.md#nekolibdiagnosticswindows) | Windows minidumps via dbghelp, WER suppression, the WinForms `ThreadException` hook, and a scoped WPF dispatcher exception hook. |
 | [`NekoLib.Http`](docs/modules/Http/REFERENCE.md) | Typed, instance-scoped endpoint catalogs and bounded request execution through a consumer-owned `HttpClient`. |
-| [`NekoLib.Data`](docs/modules/Data/REFERENCE.md) | Provider-neutral SQL gateway with a fluent `QueryBuilder`, typed and dynamic reads, target-specific streaming, and transactions. |
+| [`NekoLib.Data`](docs/modules/Data/REFERENCE.md) | Provider-neutral SQL gateway with a fluent `QueryBuilder`, typed and dynamic reads, target-specific streaming, and transactions. The local 3.0 candidate adds batches and reusable templates. |
+| [`NekoLib.Mcp`](docs/modules/Mcp/REFERENCE.md) | Local 3.0 package for typed MCP tools, clients and servers over standard streams. |
+| [Navigation authoring](docs/modules/Navigation/REFERENCE.md#optional-authoring-packages) | Optional WinForms and WPF controls and a C# page-discovery analyzer in the local 3.0 candidate. |
 | [`NekoLib.Mvvm`](docs/modules/Mvvm/REFERENCE.md) | `ViewModelBase` and `RelayCommand`/`RelayCommand<T>`. Deliberately tiny; works with WinForms and WPF binding alike. |
 | [`NekoLib.Pipes`](docs/modules/Pipes/REFERENCE.md) | Named-pipe IPC: request/response RPC plus bounded pub/sub events over framed JSON. |
 | [`NekoLib.Watchdog`](docs/modules/Watchdog/REFERENCE.md) | Process supervision — opt-in same-executable auto bootstrap, optional manual sidecar attach, restart on crash, crash bundling and an RPC control channel. |
@@ -170,19 +211,16 @@ dotnet test NekoLib.sln
 
 ## NuGet packages
 
-Package production is opt-in: the 15 library projects and the Watchdog Host
-deployment package are packaged together; tests, runtime scenarios,
-`BundlerTool`, and the constants-only
-`src/Hosting/NekoLib` project are not.
+The local 3.0 candidate contains 20 main packages. It packs 18 managed libraries, the Navigation analyzer,
+and the Watchdog Host deployment package. The two Navigation Design libraries
+supply controls used at runtime. The Navigation analyzer runs at compile time.
 
-NekoLib releases one coordinated family of 16 main packages and 15 symbol
-packages. Use the [published GitHub releases](https://github.com/Sakamoto0110/NekoLib/releases)
-for the current stable version and its distribution status. Release records
-preserve source provenance, immutable package hashes, validation results and
-evidence boundaries; publication uses a manually dispatched trusted-publishing
-workflow. Align every NekoLib reference to the same family version.
+The [published 2.0.0 release](https://github.com/Sakamoto0110/NekoLib/releases/tag/v2.0.0)
+contains 16 main packages and 15 symbol packages. The 3.0 candidate uses
+a local feed and has no public release. Check [GitHub releases](https://github.com/Sakamoto0110/NekoLib/releases)
+for published versions and their validation scope.
 
-To test the published release in your own app, install version `2.0.0` from NuGet.org. The [2.0.0 release](https://github.com/Sakamoto0110/NekoLib/releases/tag/v2.0.0) lists the tagged source and downloadable artifacts. Repository package tests use `tests/NekoLib.PackageConsumers/` to exercise restore and deployment independently of the source projects. [Build and verification](docs/development.md#build-and-verification) · [Package and runtime checks](tests/README.md)
+To try the published release, install version `2.0.0` from NuGet.org. Repository package tests use `tests/NekoLib.PackageConsumers/` to exercise restore and deployment independently of the source projects. [Build and verification](docs/development.md#build-and-verification) · [Package and runtime checks](tests/README.md)
 
 ### Automatic Watchdog startup
 
@@ -241,7 +279,11 @@ entry point in either hosting mode.
 | `NekoLib.Navigation` | `src/Navigation/NekoLib.Navigation/` | net481, net9.0 | Core |
 | `NekoLib.Navigation.WinForms` | `src/Navigation/NekoLib.Navigation.WinForms/` | net481, net9.0-windows | Navigation |
 | `NekoLib.Navigation.Wpf` | `src/Navigation/NekoLib.Navigation.Wpf/` | net481, net9.0-windows | Navigation |
+| `NekoLib.Navigation.WinForms.Design` | `src/Navigation/NekoLib.Navigation.WinForms.Design/` | net481, net9.0-windows | Navigation.WinForms |
+| `NekoLib.Navigation.Wpf.Design` | `src/Navigation/NekoLib.Navigation.Wpf.Design/` | net481, net9.0-windows | Navigation.Wpf |
+| `NekoLib.Navigation.Generators` | `src/Navigation/NekoLib.Navigation.Generators/` | netstandard2.0 | — |
 | `NekoLib.Data` | `src/Data/NekoLib.Data/` | net481, net9.0 | — |
+| `NekoLib.Mcp` | `src/Mcp/NekoLib.Mcp/` | net481, net9.0 | — |
 | `NekoLib.Mvvm` | `src/Mvvm/NekoLib.Mvvm/` | net481, net9.0 | — |
 | `NekoLib.Devices` | `src/Devices/NekoLib.Devices/` | net481, net9.0 | — |
 | `NekoLib.Pipes` | `src/Pipes/NekoLib.Pipes/` | net481, net9.0 | — |
@@ -254,9 +296,9 @@ Inside Navigation, dependencies flow one way:
 `Adapters` → `Runtime` → `Contracts`. Across packages, dependencies follow the
 `References` column above: platform adapters depend on Navigation,
 Diagnostics.Windows depends on Diagnostics; Logging, Telemetry, Inspection, and
-Diagnostics depend only on Core; HTTP, Data, Mvvm, Devices, and Pipes have no
-NekoLib project dependency; Watchdog depends on Core and Pipes. The graph has no
-cycles.
+Diagnostics depend only on Core. HTTP, Data, MCP, Mvvm, Devices, and Pipes
+have no NekoLib project dependency. MCP uses `ModelContextProtocol.Core`.
+Watchdog depends on Core and Pipes.
 
 `src/Tools/BundlerTool/` is a standalone dev utility and is not part of
 `NekoLib.sln`. Build it reproducibly through

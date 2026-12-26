@@ -17,8 +17,9 @@ assemblies remain authoritative for the API that actually exists.
 
 ## Scope
 
-The coordinated release family contains the 15 library packages produced by
-the canonical pack flow. `NekoLib.Watchdog.Host` shares the family version but
+The 3.0 candidate has 20 packages. The 18 managed libraries each supply two
+runtime targets and a symbol package. The Navigation generator supplies one
+`netstandard2.0` analyzer, with no runtime assembly or separate symbols. `NekoLib.Watchdog.Host` shares the family version but
 is a deployment package: its supported surface is its payload layout, build
 targets, bootstrap arguments, and Host/application protocol rather than a
 compile-time library API.
@@ -208,9 +209,10 @@ Each module is completed as a small, independently reviewable block:
 7. Update the current module documentation, `CHANGELOG.md`, migration guidance,
    and the accepted API baseline before marking the module complete.
 
-Navigation's stability-sensitive core remains frozen during inventory and
-review. F1 does not authorize runtime changes to a frozen component; any such
-change still needs a confirmed finding and a separate module-scoped unfreeze.
+Navigation follows the same review and promotion process as other modules.
+Inventory and review alone grant no authority to change runtime behavior.
+The [roadmap](../ROADMAP.md#navigation-stability-sensitive-core) records the
+owner's decision to lift the Navigation qualification freeze.
 
 ## Release records
 
@@ -354,3 +356,20 @@ The [2.0 regression matrix](../tests/README.md#20-regression-coverage) maps each
 changed contract to its versioned tests. The canonical package gate also
 compiles each retired QueryBuilder call independently against the produced
 package on both targets and checks the expected compiler rejection.
+
+## 3.0 local API decision
+
+On 2026-12-26 the owner authorized the local 3.0 contract review. The 37
+compiled references cover 36 runtime targets and the analyzer. Of the 30
+previous references, 22 are unchanged. The seven new references cover
+`NekoLib.Mcp`, the two Navigation Design packages and the analyzer.
+
+| Existing package | Reviewed change on both targets | Consumer action |
+| --- | --- | --- |
+| Data | `DatabaseGateway` adds `IBatchGateway`. Statements, templates and batch extensions are additive. | Existing commands remain valid. Check provider support and transaction ownership before choosing native dispatch. |
+| Navigation | `Start()` returns a host. The selected page property and eight static event signatures change. The global mask marker inherits the new neutral mask contract. | Rebuild consumers. Use the [host migration guide](modules/Navigation/migrations/host-binding.md) for routing, mask selection and shutdown. |
+| Navigation.WinForms and Navigation.Wpf | Page views receive their fixed host. Default masks retain the global marker and inherit the neutral contract. | Keep adapters and core on the same version. Review derived members named `NavigationHost`. |
+
+The [family changelog](../CHANGELOG.md#unreleased) covers the optional packages.
+This approval covers the local API references. Publishing requires a separate
+release decision and an immutable, verified package set.

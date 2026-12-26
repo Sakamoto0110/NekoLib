@@ -34,17 +34,18 @@ namespace NekoLib.Data.Gateway
         /// </summary>
         public event Action<TypeAdaptationEventArgs>? OnTypeAdaptation;
 
+        private Action<TypeAdaptationEventArgs>? _readReporter;
+
         private ReadTypeAdaptationContext CreateReadTypeAdaptationContext(
             DbConnection? connection,
             Guid correlationId)
         {
             ctx.Options.Validate();
-            ProviderProfile profile = ProviderProfile.Resolve(connection, ctx.Translator);
             return new ReadTypeAdaptationContext(
                 ctx.Options,
-                profile.Identity,
+                ProviderProfile.ConnectionIdentity(connection),
                 correlationId,
-                NotifyTypeAdaptation);
+                _readReporter ??= NotifyTypeAdaptation);
         }
 
         /// <summary>Loads selected column metadata into this gateway's cache.</summary>
@@ -113,22 +114,25 @@ namespace NekoLib.Data.Gateway
             }
         }
 
-        private async Task<Dictionary<string, object?>> PrepareLogicalParametersAsync(
-            DbCommand command,
+        private async Task<Dictionary<string, object?>?> PrepareLogicalParametersAsync(
+            DbConnection? connection,
             Dictionary<string, object?>? parameters,
             IReadOnlyList<LogicalParameter>? logicalParameters,
             DbSession? session,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken,
+            bool ownsValues = false)
         {
+            if (logicalParameters == null || logicalParameters.Count == 0)
+                return parameters;
+
+            // Only a fresh template row owns its dictionary. A translator can retain its values.
             Dictionary<string, object?> effective = parameters == null
                 ? new Dictionary<string, object?>()
-                : new Dictionary<string, object?>(parameters);
-            if (logicalParameters == null || logicalParameters.Count == 0)
-                return effective;
+                : ownsValues ? parameters : new Dictionary<string, object?>(parameters);
 
             ctx.Options.Validate();
-            ProviderProfile profile = ProviderProfile.Resolve(command.Connection, ctx.Translator);
-            Guid correlationId = Guid.NewGuid();
+            ProviderProfile? profile = null;
+            Guid correlationId = default;
 
             for (int index = 0; index < logicalParameters.Count; index++)
             {
@@ -140,8 +144,19 @@ namespace NekoLib.Data.Gateway
                 if (supplied == null || supplied is DBNull || supplied is DbParameterSpec)
                     continue;
 
+                Type suppliedType = supplied.GetType();
+                if (ctx.Options.TypePromotionPolicy != TypePromotionPolicy.SchemaValidated &&
+                    (logical.SemanticType == null || logical.SemanticType == suppliedType) &&
+                    ProviderProfile.AllProvidersSupport(suppliedType))
+                    continue;
+
+                if (profile == null)
+                {
+                    profile = ProviderProfile.Resolve(connection, ctx.Translator);
+                    correlationId = Guid.NewGuid();
+                }
                 object adapted = await AdaptLogicalValueAsync(
-                    command.Connection,
+                    connection,
                     profile,
                     logical.WithValue(supplied),
                     session,
@@ -1418,19 +1433,20 @@ namespace NekoLib.Data.Gateway
             public ProviderKind Kind { get; }
             public bool IsKnown => Kind != ProviderKind.Unknown;
 
-            public bool Supports(Type type)
-            {
-                Type actual = Nullable.GetUnderlyingType(type) ?? type;
-                if (Kind == ProviderKind.Access && actual == typeof(DateTimeOffset))
-                    return false;
-                return true;
-            }
+            public static bool AllProvidersSupport(Type type) =>
+                (Nullable.GetUnderlyingType(type) ?? type) != typeof(DateTimeOffset);
+
+            public bool Supports(Type type) =>
+                Kind != ProviderKind.Access || AllProvidersSupport(type);
+
+            public static string ConnectionIdentity(DbConnection? connection) =>
+                connection?.GetType().FullName ?? "unknown-connection";
 
             public static ProviderProfile Resolve(
                 DbConnection? connection,
                 IDbQueryTranslator translator)
             {
-                string connectionType = connection?.GetType().FullName ?? "unknown-connection";
+                string connectionType = ConnectionIdentity(connection);
                 string translatorType = translator.GetType().FullName ?? translator.GetType().Name;
                 string combined = connectionType + "|" + translatorType;
                 string dataSourceIdentity = GetCacheLocation(connection);

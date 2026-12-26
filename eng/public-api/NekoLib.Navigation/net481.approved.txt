@@ -26,7 +26,14 @@ namespace NekoLib.Navigation.Bootstrap
         public NekoLib.Navigation.Bootstrap.PageNavBootstrap RegisterPagesFromAssembly(System.Reflection.Assembly asm) { }
         public NekoLib.Navigation.Bootstrap.PageNavBootstrap SetIdle<TPage>()
             where TPage : NekoLib.Navigation.Contracts.Pages.IPageView { }
-        public NekoLib.Navigation.Runtime.Core.NavigationContext Start() { }
+        public NekoLib.Navigation.NavigationHost Start() { }
+        public NekoLib.Navigation.NavigationHost Start(out System.Guid bindingId) { }
+        public NekoLib.Navigation.NavigationHost<TOwner> Start<TOwner>(TOwner owner)
+            where TOwner :  class { }
+        public NekoLib.Navigation.NavigationHost<TOwner> Start<TOwner>(TOwner owner, out System.Guid bindingId)
+            where TOwner :  class { }
+        public NekoLib.Navigation.Bootstrap.PageNavBootstrap UseGlobalLoadingMask<TMask>()
+            where TMask :  class, NekoLib.Navigation.Contracts.Pages.IGlobalLoadingMask { }
         public NekoLib.Navigation.Bootstrap.PageNavBootstrap UseIdleTimeout(System.TimeSpan timeout) { }
         public NekoLib.Navigation.Bootstrap.PageNavBootstrap UseIdleTimeout(int milliseconds) { }
         public NekoLib.Navigation.Bootstrap.PageNavBootstrap UseInspection() { }
@@ -96,11 +103,17 @@ namespace NekoLib.Navigation.Contracts.Pages
         void BindCompletion(System.Action<bool> completionCallback);
         System.Threading.Tasks.Task OnShownAsync(object? payload);
     }
-    public interface IGlobalLoadingMask : NekoLib.Navigation.Contracts.Pages.IPageOverlay, NekoLib.Navigation.Contracts.Pages.IPageView, System.IDisposable { }
+    public interface IGlobalLoadingMask : NekoLib.Navigation.Contracts.Pages.ILoadingMask, NekoLib.Navigation.Contracts.Pages.IPageOverlay, NekoLib.Navigation.Contracts.Pages.IPageView, System.IDisposable { }
     public interface IHostAttachable
     {
         void OnAttach(NekoLib.Navigation.Contracts.Pages.IPageHost host);
         void OnDetach();
+    }
+    public interface ILoadingMask : NekoLib.Navigation.Contracts.Pages.IPageOverlay, NekoLib.Navigation.Contracts.Pages.IPageView, System.IDisposable { }
+    public interface INavigationHostAware
+    {
+        NekoLib.Navigation.INavigationHost? NavigationHost { get; }
+        void AttachNavigationHost(NekoLib.Navigation.INavigationHost host);
     }
     public interface IPageHost
     {
@@ -310,6 +323,213 @@ namespace NekoLib.Navigation.Diagnostics
         public override string ToString() { }
     }
 }
+namespace NekoLib.Navigation
+{
+    public interface INavigationHost : System.IAsyncDisposable
+    {
+        System.Guid BindingId { get; }
+        bool CanGoBack { get; }
+        NekoLib.Navigation.Contracts.Pages.IPageView? Current { get; }
+        NekoLib.Navigation.Diagnostics.NavigationEventHub Events { get; }
+        NekoLib.Navigation.Runtime.History.NavigationHistory History { get; }
+        bool IsActive { get; }
+        NekoLib.Navigation.Runtime.Session.NavigationSession Session { get; }
+        System.Threading.Tasks.Task WhenStopped { get; }
+        event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigationPageEventArgs>? CurrentChanged;
+        event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigationHostEventArgs>? HistoryChanged;
+        event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigatedEventArgs>? Navigated;
+        event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigatingEventArgs>? Navigating;
+        event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigationFailedEventArgs>? NavigationFailed;
+        event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigationPageEventArgs>? OnFirstPageAttached;
+        event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigationHostEventArgs>? OnNoPageAttached;
+        event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigationHostEventArgs>? OnNoPageVisible;
+        void DismissCurrentToast();
+        System.Threading.Tasks.Task<bool> GoBackAsync();
+        System.Threading.Tasks.Task GoIdleAsync();
+        void NotifyUserInteraction();
+        void RequestShutdown();
+        System.Threading.Tasks.Task ResetAsync();
+        System.Threading.Tasks.Task<bool> ShowDialogAsync<TDialog>(object? payload = null)
+            where TDialog :  class, NekoLib.Navigation.Contracts.Pages.IDialogView;
+        System.Threading.Tasks.Task<bool> ShowPopoverAsync<TPopover>(object? payload = null)
+            where TPopover :  class, NekoLib.Navigation.Contracts.Pages.IPopoverView;
+        System.Threading.Tasks.Task<TResult?> ShowPromptAsync<TPrompt, TResult>(object? payload = null)
+            where TPrompt :  class, NekoLib.Navigation.Contracts.Pages.IPromptView<TResult>;
+        void ShowToast<TToast>(object? payload = null, int durationMs = 3000)
+            where TToast :  class, NekoLib.Navigation.Contracts.Pages.IToastView;
+        System.Threading.Tasks.Task Shutdown();
+        System.Threading.Tasks.Task<NekoLib.Navigation.Metadata.NavigationResult> SwitchPage(System.Type type, NekoLib.Navigation.Metadata.NavigationArgs? args = null);
+        System.Threading.Tasks.Task<NekoLib.Navigation.Metadata.NavigationResult> SwitchPage<T>(NekoLib.Navigation.Metadata.NavigationArgs? args = null)
+            where T : NekoLib.Navigation.Contracts.Pages.IPageView;
+    }
+    public interface INavigationHost<out TOwner> : NekoLib.Navigation.INavigationHost, System.IAsyncDisposable
+        where out TOwner :  class
+    {
+        TOwner Owner { get; }
+        event NekoLib.Navigation.NavigationEventHandler<TOwner, NekoLib.Navigation.NavigationPageEventArgs>? CurrentChanged;
+        event NekoLib.Navigation.NavigationEventHandler<TOwner, NekoLib.Navigation.NavigationHostEventArgs>? HistoryChanged;
+        event NekoLib.Navigation.NavigationEventHandler<TOwner, NekoLib.Navigation.NavigatedEventArgs>? Navigated;
+        event NekoLib.Navigation.NavigationEventHandler<TOwner, NekoLib.Navigation.NavigatingEventArgs>? Navigating;
+        event NekoLib.Navigation.NavigationEventHandler<TOwner, NekoLib.Navigation.NavigationFailedEventArgs>? NavigationFailed;
+        event NekoLib.Navigation.NavigationEventHandler<TOwner, NekoLib.Navigation.NavigationPageEventArgs>? OnFirstPageAttached;
+        event NekoLib.Navigation.NavigationEventHandler<TOwner, NekoLib.Navigation.NavigationHostEventArgs>? OnNoPageAttached;
+        event NekoLib.Navigation.NavigationEventHandler<TOwner, NekoLib.Navigation.NavigationHostEventArgs>? OnNoPageVisible;
+    }
+    public sealed class NavigatedEventArgs : NekoLib.Navigation.NavigationHostEventArgs
+    {
+        public NekoLib.Navigation.Metadata.NavigationArgs Arguments { get; }
+        public NekoLib.Navigation.Contracts.Pages.IPageView? From { get; }
+        public NekoLib.Navigation.Contracts.Pages.IPageView To { get; }
+    }
+    public sealed class NavigatingEventArgs : NekoLib.Navigation.NavigationHostEventArgs
+    {
+        public NekoLib.Navigation.Metadata.NavigationArgs Arguments { get; }
+        public NekoLib.Navigation.Contracts.Pages.IPageView? From { get; }
+        public System.Type Target { get; }
+    }
+    public delegate void NavigationEventHandler<TEventArgs>(NekoLib.Navigation.INavigationHost sender, TEventArgs e);
+    public delegate void NavigationEventHandler<in TOwner, TEventArgs>(NekoLib.Navigation.INavigationHost<TOwner> sender, TEventArgs e);
+    public sealed class NavigationFailedEventArgs : NekoLib.Navigation.NavigationHostEventArgs
+    {
+        public System.Exception Error { get; }
+        public NekoLib.Navigation.Contracts.Pages.IPageView? From { get; }
+        public System.Type Target { get; }
+    }
+    public class NavigationHost : NekoLib.Navigation.INavigationHost, System.IAsyncDisposable
+    {
+        public System.Guid BindingId { get; }
+        public bool CanGoBack { get; }
+        public NekoLib.Navigation.Contracts.Pages.IPageView? Current { get; }
+        public NekoLib.Navigation.Diagnostics.NavigationEventHub Events { get; }
+        public NekoLib.Navigation.Runtime.History.NavigationHistory History { get; }
+        public bool IsActive { get; }
+        public NekoLib.Navigation.Runtime.Session.NavigationSession Session { get; }
+        public System.Threading.Tasks.Task WhenStopped { get; }
+        public event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigationPageEventArgs>? CurrentChanged;
+        public event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigationHostEventArgs>? HistoryChanged;
+        public event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigatedEventArgs>? Navigated;
+        public event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigatingEventArgs>? Navigating;
+        public event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigationFailedEventArgs>? NavigationFailed;
+        public event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigationPageEventArgs>? OnFirstPageAttached;
+        public event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigationHostEventArgs>? OnNoPageAttached;
+        public event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigationHostEventArgs>? OnNoPageVisible;
+        public void DismissCurrentToast() { }
+        public System.Threading.Tasks.ValueTask DisposeAsync() { }
+        public System.Threading.Tasks.Task<bool> GoBackAsync() { }
+        public System.Threading.Tasks.Task GoIdleAsync() { }
+        public void NotifyUserInteraction() { }
+        public void RequestShutdown() { }
+        public System.Threading.Tasks.Task ResetAsync() { }
+        public System.Threading.Tasks.Task<bool> ShowDialogAsync<TDialog>(object? payload = null)
+            where TDialog :  class, NekoLib.Navigation.Contracts.Pages.IDialogView { }
+        public System.Threading.Tasks.Task<bool> ShowPopoverAsync<TPopover>(object? payload = null)
+            where TPopover :  class, NekoLib.Navigation.Contracts.Pages.IPopoverView { }
+        public System.Threading.Tasks.Task<TResult?> ShowPromptAsync<TPrompt, TResult>(object? payload = null)
+            where TPrompt :  class, NekoLib.Navigation.Contracts.Pages.IPromptView<TResult> { }
+        public void ShowToast<TToast>(object? payload = null, int durationMs = 3000)
+            where TToast :  class, NekoLib.Navigation.Contracts.Pages.IToastView { }
+        public System.Threading.Tasks.Task Shutdown() { }
+        public System.Threading.Tasks.Task<NekoLib.Navigation.Metadata.NavigationResult> SwitchPage(System.Type type, NekoLib.Navigation.Metadata.NavigationArgs? args = null) { }
+        public System.Threading.Tasks.Task<NekoLib.Navigation.Metadata.NavigationResult> SwitchPage<T>(NekoLib.Navigation.Metadata.NavigationArgs? args = null)
+            where T : NekoLib.Navigation.Contracts.Pages.IPageView { }
+    }
+    public class NavigationHostEventArgs : System.EventArgs
+    {
+        public System.Guid BindingId { get; }
+        public long Sequence { get; }
+        public System.DateTime TimestampUtc { get; }
+    }
+    public sealed class NavigationHost<TOwner> : NekoLib.Navigation.NavigationHost, NekoLib.Navigation.INavigationHost, NekoLib.Navigation.INavigationHost<TOwner>, System.IAsyncDisposable
+        where TOwner :  class
+    {
+        public TOwner Owner { get; }
+        public new event NekoLib.Navigation.NavigationEventHandler<TOwner, NekoLib.Navigation.NavigationPageEventArgs>? CurrentChanged;
+        public new event NekoLib.Navigation.NavigationEventHandler<TOwner, NekoLib.Navigation.NavigationHostEventArgs>? HistoryChanged;
+        public new event NekoLib.Navigation.NavigationEventHandler<TOwner, NekoLib.Navigation.NavigatedEventArgs>? Navigated;
+        public new event NekoLib.Navigation.NavigationEventHandler<TOwner, NekoLib.Navigation.NavigatingEventArgs>? Navigating;
+        public new event NekoLib.Navigation.NavigationEventHandler<TOwner, NekoLib.Navigation.NavigationFailedEventArgs>? NavigationFailed;
+        public new event NekoLib.Navigation.NavigationEventHandler<TOwner, NekoLib.Navigation.NavigationPageEventArgs>? OnFirstPageAttached;
+        public new event NekoLib.Navigation.NavigationEventHandler<TOwner, NekoLib.Navigation.NavigationHostEventArgs>? OnNoPageAttached;
+        public new event NekoLib.Navigation.NavigationEventHandler<TOwner, NekoLib.Navigation.NavigationHostEventArgs>? OnNoPageVisible;
+    }
+    public sealed class NavigationPageEventArgs : NekoLib.Navigation.NavigationHostEventArgs
+    {
+        public NekoLib.Navigation.Contracts.Pages.IPageView? Page { get; }
+    }
+    public static class NavigationService
+    {
+        public static bool CanGoBack { get; }
+        public static NekoLib.Navigation.NavigationHost? CurrentHost { get; }
+        public static NekoLib.Navigation.Contracts.Pages.IPageView? CurrentPage { get; }
+        public static NekoLib.Navigation.Diagnostics.NavigationEventHub Events { get; }
+        public static NekoLib.Navigation.Runtime.History.NavigationHistory History { get; }
+        public static NekoLib.Navigation.Runtime.Session.NavigationSession Session { get; }
+        public static NekoLib.Navigation.NavigationTarget TargetHost { get; }
+        public static event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigationPageEventArgs>? CurrentChanged;
+        public static event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigationHostEventArgs>? HistoryChanged;
+        public static event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigatedEventArgs>? Navigated;
+        public static event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigatingEventArgs>? Navigating;
+        public static event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigationFailedEventArgs>? NavigationFailed;
+        public static event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigationPageEventArgs>? OnFirstPageAttached;
+        public static event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigationHostEventArgs>? OnNoPageAttached;
+        public static event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigationHostEventArgs>? OnNoPageVisible;
+        public static void DismissCurrentToast() { }
+        public static System.Threading.Tasks.Task<bool> GoBackAsync() { }
+        public static System.Threading.Tasks.Task GoIdleAsync() { }
+        public static void NotifyUserInteraction() { }
+        public static void RequestShutdown() { }
+        public static System.Threading.Tasks.Task ResetAsync() { }
+        public static System.Threading.Tasks.Task<bool> ShowDialogAsync<TDialog>(object? payload = null)
+            where TDialog :  class, NekoLib.Navigation.Contracts.Pages.IDialogView { }
+        public static System.Threading.Tasks.Task<bool> ShowPopoverAsync<TPopover>(object? payload = null)
+            where TPopover :  class, NekoLib.Navigation.Contracts.Pages.IPopoverView { }
+        public static System.Threading.Tasks.Task<TResult?> ShowPromptAsync<TPrompt, TResult>(object? payload = null)
+            where TPrompt :  class, NekoLib.Navigation.Contracts.Pages.IPromptView<TResult> { }
+        public static void ShowToast<TToast>(object? payload = null, int durationMs = 3000)
+            where TToast :  class, NekoLib.Navigation.Contracts.Pages.IToastView { }
+        public static System.Threading.Tasks.Task Shutdown() { }
+        public static System.Threading.Tasks.Task<NekoLib.Navigation.Metadata.NavigationResult> SwitchPage(System.Type type, NekoLib.Navigation.Metadata.NavigationArgs? args = null) { }
+        public static System.Threading.Tasks.Task<NekoLib.Navigation.Metadata.NavigationResult> SwitchPage<T>(NekoLib.Navigation.Metadata.NavigationArgs? args = null)
+            where T : NekoLib.Navigation.Contracts.Pages.IPageView { }
+    }
+    public sealed class NavigationTarget
+    {
+        public bool CanGoBack { get; }
+        public NekoLib.Navigation.NavigationHost? CurrentHost { get; }
+        public NekoLib.Navigation.Contracts.Pages.IPageView? CurrentPage { get; }
+        public NekoLib.Navigation.Diagnostics.NavigationEventHub Events { get; }
+        public NekoLib.Navigation.Runtime.History.NavigationHistory History { get; }
+        public NekoLib.Navigation.NavigationHost this[System.Guid bindingId] { get; }
+        public NekoLib.Navigation.Runtime.Session.NavigationSession Session { get; }
+        public event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigationPageEventArgs>? CurrentChanged;
+        public event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigationHostEventArgs>? HistoryChanged;
+        public event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigatedEventArgs>? Navigated;
+        public event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigatingEventArgs>? Navigating;
+        public event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigationFailedEventArgs>? NavigationFailed;
+        public event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigationPageEventArgs>? OnFirstPageAttached;
+        public event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigationHostEventArgs>? OnNoPageAttached;
+        public event NekoLib.Navigation.NavigationEventHandler<NekoLib.Navigation.NavigationHostEventArgs>? OnNoPageVisible;
+        public void DismissCurrentToast() { }
+        public System.Threading.Tasks.Task<bool> GoBackAsync() { }
+        public System.Threading.Tasks.Task GoIdleAsync() { }
+        public void NotifyUserInteraction() { }
+        public void RequestShutdown() { }
+        public System.Threading.Tasks.Task ResetAsync() { }
+        public System.Threading.Tasks.Task<bool> ShowDialogAsync<TDialog>(object? payload = null)
+            where TDialog :  class, NekoLib.Navigation.Contracts.Pages.IDialogView { }
+        public System.Threading.Tasks.Task<bool> ShowPopoverAsync<TPopover>(object? payload = null)
+            where TPopover :  class, NekoLib.Navigation.Contracts.Pages.IPopoverView { }
+        public System.Threading.Tasks.Task<TResult?> ShowPromptAsync<TPrompt, TResult>(object? payload = null)
+            where TPrompt :  class, NekoLib.Navigation.Contracts.Pages.IPromptView<TResult> { }
+        public void ShowToast<TToast>(object? payload = null, int durationMs = 3000)
+            where TToast :  class, NekoLib.Navigation.Contracts.Pages.IToastView { }
+        public System.Threading.Tasks.Task Shutdown() { }
+        public System.Threading.Tasks.Task<NekoLib.Navigation.Metadata.NavigationResult> SwitchPage(System.Type type, NekoLib.Navigation.Metadata.NavigationArgs? args = null) { }
+        public System.Threading.Tasks.Task<NekoLib.Navigation.Metadata.NavigationResult> SwitchPage<T>(NekoLib.Navigation.Metadata.NavigationArgs? args = null)
+            where T : NekoLib.Navigation.Contracts.Pages.IPageView { }
+        public bool TryGetHost(System.Guid bindingId, out NekoLib.Navigation.NavigationHost? host) { }
+    }
+}
 namespace NekoLib.Navigation.Metadata.Attributes
 {
     [System.AttributeUsage(System.AttributeTargets.Class)]
@@ -454,42 +674,6 @@ namespace NekoLib.Navigation.Metadata
     {
         Normal = 0,
         Idle = 1,
-    }
-}
-namespace NekoLib.Navigation
-{
-    public static class NavigationService
-    {
-        public static bool CanGoBack { get; }
-        public static NekoLib.Navigation.Contracts.Pages.IPageView? Current { get; }
-        public static NekoLib.Navigation.Diagnostics.NavigationEventHub Events { get; }
-        public static NekoLib.Navigation.Runtime.History.NavigationHistory History { get; }
-        public static NekoLib.Navigation.Runtime.Session.NavigationSession Session { get; }
-        public static event System.Action<NekoLib.Navigation.Contracts.Pages.IPageView?>? CurrentChanged;
-        public static event System.Action? HistoryChanged;
-        public static event System.Action<NekoLib.Navigation.Contracts.Pages.IPageView?, NekoLib.Navigation.Contracts.Pages.IPageView, NekoLib.Navigation.Metadata.NavigationArgs>? Navigated;
-        public static event System.Action<NekoLib.Navigation.Contracts.Pages.IPageView?, System.Type, NekoLib.Navigation.Metadata.NavigationArgs>? Navigating;
-        public static event System.Action<NekoLib.Navigation.Contracts.Pages.IPageView?, System.Type, System.Exception>? NavigationFailed;
-        public static event System.Action<NekoLib.Navigation.Contracts.Pages.IPageView>? OnFirstPageAttached;
-        public static event System.Action? OnNoPageAttached;
-        public static event System.Action? OnNoPageVisible;
-        public static void DismissCurrentToast() { }
-        public static System.Threading.Tasks.Task<bool> GoBackAsync() { }
-        public static System.Threading.Tasks.Task GoIdleAsync() { }
-        public static void NotifyUserInteraction() { }
-        public static System.Threading.Tasks.Task ResetAsync() { }
-        public static System.Threading.Tasks.Task<bool> ShowDialogAsync<TDialog>(object? payload = null)
-            where TDialog :  class, NekoLib.Navigation.Contracts.Pages.IDialogView { }
-        public static System.Threading.Tasks.Task<bool> ShowPopoverAsync<TPopover>(object? payload = null)
-            where TPopover :  class, NekoLib.Navigation.Contracts.Pages.IPopoverView { }
-        public static System.Threading.Tasks.Task<TResult?> ShowPromptAsync<TPrompt, TResult>(object? payload = null)
-            where TPrompt :  class, NekoLib.Navigation.Contracts.Pages.IPromptView<TResult> { }
-        public static void ShowToast<TToast>(object? payload = null, int durationMs = 3000)
-            where TToast :  class, NekoLib.Navigation.Contracts.Pages.IToastView { }
-        public static System.Threading.Tasks.Task Shutdown() { }
-        public static System.Threading.Tasks.Task<NekoLib.Navigation.Metadata.NavigationResult> SwitchPage(System.Type type, NekoLib.Navigation.Metadata.NavigationArgs? args = null) { }
-        public static System.Threading.Tasks.Task<NekoLib.Navigation.Metadata.NavigationResult> SwitchPage<T>(NekoLib.Navigation.Metadata.NavigationArgs? args = null)
-            where T : NekoLib.Navigation.Contracts.Pages.IPageView { }
     }
 }
 namespace NekoLib.Navigation.Runtime.Core

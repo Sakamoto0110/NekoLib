@@ -99,9 +99,9 @@ namespace NekoLib.Data.Gateway
                     cmd.CommandType = CommandType.Text;
 
                     ApplyCommandPolicy(cmd, commandPolicy);
-                    Dictionary<string, object?> effectiveParameters =
+                    Dictionary<string, object?>? effectiveParameters =
                         await PrepareLogicalParametersAsync(
-                            cmd,
+                            cmd.Connection,
                             Parameters,
                             logicalParameters,
                             null,
@@ -133,7 +133,8 @@ namespace NekoLib.Data.Gateway
             CancellationToken ct,
             DbSession? session,
             DbCommandPolicy? commandPolicy = null,
-            IReadOnlyList<LogicalParameter>? logicalParameters = null)
+            IReadOnlyList<LogicalParameter>? logicalParameters = null,
+            ITemplateValidation? template = null)
         {
             DbConnection conn;
             bool ownsConnection = false;
@@ -159,15 +160,22 @@ namespace NekoLib.Data.Gateway
                     if (session?.Transaction != null)
                         cmd.Transaction = session.Transaction;
 
-                    Dictionary<string, object?> effectiveParameters =
+                    Dictionary<string, object?>? effectiveParameters =
                         await PrepareLogicalParametersAsync(
-                            cmd,
+                            cmd.Connection,
                             parameters,
                             logicalParameters,
                             session,
-                            ct).ConfigureAwait(false);
+                            ct,
+                            ownsValues: template != null).ConfigureAwait(false);
+                    if (template != null)
+                    {
+                        ValidateBatchParameters(effectiveParameters);
+                        template.ValidateComparisons(effectiveParameters!);
+                    }
                     ApplyParameters(cmd, effectiveParameters);
 
+                    ct.ThrowIfCancellationRequested();
                     ctx.RaiseSqlDispatch(sql);
                     var result = await work(cmd).ConfigureAwait(false);
                     ctx.RaiseSuccess(sql, result);
@@ -259,13 +267,15 @@ namespace NekoLib.Data.Gateway
             binder.Bind(cmd, parameters);
         }
 
+        private int? GetCommandTimeout(DbCommandPolicy? commandPolicy)
+            => commandPolicy?.TimeoutSeconds ?? ctx.Options.DefaultCommandTimeoutSeconds;
+
         private void ApplyCommandPolicy(DbCommand command, DbCommandPolicy? commandPolicy)
         {
             if (commandPolicy != null)
                 commandPolicy.Validate(nameof(commandPolicy));
 
-            int? timeout = commandPolicy?.TimeoutSeconds ??
-                ctx.Options.DefaultCommandTimeoutSeconds;
+            int? timeout = GetCommandTimeout(commandPolicy);
             if (timeout.HasValue)
                 command.CommandTimeout = timeout.Value;
         }

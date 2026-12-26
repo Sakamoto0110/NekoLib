@@ -8,35 +8,50 @@ using NekoLib.Navigation.Runtime.Registry;
 using NekoLib.Navigation.Runtime.Services;
 using NekoLib.Navigation.Runtime.Session;
 using System;
+using System.Threading;
 
 namespace NekoLib.Navigation.Runtime.Core
 {
     /// <summary>
     /// Navigation-scoped state created by <c>PageNavBootstrap.Start()</c>.
-    /// Consumers usually access it through <c>NavigationService</c>.
+    /// An active host exposes the session, history and diagnostics for this mount.
     /// </summary>
     public sealed class NavigationContext
     {
+        internal Guid BindingId { get; } = Guid.NewGuid();
+        internal Type? GlobalLoadingMaskType { get; }
+        internal NavigationHostEvents Signals { get; } = new NavigationHostEvents();
+        private int _claimed;
+
+        // A context is single-use, including after disposal. It never points back to a runtime.
+        internal void ClaimRuntime()
+        {
+            if (Interlocked.CompareExchange(ref _claimed, 1, 0) != 0)
+                throw new InvalidOperationException("This navigation context already owns a runtime.");
+        }
+
         internal NavigationContext(
             IPageHost host,
             ServiceLocator services,
             PageRegistry registry,
             IPlatformAdapter platform,
-            ILogger? logger = null)
+            ILogger? logger = null,
+            Type? globalLoadingMaskType = null)
         {
             Host = host ?? throw new ArgumentNullException(nameof(host));
             Services = services ?? throw new ArgumentNullException(nameof(services));
             Registry = registry ?? throw new ArgumentNullException(nameof(registry));
             Platform = platform ?? throw new ArgumentNullException(nameof(platform));
             Logger = logger;
+            GlobalLoadingMaskType = globalLoadingMaskType;
             Session = new NavigationSession();
             History = new NavigationHistory();
 
             var hub = new NavigationEventHub();
-            INavigationDiagnosticsSink? sink = logger == null
+            INavigationDiagnosticsSink? sink = logger == null || ReferenceEquals(logger, NullLogger.Instance)
                 ? null
                 : new LoggingNavigationSink(logger);
-            Diagnostics = new NavigationDiagnostics(hub, sink);
+            Diagnostics = new NavigationDiagnostics(hub, sink, BindingId);
         }
 
         /// <summary>Gets the platform page host owned by this context.</summary>

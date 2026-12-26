@@ -1,0 +1,70 @@
+[assembly: System.Reflection.AssemblyMetadata("RepositoryUrl", "https://github.com/Sakamoto0110/NekoLib")]
+[assembly: System.Runtime.Versioning.TargetFramework(".NETCoreApp,Version=v9.0", FrameworkDisplayName=".NET 9.0")]
+namespace NekoLib.Mcp
+{
+    [System.AttributeUsage(System.AttributeTargets.Method, Inherited=false)]
+    public sealed class McpDescriptionAttribute : System.Attribute
+    {
+        public McpDescriptionAttribute(string description) { }
+        public string Description { get; }
+    }
+    public sealed class McpObservation
+    {
+        public System.TimeSpan? Duration { get; }
+        public System.Guid? RequestId { get; }
+        public string Stage { get; }
+    }
+    public sealed class McpStdioClient : System.IAsyncDisposable
+    {
+        public System.Threading.Tasks.Task<TReply> CallAsync<TRequest, TReply>(NekoLib.Mcp.McpTool<TRequest, TReply> tool, TRequest request, System.Threading.CancellationToken cancellationToken = default)
+            where TRequest :  class
+            where TReply :  class { }
+        public System.Threading.Tasks.ValueTask DisposeAsync() { }
+        public System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<string>> ListToolsAsync(System.Threading.CancellationToken cancellationToken = default) { }
+        public static System.Threading.Tasks.Task<NekoLib.Mcp.McpStdioClient> ConnectAsync(System.IO.Stream serverInput, System.IO.Stream serverOutput, System.Action<NekoLib.Mcp.McpObservation>? observe = null, System.Threading.CancellationToken cancellationToken = default) { }
+    }
+    public sealed class McpStdioServer
+    {
+        public McpStdioServer(string name, string version, System.Action<NekoLib.Mcp.McpObservation>? observe = null) { }
+        public NekoLib.Mcp.McpStdioServer AddTool<TRequest, TReply>(NekoLib.Mcp.McpTool<TRequest, TReply> tool, System.Func<TRequest, System.Threading.CancellationToken, System.Threading.Tasks.Task<TReply>> handler, System.TimeSpan timeout, string? description = null)
+            where TRequest :  class
+            where TReply :  class { }
+        public NekoLib.Mcp.McpStdioServer ConfigureTools(System.Action<NekoLib.Mcp.McpToolConfigurator> configure) { }
+        public NekoLib.Mcp.McpStdioServer RegisterToolsFromAssembly(System.Reflection.Assembly assembly) { }
+        public NekoLib.Mcp.McpStdioServer RegisterToolsFromAssembly<TMarker>() { }
+        public System.Threading.Tasks.Task RunAsync(System.Threading.CancellationToken cancellationToken = default) { }
+    }
+    [System.AttributeUsage(System.AttributeTargets.Method, Inherited=false)]
+    public sealed class McpTimeoutAttribute : System.Attribute
+    {
+        public McpTimeoutAttribute(int milliseconds) { }
+        public int Milliseconds { get; }
+    }
+    [System.AttributeUsage(System.AttributeTargets.Method, Inherited=false)]
+    public sealed class McpToolAttribute : System.Attribute
+    {
+        public McpToolAttribute() { }
+        public McpToolAttribute(string name) { }
+        public string? Name { get; }
+    }
+    public sealed class McpToolConfigurator
+    {
+        public NekoLib.Mcp.McpToolMetadataBuilder Tool(System.Reflection.MethodInfo method) { }
+        public NekoLib.Mcp.McpToolMetadataBuilder Tool<TService>(string methodName) { }
+        public NekoLib.Mcp.McpToolConfigurator UseInstance<TService>(TService instance)
+            where TService :  class { }
+    }
+    public sealed class McpToolMetadataBuilder
+    {
+        public NekoLib.Mcp.McpToolMetadataBuilder WithDescription(string? description) { }
+        public NekoLib.Mcp.McpToolMetadataBuilder WithName(string name) { }
+        public NekoLib.Mcp.McpToolMetadataBuilder WithTimeout(System.TimeSpan timeout) { }
+    }
+    public sealed class McpTool<TRequest, TReply>
+        where TRequest :  class
+        where TReply :  class
+    {
+        public McpTool(string name) { }
+        public string Name { get; }
+    }
+}

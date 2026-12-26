@@ -7,30 +7,30 @@
 **Owner:** `NekoLib.Navigation`, `NekoLib.Navigation.WinForms`, and
 `NekoLib.Navigation.Wpf`
 
-**OS / targets:** Windows; WinForms on `net481` and `net9.0-windows`, WPF on
-`net9.0-windows`
+**OS / targets:** Windows, with both WinForms and WPF on `net481` and
+`net9.0-windows`.
 
 **Prerequisites:** an interactive Windows desktop for runtime modes. Builds,
 isolated contract checks, and `--print-schedule` do not start a scenario window.
 
-**Last verification:** 2026-08-11 — **outcome-first automated runtime gate
-complete.** WinForms `net481`, WinForms `net9.0-windows`, and WPF
-`net9.0-windows` each passed a qualifying 20-minute smoke with clean awaited
-shutdown. WinForms `net481` then passed a 70-minute requested recovery run:
-25/25 checks, all 14 faults, exit 0, and no cleanup problem, process, or window.
-Interactive procedures remain separate; the WPF resource trend may receive an
-optional targeted longer run.
+**Last verification:** 2026-11-28. The release owner accepted four 20-minute
+native smokes for NekoLib 2.0.0. Each WinForms and WPF target passed 11/11
+checks with the default 120-second idle interval and zero live page probes
+after shutdown. The owner stopped the longer rehearsals. The August recovery
+record remains in the verification history.
+[November qualification evidence](../../../docs/modules/Navigation/VALIDATIONS.md#nav-valevid-20261128-002)
 
 ## Purpose and architecture
 
 E3-NAV is the unattended, exit-code-decided companion to the existing
 interactive WinForms and WPF smoke applications. It drives the same public
-Navigation composition and native adapters on all three supported combinations:
+Navigation composition and native adapters on all four supported combinations:
 
 | Host | Target | Evidence identity |
 |---|---|---|
 | WinForms | `net481` | `platform=winforms`, target recorded by the harness |
 | WinForms | `net9.0-windows` | `platform=winforms`, target recorded by the harness |
+| WPF | `net481` | `platform=wpf`, target recorded by the harness |
 | WPF | `net9.0-windows` | `platform=wpf`, target recorded by the harness |
 
 `NekoLib.Navigation.RuntimeTests.LongRunningRecovery.Core` owns the deterministic
@@ -71,7 +71,16 @@ Every mode begins with the same deterministic matrices:
 
 Assertions use public events, passive Inspection operations, scenario page
 probes, weak references, native host membership, and scenario adapter wrappers.
-They do not inspect pixels. Memory, handles, threads, and managed heap are
+Each explicit navigation must have one start followed by one terminal with the
+same runtime ID, request ID and trigger. Idle requests can overlap that
+observation. The weak-page check lets the native UI process pending unloads
+before forcing collection and checking that the next visit creates a new page.
+After shutdown, the scenario also drains pending UI work and requires zero live
+page probes, attached pages, visible pages and native children.
+The idle check renews the native timer and fires an early tick. It waits for the
+configured inactivity interval on each of the denied and admitted transitions,
+with five additional seconds for dispatch. The default interval is 120 seconds.
+Memory, handles, threads, and managed heap are
 sampled and reported; the build-first implementation does not invent a hard
 memory threshold before a real baseline exists. Owned pages, backgrounds,
 surfaces, native children, static handlers, timers, and Inspection providers
@@ -115,13 +124,14 @@ Build the exact required combinations:
 ```powershell
 dotnet build runtime_tests\Navigation\LongRunningRecovery\NekoLib.Navigation.RuntimeTests.LongRunningRecovery.WinForms\NekoLib.Navigation.RuntimeTests.LongRunningRecovery.WinForms.csproj -f net481
 dotnet build runtime_tests\Navigation\LongRunningRecovery\NekoLib.Navigation.RuntimeTests.LongRunningRecovery.WinForms\NekoLib.Navigation.RuntimeTests.LongRunningRecovery.WinForms.csproj -f net9.0-windows
+dotnet build runtime_tests\Navigation\LongRunningRecovery\NekoLib.Navigation.RuntimeTests.LongRunningRecovery.Wpf\NekoLib.Navigation.RuntimeTests.LongRunningRecovery.Wpf.csproj -f net481
 dotnet build runtime_tests\Navigation\LongRunningRecovery\NekoLib.Navigation.RuntimeTests.LongRunningRecovery.Wpf\NekoLib.Navigation.RuntimeTests.LongRunningRecovery.Wpf.csproj -f net9.0-windows
 ```
 
 The isolated console checks never initialize WinForms, WPF, or Navigation. They
 cover same-seed stability, seed sensitivity, platform independence, complete
-fault vocabulary, smoke's empty fault plan, exact UTF-8 plan persistence, and
-scenario option boundaries:
+fault vocabulary, smoke's empty fault plan, exact UTF-8 plan persistence,
+scenario option boundaries and request correlation with overlapping idle events.
 
 ```powershell
 dotnet run --project runtime_tests\Navigation\LongRunningRecovery\NekoLib.Navigation.RuntimeTests.LongRunningRecovery.Tests\NekoLib.Navigation.RuntimeTests.LongRunningRecovery.Tests.csproj -f net481
@@ -133,32 +143,33 @@ Schedule preview exits before a native application object or window is created:
 ```powershell
 dotnet run --project runtime_tests\Navigation\LongRunningRecovery\NekoLib.Navigation.RuntimeTests.LongRunningRecovery.WinForms\NekoLib.Navigation.RuntimeTests.LongRunningRecovery.WinForms.csproj -f net481 -- --recovery-rehearsal --seed 20260810 --print-schedule
 dotnet run --project runtime_tests\Navigation\LongRunningRecovery\NekoLib.Navigation.RuntimeTests.LongRunningRecovery.WinForms\NekoLib.Navigation.RuntimeTests.LongRunningRecovery.WinForms.csproj -f net9.0-windows -- --recovery-rehearsal --seed 20260810 --print-schedule
+dotnet run --project runtime_tests\Navigation\LongRunningRecovery\NekoLib.Navigation.RuntimeTests.LongRunningRecovery.Wpf\NekoLib.Navigation.RuntimeTests.LongRunningRecovery.Wpf.csproj -f net481 -- --recovery-rehearsal --seed 20260810 --print-schedule
 dotnet run --project runtime_tests\Navigation\LongRunningRecovery\NekoLib.Navigation.RuntimeTests.LongRunningRecovery.Wpf\NekoLib.Navigation.RuntimeTests.LongRunningRecovery.Wpf.csproj -f net9.0-windows -- --recovery-rehearsal --seed 20260810 --print-schedule
 ```
 
 ## Runtime commands
 
-The first source-tree development gate used the smoke matrix with a two-minute
-override. It passed standalone on all three combinations, but the override
-means none of those runs is smoke-gate evidence:
+For a short development smoke, override both the run duration and the idle
+interval. The workload observes two complete inactivity windows before it can
+start sustained cycles. Use the defaults for qualifying smoke evidence.
 
 ```powershell
-dotnet run --project runtime_tests\Navigation\LongRunningRecovery\NekoLib.Navigation.RuntimeTests.LongRunningRecovery.WinForms\NekoLib.Navigation.RuntimeTests.LongRunningRecovery.WinForms.csproj -f net481 -- --smoke --smoke-duration 2m --seed 20260810
+dotnet run --project runtime_tests\Navigation\LongRunningRecovery\NekoLib.Navigation.RuntimeTests.LongRunningRecovery.WinForms\NekoLib.Navigation.RuntimeTests.LongRunningRecovery.WinForms.csproj -f net481 -- --smoke --smoke-duration 2m --idle-timeout-ms 2000 --seed 20260810
 ```
 
-The three E3-ORCH entries are disabled by default and must be selected together
+The four E3-ORCH entries are disabled by default and can be selected together
 from an interactive Windows desktop. The scenario-specific `--scenario-id`
 argument is supplied by `campaign.json`; it keeps each worker's 14 schedule
 events and v2 result path distinct without changing the shared harness:
 
 ```powershell
-.\runtime_tests\Confidence\LongRunning\run.ps1 -Mode smoke -Scenarios E3-NAV-winforms-net481,E3-NAV-winforms-net9.0,E3-NAV-wpf-net9.0
+.\runtime_tests\Confidence\LongRunning\run.ps1 -Mode smoke -Scenarios E3-NAV-winforms-net481,E3-NAV-winforms-net9.0,E3-NAV-wpf-net481,E3-NAV-wpf-net9.0
 ```
 
-Under outcome-first acceptance, the three qualifying smokes provide native
+Under outcome-first acceptance, the four qualifying smokes provide native
 adapter and target parity, while the complete WinForms `net481` recovery run
 provides the shared 14-fault matrix. Repeating that same recovery workload on
-the other two combinations is optional unless a target/adapter-specific finding
+the other three combinations is optional unless a target/adapter-specific finding
 appears. The recorded WPF private-byte trend can justify a targeted longer run;
 it is not a confirmed leak or a universal four-hour gate.
 

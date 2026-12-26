@@ -11,8 +11,22 @@ namespace NekoLib.Navigation.Wpf.Hosting
     /// IPageView + IPageLifecycle + IPageVisibility and exposes a design-time-safe
     /// DesignMode check.
     /// </summary>
-    public class PageView : UserControl, IPageView, IPageLifecycle, IPageVisibility
+    public class PageView : UserControl, IPageView, IPageLifecycle, IPageVisibility, INavigationHostAware
     {
+        /// <summary>The fixed host for this page. Unavailable in the constructor and designer.</summary>
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public INavigationHost? NavigationHost { get; private set; }
+
+        /// <inheritdoc />
+        void INavigationHostAware.AttachNavigationHost(INavigationHost host)
+        {
+            if (host == null) throw new System.ArgumentNullException(nameof(host));
+            if (NavigationHost != null && !ReferenceEquals(NavigationHost, host))
+                throw new System.InvalidOperationException("A page cannot move between navigation hosts.");
+            NavigationHost = host;
+        }
+
         /// <inheritdoc />
         public object NativeView => this;
         /// <inheritdoc />

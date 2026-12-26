@@ -397,6 +397,38 @@ namespace NekoLib.Data.Tests.Unit.Gateway
         }
 
         [Fact]
+        public async Task BuilderBatch_DiscoversSchemaBeforeOwnedTransactionAndReusesItInCallerTransaction()
+        {
+            var factory = CreateSchemaFactory(typeof(int));
+            var options = new DatabaseGatewayOptions { TypePromotionPolicy = TypePromotionPolicy.SchemaValidated };
+            using var context = CreateContext(factory, options);
+            var gateway = new DatabaseGateway(context);
+            using var session = await gateway.OpenSessionAsync();
+            var writes = new[] { QuantityBuilder("54"), QuantityBuilder("62") };
+
+            session.BeginTransaction();
+            var callerTransaction = session.Transaction;
+            var failure = await Assert.ThrowsAsync<TypeAdaptationException>(() =>
+                gateway.ExecuteBatchAsync(writes, session: session));
+            Assert.Equal(TypeAdaptationReasonCode.SchemaRequiredBeforeTransaction, failure.ReasonCode);
+            Assert.Same(callerTransaction, session.Transaction);
+            Assert.Equal(0, factory.SchemaCalls);
+            Assert.Equal(0, factory.LastConnection.CreateCommandCalls);
+            session.Rollback();
+
+            Assert.Equal(2, await gateway.ExecuteBatchAsync(writes, session: session));
+            Assert.Null(session.Transaction);
+            Assert.Equal(2, factory.SchemaCalls);
+            Assert.Equal(62, ParameterValue(factory.LastConnection.LastCommand, "@p1"));
+
+            session.BeginTransaction();
+            Assert.Equal(2, await gateway.ExecuteBatchAsync(writes, session: session));
+            Assert.Equal(2, factory.SchemaCalls);
+            Assert.NotNull(session.Transaction);
+            session.Rollback();
+        }
+
+        [Fact]
         public async Task Insert_AccessOleDbTypeCode_ResolvesSchemaTargetBeforePromotion()
         {
             FakeNonQueryConnectionFactory factory = new FakeNonQueryConnectionFactory(
@@ -707,6 +739,27 @@ namespace NekoLib.Data.Tests.Unit.Gateway
                 Assert.Equal(TypeAdaptationLoss.Lossless, adaptation.Loss);
                 Assert.Equal(typeof(string), adaptation.TargetType);
             }
+        }
+
+        [Fact]
+        public async Task BuilderBatch_AccessTranslatorAdaptsDateTimeOffsetBeforePositionalBinding()
+        {
+            var factory = CreateSchemaFactory(typeof(string));
+            var options = new DatabaseGatewayOptions { ParameterBindingMode = DbParameterBindingMode.Positional };
+            using var context = CreateAccessContext(factory, options);
+            var gateway = new DatabaseGateway(context);
+            var events = new List<TypeAdaptationEventArgs>();
+            gateway.OnTypeAdaptation += events.Add;
+
+            int affected = await gateway.ExecuteBatchAsync(
+                new[] { DateTimeOffsetBuilder(null) }, DbBatchMode.PreferNative);
+
+            Assert.Equal(1, affected);
+            var command = factory.LastConnection.LastCommand;
+            Assert.Equal("INSERT INTO Inventory (OccurredAt) VALUES (?)", command.CommandText);
+            string value = Assert.IsType<string>(command.Parameters[0].Value);
+            Assert.Contains("-03:00", value);
+            Assert.Equal(TypeAdaptationLoss.Lossless, Assert.Single(events).Loss);
         }
 
         [Fact]

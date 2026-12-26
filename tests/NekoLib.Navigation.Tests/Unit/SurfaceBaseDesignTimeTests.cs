@@ -110,6 +110,33 @@ namespace NekoLib.Navigation.Tests.Unit
         private sealed class ProbePopover : WinForms.Hosting.PopoverViewBase { }
         private sealed class ProbePrompt : WinForms.Hosting.PromptViewBase<string> { }
 
+        [Fact]
+        public void PageBases_HostIsHiddenAndUnavailableBeforeRuntimeCreation()
+        {
+            RunSta(() =>
+            {
+                using var forms = new FormsConsumerPage();
+                using var wpf = new WpfConsumerPage();
+                using var formsParent = new System.Windows.Forms.Panel();
+                var wpfParent = new System.Windows.Controls.Grid();
+                formsParent.Controls.Add(forms);
+                wpfParent.Children.Add(wpf);
+                Assert.False(forms.IsHandleCreated);
+                foreach (var page in new INavigationHostAware[] { forms, wpf })
+                {
+                    Assert.Null(page.NavigationHost);
+                    var property = System.ComponentModel.TypeDescriptor.GetProperties(page)["NavigationHost"];
+                    Assert.NotNull(property);
+                    Assert.False(property.IsBrowsable);
+                    Assert.True(property.IsReadOnly);
+                    Assert.Equal(System.ComponentModel.DesignerSerializationVisibility.Hidden, property.SerializationVisibility);
+                }
+            });
+        }
+
+        private sealed class FormsConsumerPage : WinForms.Hosting.PageView { }
+        private sealed class WpfConsumerPage : Wpf.Hosting.PageView { }
+
         private static void RunSta(Action action)
         {
             Exception failure = null;

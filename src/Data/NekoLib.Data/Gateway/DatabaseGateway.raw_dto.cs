@@ -90,13 +90,14 @@ namespace NekoLib.Data.Gateway
             return GetRawCore(Sql, Parameters, session, Ct);
         }
 
-        private async Task<List<Dictionary<string, RecordItem>>> GetRawCore(
+        internal async Task<List<Dictionary<string, RecordItem>>> GetRawCore(
             string Sql,
             Dictionary<string, object?>? Parameters,
             DbSession? session,
             CancellationToken Ct,
             DbCommandPolicy? commandPolicy = null,
-            IReadOnlyList<LogicalParameter>? logicalParameters = null)
+            IReadOnlyList<LogicalParameter>? logicalParameters = null,
+            ITemplateValidation? template = null)
         {
             List<Dictionary<string, RecordItem>> result = await WithCommandAsync(Sql,Parameters, async delegate (DbCommand cmd)
             {
@@ -114,7 +115,7 @@ namespace NekoLib.Data.Gateway
                 }
 
                 return list;
-            }, Ct, session, commandPolicy, logicalParameters).ConfigureAwait(false);
+            }, Ct, session, commandPolicy, logicalParameters, template).ConfigureAwait(false);
 
             return result;
         }
@@ -273,17 +274,22 @@ namespace NekoLib.Data.Gateway
             return ExecuteBuilderDmlAsync(Builder, session, Ct);
         }
 
+        private DatabaseQuery TranslateDml(QueryBuilder builder)
+        {
+            if (builder == null)
+                throw new ArgumentNullException(nameof(builder));
+
+            DatabaseQuery query = ctx.Translator.Translate(builder.Build());
+            ctx.RaiseSqlGenerated(query.Sql);
+            return query;
+        }
+
         private async Task<int> ExecuteBuilderDmlAsync(
             QueryBuilder builder,
             DbSession? session,
             CancellationToken ct)
         {
-            if(builder == null) throw new ArgumentNullException(nameof(builder));
-
-            QueryModel model = builder.Build();
-            DatabaseQuery dbq = ctx.Translator.Translate(model);
-            ctx.RaiseSqlGenerated(dbq.Sql);
-
+            DatabaseQuery dbq = TranslateDml(builder);
             return await ExecuteDmlAsync(
                 dbq.Sql,
                 dbq.Parameters,
@@ -356,7 +362,7 @@ namespace NekoLib.Data.Gateway
                 dbq.LogicalParameters).ConfigureAwait(false);
         }
 
-        private async Task<List<T>> GetDtoFromSql<
+        internal async Task<List<T>> GetDtoFromSql<
 #if NET6_0_OR_GREATER
             [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor | DynamicallyAccessedMemberTypes.PublicProperties)]
 #endif
@@ -366,13 +372,15 @@ namespace NekoLib.Data.Gateway
                 CancellationToken ct = default,
                 DbSession? session = null,
                 DbCommandPolicy? commandPolicy = null,
-                IReadOnlyList<LogicalParameter>? logicalParameters = null) where T : new()
+                IReadOnlyList<LogicalParameter>? logicalParameters = null,
+                ITemplateValidation? template = null) where T : new()
         {
             ReaderDtoMapper.ValidateTargetType(typeof(T));
             List<T> list = new List<T>();
 
             await WithCommandAsync(sql, parameters, async delegate (DbCommand cmd)
             {
+                var mapper = new ReaderDtoMapper.ResultMapper<T>();
                 ReadTypeAdaptationContext adaptationContext =
                     CreateReadTypeAdaptationContext(cmd.Connection, Guid.NewGuid());
                 using(DbDataReader reader = await ExecuteReaderSafeAsync(cmd, ct).ConfigureAwait(false))
@@ -380,7 +388,7 @@ namespace NekoLib.Data.Gateway
                     while(await ReadSafeAsync(reader, ct).ConfigureAwait(false))
                     {
                         ct.ThrowIfCancellationRequested();
-                        list.Add(ReaderDtoMapper.Map<T>(
+                        list.Add(mapper.Map(
                             reader,
                             ctx.Options.MappingFailureMode,
                             adaptationContext));
@@ -388,7 +396,7 @@ namespace NekoLib.Data.Gateway
                 }
 
                 return 0;
-            }, ct, session, commandPolicy, logicalParameters).ConfigureAwait(false);
+            }, ct, session, commandPolicy, logicalParameters, template).ConfigureAwait(false);
 
             return list;
         }
@@ -452,6 +460,7 @@ namespace NekoLib.Data.Gateway
             ReaderDtoMapper.ValidateTargetType(typeof(T));
             await WithCommandAsync(sql, parameters, async delegate (DbCommand cmd)
             {
+                var mapper = new ReaderDtoMapper.ResultMapper<T>();
                 ReadTypeAdaptationContext adaptationContext =
                     CreateReadTypeAdaptationContext(cmd.Connection, Guid.NewGuid());
                 using(DbDataReader reader = await ExecuteReaderSafeAsync(cmd, ct).ConfigureAwait(false))
@@ -459,7 +468,7 @@ namespace NekoLib.Data.Gateway
                     while(await ReadSafeAsync(reader, ct).ConfigureAwait(false))
                     {
                         ct.ThrowIfCancellationRequested();
-                        callback(ReaderDtoMapper.Map<T>(
+                        callback(mapper.Map(
                             reader,
                             ctx.Options.MappingFailureMode,
                             adaptationContext));
@@ -528,6 +537,7 @@ namespace NekoLib.Data.Gateway
             bool ownsConnection = false;
             DbCommand? cmd = null;
             DbDataReader? reader = null;
+            var mapper = new ReaderDtoMapper.ResultMapper<T>();
             ReadTypeAdaptationContext? adaptationContext = null;
             StreamTerminalState terminal = new StreamTerminalState();
 
@@ -550,9 +560,9 @@ namespace NekoLib.Data.Gateway
                     ApplyCommandPolicy(cmd, dbq.CommandPolicy);
                     if(session?.Transaction != null)
                         cmd.Transaction = session.Transaction;
-                    Dictionary<string, object?> effectiveParameters =
+                    Dictionary<string, object?>? effectiveParameters =
                         await PrepareLogicalParametersAsync(
-                            cmd,
+                            cmd.Connection,
                             dbq.Parameters,
                             dbq.LogicalParameters,
                             session,
@@ -585,7 +595,7 @@ namespace NekoLib.Data.Gateway
                             break;
 
                         ct.ThrowIfCancellationRequested();
-                        item = ReaderDtoMapper.Map<T>(
+                        item = mapper.Map(
                             reader,
                             ctx.Options.MappingFailureMode,
                             adaptationContext!);
@@ -647,9 +657,9 @@ namespace NekoLib.Data.Gateway
                     ApplyCommandPolicy(cmd, dbq.CommandPolicy);
                     if(session?.Transaction != null)
                         cmd.Transaction = session.Transaction;
-                    Dictionary<string, object?> effectiveParameters =
+                    Dictionary<string, object?>? effectiveParameters =
                         await PrepareLogicalParametersAsync(
-                            cmd,
+                            cmd.Connection,
                             dbq.Parameters,
                             dbq.LogicalParameters,
                             session,

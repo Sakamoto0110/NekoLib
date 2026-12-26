@@ -304,11 +304,20 @@ namespace NekoLib.Data.Dynamic
 }
 namespace NekoLib.Data.Gateway
 {
-    public sealed class DatabaseGateway : NekoLib.Data.Gateway.IDatabaseGateway, NekoLib.Data.Gateway.IDmlGateway, NekoLib.Data.Gateway.IDqlGateway, NekoLib.Data.Gateway.IDtoQueryGateway, NekoLib.Data.Gateway.IDynamicQueryGateway, NekoLib.Data.Gateway.IRawQueryGateway, NekoLib.Data.Gateway.ITclGateway
+    public static class BatchGatewayExtensions
+    {
+        public static System.Threading.Tasks.Task<int> ExecuteBatchAsync(this NekoLib.Data.Gateway.IDmlGateway gateway, System.Collections.Generic.IReadOnlyList<NekoLib.Data.Gateway.DbBatchStatement> statements, NekoLib.Data.Gateway.DbBatchMode mode = 0, NekoLib.Data.DbSession? session = null, System.Threading.CancellationToken ct = default) { }
+        public static System.Threading.Tasks.Task<int> ExecuteBatchAsync(this NekoLib.Data.Gateway.IDmlGateway gateway, System.Collections.Generic.IReadOnlyList<NekoLib.Data.Query.QueryBuilder> statements, NekoLib.Data.Gateway.DbBatchMode mode = 0, NekoLib.Data.DbSession? session = null, System.Threading.CancellationToken ct = default) { }
+    }
+    public sealed class DatabaseGateway : NekoLib.Data.Gateway.IBatchGateway, NekoLib.Data.Gateway.IDatabaseGateway, NekoLib.Data.Gateway.IDmlGateway, NekoLib.Data.Gateway.IDqlGateway, NekoLib.Data.Gateway.IDtoQueryGateway, NekoLib.Data.Gateway.IDynamicQueryGateway, NekoLib.Data.Gateway.IRawQueryGateway, NekoLib.Data.Gateway.ITclGateway
     {
         public DatabaseGateway(NekoLib.Data.Query.QueryExecutionContext context) { }
         public event System.Action<NekoLib.Data.TypeAdaptationEventArgs>? OnTypeAdaptation;
         public void ClearSchemaCache() { }
+        public NekoLib.Data.Gateway.WriteTemplate<TRow> CompileDelete<TRow>(string table, System.Action<NekoLib.Data.Gateway.FilterTemplateBuilder<TRow>> configure) { }
+        public NekoLib.Data.Gateway.InsertTemplate<TRow> CompileInsert<TRow>(string table, System.Action<NekoLib.Data.Gateway.InsertTemplateBuilder<TRow>> configure) { }
+        public NekoLib.Data.Gateway.SelectTemplate<TArgs> CompileSelect<TArgs>(string table, System.Action<NekoLib.Data.Gateway.SelectTemplateBuilder<TArgs>> configure) { }
+        public NekoLib.Data.Gateway.WriteTemplate<TRow> CompileUpdate<TRow>(string table, System.Action<NekoLib.Data.Gateway.UpdateTemplateBuilder<TRow>> configure) { }
         public System.Threading.Tasks.Task<bool> ContainsData(string Sql, System.Threading.CancellationToken Ct = default) { }
         public System.Threading.Tasks.Task<bool> ContainsData(string Sql, NekoLib.Data.DbSession session, System.Threading.CancellationToken Ct = default) { }
         public System.Threading.Tasks.Task<bool> ContainsData(string Sql, System.Collections.Generic.Dictionary<string, object?>? Parameters, System.Threading.CancellationToken Ct = default) { }
@@ -317,6 +326,10 @@ namespace NekoLib.Data.Gateway
         public System.Threading.Tasks.Task<int> Delete(NekoLib.Data.Query.QueryBuilder Builder, NekoLib.Data.DbSession session, System.Threading.CancellationToken Ct = default) { }
         public System.Threading.Tasks.Task<int> Delete(string sql, System.Collections.Generic.Dictionary<string, object?>? parameters = null, System.Threading.CancellationToken ct = default) { }
         public System.Threading.Tasks.Task<int> Delete(string sql, System.Collections.Generic.Dictionary<string, object?>? parameters, NekoLib.Data.DbSession session, System.Threading.CancellationToken ct = default) { }
+        public System.Threading.Tasks.Task<int> ExecuteBatchAsync(System.Collections.Generic.IReadOnlyList<NekoLib.Data.Gateway.DbBatchStatement> statements, NekoLib.Data.Gateway.DbBatchMode mode = 0, NekoLib.Data.DbSession? session = null, System.Threading.CancellationToken ct = default) { }
+        public System.Threading.Tasks.Task<int> ExecuteBatchAsync(System.Collections.Generic.IReadOnlyList<NekoLib.Data.Query.QueryBuilder> statements, NekoLib.Data.Gateway.DbBatchMode mode = 0, NekoLib.Data.DbSession? session = null, System.Threading.CancellationToken ct = default) { }
+        public System.Threading.Tasks.Task<int> ExecuteBatchAsync<TRow>(NekoLib.Data.Gateway.InsertTemplate<TRow> template, System.Collections.Generic.IReadOnlyList<TRow> rows, NekoLib.Data.Gateway.DbBatchMode mode = 0, NekoLib.Data.DbSession? session = null, System.Threading.CancellationToken ct = default) { }
+        public System.Threading.Tasks.Task<int> ExecuteBatchAsync<TRow>(NekoLib.Data.Gateway.WriteTemplate<TRow> template, System.Collections.Generic.IReadOnlyList<TRow> rows, NekoLib.Data.Gateway.DbBatchMode mode = 0, NekoLib.Data.DbSession? session = null, System.Threading.CancellationToken ct = default) { }
         public System.Threading.Tasks.Task<System.Collections.Generic.List<T>> GetDto<T>(NekoLib.Data.Query.QueryBuilder Builder, System.Threading.CancellationToken Ct = default)
             where T : new() { }
         public System.Threading.Tasks.Task<System.Collections.Generic.List<T>> GetDto<T>(NekoLib.Data.Query.QueryBuilder Builder, NekoLib.Data.DbSession session, System.Threading.CancellationToken Ct = default)
@@ -355,6 +368,29 @@ namespace NekoLib.Data.Gateway
         public System.Threading.Tasks.Task<int> Update(string sql, System.Collections.Generic.Dictionary<string, object?>? parameters = null, System.Threading.CancellationToken ct = default) { }
         public System.Threading.Tasks.Task<int> Update(string sql, System.Collections.Generic.Dictionary<string, object?>? parameters, NekoLib.Data.DbSession session, System.Threading.CancellationToken ct = default) { }
         public static NekoLib.Data.Dynamic.DynamicIlMetrics GetDynamicIlMetrics() { }
+    }
+    public enum DbBatchMode
+    {
+        Portable = 0,
+        PreferNative = 1,
+        RequireNative = 2,
+    }
+    public sealed class DbBatchStatement
+    {
+        public DbBatchStatement(string sql, System.Collections.Generic.Dictionary<string, object?>? parameters = null) { }
+        public string Sql { get; }
+    }
+    public class FilterTemplateBuilder<TRow>
+    {
+        public NekoLib.Data.Gateway.FilterTemplateBuilder<TRow> CommandTimeout(int seconds) { }
+        public NekoLib.Data.Gateway.FilterTemplateBuilder<TRow> WhereEqual(string column, System.Func<TRow, object?> select, System.Action<NekoLib.Data.Query.LogicalParameterOptions>? configure = null) { }
+        public NekoLib.Data.Gateway.FilterTemplateBuilder<TRow> WhereNotNull(string column) { }
+        public NekoLib.Data.Gateway.FilterTemplateBuilder<TRow> WhereNull(string column) { }
+    }
+    public interface IBatchGateway
+    {
+        System.Threading.Tasks.Task<int> ExecuteBatchAsync(System.Collections.Generic.IReadOnlyList<NekoLib.Data.Gateway.DbBatchStatement> statements, NekoLib.Data.Gateway.DbBatchMode mode = 0, NekoLib.Data.DbSession? session = null, System.Threading.CancellationToken ct = default);
+        System.Threading.Tasks.Task<int> ExecuteBatchAsync(System.Collections.Generic.IReadOnlyList<NekoLib.Data.Query.QueryBuilder> statements, NekoLib.Data.Gateway.DbBatchMode mode = 0, NekoLib.Data.DbSession? session = null, System.Threading.CancellationToken ct = default);
     }
     public interface IDatabaseGateway : NekoLib.Data.Gateway.IDmlGateway, NekoLib.Data.Gateway.IDqlGateway, NekoLib.Data.Gateway.IDtoQueryGateway, NekoLib.Data.Gateway.IDynamicQueryGateway, NekoLib.Data.Gateway.IRawQueryGateway, NekoLib.Data.Gateway.ITclGateway { }
     public interface IDmlGateway
@@ -414,6 +450,33 @@ namespace NekoLib.Data.Gateway
     {
         System.Threading.Tasks.Task<NekoLib.Data.DbSession> OpenSessionAsync(System.Threading.CancellationToken ct = default);
     }
+    public sealed class InsertTemplateBuilder<TRow>
+    {
+        public NekoLib.Data.Gateway.InsertTemplateBuilder<TRow> CommandTimeout(int seconds) { }
+        public NekoLib.Data.Gateway.InsertTemplateBuilder<TRow> Value(string column, System.Func<TRow, object?> select, System.Action<NekoLib.Data.Query.LogicalParameterOptions>? configure = null) { }
+    }
+    public sealed class InsertTemplate<TRow> : NekoLib.Data.Gateway.WriteTemplate<TRow> { }
+    public sealed class SelectTemplateBuilder<TArgs>
+    {
+        public NekoLib.Data.Gateway.SelectTemplateBuilder<TArgs> CommandTimeout(int seconds) { }
+        public NekoLib.Data.Gateway.SelectTemplateBuilder<TArgs> OrderBy(params string[] columns) { }
+        public NekoLib.Data.Gateway.SelectTemplateBuilder<TArgs> Select(params string[] columns) { }
+        public NekoLib.Data.Gateway.SelectTemplateBuilder<TArgs> Top(int count) { }
+        public NekoLib.Data.Gateway.SelectTemplateBuilder<TArgs> WhereEqual(string column, System.Func<TArgs, object?> select, System.Action<NekoLib.Data.Query.LogicalParameterOptions>? configure = null) { }
+        public NekoLib.Data.Gateway.SelectTemplateBuilder<TArgs> WhereNotNull(string column) { }
+        public NekoLib.Data.Gateway.SelectTemplateBuilder<TArgs> WhereNull(string column) { }
+    }
+    public sealed class SelectTemplate<TArgs>
+    {
+        public System.Threading.Tasks.Task<System.Collections.Generic.List<T>> GetDto<T>(TArgs args, NekoLib.Data.DbSession? session = null, System.Threading.CancellationToken ct = default)
+            where T : new() { }
+        public System.Threading.Tasks.Task<System.Collections.Generic.List<System.Collections.Generic.Dictionary<string, NekoLib.Data.RecordItem>>> GetRaw(TArgs args, NekoLib.Data.DbSession? session = null, System.Threading.CancellationToken ct = default) { }
+    }
+    public sealed class UpdateTemplateBuilder<TRow> : NekoLib.Data.Gateway.FilterTemplateBuilder<TRow>
+    {
+        public NekoLib.Data.Gateway.UpdateTemplateBuilder<TRow> Set(string column, System.Func<TRow, object?> select, System.Action<NekoLib.Data.Query.LogicalParameterOptions>? configure = null) { }
+    }
+    public class WriteTemplate<TRow> { }
 }
 namespace NekoLib.Data.Mapping
 {

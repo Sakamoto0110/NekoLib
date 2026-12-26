@@ -48,11 +48,11 @@ namespace NekoLib.Navigation.Runtime.Registry
 
             var descriptors = builder.Build();
 
-            return CreateInternal(descriptors);
+            return FromDescriptors(descriptors);
         }
         internal static void InjectPage(PageDescriptor descriptor)
         {
-            CreateInternal(new[] { descriptor });
+            FromDescriptors(new[] { descriptor });
         }
 
         /// <summary>Builds a registry by scanning one assembly for concrete page types.</summary>
@@ -63,7 +63,7 @@ namespace NekoLib.Navigation.Runtime.Registry
             return Create(b => b.RegisterFromAssembly(assembly));
         }
 
-        private static PageRegistry CreateInternal(
+        internal static PageRegistry FromDescriptors(
             IEnumerable<PageDescriptor> descriptors)
         {
             var byType = new Dictionary<Type, PageDescriptor>();

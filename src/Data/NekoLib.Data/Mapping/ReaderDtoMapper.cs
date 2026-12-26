@@ -1,10 +1,9 @@
 #nullable enable
 using System;
-using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Data.Common;
 using System.Reflection;
-using System.Text;
+using System.Threading;
 using NekoLib.Data.Dynamic;
 
 namespace NekoLib.Data.Mapping
@@ -14,9 +13,6 @@ namespace NekoLib.Data.Mapping
     /// </summary>
     internal static class ReaderDtoMapper
     {
-        private static readonly ConcurrentDictionary<string, ReaderBindingPlan> Plans =
-            new ConcurrentDictionary<string, ReaderBindingPlan>();
-
         public static void ValidateTargetType(Type targetType)
         {
             if (targetType == null)
@@ -38,117 +34,129 @@ namespace NekoLib.Data.Mapping
             }
         }
 
-        public static T Map<T>(DbDataReader reader, DataMappingFailureMode failureMode)
+        // One instance per result set. No reader, row, policy or event handler is cached.
+        internal struct ResultMapper<T>
         {
-            return (T)Map(reader, typeof(T), failureMode, null);
-        }
+            private ReaderBindingPlan? _plan;
 
-        public static T Map<T>(
-            DbDataReader reader,
-            DataMappingFailureMode failureMode,
-            ReadTypeAdaptationContext adaptationContext)
-        {
-            return (T)Map(reader, typeof(T), failureMode, adaptationContext);
-        }
-
-        public static object Map(
-            DbDataReader reader,
-            Type targetType,
-            DataMappingFailureMode failureMode)
-        {
-            return Map(reader, targetType, failureMode, null);
-        }
-
-        public static object Map(
-            DbDataReader reader,
-            Type targetType,
-            DataMappingFailureMode failureMode,
-            ReadTypeAdaptationContext? adaptationContext)
-        {
-            if (reader == null)
-                throw new ArgumentNullException(nameof(reader));
-            ValidateTargetType(targetType);
-            ValidateFailureMode(failureMode);
-
-            string key = BuildPlanKey(reader, targetType);
-            ReaderBindingPlan plan = Plans.GetOrAdd(
-                key,
-                _ => CreatePlan(reader, targetType));
-            return plan.Map(reader, failureMode, adaptationContext);
-        }
-
-        private static ReaderBindingPlan CreatePlan(DbDataReader reader, Type targetType)
-        {
-            Dictionary<string, PropertyInfo> properties =
-                new Dictionary<string, PropertyInfo>(StringComparer.OrdinalIgnoreCase);
-            PropertyInfo[] targetProperties = targetType.GetProperties(
-                BindingFlags.Public | BindingFlags.Instance);
-            for (int index = 0; index < targetProperties.Length; index++)
+            public T Map(DbDataReader reader, DataMappingFailureMode failureMode,
+                ReadTypeAdaptationContext adaptationContext)
             {
-                PropertyInfo property = targetProperties[index];
+                ValidateFailureMode(failureMode);
+                _plan ??= PlanCache<T>.Resolve(reader);
+                return (T)_plan.Map(reader, failureMode, adaptationContext);
+            }
+        }
+
+        // Share immutable property metadata and eight slots per DTO type.
+        // Readers keep their own plan reference even after eviction.
+        private static class PlanCache<T>
+        {
+            private static readonly Dictionary<string, PropertyInfo> Properties = WritableProperties(typeof(T));
+            private static readonly ReaderBindingPlan?[] Plans = new ReaderBindingPlan?[8];
+            private static readonly object PublishLock = new object();
+            private static int _next = -1;
+            private static uint _state = 0x85ebca6bu;
+            private static int _hand;
+            private static int _refresh;
+
+            public static ReaderBindingPlan Resolve(DbDataReader reader)
+            {
+                for (int i = 0; i < Plans.Length; i++)
+                {
+                    var plan = Volatile.Read(ref Plans[i]);
+                    if (plan != null && plan.Matches(reader))
+                        return plan.MarkUsed();
+                }
+
+                // Capture the schema outside the lock. A provider may block or reenter the gateway.
+                var names = new string[reader.FieldCount];
+                var types = new Type[names.Length];
+                for (int i = 0; i < names.Length; i++)
+                {
+                    names[i] = reader.GetName(i);
+                    types[i] = FieldType(reader, i);
+                }
+
+                lock (PublishLock)
+                {
+                    // A competing reader may have published this shape during the first scan.
+                    foreach (var plan in Plans)
+                        if (plan != null && plan.Matches(names, types))
+                            return plan.MarkUsed();
+
+                    var created = CreatePlan(names, types);
+                    int publication = unchecked(++_next);
+                    int slot = Plans[Plans.Length - 1] == null ? publication : ReplacementSlot();
+                    Volatile.Write(ref Plans[slot], created);
+                    return created;
+                }
+            }
+
+            // Only accessed under PublishLock. A nonzero xorshift state breaks
+            // the fixed alignment between a scan and the order of eviction.
+            private static int NextSlot()
+            {
+                uint x = _state;
+                x ^= x << 13;
+                x ^= x >> 17;
+                x ^= x << 5;
+                _state = x;
+                return (int)(x >> 29);
+            }
+
+            private static int ReplacementSlot()
+            {
+                // Usually retry the last slot when the new plan has not been reused.
+                // Occasionally move on to let a changing workload replace old plans.
+                if (_refresh > 0 || NextSlot() == 0)
+                {
+                    if (_refresh > 0) _refresh--;
+                    _hand = (_hand + 1) % Plans.Length;
+                }
+
+                // Readers can set the hint concurrently. Bound this pass to one turn.
+                int skipped = 0;
+                while (skipped < Plans.Length && Plans[_hand]!.RecentlyUsed)
+                {
+                    Plans[_hand]!.RecentlyUsed = false;
+                    _hand = (_hand + 1) % Plans.Length;
+                    skipped++;
+                }
+                // After clearing a nearly full set of hints, give the following
+                // misses a pass through the cache before retrying a slot.
+                if (skipped >= Plans.Length - 1)
+                    _refresh = Plans.Length - 1;
+                return _hand;
+            }
+
+            private static ReaderBindingPlan CreatePlan(string[] names, Type[] types)
+            {
+                var bindings = new List<ReaderPropertyBinding>();
+                for (int ordinal = 0; ordinal < names.Length; ordinal++)
+                {
+                    if (Properties.TryGetValue(names[ordinal], out var property))
+                        bindings.Add(new ReaderPropertyBinding(names[ordinal], ordinal, property));
+                }
+                return new ReaderBindingPlan(typeof(T), names, types, bindings.ToArray());
+            }
+        }
+
+        private static Type FieldType(DbDataReader reader, int ordinal)
+        {
+            try { return reader.GetFieldType(ordinal) ?? typeof(object); }
+            catch { return typeof(object); }
+        }
+
+        private static Dictionary<string, PropertyInfo> WritableProperties(Type targetType)
+        {
+            var properties = new Dictionary<string, PropertyInfo>(StringComparer.OrdinalIgnoreCase);
+            foreach (var property in targetType.GetProperties(BindingFlags.Public | BindingFlags.Instance))
+            {
                 if (property.CanWrite)
                     properties[property.Name] = property;
             }
-
-            List<ReaderPropertyBinding> bindings = new List<ReaderPropertyBinding>();
-            for (int ordinal = 0; ordinal < reader.FieldCount; ordinal++)
-            {
-                string columnName = reader.GetName(ordinal);
-                PropertyInfo? property;
-                if (!properties.TryGetValue(columnName, out property))
-                    continue;
-
-                Type sourceType;
-                try
-                {
-                    sourceType = reader.GetFieldType(ordinal) ?? typeof(object);
-                }
-                catch
-                {
-                    sourceType = typeof(object);
-                }
-
-                bindings.Add(new ReaderPropertyBinding(
-                    columnName,
-                    ordinal,
-                    sourceType,
-                    property));
-            }
-
-            return new ReaderBindingPlan(targetType, bindings.ToArray());
-        }
-
-        private static string BuildPlanKey(DbDataReader reader, Type targetType)
-        {
-            StringBuilder key = new StringBuilder();
-            AppendKeyPart(key, targetType.AssemblyQualifiedName ?? targetType.FullName ?? targetType.Name);
-            key.Append('|').Append(reader.FieldCount);
-
-            for (int ordinal = 0; ordinal < reader.FieldCount; ordinal++)
-            {
-                string columnName = reader.GetName(ordinal) ?? string.Empty;
-                Type fieldType;
-                try
-                {
-                    fieldType = reader.GetFieldType(ordinal) ?? typeof(object);
-                }
-                catch
-                {
-                    fieldType = typeof(object);
-                }
-
-                AppendKeyPart(key, columnName);
-                AppendKeyPart(
-                    key,
-                    fieldType.AssemblyQualifiedName ?? fieldType.FullName ?? fieldType.Name);
-            }
-
-            return key.ToString();
-        }
-
-        private static void AppendKeyPart(StringBuilder key, string value)
-        {
-            key.Append('|').Append(value.Length).Append(':').Append(value);
+            return properties;
         }
 
         private static void ValidateFailureMode(DataMappingFailureMode failureMode)
@@ -162,13 +170,52 @@ namespace NekoLib.Data.Mapping
 
         private sealed class ReaderBindingPlan
         {
+            // This hint only affects eviction. Bindings are immutable, and
+            // in-flight mappers can keep using a plan after it leaves the cache.
+            public volatile bool RecentlyUsed;
+
+            public ReaderBindingPlan MarkUsed()
+            {
+                if (!RecentlyUsed) RecentlyUsed = true;
+                return this;
+            }
+
             private readonly Type _targetType;
+            private readonly string[] _names;
+            private readonly Type[] _types;
             private readonly ReaderPropertyBinding[] _bindings;
 
-            public ReaderBindingPlan(Type targetType, ReaderPropertyBinding[] bindings)
+            public ReaderBindingPlan(Type targetType, string[] names, Type[] types, ReaderPropertyBinding[] bindings)
             {
                 _targetType = targetType;
+                _names = names;
+                _types = types;
                 _bindings = bindings;
+            }
+
+            public bool Matches(string[] names, Type[] types)
+            {
+                if (_names.Length != names.Length)
+                    return false;
+                for (int i = 0; i < names.Length; i++)
+                {
+                    if (!string.Equals(_names[i], names[i], StringComparison.Ordinal) || _types[i] != types[i])
+                        return false;
+                }
+                return true;
+            }
+
+            public bool Matches(DbDataReader reader)
+            {
+                if (_names.Length != reader.FieldCount)
+                    return false;
+                for (int i = 0; i < _names.Length; i++)
+                {
+                    if (!string.Equals(_names[i], reader.GetName(i), StringComparison.Ordinal) ||
+                        _types[i] != FieldType(reader, i))
+                        return false;
+                }
+                return true;
             }
 
             public object Map(
@@ -237,12 +284,12 @@ namespace NekoLib.Data.Mapping
                 {
                     object value = reader.GetValue(binding.Ordinal);
                     return value == null || value is DBNull
-                        ? binding.SourceType
+                        ? FieldType(reader, binding.Ordinal)
                         : value.GetType();
                 }
                 catch
                 {
-                    return binding.SourceType;
+                    return FieldType(reader, binding.Ordinal);
                 }
             }
         }
@@ -252,18 +299,15 @@ namespace NekoLib.Data.Mapping
             public ReaderPropertyBinding(
                 string columnName,
                 int ordinal,
-                Type sourceType,
                 PropertyInfo property)
             {
                 ColumnName = columnName;
                 Ordinal = ordinal;
-                SourceType = sourceType;
                 Property = property;
             }
 
             public string ColumnName { get; }
             public int Ordinal { get; }
-            public Type SourceType { get; }
             public PropertyInfo Property { get; }
         }
     }

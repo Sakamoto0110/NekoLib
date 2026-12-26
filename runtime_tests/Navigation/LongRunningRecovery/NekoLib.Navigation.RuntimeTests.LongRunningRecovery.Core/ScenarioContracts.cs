@@ -80,7 +80,7 @@ namespace NekoLib.Navigation.RuntimeTests.LongRunningRecovery
         ScenarioPlatformControls Controls { get; }
         int NativeChildCount { get; }
 
-        NavigationContext Start(
+        NavigationHost Start(
             ScenarioState state,
             InspectionRuntime inspection,
             ScenarioOptions options);

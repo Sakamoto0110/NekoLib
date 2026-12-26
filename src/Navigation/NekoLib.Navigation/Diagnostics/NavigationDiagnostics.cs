@@ -15,12 +15,14 @@ namespace NekoLib.Navigation.Diagnostics
     {
         private readonly NavigationEventHub _hub;
         private readonly INavigationDiagnosticsSink? _sink;
-        internal string RuntimeId { get; } = Guid.NewGuid().ToString("N");
+        internal string RuntimeId { get; }
 
         internal NavigationDiagnostics(
             NavigationEventHub hub,
-            INavigationDiagnosticsSink? sink = null)
+            INavigationDiagnosticsSink? sink = null,
+            Guid? bindingId = null)
         {
+            RuntimeId = (bindingId ?? Guid.NewGuid()).ToString("N");
             _hub = hub ?? throw new ArgumentNullException(nameof(hub));
             _sink = sink;
         }
@@ -150,6 +152,10 @@ namespace NekoLib.Navigation.Diagnostics
             PageDescriptor? fromDesc,
             NavigationAttemptTraceScope? trace)
         {
+            // Host lifecycle events and trace-only observers do not consume success entries.
+            if (_sink == null && !_hub.HasNavigationLogSubscribers)
+                return;
+
             var targetType = to?.GetType() ?? desc?.PageType;
             if (targetType is null)
                 return;

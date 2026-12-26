@@ -62,7 +62,7 @@ namespace NekoLib.Navigation.Tests.Unit
                 timer.DeliverTick();
 
                 Assert.Equal(0, timer.StartCalls);
-                Assert.IsType<StubA>(NavigationService.Current);
+                Assert.IsType<StubA>(NavigationService.CurrentPage);
                 Assert.True(context.Session.IsAuthenticated);
             }
             finally
@@ -80,9 +80,9 @@ namespace NekoLib.Navigation.Tests.Unit
             var observer = new TrackingObserver();
             var lifetime = timer.CreateLifetime(observer);
             var time = new ControlledTime(fixture.Context.Session);
-            NavigationService.UseContext(fixture.Context, null, lifetime);
-            lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(400), fixture.Context);
-            lifetime.ConfigureSessionTimeout(MaximumLifetime, fixture.Context, time.GetTimestamp, time.Delay);
+            fixture.Mount(lifetime);
+            lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(400), fixture.Entry);
+            lifetime.ConfigureSessionTimeout(MaximumLifetime, fixture.Entry, time.GetTimestamp, time.Delay);
 
             try
             {
@@ -134,15 +134,15 @@ namespace NekoLib.Navigation.Tests.Unit
             var timer = new TrackingTimer();
             var lifetime = timer.CreateLifetime(new TrackingObserver());
             var time = new ControlledTime(fixture.Context.Session);
-            NavigationService.UseContext(fixture.Context, null, lifetime);
-            lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(1_000), fixture.Context);
-            lifetime.ConfigureSessionTimeout(MaximumLifetime, fixture.Context, time.GetTimestamp, time.Delay);
+            fixture.Mount(lifetime);
+            lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(1_000), fixture.Entry);
+            lifetime.ConfigureSessionTimeout(MaximumLifetime, fixture.Entry, time.GetTimestamp, time.Delay);
             StubBlockingShutdownPage blockingPage = null;
 
             try
             {
                 await NavigationService.SwitchPage<StubBlockingShutdownPage>();
-                blockingPage = Assert.IsType<StubBlockingShutdownPage>(NavigationService.Current);
+                blockingPage = Assert.IsType<StubBlockingShutdownPage>(NavigationService.CurrentPage);
                 fixture.Context.Session.SignIn("operator");
                 var signOuts = 0;
                 fixture.Context.Session.SignedOut += () => Interlocked.Increment(ref signOuts);
@@ -199,14 +199,14 @@ namespace NekoLib.Navigation.Tests.Unit
             var fixture = RuntimeTestFixture.Build<StubIdle>(typeof(StubBlockingShutdownPage), typeof(StubA));
             var time = new ControlledTime(fixture.Context.Session);
             var lifetime = new TrackingTimer().CreateLifetime(new TrackingObserver());
-            NavigationService.UseContext(fixture.Context, null, lifetime);
-            lifetime.ConfigureSessionTimeout(MaximumLifetime, fixture.Context, time.GetTimestamp, time.Delay);
+            fixture.Mount(lifetime);
+            lifetime.ConfigureSessionTimeout(MaximumLifetime, fixture.Entry, time.GetTimestamp, time.Delay);
             StubBlockingShutdownPage blockingPage = null;
 
             try
             {
                 await NavigationService.SwitchPage<StubBlockingShutdownPage>();
-                blockingPage = Assert.IsType<StubBlockingShutdownPage>(NavigationService.Current);
+                blockingPage = Assert.IsType<StubBlockingShutdownPage>(NavigationService.CurrentPage);
                 fixture.Context.Session.SignIn("first-operator");
                 var oldDelay = await time.TakeDelayAsync();
                 var queued = ObserveIdleTrace(fixture.Context.Events,
@@ -230,7 +230,7 @@ namespace NekoLib.Navigation.Tests.Unit
                 await RequireCompletion(dashboard);
                 await RequireCompletion(discarded);
 
-                Assert.IsType<StubA>(NavigationService.Current);
+                Assert.IsType<StubA>(NavigationService.CurrentPage);
                 Assert.True(fixture.Context.Session.IsAuthenticated);
                 Assert.Equal(new[] { "replacement" }, fixture.Context.Session.Roles);
                 Assert.Equal(new[] { "sales.read" }, fixture.Context.Session.Permissions);
@@ -255,8 +255,8 @@ namespace NekoLib.Navigation.Tests.Unit
             var fixture = RuntimeTestFixture.Build<StubIdle>();
             var time = new ControlledTime(fixture.Context.Session);
             var lifetime = new TrackingTimer().CreateLifetime(new TrackingObserver());
-            NavigationService.UseContext(fixture.Context, null, lifetime);
-            lifetime.ConfigureSessionTimeout(MaximumLifetime, fixture.Context, time.GetTimestamp, time.Delay);
+            fixture.Mount(lifetime);
+            lifetime.ConfigureSessionTimeout(MaximumLifetime, fixture.Entry, time.GetTimestamp, time.Delay);
 
             try
             {
@@ -266,7 +266,7 @@ namespace NekoLib.Navigation.Tests.Unit
                 Assert.True(deadline.Cancellation.IsCancellationRequested);
 
                 var nextMount = RuntimeTestFixture.Build<StubIdle>(typeof(StubA));
-                NavigationService.UseContext(nextMount.Context);
+                nextMount.Mount();
                 await NavigationService.SwitchPage<StubA>();
                 nextMount.Context.Session.SignIn("new-operator");
                 time.SetElapsed(1_000);
@@ -274,7 +274,7 @@ namespace NekoLib.Navigation.Tests.Unit
 
                 Assert.True(fixture.Context.Session.IsAuthenticated);
                 Assert.True(nextMount.Context.Session.IsAuthenticated);
-                Assert.IsType<StubA>(NavigationService.Current);
+                Assert.IsType<StubA>(NavigationService.CurrentPage);
             }
             finally
             {
@@ -283,12 +283,57 @@ namespace NekoLib.Navigation.Tests.Unit
             }
         }
 
+        [Fact]
+        public async Task SimultaneousExpiry_RetainsTwoIndependentOwnersAndHistories()
+        {
+            var a = RuntimeTestFixture.Build<StubIdle>(typeof(StubA));
+            var b = RuntimeTestFixture.Build<StubIdle>(typeof(StubB));
+            var timerA = new TrackingTimer();
+            var timerB = new TrackingTimer();
+            var lifeA = timerA.CreateLifetime(new TrackingObserver());
+            var lifeB = timerB.CreateLifetime(new TrackingObserver());
+            await using var first = a.Mount(lifeA);
+            await using var second = b.Mount(lifeB);
+            var timeA = new ControlledTime(first.Session);
+            var timeB = new ControlledTime(second.Session);
+            lifeA.ConfigureIdle(TimeSpan.FromSeconds(10), a.Entry);
+            lifeB.ConfigureIdle(TimeSpan.FromSeconds(10), b.Entry);
+            Assert.Throws<InvalidOperationException>(() => lifeA.ConfigureSessionTimeout(MaximumLifetime, b.Entry));
+            lifeA.ConfigureSessionTimeout(MaximumLifetime, a.Entry, timeA.GetTimestamp, timeA.Delay);
+            lifeB.ConfigureSessionTimeout(MaximumLifetime, b.Entry, timeB.GetTimestamp, timeB.Delay);
+            await first.SwitchPage<StubA>();
+            await second.SwitchPage<StubB>();
+            var signedOutA = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            var signedOutB = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            first.Navigated += (sender, e) => signedOutA.TrySetResult(sender == first && e.To is StubIdle);
+            second.Navigated += (sender, e) => signedOutB.TrySetResult(sender == second && e.To is StubIdle);
+            first.Session.SignIn("first");
+            second.Session.SignIn("second");
+            var deadlineA = await timeA.TakeDelayAsync();
+            var deadlineB = await timeB.TakeDelayAsync();
+            timeA.SetElapsed(1000);
+            timeB.SetElapsed(1000);
+            await Task.WhenAll(Task.Run(deadlineA.Complete), Task.Run(deadlineB.Complete));
+            await RequireCompletion(Task.WhenAll(signedOutA.Task, signedOutB.Task));
+            Assert.True(await signedOutA.Task);
+            Assert.True(await signedOutB.Task);
+            Assert.False(first.Session.IsAuthenticated);
+            Assert.False(second.Session.IsAuthenticated);
+            Assert.NotSame(first.History, second.History);
+            Assert.IsType<StubIdle>(first.Current);
+            Assert.IsType<StubIdle>(second.Current);
+            await first.Shutdown();
+            Assert.True(timerA.IsDisposed);
+            Assert.False(timerB.IsDisposed);
+            Assert.True(second.IsActive);
+        }
+
         private static Task ObserveSignedOutIdle(NavigationSession session)
         {
             var completion = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
-            NavigationService.CurrentChanged += page =>
+            NavigationService.CurrentChanged += (_, change) =>
             {
-                if (page is StubIdle && !session.IsAuthenticated)
+                if (change.Page is StubIdle && !session.IsAuthenticated)
                     completion.TrySetResult(true);
             };
             return completion.Task;

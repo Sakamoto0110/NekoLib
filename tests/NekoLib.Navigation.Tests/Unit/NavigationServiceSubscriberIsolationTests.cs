@@ -17,7 +17,7 @@ namespace NekoLib.Navigation.Tests.Unit
             var fixture = RuntimeTestFixture.Build<StubIdle>(
                 typeof(StubA),
                 typeof(StubB));
-            NavigationService.UseContext(fixture.Context);
+            fixture.Mount();
 
             int navigating = 0;
             int navigated = 0;
@@ -28,22 +28,22 @@ namespace NekoLib.Navigation.Tests.Unit
             int noAttached = 0;
             int noVisible = 0;
 
-            NavigationService.Navigating += ThrowNavigating;
-            NavigationService.Navigating += (_, __, ___) => navigating++;
-            NavigationService.Navigated += ThrowNavigated;
-            NavigationService.Navigated += (_, __, ___) => navigated++;
-            NavigationService.NavigationFailed += ThrowFailed;
-            NavigationService.NavigationFailed += (_, __, ___) => failed++;
-            NavigationService.CurrentChanged += ThrowPage;
-            NavigationService.CurrentChanged += _ => currentChanged++;
-            NavigationService.HistoryChanged += ThrowAction;
-            NavigationService.HistoryChanged += () => historyChanged++;
-            NavigationService.OnFirstPageAttached += ThrowPage;
-            NavigationService.OnFirstPageAttached += _ => firstAttached++;
-            NavigationService.OnNoPageAttached += ThrowAction;
-            NavigationService.OnNoPageAttached += () => noAttached++;
-            NavigationService.OnNoPageVisible += ThrowAction;
-            NavigationService.OnNoPageVisible += () => noVisible++;
+            NavigationService.Navigating += ThrowSubscriber;
+            NavigationService.Navigating += (_, _) => navigating++;
+            NavigationService.Navigated += ThrowSubscriber;
+            NavigationService.Navigated += (_, _) => navigated++;
+            NavigationService.NavigationFailed += ThrowSubscriber;
+            NavigationService.NavigationFailed += (_, _) => failed++;
+            NavigationService.CurrentChanged += ThrowSubscriber;
+            NavigationService.CurrentChanged += (_, _) => currentChanged++;
+            NavigationService.HistoryChanged += ThrowSubscriber;
+            NavigationService.HistoryChanged += (_, _) => historyChanged++;
+            NavigationService.OnFirstPageAttached += ThrowSubscriber;
+            NavigationService.OnFirstPageAttached += (_, _) => firstAttached++;
+            NavigationService.OnNoPageAttached += ThrowSubscriber;
+            NavigationService.OnNoPageAttached += (_, _) => noAttached++;
+            NavigationService.OnNoPageVisible += ThrowSubscriber;
+            NavigationService.OnNoPageVisible += (_, _) => noVisible++;
 
             try
             {
@@ -80,28 +80,7 @@ namespace NekoLib.Navigation.Tests.Unit
             }
         }
 
-        private static void ThrowNavigating(
-            IPageView from,
-            Type to,
-            NavigationArgs args)
-            => throw new InvalidOperationException("subscriber failed");
-
-        private static void ThrowNavigated(
-            IPageView from,
-            IPageView to,
-            NavigationArgs args)
-            => throw new InvalidOperationException("subscriber failed");
-
-        private static void ThrowFailed(
-            IPageView from,
-            Type to,
-            Exception error)
-            => throw new InvalidOperationException("subscriber failed");
-
-        private static void ThrowPage(IPageView page)
-            => throw new InvalidOperationException("subscriber failed");
-
-        private static void ThrowAction()
+        private static void ThrowSubscriber(INavigationHost sender, NavigationHostEventArgs e)
             => throw new InvalidOperationException("subscriber failed");
     }
 }

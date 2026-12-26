@@ -33,7 +33,7 @@ namespace NekoLib.Navigation.RuntimeTests.LongRunningRecovery.Wpf
         public ScenarioPlatformControls Controls { get; }
         public int NativeChildCount => _root.Children.Count;
 
-        public NavigationContext Start(
+        public NavigationHost Start(
             ScenarioState state,
             InspectionRuntime inspection,
             ScenarioOptions options)
@@ -71,7 +71,9 @@ namespace NekoLib.Navigation.RuntimeTests.LongRunningRecovery.Wpf
         {
             TaskCompletionSource<bool> source = new TaskCompletionSource<bool>(
                 TaskCreationOptions.RunContinuationsAsynchronously);
-            _root.Dispatcher.BeginInvoke(new Action(() => source.TrySetResult(true)));
+            // Loaded/Unloaded and rendering work must finish before the scenario inspects released views.
+            _root.Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.ContextIdle,
+                new Action(() => source.TrySetResult(true)));
             return source.Task;
         }
 

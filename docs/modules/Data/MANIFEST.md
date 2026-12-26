@@ -50,7 +50,7 @@
 
 **Tests:** `tests/NekoLib.Data.Tests`
 
-**Runtime scenarios:** `runtime_tests/Data/FarmDatabase`, `runtime_tests/Data/SqlServer`
+**Runtime scenarios:** `runtime_tests/Data/FarmDatabase`, `runtime_tests/Data/SqlServer`, `runtime_tests/Data/BatchPilot`, `runtime_tests/Data/QueueQualification`
 
 **Package evidence:** `docs/stable-release-1.0.0.md`, `docs/audit/public-api-documentation-extensibility-review-2026-08-27.md`
 

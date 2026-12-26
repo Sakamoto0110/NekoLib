@@ -23,7 +23,9 @@ namespace NekoLib.Data.RuntimeTests.FarmDatabase.WinForms
     public partial class ShellForm : Form
     {
         private readonly List<SidebarButton> _navButtons = new List<SidebarButton>();
-        private bool _navigationStarted;
+        private NavigationHost _navigation;
+        private bool _closing;
+        private bool _canClose;
 
         public ShellForm()
         {
@@ -65,7 +67,7 @@ namespace NekoLib.Data.RuntimeTests.FarmDatabase.WinForms
             StartNavigation();
             UpdateConnectionIndicator();
 
-            _ = NavigationService.SwitchPage<ConnectionPage>();
+            _ = _navigation.SwitchPage<ConnectionPage>();
         }
 
         /// <summary>
@@ -76,33 +78,42 @@ namespace NekoLib.Data.RuntimeTests.FarmDatabase.WinForms
         /// </summary>
         private void StartNavigation()
         {
-            PageNavBootstrap
+            _navigation = PageNavBootstrap
                 .Use<WinFormsPlatformAdapter>(_hostPanel)
                 .RegisterPagesFromAssembly(typeof(ShellForm).Assembly)
-                .Start();
+                .Start(this);
 
-            _navigationStarted = true;
-
-            NavigationService.CurrentChanged += OnCurrentPageChanged;
-            NavigationService.NavigationFailed += OnNavigationFailed;
+            _navigation.CurrentChanged += (_, change) => OnCurrentPageChanged(change.Page);
+            _navigation.NavigationFailed += (_, failure) => OnNavigationFailed(failure.From, failure.Target, failure.Error);
         }
 
-        private void OnShellClosing(object sender, FormClosingEventArgs e)
+        private async void OnShellClosing(object sender, FormClosingEventArgs e)
         {
+            if (!_canClose && _navigation != null)
+            {
+                e.Cancel = true;
+                if (_closing) return;
+                _closing = true;
+                try
+                {
+                    await _navigation.Shutdown();
+                    _canClose = true;
+                    BeginInvoke(new Action(Close));
+                }
+                catch (Exception error)
+                {
+                    _closing = false;
+                    Trace("Shutdown failed: " + error.Message);
+                }
+                return;
+            }
+
             FarmWorkspace workspace = AppServices.IsRunning ? AppServices.Workspace : null;
             if (workspace != null)
             {
                 workspace.ConnectionChanged -= OnConnectionChanged;
                 workspace.SqlTraced -= OnSqlTraced;
             }
-
-            if (!_navigationStarted) return;
-
-            // Shutdown is awaited by the runtime on the UI thread; FormClosing still
-            // has a live message pump, which is why teardown happens here and not in
-            // FormClosed.
-            try { _ = NavigationService.Shutdown(); }
-            catch (Exception ex) { Trace("shutdown falhou: " + ex.Message); }
         }
 
         // -----------------------------------------------------------------
@@ -114,7 +125,7 @@ namespace NekoLib.Data.RuntimeTests.FarmDatabase.WinForms
             var button = (SidebarButton)sender;
             if (button.PageType == null) return;
 
-            _ = NavigationService.SwitchPage(button.PageType);
+            _ = _navigation.SwitchPage(button.PageType);
         }
 
         private void OnCurrentPageChanged(IPageView current)

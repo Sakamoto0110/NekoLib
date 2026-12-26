@@ -52,6 +52,12 @@ namespace NekoLib.Data.Query
         public DbConnectionFactoryOwnership ConnectionFactoryOwnership { get; }
         internal object SessionAffinityToken => _sessionAffinityToken;
 
+        internal void ThrowIfDisposed()
+        {
+            if (disposedValue)
+                throw new ObjectDisposedException(nameof(QueryExecutionContext));
+        }
+
         /// <summary>Creates an execution context from explicit connection and translation policies.</summary>
         /// <param name="connectionFactory">A factory that returns a new closed connection per call.</param>
         /// <param name="queryTranslator">The synchronous SQL-shaping translator.</param>
@@ -90,56 +96,71 @@ namespace NekoLib.Data.Query
             }
         }
 
+#if NET9_0_OR_GREATER
+        // Native batches can defer combining their SQL until an event needs it.
+        internal bool HasSqlDispatchObservers => OnSqlDispatch != null;
+        internal bool HasSuccessObservers => OnSuccess != null;
+        internal bool HasErrorObservers => OnError != null;
+#endif
+
         internal void RaiseSqlGenerated(string sql)
         {
-            Notify(
-                OnSqlGenerated,
-                new DbQueryEventArgs(GetEventSql(sql), DbQueryEventType.SqlGenerated));
+            var handlers = OnSqlGenerated;
+            if (handlers != null)
+                Notify(handlers, new DbQueryEventArgs(GetEventSql(sql), DbQueryEventType.SqlGenerated));
         }
+
         internal void RaiseSqlDispatch(string sql)
         {
-            Notify(
-                OnSqlDispatch,
-                new DbQueryEventArgs(GetEventSql(sql), DbQueryEventType.SqlDispatched));
+            var handlers = OnSqlDispatch;
+            if (handlers != null)
+                Notify(handlers, new DbQueryEventArgs(GetEventSql(sql), DbQueryEventType.SqlDispatched));
         }
-        internal void RaiseSuccess(string sql, object? result = null)
+
+        internal void RaiseSuccess(string sql)
         {
-            object? eventResult = Options.IncludeCommandResultInSuccessEvents ? result : null;
-            Notify(
-                OnSuccess,
-                new DbQuerySuccessEventArgs(GetEventSql(sql), eventResult));
+            RaiseSuccess<object?>(sql, null);
         }
+
+        internal void RaiseSuccess<T>(string sql, T result)
+        {
+            var handlers = OnSuccess;
+            if (handlers == null)
+                return;
+
+            object? eventResult = Options.IncludeCommandResultInSuccessEvents ? result : null;
+            Notify(handlers, new DbQuerySuccessEventArgs(GetEventSql(sql), eventResult));
+        }
+
         internal void RaiseError(string sql, Exception ex)
         {
-            Notify(
-                OnError,
-                new DbQueryFailureEventArgs(GetEventSql(sql), ex));
+            var handlers = OnError;
+            if (handlers != null)
+                Notify(handlers, new DbQueryFailureEventArgs(GetEventSql(sql), ex));
         }
+
         internal void RaiseStreamTerminal(
             string sql,
             DbQueryStreamOutcome outcome,
             Exception? exception)
         {
-            Notify(
-                OnStreamTerminal,
-                new DbQueryStreamTerminalEventArgs(
-                    GetEventSql(sql),
-                    outcome,
-                    exception));
+            var handlers = OnStreamTerminal;
+            if (handlers != null)
+                Notify(handlers, new DbQueryStreamTerminalEventArgs(GetEventSql(sql), outcome, exception));
         }
 
-        private void Notify<TEventArgs>(Action<TEventArgs>? handlers, TEventArgs args)
+        private void Notify<TEventArgs>(Action<TEventArgs> handlers, TEventArgs args)
             where TEventArgs : DbQueryEventArgs
         {
-            if (handlers == null)
-                return;
-
-            Delegate[] subscribers = handlers.GetInvocationList();
-            for (int i = 0; i < subscribers.Length; i++)
+#if NET9_0_OR_GREATER
+            foreach (Action<TEventArgs> subscriber in Delegate.EnumerateInvocationList(handlers))
+#else
+            foreach (Action<TEventArgs> subscriber in handlers.GetInvocationList())
+#endif
             {
                 try
                 {
-                    ((Action<TEventArgs>)subscribers[i])(args);
+                    subscriber(args);
                 }
                 catch (Exception ex)
                 {

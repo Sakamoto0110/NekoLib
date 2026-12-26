@@ -1,0 +1,16 @@
+<nav:LoadingMask x:Class="Pilot.StoreMask"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:nav="clr-namespace:NekoLib.Navigation.Wpf.Design;assembly=NekoLib.Navigation.Wpf.Design"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    d:DesignWidth="560" d:DesignHeight="320"
+    AutomationProperties.Name="Loading orders"
+    Background="{DynamicResource {x:Static SystemColors.InfoBrushKey}}"
+    Foreground="{DynamicResource {x:Static SystemColors.InfoTextBrushKey}}">
+    <StackPanel Margin="24">
+        <TextBlock Text="Loading orders..." TextWrapping="Wrap" FontSize="18" TextAlignment="Center"/>
+        <ProgressBar Height="4" Margin="0,16,0,0" IsIndeterminate="True" d:IsIndeterminate="False" d:Value="60" />
+    </StackPanel>
+</nav:LoadingMask>

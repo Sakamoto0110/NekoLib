@@ -123,16 +123,20 @@ $packageIds = @(
     "NekoLib.Diagnostics.Windows",
     "NekoLib.Http",
     "NekoLib.Logging",
+    "NekoLib.Mcp",
     "NekoLib.Mvvm",
     "NekoLib.Navigation",
     "NekoLib.Navigation.WinForms",
     "NekoLib.Navigation.Wpf",
+    "NekoLib.Navigation.WinForms.Design",
+    "NekoLib.Navigation.Wpf.Design",
+    "NekoLib.Navigation.Generators",
     "NekoLib.Pipes",
     "NekoLib.Telemetry",
     "NekoLib.Watchdog",
     "NekoLib.Watchdog.Host"
 )
-$managedPackageIds = @($packageIds | Where-Object { $_ -ne "NekoLib.Watchdog.Host" })
+$managedPackageIds = @($packageIds | Where-Object { $_ -notin @("NekoLib.Watchdog.Host", "NekoLib.Navigation.Generators") })
 
 if ([string]::IsNullOrWhiteSpace($PackageVersion)) {
     throw "PackageVersion cannot be empty."
@@ -170,7 +174,7 @@ if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($repositoryCommit)) {
 $expectedArtifactNames = @(
     foreach ($packageId in $packageIds) {
         "$packageId.$PackageVersion.nupkg"
-        if ($packageId -ne "NekoLib.Watchdog.Host") {
+        if ($packageId -in $managedPackageIds) {
             "$packageId.$PackageVersion.snupkg"
         }
     }

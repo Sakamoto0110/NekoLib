@@ -1,0 +1,5 @@
+### New Rules
+
+Rule ID | Category | Severity | Notes
+--------|----------|----------|--------------------
+NEKONAV001 | Navigation | Warning | Page cannot be named by the generated catalog

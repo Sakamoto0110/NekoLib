@@ -13,7 +13,7 @@ namespace NekoLib.Navigation.Bootstrap
     /// <summary>
     /// Owns native bootstrap resources that are not part of the page runtime:
     /// the idle timer, the interaction observer and their event subscriptions.
-    /// Ownership transfers to <see cref="NavigationService"/> on a successful mount.
+    /// A single entry owns these handles through teardown or startup rollback.
     /// </summary>
     internal sealed class NavigationBootstrapLifetime : IDisposable
     {
@@ -51,19 +51,34 @@ namespace NekoLib.Navigation.Bootstrap
             _getTimestamp = getTimestamp ?? Stopwatch.GetTimestamp;
         }
 
+        private INavigationTimeoutOwner? _owner;
+
+        internal void Bind(INavigationTimeoutOwner owner)
+        {
+            if (owner == null) throw new ArgumentNullException(nameof(owner));
+            var previous = Interlocked.CompareExchange(ref _owner, owner, null);
+            if (previous != null && !ReferenceEquals(previous, owner))
+                throw new InvalidOperationException("The timer lifetime already belongs to another host.");
+        }
+
         internal void ConfigureSessionTimeout(
             TimeSpan timeout,
-            NavigationContext context,
+            INavigationTimeoutOwner owner,
             Func<long>? getTimestamp = null,
             Func<int, CancellationToken, Task>? delay = null)
-            => _sessionTimeout = new SessionTimeoutLifetime(context, timeout, getTimestamp, delay);
+        {
+            Bind(owner);
+            if (_sessionTimeout != null || _idleStopped != 0)
+                throw new InvalidOperationException("The session timeout is already configured or stopped.");
+            _sessionTimeout = new SessionTimeoutLifetime(owner, timeout, getTimestamp, delay);
+        }
 
-        public void ConfigureIdle(TimeSpan interval, NavigationContext context)
+        public void ConfigureIdle(TimeSpan interval, INavigationTimeoutOwner owner)
         {
             if (interval <= TimeSpan.Zero)
                 throw new ArgumentOutOfRangeException(nameof(interval));
-            if (context == null)
-                throw new ArgumentNullException(nameof(context));
+            if (owner == null)
+                throw new ArgumentNullException(nameof(owner));
             if (Volatile.Read(ref _disposed) != 0)
                 throw new ObjectDisposedException(nameof(NavigationBootstrapLifetime));
             if (Volatile.Read(ref _idleStopped) != 0)
@@ -74,7 +89,8 @@ namespace NekoLib.Navigation.Bootstrap
                 _tickHandler != null)
                 throw new InvalidOperationException("Idle timeout is already configured.");
 
-            _diagnostics = context.Diagnostics;
+            Bind(owner);
+            _diagnostics = owner.Diagnostics;
             _idleInterval = interval;
             _configuredTimestamp = _getTimestamp();
             _idleWindowTimestamp = _configuredTimestamp;
@@ -92,7 +108,7 @@ namespace NekoLib.Navigation.Bootstrap
 
             _timer.IntervalMilliseconds = TimeoutTiming.GetTimerIntervalMilliseconds(_idleInterval);
 
-            _interactionHandler = () => RecordInteraction(context);
+            _interactionHandler = () => RecordInteraction(owner);
 
             _tickHandler = async () =>
             {
@@ -101,13 +117,14 @@ namespace NekoLib.Navigation.Bootstrap
                 int sessionGeneration;
 
                 // Evaluated before taking the idle lock: this reaches into the
-                // runtime through NavigationService.Current, and the idle lock must
+                // owning runtime, and the idle lock must
                 // not be held across that.
-                var settled = IsIdleStateSettled(context);
+                if (!CanHandleIdle(owner)) return;
+                var settled = IsIdleStateSettled(owner);
 
                 lock (_idleSync)
                 {
-                    if (!CanHandleIdle(context) ||
+                    if (!CanHandleIdle(owner) ||
                         _idleTickInProgress != 0)
                     {
                         return;
@@ -136,7 +153,7 @@ namespace NekoLib.Navigation.Bootstrap
 
                     _idleTickInProgress = 1;
                     interactionGeneration = _interactionGeneration;
-                    sessionGeneration = context.Session.Generation;
+                    sessionGeneration = owner.Session.Generation;
                     _timer.Stop();
                 }
 
@@ -147,14 +164,14 @@ namespace NekoLib.Navigation.Bootstrap
                     lock (_idleSync)
                     {
                         // Recheck after acquiring the runtime navigation gate.
-                        if (!CanContinueTick(context, interactionGeneration) ||
-                            !context.Session.TrySignOut(sessionGeneration))
+                        if (!CanContinueTick(owner, interactionGeneration) ||
+                            !owner.Session.TrySignOut(sessionGeneration))
                             return false;
 
                         // A synchronous sign-out callback can itself report
                         // activity. Teardown or a replacement sign-in can still
                         // prevent the old session from changing the page.
-                        transitionStarted = CanHandleIdle(context) && !context.Session.IsAuthenticated;
+                        transitionStarted = CanHandleIdle(owner) && !owner.Session.IsAuthenticated;
                         return transitionStarted;
                     }
                 }
@@ -166,12 +183,12 @@ namespace NekoLib.Navigation.Bootstrap
                         elapsedMilliseconds: (long)elapsed.TotalMilliseconds);
 
                     if (_navigateIdle == null)
-                        await NavigationService.ExpireIdleAsync(context, TryBeginTransition);
+                        await owner.ExpireIdleAsync(TryBeginTransition);
                     else if (TryBeginTransition())
                         await _navigateIdle();
 
                     if (_navigateIdle == null && transitionStarted &&
-                        !IsIdlePageCurrent(context))
+                        !owner.IsIdlePageCurrent())
                     {
                         EmitIdle(
                             NavigationTraceKind.IdleNavigationFailed,
@@ -199,7 +216,7 @@ namespace NekoLib.Navigation.Bootstrap
                 }
                 finally
                 {
-                    FinishIdleTick(context, interactionGeneration);
+                    FinishIdleTick(owner, interactionGeneration);
                 }
             };
 
@@ -216,21 +233,23 @@ namespace NekoLib.Navigation.Bootstrap
                 decision: "Configured");
         }
 
-        internal void NotifyUserInteraction(NavigationContext context)
+        internal void NotifyUserInteraction()
         {
+            var owner = _owner;
+            if (owner == null) return;
             if (_observer == null || Volatile.Read(ref _idleConfigured) == 0 ||
-                !CanHandleIdle(context))
+                !CanHandleIdle(owner))
                 return;
 
-            if (_dispatcher != null) _dispatcher.Invoke(() => RecordInteraction(context));
-            else RecordInteraction(context);
+            if (_dispatcher != null) _dispatcher.Invoke(() => RecordInteraction(owner));
+            else RecordInteraction(owner);
         }
 
-        private void RecordInteraction(NavigationContext context)
+        private void RecordInteraction(INavigationTimeoutOwner owner)
         {
             lock (_idleSync)
             {
-                if (!CanHandleIdle(context))
+                if (!CanHandleIdle(owner))
                     return;
 
                 _interactionGeneration++;
@@ -263,6 +282,25 @@ namespace NekoLib.Navigation.Bootstrap
             else StopIdleCore();
         }
 
+        // Posting avoids blocking a foreign dispatcher while the owner finishes a callback.
+        // Rollback during synchronous Start still uses StopIdle on the constructing thread.
+        internal Task StopIdleAsync()
+        {
+            if (_dispatcher == null || Volatile.Read(ref _idleStopped) != 0)
+            {
+                StopIdleCore();
+                return Task.CompletedTask;
+            }
+
+            var stopped = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            _dispatcher.BeginInvoke(() =>
+            {
+                try { StopIdleCore(); stopped.TrySetResult(true); }
+                catch (Exception error) { stopped.TrySetException(error); }
+            });
+            return stopped.Task;
+        }
+
         private void StopIdleCore()
         {
             Action? interactionHandler;
@@ -280,52 +318,48 @@ namespace NekoLib.Navigation.Bootstrap
                 _tickHandler = null;
             }
 
-            _sessionTimeout?.Dispose();
+            var cleanup = new NavigationCleanup();
+            if (_sessionTimeout != null)
+                cleanup.Attempt(_sessionTimeout.Dispose);
             _sessionTimeout = null;
 
             if (_observer != null && interactionHandler != null)
-            {
-                try { _observer.InteractionDetected -= interactionHandler; }
-                catch { }
-            }
+                cleanup.Attempt(() => _observer.InteractionDetected -= interactionHandler);
 
             if (tickHandler != null)
-            {
-                try { _timer.Tick -= tickHandler; }
-                catch { }
-            }
+                cleanup.Attempt(() => _timer.Tick -= tickHandler);
 
-            try { _timer.Stop(); }
-            catch { }
+            cleanup.Attempt(_timer.Stop);
 
             if (Volatile.Read(ref _idleConfigured) != 0)
             {
                 EmitIdle(
                     NavigationTraceKind.IdleDisposed,
-                    outcome: NavigationTraceOutcome.Succeeded,
-                    success: true,
-                    decision: "Disposed",
+                    outcome: cleanup.Succeeded ? NavigationTraceOutcome.Succeeded : NavigationTraceOutcome.Failed,
+                    success: cleanup.Succeeded,
+                    decision: cleanup.Succeeded ? "Disposed" : "Failed",
                     elapsedMilliseconds: (long)ElapsedSince(_configuredTimestamp).TotalMilliseconds);
             }
+            cleanup.ThrowIfFailed();
         }
 
-        private bool CanHandleIdle(NavigationContext context)
+        private bool CanHandleIdle(INavigationTimeoutOwner owner)
         {
             return Volatile.Read(ref _disposed) == 0 &&
                    Volatile.Read(ref _idleStopped) == 0 &&
-                   NavigationService.IsCurrentContext(context);
+                   owner.IsActive;
         }
 
         private bool CanContinueTick(
-            NavigationContext context,
+            INavigationTimeoutOwner owner,
             long interactionGeneration)
         {
-            return CanHandleIdle(context) &&
+            return CanHandleIdle(owner) &&
                    _interactionGeneration == interactionGeneration;
         }
 
         private void FinishIdleTick(
-            NavigationContext context,
+            INavigationTimeoutOwner owner,
             long interactionGeneration)
         {
             try
@@ -333,7 +367,7 @@ namespace NekoLib.Navigation.Bootstrap
                 lock (_idleSync)
                 {
                     _idleTickInProgress = 0;
-                    if (!CanHandleIdle(context))
+                    if (!CanHandleIdle(owner))
                         return;
 
                     if (_interactionGeneration == interactionGeneration)
@@ -366,22 +400,11 @@ namespace NekoLib.Navigation.Bootstrap
         /// so it is never skipped.
         /// </para>
         /// </summary>
-        private bool IsIdleStateSettled(NavigationContext context)
+        private bool IsIdleStateSettled(INavigationTimeoutOwner owner)
         {
             return _navigateIdle == null &&
-                   !context.Session.IsAuthenticated &&
-                   IsIdlePageCurrent(context);
-        }
-
-        private static bool IsIdlePageCurrent(
-            NavigationContext context)
-        {
-            var idle = IdlePageRules.Resolve(
-                context.Registry.AllDescriptors());
-            var current = NavigationService.Current;
-            return idle != null &&
-                   current != null &&
-                   idle.PageType.IsInstanceOfType(current);
+                   !owner.Session.IsAuthenticated &&
+                   owner.IsIdlePageCurrent();
         }
 
         public void Dispose()
@@ -396,16 +419,12 @@ namespace NekoLib.Navigation.Bootstrap
             if (Interlocked.Exchange(ref _disposed, 1) != 0)
                 return;
 
-            StopIdleCore();
-
-            try { _timer.Dispose(); }
-            catch { }
-
+            var cleanup = new NavigationCleanup();
+            cleanup.Attempt(StopIdleCore);
+            cleanup.Attempt(_timer.Dispose);
             if (_observer is IDisposable disposableObserver)
-            {
-                try { disposableObserver.Dispose(); }
-                catch { }
-            }
+                cleanup.Attempt(disposableObserver.Dispose);
+            cleanup.ThrowIfFailed();
         }
 
         private void EmitIdle(

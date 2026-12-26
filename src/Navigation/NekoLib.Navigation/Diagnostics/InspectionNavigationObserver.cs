@@ -30,7 +30,6 @@ namespace NekoLib.Navigation.Diagnostics
         private readonly NavigationEventHub _hub;
         private readonly NavigationContext? _context;
         private readonly IInspectionRecorder _debug;
-        private readonly bool _staticWired;
         private readonly List<IDisposable> _registrations =
             new List<IDisposable>(16);
         private readonly Dictionary<string, RequestMirror> _requests =
@@ -119,7 +118,7 @@ namespace NekoLib.Navigation.Diagnostics
             _hub = hub;
             _context = context;
             _debug = debug;
-            _staticWired = context != null;
+            _runtimeId = context?.Diagnostics.RuntimeId;
             _registryPages = context == null
                 ? new List<object>().AsReadOnly()
                 : CaptureRegistry(context);
@@ -138,13 +137,12 @@ namespace NekoLib.Navigation.Diagnostics
                 Wire();
                 RegisterProviders();
             }
-            catch
+            catch (Exception startupError)
             {
-                // Provider keys are unique process-wide. If any registration is
-                // rejected, remove everything installed by this instance and
-                // detach every event before propagating the deterministic error.
-                Unwire();
-                DisposeRegistrations();
+                var cleanup = new NavigationCleanup();
+                cleanup.Attempt(Unwire);
+                cleanup.Attempt(DisposeRegistrations);
+                cleanup.ThrowIfRollbackFailed(startupError);
                 throw;
             }
         }
@@ -202,16 +200,16 @@ namespace NekoLib.Navigation.Diagnostics
             _hub.NavigationLogged += OnLegacyNavigationLogged;
             _hub.GuardDenied += OnLegacyGuardDenied;
 
-            if (!_staticWired)
+            if (_context == null)
                 return;
 
-            _context!.Session.Changed += RefreshSessionMirror;
-            NavigationService.Navigating += OnFacadeNavigating;
-            NavigationService.CurrentChanged += OnCurrentChanged;
-            NavigationService.HistoryChanged += OnHistoryChanged;
-            NavigationService.OnFirstPageAttached += OnFirstPageAttached;
-            NavigationService.OnNoPageAttached += OnNoPageAttached;
-            NavigationService.OnNoPageVisible += OnNoPageVisible;
+            _context.Session.Changed += RefreshSessionMirror;
+            _context.Signals.Add(ref _context.Signals.Navigating, OnHostNavigating);
+            _context.Signals.Add(ref _context.Signals.CurrentChanged, OnCurrentChanged);
+            _context.Signals.Add(ref _context.Signals.HistoryChanged, OnHistoryChanged);
+            _context.Signals.Add(ref _context.Signals.OnFirstPageAttached, OnFirstPageAttached);
+            _context.Signals.Add(ref _context.Signals.OnNoPageAttached, OnNoPageAttached);
+            _context.Signals.Add(ref _context.Signals.OnNoPageVisible, OnNoPageVisible);
         }
 
         private void Unwire()
@@ -221,16 +219,16 @@ namespace NekoLib.Navigation.Diagnostics
             _hub.NavigationLogged -= OnLegacyNavigationLogged;
             _hub.GuardDenied -= OnLegacyGuardDenied;
 
-            if (!_staticWired)
+            if (_context == null)
                 return;
 
-            _context!.Session.Changed -= RefreshSessionMirror;
-            NavigationService.Navigating -= OnFacadeNavigating;
-            NavigationService.CurrentChanged -= OnCurrentChanged;
-            NavigationService.HistoryChanged -= OnHistoryChanged;
-            NavigationService.OnFirstPageAttached -= OnFirstPageAttached;
-            NavigationService.OnNoPageAttached -= OnNoPageAttached;
-            NavigationService.OnNoPageVisible -= OnNoPageVisible;
+            _context.Session.Changed -= RefreshSessionMirror;
+            _context.Signals.Remove(ref _context.Signals.Navigating, OnHostNavigating);
+            _context.Signals.Remove(ref _context.Signals.CurrentChanged, OnCurrentChanged);
+            _context.Signals.Remove(ref _context.Signals.HistoryChanged, OnHistoryChanged);
+            _context.Signals.Remove(ref _context.Signals.OnFirstPageAttached, OnFirstPageAttached);
+            _context.Signals.Remove(ref _context.Signals.OnNoPageAttached, OnNoPageAttached);
+            _context.Signals.Remove(ref _context.Signals.OnNoPageVisible, OnNoPageVisible);
         }
 
         private void RegisterProviders()
@@ -258,8 +256,10 @@ namespace NekoLib.Navigation.Diagnostics
         }
 
         private void Register(string key, Func<object> snapshot)
-            => _registrations.Add(
-                _debug.RegisterStateProvider(Module, key, snapshot));
+        {
+            var scopedKey = _context == null ? key : _context.BindingId.ToString("N") + "." + key;
+            _registrations.Add(_debug.RegisterStateProvider(Module, scopedKey, snapshot));
+        }
 
         // -----------------------------------------------------------------
         // Scalar trace
@@ -1023,14 +1023,12 @@ namespace NekoLib.Navigation.Diagnostics
         // events; providers never call the facade or inspect UI/history objects.
         // -----------------------------------------------------------------
 
-        private void OnFacadeNavigating(
-            IPageView? from,
-            Type toType,
-            NavigationArgs args)
+        private void OnHostNavigating(INavigationHost sender, NavigatingEventArgs args)
             => RefreshSessionMirror();
 
-        private void OnCurrentChanged(IPageView? page)
+        private void OnCurrentChanged(INavigationHost sender, NavigationPageEventArgs args)
         {
+            var page = args.Page;
             string? name = null;
             string? type = null;
 
@@ -1053,18 +1051,18 @@ namespace NekoLib.Navigation.Diagnostics
             }
 
             lock (_sync)
-                SetCurrent(type, name, DateTime.UtcNow);
+                SetCurrent(type, name, args.TimestampUtc);
 
             RefreshSessionMirror();
         }
 
-        private void OnHistoryChanged()
+        private void OnHistoryChanged(INavigationHost sender, NavigationHostEventArgs args)
         {
             RefreshHistoryMirror();
             RefreshSessionMirror();
         }
 
-        private void OnFirstPageAttached(IPageView page)
+        private void OnFirstPageAttached(INavigationHost sender, NavigationPageEventArgs args)
         {
             lock (_sync)
             {
@@ -1074,13 +1072,13 @@ namespace NekoLib.Navigation.Diagnostics
             }
         }
 
-        private void OnNoPageAttached()
+        private void OnNoPageAttached(INavigationHost sender, NavigationHostEventArgs args)
         {
             lock (_sync)
                 _attachedCount = 0;
         }
 
-        private void OnNoPageVisible()
+        private void OnNoPageVisible(INavigationHost sender, NavigationHostEventArgs args)
         {
             lock (_sync)
                 _visibleCount = 0;
@@ -1553,8 +1551,9 @@ namespace NekoLib.Navigation.Diagnostics
             {
             }
 
-            Unwire();
-            DisposeRegistrations();
+            var cleanup = new NavigationCleanup();
+            cleanup.Attempt(Unwire);
+            cleanup.Attempt(DisposeRegistrations);
 
             lock (_sync)
             {
@@ -1565,20 +1564,18 @@ namespace NekoLib.Navigation.Diagnostics
                 _surfaces.Clear();
                 _timedOutRequests.Clear();
             }
+            cleanup.ThrowIfFailed();
         }
 
         private void DisposeRegistrations()
         {
+            var cleanup = new NavigationCleanup();
             for (var i = _registrations.Count - 1; i >= 0; i--)
             {
-                try { _registrations[i].Dispose(); }
-                catch
-                {
-                    // Continue releasing remaining registrations. Diagnostics
-                    // teardown must never prevent application shutdown.
-                }
+                var registration = _registrations[i];
+                cleanup.Attempt(registration.Dispose);
             }
-
+            cleanup.ThrowIfFailed();
             _registrations.Clear();
         }
 

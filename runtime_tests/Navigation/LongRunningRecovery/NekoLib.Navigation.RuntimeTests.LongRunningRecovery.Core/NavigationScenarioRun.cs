@@ -202,8 +202,10 @@ namespace NekoLib.Navigation.RuntimeTests.LongRunningRecovery
                     ex.GetType().Name + ": " + ex.Message);
             }
 
-            context.State.ForceCollection();
+            await context.CollectReleasedPagesAsync();
 
+            if (context.State.AlivePageCount != 0)
+                _cleanupProblems.Add(context.State.AlivePageCount + " scenario page probe(s) remained alive after shutdown");
             if (context.State.AttachedPageCount != 0)
                 _cleanupProblems.Add(context.State.AttachedPageCount + " scenario page(s) remained attached");
             if (context.State.VisiblePageCount != 0)
@@ -327,7 +329,8 @@ namespace NekoLib.Navigation.RuntimeTests.LongRunningRecovery
 
     internal sealed class NavigationRunContext
     {
-        private NavigationContext? _navigationContext;
+        private NavigationHost? _navigationHost;
+        public NavigationHost Host => _navigationHost ?? throw new InvalidOperationException("Navigation is not mounted.");
         private WeakReference? _lastHandlerOwner;
 
         public NavigationRunContext(
@@ -362,7 +365,7 @@ namespace NekoLib.Navigation.RuntimeTests.LongRunningRecovery
         public ResourceSampler Sampler { get; }
         public CancellationToken Ct { get; }
         public readonly SemaphoreSlim Exclusive = new SemaphoreSlim(1, 1);
-        public bool Mounted => _navigationContext != null;
+        public bool Mounted => _navigationHost != null;
 
         public async Task ExclusiveAsync(Func<Task> action)
         {
@@ -375,7 +378,7 @@ namespace NekoLib.Navigation.RuntimeTests.LongRunningRecovery
         {
             if (Mounted) throw new InvalidOperationException("Navigation is already mounted.");
             ScenarioStateSlot.Install(State);
-            _navigationContext = Platform.Start(State, Inspection, Options);
+            _navigationHost = Platform.Start(State, Inspection, Options);
             AttachObservers();
             _lastHandlerOwner = AttachEphemeralStaticHandler();
             return CompletedTask;
@@ -384,8 +387,8 @@ namespace NekoLib.Navigation.RuntimeTests.LongRunningRecovery
         public async Task ShutdownAsync()
         {
             if (!Mounted) return;
-            try { await NavigationService.Shutdown(); }
-            finally { _navigationContext = null; }
+            await Host.Shutdown();
+            _navigationHost = null;
         }
 
         public async Task RestartAsync()
@@ -396,8 +399,8 @@ namespace NekoLib.Navigation.RuntimeTests.LongRunningRecovery
 
         private void AttachObservers()
         {
-            NavigationService.NavigationFailed += (_, __, ___) => State.NavigationFailureObserved();
-            NavigationService.Events.GuardDenied += _ => State.GuardDeniedObserved();
+            Host.NavigationFailed += (_, __) => State.NavigationFailureObserved();
+            Host.Events.GuardDenied += _ => State.GuardDeniedObserved();
         }
 
         private static WeakReference AttachEphemeralStaticHandler()
@@ -405,6 +408,19 @@ namespace NekoLib.Navigation.RuntimeTests.LongRunningRecovery
             HandlerOwner owner = new HandlerOwner();
             NavigationService.CurrentChanged += owner.OnCurrentChanged;
             return new WeakReference(owner);
+        }
+
+        public async Task CollectReleasedPagesAsync(WeakReference? page = null)
+        {
+            bool HasLivePages() => page?.IsAlive ?? (State.AlivePageCount != 0);
+            for (int attempt = 0; attempt < 5 && HasLivePages(); attempt++)
+            {
+                // A detached WPF view can remain rooted until its pending Unloaded event runs.
+                await Platform.YieldUiAsync();
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
+                GC.Collect();
+            }
         }
 
         public bool LastHandlerOwnerCollected()
@@ -421,13 +437,13 @@ namespace NekoLib.Navigation.RuntimeTests.LongRunningRecovery
 
         public async Task<Exception?> NavigateSuccessAsync(Type target)
         {
-            Exception? error = await ExecuteRequestAsync(() => NavigationService.SwitchPage(target), false);
+            Exception? error = await ExecuteRequestAsync(() => Host.SwitchPage(target), false);
             if (error != null) throw new CheckFailure("navigation to " + target.Name + " failed: " + error.Message);
             return null;
         }
 
         public Task<Exception?> NavigateExpectedFailureAsync(Type target) =>
-            ExecuteRequestAsync(() => NavigationService.SwitchPage(target), true);
+            ExecuteRequestAsync(() => Host.SwitchPage(target), true);
 
         public async Task<Exception?> ExecuteRequestAsync(Func<Task> request, bool expectedFailure)
         {
@@ -449,17 +465,11 @@ namespace NekoLib.Navigation.RuntimeTests.LongRunningRecovery
             }
 
             IReadOnlyList<InspectionOperation> operations = Inspection.GetOperations();
-            int started = operations.Count(item =>
-                item.Module == "Navigation" && item.Operation == "NavigationStarted");
-            int terminals = operations.Count(item =>
-                item.Module == "Navigation" && IsRequestTerminal(item.Operation));
-
-            if (started != 1 || terminals != 1)
+            if (!HasSingleApiRequest(operations))
             {
                 Counters.UnexpectedFailure();
-                throw new CheckFailure(
-                    "one API request must produce one start and one terminal; observed " +
-                    started + " start(s) and " + terminals + " terminal(s)");
+                throw new CheckFailure("Expected one API start and its matching terminal. Observed: " +
+                    string.Join(" | ", operations.Where(IsRequestBoundary)));
             }
 
             if (expectedFailure) Counters.ExpectedFailure();
@@ -468,6 +478,43 @@ namespace NekoLib.Navigation.RuntimeTests.LongRunningRecovery
 
             return error;
         }
+
+        internal static bool HasSingleApiRequest(IReadOnlyList<InspectionOperation> operations)
+        {
+            string? runtime = null;
+            string? request = null;
+            string? trigger = null;
+            bool completed = false;
+            foreach (var item in operations.Where(IsRequestBoundary))
+            {
+                // Inspection exposes these scalar fields on the public, anonymous operation payload.
+                string? Field(string name) =>
+                    item.Payload?.GetType().GetProperty(name)?.GetValue(item.Payload) as string;
+                var source = Field("trigger");
+                var runtimeId = Field("runtimeId");
+                var requestId = Field("requestId");
+                if (string.IsNullOrEmpty(runtimeId) || string.IsNullOrEmpty(requestId)) return false;
+                if (source == "Idle") continue; // The timer can finish an unrelated request inside this window.
+                if (source != "Navigate" && source != "Back") return false;
+
+                if (item.Operation == "NavigationStarted")
+                {
+                    if (request != null) return false;
+                    runtime = runtimeId;
+                    request = requestId;
+                    trigger = source;
+                }
+                else
+                {
+                    if (completed || request != requestId || runtime != runtimeId || trigger != source) return false;
+                    completed = true;
+                }
+            }
+            return completed;
+        }
+
+        private static bool IsRequestBoundary(InspectionOperation item) =>
+            item.Module == "Navigation" && (item.Operation == "NavigationStarted" || IsRequestTerminal(item.Operation));
 
         private static bool IsRequestTerminal(string operation) =>
             operation == "Navigated" ||
@@ -490,7 +537,7 @@ namespace NekoLib.Navigation.RuntimeTests.LongRunningRecovery
 
         private sealed class HandlerOwner
         {
-            public void OnCurrentChanged(NekoLib.Navigation.Contracts.Pages.IPageView? page) { }
+            public void OnCurrentChanged(INavigationHost sender, NavigationPageEventArgs args) { }
         }
     }
 }

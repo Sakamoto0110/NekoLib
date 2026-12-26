@@ -1,0 +1,8 @@
+<FileList>
+  <File Reference="NekoLib.Navigation.Wpf.Design.dll">
+    <ToolboxItems UIFramework="WPF" VSCategory="NekoLib Navigation" BlendCategory="NekoLib Navigation">
+      <Item Type="NekoLib.Navigation.Wpf.Design.NavigationPanel" />
+      <Item Type="NekoLib.Navigation.Wpf.Design.LoadingMask" />
+    </ToolboxItems>
+  </File>
+</FileList>

@@ -1,0 +1,2 @@
+# These projects produce the pilot packages. Build outputs remain ignored.
+!Packages/

@@ -6,9 +6,9 @@
 
 **Owner:** Navigation WPF adapter
 
-**OS / target:** Windows, `net9.0-windows`
+**OS / target:** Windows, `net481` and `net9.0-windows`
 
-**Prerequisites:** .NET 9 SDK and Desktop Runtime; interactive desktop session
+**Prerequisites:** An interactive Windows desktop, .NET Framework 4.8.1 and the .NET 9 SDK and Desktop Runtime.
 
 **Last verification:** 2026-08-04 at `7e26b87` — steps 1, 2, 3, 5, 6 and 7
 driven by hand and passing. The guarded-page check in the procedure at that
@@ -30,8 +30,11 @@ dotnet build runtime_tests/Navigation/WpfSmoke/NekoLib.Navigation.RuntimeTests.W
 ## Launch
 
 ```powershell
-dotnet run --project runtime_tests/Navigation/WpfSmoke/NekoLib.Navigation.RuntimeTests.WpfSmoke/NekoLib.Navigation.RuntimeTests.WpfSmoke.csproj
+dotnet run --project runtime_tests/Navigation/WpfSmoke/NekoLib.Navigation.RuntimeTests.WpfSmoke/NekoLib.Navigation.RuntimeTests.WpfSmoke.csproj -f net481
+dotnet run --project runtime_tests/Navigation/WpfSmoke/NekoLib.Navigation.RuntimeTests.WpfSmoke/NekoLib.Navigation.RuntimeTests.WpfSmoke.csproj -f net9.0-windows
 ```
+
+Run the procedure on each target. Close the window only after observing the last shutdown result. A shutdown failure must remain visible and prevent remount.
 
 ## Procedure and expected result
 

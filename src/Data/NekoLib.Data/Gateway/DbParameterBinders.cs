@@ -162,6 +162,16 @@ namespace NekoLib.Data.Internal.Gateway
             bool includeName)
         {
             DbParameter parameter = command.CreateParameter();
+            Configure(parameter, parameterName, value, includeName);
+            return parameter;
+        }
+
+        internal static void Configure(
+            DbParameter parameter,
+            string parameterName,
+            object? value,
+            bool includeName)
+        {
             if (includeName)
                 parameter.ParameterName = parameterName;
 
@@ -169,7 +179,7 @@ namespace NekoLib.Data.Internal.Gateway
             if (specification == null)
             {
                 parameter.Value = value ?? DBNull.Value;
-                return parameter;
+                return;
             }
 
             specification.Validate(parameterName);
@@ -183,7 +193,6 @@ namespace NekoLib.Data.Internal.Gateway
                 parameter.Scale = specification.Scale.Value;
             parameter.Direction = specification.Direction;
             parameter.Value = specification.Value ?? DBNull.Value;
-            return parameter;
         }
     }
 }

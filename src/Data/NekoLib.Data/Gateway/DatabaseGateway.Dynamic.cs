@@ -448,9 +448,9 @@ namespace NekoLib.Data.Gateway
                     ApplyCommandPolicy(cmd, dbq.CommandPolicy);
                     if(session?.Transaction != null)
                         cmd.Transaction = session.Transaction;
-                    Dictionary<string, object?> effectiveParameters =
+                    Dictionary<string, object?>? effectiveParameters =
                         await PrepareLogicalParametersAsync(
-                            cmd,
+                            cmd.Connection,
                             dbq.Parameters,
                             dbq.LogicalParameters,
                             session,

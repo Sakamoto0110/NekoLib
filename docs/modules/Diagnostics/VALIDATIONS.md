@@ -250,3 +250,38 @@ audit, package record, or external review remains the detailed owner.
 **Gaps:** The supplied-writer test writes a fixture artifact. Actual native dump formats, every native dump level, WER dialogs, long-duration behavior and deployment access controls keep their separate qualification requirements.
 
 **Supersedes:** earlier focused coverage for default dump configuration and writer capture, for this source only
+
+## DIAG-VALEVID-20261128-001
+
+**Requirement IDs:** `DIAG-VALREQ-011`
+
+**Version:** Local NekoLib `2.0.0` release packages
+
+**Commit:** `8f3184371148d70fe65736f74718adef05059fc7`
+
+**Tree state:** External package consumers used the staged 2.0.0 archives. Each deployed NekoLib DLL matched its NuGet entry byte for byte. The test used the writer installed by `UseMiniDump()`.
+
+**Environment:** Windows x64, Release, SDK 10.0.403. A separate bounded WSL 2 memory filesystem provided each destination through a Windows UNC path.
+
+**Targets:** `net481` and `net9.0-windows`
+
+**Command or scenario:** One disposable Windows child per target and capacity. Each child reported a synthetic incident with `CrashDumpLevel.WithDataSegs`. The control had a 64 MiB volume. The failure case had a 256 KiB volume. A read-only observer opened the empty dump before writing and kept its descriptor through the writer's return to identify the same file after unlink.
+
+**Execution:** automated
+
+**Evidence level:** automated-runtime
+
+**Result:** PASS
+
+**Artifacts:** `artifacts/diag011-8f31843-mx0slmgp/matrix.json` indexes all four receipts, deployed DLL hashes and package hashes. Each case directory contains the writer return, filesystem observations and bundle event. The launcher, observer and consumer source are alongside the matrix.
+
+**Observed:** Both constrained runs reached zero free blocks. Each partial dump held a native `MDMP` header and 258,048 allocated bytes. The observer saw data while the file still had a name, then saw the same file with zero links after the packaged writer returned `false`. Windows enumeration at `CrashBundleWritten` found `crash.txt` and no `crash.dmp`. The event reported `DumpWritten == false`. The path was still absent after exit. Each healthy control returned `true`, reported `DumpWritten == true`, and retained its named dump. All four children exited 0.
+
+| Target | Control dump length | Partial logical length | Partial allocated bytes | Dump present at failure event |
+|---|---:|---:|---:|---|
+| `net481` | 9,114,532 bytes | 282,624 bytes | 258,048 | No |
+| `net9.0-windows` | 1,571,224 bytes | 290,816 bytes | 258,048 | No |
+
+**Gaps:** This run covers capacity exhaustion during native writing. The existing human dump inspections on both target families and the earlier level, fallback and disabled-dump checks supply the rest of DIAG-011. The Diagnostics source tree matched across those package baselines (`2150c47f6772a0d9ee8bf2b128ecdf0e05943ead`).
+
+**Supersedes:** The open mid-write cleanup question in the 2.0.0 qualification for `8f31843`. The earlier invalid-destination result remains evidence of failure before native writing.

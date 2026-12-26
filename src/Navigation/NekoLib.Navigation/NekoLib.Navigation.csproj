@@ -15,7 +15,7 @@
 		<IsPackable>true</IsPackable>
 		<PackageId>NekoLib.Navigation</PackageId>
 		<Title>NekoLib Navigation</Title>
-		<Description>Deterministic page lifecycle, history, guards, sessions, idle behavior and overlays for single-window desktop applications.</Description>
+		<Description>Deterministic page lifecycle, history, guards, sessions, idle behavior and overlays for independent desktop navigation hosts.</Description>
 		<PackageTags>nekolib;navigation;kiosk;pos;desktop</PackageTags>
 
 		<!-- Identity -->

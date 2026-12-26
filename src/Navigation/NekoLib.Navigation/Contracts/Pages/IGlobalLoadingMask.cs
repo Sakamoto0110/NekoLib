@@ -2,8 +2,9 @@
 namespace NekoLib.Navigation.Contracts.Pages
 {
     /// <summary>
-    /// Identifies the global loading overlay selected by bootstrap. At most one
-    /// instance is opened around navigation load work.
+    /// Marks a loading mask as a candidate for automatic global selection.
+    /// Each host chooses from the final registrations at startup. With no explicit choice,
+    /// zero custom candidates use the adapter default and multiple candidates fail startup.
     /// </summary>
-    public interface IGlobalLoadingMask : IPageOverlay { }
+    public interface IGlobalLoadingMask : ILoadingMask { }
 }

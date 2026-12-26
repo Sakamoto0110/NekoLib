@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFrameworks>net481;net9.0-windows</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <DefineConstants>$(DefineConstants);WPF</DefineConstants>
+    <RestoreSources Condition="'$(RestoreSources)' == ''">$(MSBuildThisFileDirectory)../../../../../artifacts/local-feed</RestoreSources>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(UseGeneratedCatalog)' == 'true'">
+    <DefineConstants>$(DefineConstants);GENERATED_CATALOG</DefineConstants>
+    <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(UseGeneratedCatalog)' == 'true'">
+    <PackageReference Include="NekoLib.Navigation.Generators" Version="[$(CandidateVersion)]" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="NekoLib.Navigation.Wpf.Design" Version="[$(CandidateVersion)]" />
+    <Compile Include="../Program.cs" Link="Program.cs" />
+  </ItemGroup>
+</Project>

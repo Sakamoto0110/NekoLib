@@ -58,9 +58,9 @@ fault kinds it can dispatch, the prerequisites to report, and anything it
 adopts. Arguments support the tokens `{seed}`, `{artifacts}`, `{campaignId}`,
 `{workerId}`, `{schedule}`, `{duration}` and `{durationSeconds}`.
 
-Six entries are registered today. The three E3-NAV entries are disabled by
+Seven entries are registered. The four E3-NAV entries are disabled by
 default because their native hosts require an interactive Windows desktop,
-which campaign preflight cannot prove. Their standalone qualifying smokes pass:
+which campaign preflight cannot prove.
 
 | Id | What it is |
 |---|---|
@@ -69,6 +69,7 @@ which campaign preflight cannot prove. Their standalone qualifying smokes pass:
 | `Data-FarmDatabase-SQLite` | the existing FarmDatabase simulation, headless; owns no faults and accepts no schedule |
 | `E3-NAV-winforms-net481` | Opt-in WinForms `net481` Navigation worker; owns 14 scenario-local fault kinds |
 | `E3-NAV-winforms-net9.0` | Opt-in WinForms `net9.0-windows` Navigation worker; owns 14 scenario-local fault kinds |
+| `E3-NAV-wpf-net481` | Opt-in WPF `net481` Navigation worker; owns 14 scenario-local fault kinds |
 | `E3-NAV-wpf-net9.0` | Opt-in WPF `net9.0-windows` Navigation worker; owns 14 scenario-local fault kinds |
 
 ## Usage

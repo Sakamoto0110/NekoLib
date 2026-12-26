@@ -188,17 +188,6 @@ namespace NekoLib.Navigation.RuntimeTests.LongRunningRecovery
         public long AttachedPageCount => _types.Values.Sum(metrics => metrics.Attached);
         public long VisiblePageCount => _types.Values.Sum(metrics => metrics.Visible);
 
-        public void ForceCollection()
-        {
-            for (int i = 0; i < 3; i++)
-            {
-                GC.Collect();
-                GC.WaitForPendingFinalizers();
-                GC.Collect();
-                if (AlivePageCount == 0) break;
-                Thread.Sleep(20);
-            }
-        }
     }
 
     public sealed class PageTypeMetrics

@@ -142,9 +142,13 @@ namespace NekoLib.Data.Query
             Column = column;
             SemanticType = semanticType ?? value?.GetType();
             PromotionRule = promotionRule;
-            List<TypeDecayRule> decaySnapshot = decayRules == null
-                ? new List<TypeDecayRule>()
-                : new List<TypeDecayRule>(decayRules);
+            if (decayRules == null || decayRules is IReadOnlyCollection<TypeDecayRule> { Count: 0 })
+            {
+                DecayRules = Array.Empty<TypeDecayRule>();
+                return;
+            }
+
+            var decaySnapshot = new List<TypeDecayRule>(decayRules);
             DecayRules = new ReadOnlyCollection<TypeDecayRule>(decaySnapshot);
             DecayRule = decaySnapshot.Count == 0 ? null : decaySnapshot[0];
         }
@@ -180,6 +184,9 @@ namespace NekoLib.Data.Query
 
         internal LogicalParameter WithValue(object? value)
         {
+            if (ReferenceEquals(value, Value))
+                return this;
+
             return new LogicalParameter(
                 Name,
                 value,
@@ -193,13 +200,13 @@ namespace NekoLib.Data.Query
 
     internal sealed class PendingLogicalValue
     {
-        public PendingLogicalValue(object? value, LogicalParameterOptions options)
+        public PendingLogicalValue(object? value, LogicalParameterOptions? options)
         {
             Value = value;
             Options = options;
         }
 
         public object? Value { get; }
-        public LogicalParameterOptions Options { get; }
+        public LogicalParameterOptions? Options { get; }
     }
 }

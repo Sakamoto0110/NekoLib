@@ -48,7 +48,7 @@ namespace NekoLib.Navigation.Tests.Unit
             {
                 var error = Assert.Throws<InvalidOperationException>(read);
                 Assert.Contains("PageNavBootstrap.Start()", error.Message);
-                Assert.Contains("await NavigationService.Shutdown()", error.Message);
+                Assert.Contains("not mounted", error.Message);
                 Assert.DoesNotContain("UseContext", error.Message);
             }
         }
@@ -63,7 +63,6 @@ namespace NekoLib.Navigation.Tests.Unit
             var created = 0;
             var bootstrap = PageNavBootstrap.Use<TrackingPlatformAdapter>(new object())
                 .UseInteractionObserver(() => { created++; return replacement; });
-            var adapter = TrackingPlatformAdapter.LastCreated;
             if (failStartup)
                 bootstrap.ConfigureServices((_, __) => throw new InvalidOperationException("startup failed"));
             try
@@ -72,13 +71,13 @@ namespace NekoLib.Navigation.Tests.Unit
                 else
                 {
                     var context = bootstrap.Start();
-                    Assert.Same(replacement, context.Services.Get<IInteractionObserverService>());
+                    Assert.Same(replacement, context.Entry.Context.Services.Get<IInteractionObserverService>());
                     await NavigationService.Shutdown();
                 }
                 Assert.Equal(1, created);
                 Assert.True(replacement.IsDisposed);
                 // The unused platform observer was never acquired or owned.
-                Assert.False(adapter.Observer.IsDisposed);
+                Assert.False(TrackingPlatformAdapter.LastCreated.Observer.IsDisposed);
             }
             finally { await NavigationService.Shutdown(); }
         }
@@ -157,7 +156,7 @@ namespace NekoLib.Navigation.Tests.Unit
                 navigations++;
                 return Task.CompletedTask;
             });
-            NavigationService.UseContext(fixture.Context, null, lifetime);
+            fixture.Mount(lifetime);
 
             try
             {
@@ -168,7 +167,7 @@ namespace NekoLib.Navigation.Tests.Unit
                     if (e.Kind == NavigationTraceKind.IdleConfigured)
                         configured = e;
                 };
-                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(intervalMilliseconds), fixture.Context);
+                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(intervalMilliseconds), fixture.Entry);
                 fixture.Context.Session.SignIn("operator");
 
                 Assert.Equal(intervalMilliseconds, configured.IdleIntervalMilliseconds);
@@ -195,11 +194,11 @@ namespace NekoLib.Navigation.Tests.Unit
             var fixture = RuntimeTestFixture.Build<StubIdle>();
             var timer = new TrackingTimer();
             var lifetime = timer.CreateLifetime(new TrackingObserver(), () => Task.CompletedTask);
-            NavigationService.UseContext(fixture.Context, null, lifetime);
+            fixture.Mount(lifetime);
 
             try
             {
-                lifetime.ConfigureIdle(TimeSpan.FromTicks(1), fixture.Context);
+                lifetime.ConfigureIdle(TimeSpan.FromTicks(1), fixture.Entry);
                 fixture.Context.Session.SignIn("operator");
 
                 Assert.Equal(1, timer.IntervalMilliseconds);
@@ -222,12 +221,11 @@ namespace NekoLib.Navigation.Tests.Unit
             var bootstrap = PageNavBootstrap
                 .Use<TrackingPlatformAdapter>(new object())
                 .UseIdleTimeout(1_000);
-            var adapter = TrackingPlatformAdapter.LastCreated;
 
             try
             {
                 bootstrap.Start();
-
+                var adapter = TrackingPlatformAdapter.LastCreated;
                 Assert.True(adapter.Timer.IsStarted);
                 Assert.Equal(1, adapter.Timer.SubscriberCount);
                 Assert.Equal(1, adapter.Observer.SubscriberCount);
@@ -246,28 +244,27 @@ namespace NekoLib.Navigation.Tests.Unit
         }
 
         [Fact]
-        public async Task Start_WhenFacadeAlreadyMounted_DisposesRejectedBootstrapResources()
+        public async Task Start_SameSurfaceAlreadyMounted_RejectsBeforeAllocatingResources()
         {
             await NavigationService.Shutdown();
-            var first = PageNavBootstrap.Use<TrackingPlatformAdapter>(new object());
+            var surface = new object();
+            var first = PageNavBootstrap.Use<TrackingPlatformAdapter>(surface);
             first.Start();
 
             try
             {
+                var firstAdapter = TrackingPlatformAdapter.LastCreated;
                 var second = PageNavBootstrap
-                    .Use<TrackingPlatformAdapter>(new object())
+                    .Use<TrackingPlatformAdapter>(surface)
                     .UseIdleTimeout(1_000);
-                var rejectedAdapter = TrackingPlatformAdapter.LastCreated;
 
                 var error = Assert.Throws<InvalidOperationException>(() => second.Start());
-                Assert.Contains("NavigationService.Shutdown()", error.Message);
-                Assert.Contains("PageNavBootstrap.Start()", error.Message);
+                Assert.Contains("already mounted", error.Message);
                 Assert.DoesNotContain("UseContext", error.Message);
 
-                Assert.True(rejectedAdapter.Timer.IsDisposed);
-                Assert.True(rejectedAdapter.Observer.IsDisposed);
-                Assert.Equal(0, rejectedAdapter.Timer.SubscriberCount);
-                Assert.Equal(0, rejectedAdapter.Observer.SubscriberCount);
+                Assert.Same(firstAdapter, TrackingPlatformAdapter.LastCreated);
+                Assert.False(firstAdapter.Timer.IsDisposed);
+                Assert.False(firstAdapter.Observer.IsDisposed);
             }
             finally
             {
@@ -283,9 +280,9 @@ namespace NekoLib.Navigation.Tests.Unit
                 .Use<TrackingPlatformAdapter>(new object())
                 .ConfigureServices((_, __) =>
                     throw new InvalidOperationException("configuration failed"));
-            var adapter = TrackingPlatformAdapter.LastCreated;
 
             Assert.Throws<InvalidOperationException>(() => bootstrap.Start());
+            var adapter = TrackingPlatformAdapter.LastCreated;
 
             Assert.True(adapter.Timer.IsDisposed);
             Assert.True(adapter.Observer.IsDisposed);
@@ -294,31 +291,14 @@ namespace NekoLib.Navigation.Tests.Unit
         }
 
         [Fact]
-        public async Task UseContext_DoubleMount_DisposesBothIncomingHandlesEvenWhenOneThrows()
+        public void Cleanup_DisposesBothIncomingHandlesEvenWhenOneThrows()
         {
-            await NavigationService.Shutdown();
-            var mounted = RuntimeTestFixture.Build<StubIdle>();
-            var rejected = RuntimeTestFixture.Build<StubIdle>();
-            NavigationService.UseContext(mounted.Context);
-
             var throwingObserver = new ThrowingDisposable();
             var lifetime = new TrackingDisposable();
-
-            try
-            {
-                Assert.Throws<InvalidOperationException>(
-                    () => NavigationService.UseContext(
-                        rejected.Context,
-                        throwingObserver,
-                        lifetime));
-
-                Assert.Equal(1, throwingObserver.DisposeCalls);
-                Assert.Equal(1, lifetime.DisposeCalls);
-            }
-            finally
-            {
-                await NavigationService.Shutdown();
-            }
+            var combined = NavigationObservationLifetime.Combine(lifetime, throwingObserver);
+            Assert.Throws<InvalidOperationException>(combined.Dispose);
+            Assert.Equal(1, throwingObserver.DisposeCalls);
+            Assert.Equal(1, lifetime.DisposeCalls);
         }
 
         // NAV-001: the tick validated the interaction generation again *after*
@@ -332,7 +312,7 @@ namespace NekoLib.Navigation.Tests.Unit
         {
             await NavigationService.Shutdown();
             var fixture = RuntimeTestFixture.Build<StubIdle>();
-            NavigationService.UseContext(fixture.Context);
+            fixture.Mount();
 
             var timer = new TrackingTimer();
             var observer = new TrackingObserver();
@@ -342,7 +322,7 @@ namespace NekoLib.Navigation.Tests.Unit
 
             try
             {
-                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(1_000), fixture.Context);
+                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(1_000), fixture.Entry);
                 fixture.Context.Session.SignIn("operator");
 
                 // The application reacts to sign-out by touching its UI, which the
@@ -370,7 +350,7 @@ namespace NekoLib.Navigation.Tests.Unit
         {
             await NavigationService.Shutdown();
             var fixture = RuntimeTestFixture.Build<StubIdle>();
-            NavigationService.UseContext(fixture.Context);
+            fixture.Mount();
 
             var timer = new TrackingTimer();
             var observer = new TrackingObserver();
@@ -380,7 +360,7 @@ namespace NekoLib.Navigation.Tests.Unit
 
             try
             {
-                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(1_000), fixture.Context);
+                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(1_000), fixture.Entry);
                 fixture.Context.Session.SignIn("operator");
 
                 // IdleElapsed is emitted after the tick starts and before the
@@ -409,7 +389,7 @@ namespace NekoLib.Navigation.Tests.Unit
         {
             await NavigationService.Shutdown();
             var fixture = RuntimeTestFixture.Build<StubIdle>();
-            NavigationService.UseContext(fixture.Context);
+            fixture.Mount();
 
             var timer = new TrackingTimer();
             var observer = new TrackingObserver();
@@ -420,7 +400,7 @@ namespace NekoLib.Navigation.Tests.Unit
 
             try
             {
-                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(1_000), fixture.Context);
+                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(1_000), fixture.Entry);
 
                 // Admission must still yield to teardown, which the relaxed
                 // post-sign-out check keeps revalidating.
@@ -445,7 +425,7 @@ namespace NekoLib.Navigation.Tests.Unit
         {
             await NavigationService.Shutdown();
             var fixture = RuntimeTestFixture.Build<StubIdle>();
-            NavigationService.UseContext(fixture.Context);
+            fixture.Mount();
 
             var timer = new TrackingTimer();
             var observer = new TrackingObserver();
@@ -454,7 +434,7 @@ namespace NekoLib.Navigation.Tests.Unit
 
             try
             {
-                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(1_000), fixture.Context);
+                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(1_000), fixture.Entry);
                 var startCallsBeforeTick = timer.StartCalls;
 
                 timer.RaiseTick();
@@ -474,7 +454,7 @@ namespace NekoLib.Navigation.Tests.Unit
         {
             await NavigationService.Shutdown();
             var fixture = RuntimeTestFixture.Build<StubIdle>();
-            NavigationService.UseContext(fixture.Context);
+            fixture.Mount();
 
             var timer = new TrackingTimer();
             var observer = new TrackingObserver();
@@ -483,7 +463,7 @@ namespace NekoLib.Navigation.Tests.Unit
 
             try
             {
-                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(1_000), fixture.Context);
+                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(1_000), fixture.Entry);
                 lifetime.StopIdle();
                 var startCallsAfterStop = timer.StartCalls;
 
@@ -504,7 +484,7 @@ namespace NekoLib.Navigation.Tests.Unit
         {
             await NavigationService.Shutdown();
             var fixture = RuntimeTestFixture.Build<StubIdle>();
-            NavigationService.UseContext(fixture.Context);
+            fixture.Mount();
 
             var timer = new TrackingTimer();
             var observer = new TrackingObserver();
@@ -514,15 +494,15 @@ namespace NekoLib.Navigation.Tests.Unit
             var lifetime = timer.CreateLifetime(observer);
 
             var navigations = 0;
-            NavigationService.Navigated += (_, __, ___) => navigations++;
+            NavigationService.Navigated += (_, _) => navigations++;
 
             try
             {
-                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(1_000), fixture.Context);
+                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(1_000), fixture.Entry);
 
                 timer.RaiseTick();
                 await Task.Yield();
-                Assert.IsType<StubIdle>(NavigationService.Current);
+                Assert.IsType<StubIdle>(NavigationService.CurrentPage);
                 var navigationsAfterFirstTick = navigations;
                 Assert.True(navigationsAfterFirstTick > 0);
 
@@ -548,7 +528,7 @@ namespace NekoLib.Navigation.Tests.Unit
             var fixture = RuntimeTestFixture.Build<StubIdle>();
             var traces = new List<NavigationTraceEvent>();
             fixture.Context.Events.NavigationTrace += traces.Add;
-            NavigationService.UseContext(fixture.Context);
+            fixture.Mount();
 
             var timer = new TrackingTimer();
             var observer = new TrackingObserver();
@@ -557,7 +537,7 @@ namespace NekoLib.Navigation.Tests.Unit
 
             try
             {
-                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(1_234), fixture.Context);
+                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(1_234), fixture.Entry);
                 observer.RaiseInteraction();
                 timer.RaiseTick();
                 lifetime.StopIdle();
@@ -600,17 +580,18 @@ namespace NekoLib.Navigation.Tests.Unit
         }
 
         [Fact]
-        public void ConfigureIdle_WithoutInteractionObserver_EmitsUnavailable()
+        public async Task ConfigureIdle_WithoutInteractionObserver_EmitsUnavailable()
         {
             var fixture = RuntimeTestFixture.Build<StubIdle>();
             var traces = new List<NavigationTraceEvent>();
             fixture.Context.Events.NavigationTrace += traces.Add;
             var timer = new TrackingTimer();
             var lifetime = new NavigationBootstrapLifetime(null, timer);
+            var mounted = fixture.Mount(lifetime);
 
             try
             {
-                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(900), fixture.Context);
+                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(900), fixture.Entry);
 
                 var configured = Assert.Single(
                     traces.Where(
@@ -624,7 +605,7 @@ namespace NekoLib.Navigation.Tests.Unit
             }
             finally
             {
-                lifetime.Dispose();
+                await mounted.Shutdown();
             }
         }
 
@@ -635,7 +616,7 @@ namespace NekoLib.Navigation.Tests.Unit
             var fixture = RuntimeTestFixture.Build<StubIdle>();
             var traces = new List<NavigationTraceEvent>();
             fixture.Context.Events.NavigationTrace += traces.Add;
-            NavigationService.UseContext(fixture.Context);
+            fixture.Mount();
 
             var navigation = new TaskCompletionSource<bool>(
                 TaskCreationOptions.RunContinuationsAsynchronously);
@@ -646,7 +627,7 @@ namespace NekoLib.Navigation.Tests.Unit
 
             try
             {
-                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(500), fixture.Context);
+                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(500), fixture.Entry);
                 timer.RaiseTick();
                 lifetime.StopIdle();
                 navigation.TrySetException(
@@ -681,7 +662,7 @@ namespace NekoLib.Navigation.Tests.Unit
             var fixture = RuntimeTestFixture.Build<StubIdle>();
             var traces = new List<NavigationTraceEvent>();
             fixture.Context.Events.NavigationTrace += traces.Add;
-            NavigationService.UseContext(fixture.Context);
+            fixture.Mount();
 
             var timer = new TrackingTimer();
             var observer = new TrackingObserver();
@@ -691,7 +672,7 @@ namespace NekoLib.Navigation.Tests.Unit
 
             try
             {
-                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(750), fixture.Context);
+                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(750), fixture.Entry);
                 timer.RaiseTick();
 
                 for (int i = 0;
@@ -728,7 +709,7 @@ namespace NekoLib.Navigation.Tests.Unit
         {
             await NavigationService.Shutdown();
             var fixture = RuntimeTestFixture.Build<StubIdle>();
-            NavigationService.UseContext(fixture.Context);
+            fixture.Mount();
             fixture.Context.Session.SignIn("operator");
 
             var timer = new TrackingTimer();
@@ -748,7 +729,7 @@ namespace NekoLib.Navigation.Tests.Unit
 
             try
             {
-                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(600), fixture.Context);
+                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(600), fixture.Entry);
                 timer.RaiseTick();
 
                 Assert.True(fixture.Context.Session.IsAuthenticated);
@@ -768,7 +749,7 @@ namespace NekoLib.Navigation.Tests.Unit
         {
             await NavigationService.Shutdown();
             var fixture = RuntimeTestFixture.Build<StubIdle>();
-            NavigationService.UseContext(fixture.Context);
+            fixture.Mount();
             fixture.Context.Session.SignIn("operator");
 
             var timer = new TrackingTimer();
@@ -788,7 +769,7 @@ namespace NekoLib.Navigation.Tests.Unit
 
             try
             {
-                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(650), fixture.Context);
+                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(650), fixture.Entry);
                 timer.RaiseTick();
 
                 Assert.True(fixture.Context.Session.IsAuthenticated);
@@ -810,7 +791,7 @@ namespace NekoLib.Navigation.Tests.Unit
                 RuntimeTestFixture.Build<StubAuthenticated>();
             var traces = new List<NavigationTraceEvent>();
             fixture.Context.Events.NavigationTrace += traces.Add;
-            NavigationService.UseContext(fixture.Context);
+            fixture.Mount();
 
             var timer = new TrackingTimer();
             var observer = new TrackingObserver();
@@ -818,7 +799,7 @@ namespace NekoLib.Navigation.Tests.Unit
 
             try
             {
-                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(700), fixture.Context);
+                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(700), fixture.Entry);
                 timer.RaiseTick();
 
                 for (int i = 0;
@@ -830,7 +811,7 @@ namespace NekoLib.Navigation.Tests.Unit
 
                 Assert.True(timer.IsStarted);
                 Assert.True(timer.StartCalls >= 2);
-                Assert.Null(NavigationService.Current);
+                Assert.Null(NavigationService.CurrentPage);
                 Assert.Contains(
                     traces,
                     e =>
@@ -856,12 +837,12 @@ namespace NekoLib.Navigation.Tests.Unit
             var timer = new TrackingTimer();
             var observer = new TrackingObserver();
             var lifetime = timer.CreateLifetime(observer);
-            NavigationService.UseContext(fixture.Context, null, lifetime);
+            fixture.Mount(lifetime);
 
             try
             {
                 await NavigationService.GoIdleAsync();
-                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(1_000), fixture.Context);
+                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(1_000), fixture.Entry);
                 fixture.Context.Session.SignIn("first-operator");
                 var idleReached = ObserveIdlePresentation();
 
@@ -877,19 +858,19 @@ namespace NekoLib.Navigation.Tests.Unit
 
                 if (source != "programmatic")
                 {
-                    Assert.IsType<StubA>(NavigationService.Current);
+                    Assert.IsType<StubA>(NavigationService.CurrentPage);
                     Assert.True(fixture.Context.Session.IsAuthenticated);
                     Assert.Equal(900, timer.IntervalMilliseconds);
                     timer.Advance(899);
                     timer.DeliverTick();
-                    Assert.IsType<StubA>(NavigationService.Current);
+                    Assert.IsType<StubA>(NavigationService.CurrentPage);
                     Assert.True(fixture.Context.Session.IsAuthenticated);
                     timer.Advance(1);
                     timer.DeliverTick();
                 }
 
                 await AssertCompletes(idleReached);
-                Assert.IsType<StubIdle>(NavigationService.Current);
+                Assert.IsType<StubIdle>(NavigationService.CurrentPage);
                 Assert.False(fixture.Context.Session.IsAuthenticated);
             }
             finally
@@ -905,14 +886,14 @@ namespace NekoLib.Navigation.Tests.Unit
             var fixture = RuntimeTestFixture.Build<StubIdle>(typeof(StubBlockingShutdownPage), typeof(StubA));
             var timer = new TrackingTimer();
             var lifetime = timer.CreateLifetime(new TrackingObserver());
-            NavigationService.UseContext(fixture.Context, null, lifetime);
+            fixture.Mount(lifetime);
             StubBlockingShutdownPage blockingPage = null;
 
             try
             {
                 await NavigationService.SwitchPage<StubBlockingShutdownPage>();
-                blockingPage = Assert.IsType<StubBlockingShutdownPage>(NavigationService.Current);
-                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(1_000), fixture.Context);
+                blockingPage = Assert.IsType<StubBlockingShutdownPage>(NavigationService.CurrentPage);
+                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(1_000), fixture.Entry);
                 fixture.Context.Session.SignIn("operator");
                 var idleDiscarded = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
                 fixture.Context.Events.NavigationTrace += e =>
@@ -930,7 +911,7 @@ namespace NekoLib.Navigation.Tests.Unit
 
                 await AssertCompletes(pendingNavigation);
                 await AssertCompletes(idleDiscarded.Task);
-                Assert.IsType<StubA>(NavigationService.Current);
+                Assert.IsType<StubA>(NavigationService.CurrentPage);
                 Assert.True(fixture.Context.Session.IsAuthenticated);
                 Assert.True(timer.IsStarted);
             }
@@ -957,12 +938,12 @@ namespace NekoLib.Navigation.Tests.Unit
             }, typeof(StubA), typeof(StubB));
             var timer = new TrackingTimer();
             var lifetime = timer.CreateLifetime(new TrackingObserver());
-            NavigationService.UseContext(fixture.Context, null, lifetime);
+            fixture.Mount(lifetime);
 
             try
             {
                 await NavigationService.SwitchPage<StubA>();
-                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(1_000), fixture.Context);
+                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(1_000), fixture.Entry);
                 fixture.Context.Session.SignIn("first-operator");
                 var result = NavigationService.ShowPopoverAsync<StubPopoverView>("first session content");
                 var previousPopover = Assert.IsAssignableFrom<StubPopoverView>(Assert.Single(fixture.Host.AddedViews));
@@ -1021,7 +1002,7 @@ namespace NekoLib.Navigation.Tests.Unit
             var fixture = BuildPromptFixture(prompt, blocker);
             var timer = new TrackingTimer();
             var lifetime = timer.CreateLifetime(new TrackingObserver());
-            NavigationService.UseContext(fixture.Context, null, lifetime);
+            fixture.Mount(lifetime);
 
             try
             {
@@ -1032,7 +1013,7 @@ namespace NekoLib.Navigation.Tests.Unit
                         promptClosures.Add(e);
                 };
                 await NavigationService.SwitchPage<StubA>();
-                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(1_000), fixture.Context);
+                lifetime.ConfigureIdle(TimeSpan.FromMilliseconds(1_000), fixture.Entry);
                 fixture.Context.Session.SignIn("first-operator");
                 var result = NavigationService.ShowPromptAsync<SessionPromptView, string>();
                 Assert.True(prompt.TryType("synthetic session text"));
@@ -1040,9 +1021,9 @@ namespace NekoLib.Navigation.Tests.Unit
                 Assert.False(result.IsCompleted);
 
                 var stateAtIdle = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
-                NavigationService.CurrentChanged += page =>
-                {
-                    if (page is StubIdle)
+                NavigationService.CurrentChanged += (_, change) =>
+            {
+                if (change.Page is StubIdle)
                         stateAtIdle.TrySetResult(!fixture.Context.Session.IsAuthenticated &&
                             fixture.Host.RemovedViews.Contains(prompt) && prompt.IsDisposed &&
                             !prompt.TryType("late input") && blocker.Depth == 0 &&
@@ -1079,7 +1060,7 @@ namespace NekoLib.Navigation.Tests.Unit
             var blocker = new DialogServiceTests.CountingInteractionBlocker();
             var prompt = new SessionPromptView(Task.CompletedTask);
             var fixture = BuildPromptFixture(prompt, blocker);
-            NavigationService.UseContext(fixture.Context);
+            fixture.Mount();
 
             try
             {
@@ -1090,9 +1071,9 @@ namespace NekoLib.Navigation.Tests.Unit
                 Assert.True(prompt.TryType("synthetic session text"));
 
                 var readyAtPresentation = false;
-                NavigationService.CurrentChanged += page =>
-                {
-                    if (page is StubIdle)
+                NavigationService.CurrentChanged += (_, change) =>
+            {
+                if (change.Page is StubIdle)
                         readyAtPresentation = fixture.Context.Session.IsAuthenticated &&
                             fixture.Host.RemovedViews.Contains(prompt) && prompt.IsDisposed &&
                             !prompt.TryType("late input") && blocker.Depth == 0 &&
@@ -1112,7 +1093,7 @@ namespace NekoLib.Navigation.Tests.Unit
                         break;
                 }
 
-                Assert.IsType<StubIdle>(NavigationService.Current);
+                Assert.IsType<StubIdle>(NavigationService.CurrentPage);
                 Assert.True(readyAtPresentation);
                 Assert.Equal(new[] { "operator" }, fixture.Context.Session.Roles);
                 Assert.Equal(new[] { "sale.confirm" }, fixture.Context.Session.Permissions);
@@ -1137,7 +1118,7 @@ namespace NekoLib.Navigation.Tests.Unit
             var blocker = new DialogServiceTests.CountingInteractionBlocker();
             var prompt = new SessionPromptView(Task.CompletedTask);
             var fixture = BuildPromptFixture(prompt, blocker);
-            NavigationService.UseContext(fixture.Context);
+            fixture.Mount();
 
             try
             {
@@ -1146,14 +1127,14 @@ namespace NekoLib.Navigation.Tests.Unit
                 var result = NavigationService.ShowPromptAsync<SessionPromptView, string>();
                 Assert.True(prompt.TryType("synthetic session text"));
 
-                var dashboard = Assert.IsType<StubA>(NavigationService.Current);
+                var dashboard = Assert.IsType<StubA>(NavigationService.CurrentPage);
                 Assert.True(fixture.Context.Session.IsAuthenticated);
                 Assert.Empty(fixture.Host.RemovedViews);
                 Assert.False(result.IsCompleted);
 
                 NavigationService.Session.SignOut();
                 Assert.False(fixture.Context.Session.IsAuthenticated);
-                Assert.Same(dashboard, NavigationService.Current);
+                Assert.Same(dashboard, NavigationService.CurrentPage);
                 Assert.Same(prompt, Assert.Single(fixture.Host.RemovedViews));
                 Assert.True(prompt.IsDisposed);
                 Assert.Equal(0, blocker.Depth);
@@ -1187,7 +1168,7 @@ namespace NekoLib.Navigation.Tests.Unit
                 });
                 services.Register<IPromptService>(new PromptService(host, factory));
             }, typeof(StubA), typeof(StubB));
-            NavigationService.UseContext(fixture.Context);
+            fixture.Mount();
 
             try
             {
@@ -1307,9 +1288,9 @@ namespace NekoLib.Navigation.Tests.Unit
         private static Task ObserveIdlePresentation()
         {
             var reached = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
-            NavigationService.CurrentChanged += page =>
+            NavigationService.CurrentChanged += (_, change) =>
             {
-                if (page is StubIdle)
+                if (change.Page is StubIdle)
                     reached.TrySetResult(true);
             };
             return reached.Task;

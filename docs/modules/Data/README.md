@@ -36,6 +36,11 @@ narrower capability interfaces, and dispose the context only after every
 gateway and session has finished. Streaming is a real `net9.0` surface and is
 absent from the `net481` assembly.
 
+The local 3.0 candidate adds transactional batches and reusable query
+templates. Use `ExecuteBatchAsync` when a queue drain must apply ordered
+writes in one transaction. Compile a template when each row uses the same
+query shape. [Batch and template examples](REFERENCE.md#transactional-batches-and-templates)
+
 When upgrading to 2.0, migrate dictionary-based inserts and updates, condition
 templates and string-based joins before rebuilding affected callers. The
 replacements are available from 1.1.0 onward. Check nullable predicates during

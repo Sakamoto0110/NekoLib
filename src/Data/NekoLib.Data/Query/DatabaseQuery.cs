@@ -108,6 +108,16 @@ namespace NekoLib.Data.Query
             return new DatabaseQuery(sql, values, logical, commandPolicy);
         }
 
+        internal DatabaseQuery(QueryModel model, string sql)
+        {
+            Sql = sql;
+            Parameters = model.CopyValues();
+            _logicalByName = model.LogicalIndex;
+            DbCommandPolicy commandPolicy = model.CommandPolicy.Copy();
+            commandPolicy.Validate(nameof(commandPolicy));
+            CommandPolicy = commandPolicy;
+        }
+
         internal DatabaseQuery(
             string sql,
             Dictionary<string, object?> parameters,

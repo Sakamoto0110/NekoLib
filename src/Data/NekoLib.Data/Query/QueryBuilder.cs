@@ -26,29 +26,38 @@ namespace NekoLib.Data.Query
             Delete
         }
 
+        internal bool IsWrite => _queryType is QueryType.Insert or QueryType.Update or QueryType.Delete;
+
         private QueryType _queryType;
         private string? _table;
 
-        private readonly List<string> _columns = new List<string>();
-        private readonly List<string> _conditions = new List<string>();
+        private List<string>? _columns;
+        private List<string> ColumnsList => _columns ??= new List<string>();
+        private List<string>? _conditions;
+        private List<string> Conditions => _conditions ??= new List<string>();
 
         /// <summary>
         /// Positions in <see cref="_conditions"/> that carry a subquery. Kept so the
         /// WHERE clause can put them first - see <see cref="OrderedConditions"/>.
         /// </summary>
-        private readonly HashSet<int> _subQueryConditions = new HashSet<int>();
-        private readonly List<string> _groupByColumns = new List<string>();
-        private readonly List<string> _orderByColumns = new List<string>();
-        private readonly List<string> _joins = new List<string>();
+        private HashSet<int>? _subQueryConditions;
+        private HashSet<int> SubQueryConditions => _subQueryConditions ??= new HashSet<int>();
+        private List<string>? _groupByColumns;
+        private List<string> GroupByColumns => _groupByColumns ??= new List<string>();
+        private List<string>? _orderByColumns;
+        private List<string> OrderByColumns => _orderByColumns ??= new List<string>();
+        private List<string>? _joins;
+        private List<string> Joins => _joins ??= new List<string>();
 
-        private readonly Dictionary<string, PendingLogicalValue> _insertValues =
-            new Dictionary<string, PendingLogicalValue>();
-        private readonly Dictionary<string, PendingLogicalValue> _updateValues =
-            new Dictionary<string, PendingLogicalValue>();
+        private Dictionary<string, PendingLogicalValue>? _insertValues;
+        private Dictionary<string, PendingLogicalValue> InsertValues => _insertValues ??= new Dictionary<string, PendingLogicalValue>();
+        private Dictionary<string, PendingLogicalValue>? _updateValues;
+        private Dictionary<string, PendingLogicalValue> UpdateValues => _updateValues ??= new Dictionary<string, PendingLogicalValue>();
 
-        private readonly Dictionary<string, object?> _parameters = new Dictionary<string, object?>();
-        private readonly Dictionary<string, LogicalParameter> _logicalParameters =
-            new Dictionary<string, LogicalParameter>();
+        private Dictionary<string, object?>? _parameters;
+        private Dictionary<string, object?> ParametersMap => _parameters ??= new Dictionary<string, object?>();
+        private Dictionary<string, LogicalParameter>? _logicalParameters;
+        private Dictionary<string, LogicalParameter> LogicalParameters => _logicalParameters ??= new Dictionary<string, LogicalParameter>();
         private int _paramIndex;
 
         /// <summary>
@@ -56,7 +65,7 @@ namespace NekoLib.Data.Query
         /// </summary>
         public IReadOnlyDictionary<string, object?> Parameters
         {
-            get => _parameters;
+            get => ParametersMap;
         }
 
         private int? _top;
@@ -72,16 +81,16 @@ namespace NekoLib.Data.Query
         {
             _queryType = queryType;
             _table = null;
-            _columns.Clear();
-            _conditions.Clear();
-            _subQueryConditions.Clear();
-            _groupByColumns.Clear();
-            _orderByColumns.Clear();
-            _joins.Clear();
-            _insertValues.Clear();
-            _updateValues.Clear();
-            _parameters.Clear();
-            _logicalParameters.Clear();
+            _columns?.Clear();
+            _conditions?.Clear();
+            _subQueryConditions?.Clear();
+            _groupByColumns?.Clear();
+            _orderByColumns?.Clear();
+            _joins?.Clear();
+            _insertValues?.Clear();
+            _updateValues?.Clear();
+            _parameters?.Clear();
+            _logicalParameters?.Clear();
             _paramIndex = 0;
             _top = null;
             _commandTimeoutSeconds = null;
@@ -164,7 +173,7 @@ namespace NekoLib.Data.Query
         {
             StartStatement(QueryType.Select);
             if (Columns != null && Columns.Length > 0)
-                _columns.AddRange(Columns);
+                ColumnsList.AddRange(Columns);
             return this;
         }
 
@@ -176,7 +185,7 @@ namespace NekoLib.Data.Query
             StartStatement(QueryType.Select);
             _isDistinctSelect = true;
             if (Columns != null && Columns.Length > 0)
-                _columns.AddRange(Columns);
+                ColumnsList.AddRange(Columns);
             return this;
         }
 
@@ -296,7 +305,7 @@ namespace NekoLib.Data.Query
 
         private QueryBuilder AddTrustedJoin(string table, string onExpression, string type)
         {
-            _joins.Add(type + " JOIN " + table + " ON " + onExpression);
+            Joins.Add(type + " JOIN " + table + " ON " + onExpression);
             return this;
         }
 
@@ -336,13 +345,13 @@ namespace NekoLib.Data.Query
             {
                 if (Operator == QueryOperator.Equal)
                 {
-                    _conditions.Add(Column + " IS NULL");
+                    Conditions.Add(Column + " IS NULL");
                     return this;
                 }
 
                 if (Operator == QueryOperator.NotEqual)
                 {
-                    _conditions.Add(Column + " IS NOT NULL");
+                    Conditions.Add(Column + " IS NOT NULL");
                     return this;
                 }
 
@@ -351,10 +360,26 @@ namespace NekoLib.Data.Query
                     nameof(Value));
             }
 
-            string parameterName = NewParamName();
-            AddLogicalParameter(parameterName, Value, _table, Column, Configure);
-            _conditions.Add(Column + " " + sqlOperator + " " + parameterName);
+            AddComparison(Column, sqlOperator, Value, Configure);
             return this;
+        }
+
+        // Reserve a parameter with no sample value. A regular Where(column, Equal, null)
+        // would generate IS NULL and would not allocate a parameter.
+        internal string AddTemplateEquality(string column, Action<LogicalParameterOptions>? configure)
+        {
+            RequirePredicateQuery(nameof(AddTemplateEquality));
+            RequireFragment(column, nameof(column), "A structured predicate requires a column fragment.");
+            return AddComparison(column, "=", null, configure);
+        }
+
+        private string AddComparison(
+            string column, string sqlOperator, object? value, Action<LogicalParameterOptions>? configure)
+        {
+            string parameterName = NewParamName();
+            AddLogicalParameter(parameterName, value, _table, column, configure);
+            Conditions.Add(column + " " + sqlOperator + " " + parameterName);
+            return parameterName;
         }
 
         /// <summary>
@@ -394,7 +419,7 @@ namespace NekoLib.Data.Query
                     null);
             }
 
-            _conditions.Add(RewriteParameterTokens(
+            Conditions.Add(RewriteParameterTokens(
                 Condition,
                 tokens,
                 token => replacements[token.Index]));
@@ -473,7 +498,7 @@ namespace NekoLib.Data.Query
             List<object> list = new List<object>(values);
             if (list.Count == 0)
             {
-                _conditions.Add(negated ? "1 = 1" : "1 = 0");
+                Conditions.Add(negated ? "1 = 1" : "1 = 0");
                 return this;
             }
 
@@ -487,7 +512,7 @@ namespace NekoLib.Data.Query
             }
 
             string keyword = negated ? " NOT IN (" : " IN (";
-            _conditions.Add(column + keyword + string.Join(", ", prmNames) + ")");
+            Conditions.Add(column + keyword + string.Join(", ", prmNames) + ")");
             return this;
         }
 
@@ -503,7 +528,7 @@ namespace NekoLib.Data.Query
             AddLogicalParameter(p1, Start, _table, Column, null);
             AddLogicalParameter(p2, End, _table, Column, null);
 
-            _conditions.Add(Column + " BETWEEN " + p1 + " AND " + p2);
+            Conditions.Add(Column + " BETWEEN " + p1 + " AND " + p2);
             return this;
         }
 
@@ -515,7 +540,7 @@ namespace NekoLib.Data.Query
             RequirePredicateQuery(nameof(WhereLike));
             string p = NewParamName();
             AddLogicalParameter(p, Pattern, _table, Column, null);
-            _conditions.Add(Column + " LIKE " + p);
+            Conditions.Add(Column + " LIKE " + p);
             return this;
         }
 
@@ -559,12 +584,12 @@ namespace NekoLib.Data.Query
                 string newName = NewParamName();
                 sql = ReplaceParameterName(sql, parameter.Name, newName);
                 LogicalParameter renamed = parameter.WithName(newName);
-                _parameters[newName] = renamed.Value;
-                _logicalParameters[newName] = renamed;
+                ParametersMap[newName] = renamed.Value;
+                LogicalParameters[newName] = renamed;
             }
 
-            _subQueryConditions.Add(_conditions.Count);
-            _conditions.Add(keyword + " (" + sql + ")");
+            SubQueryConditions.Add(Conditions.Count);
+            Conditions.Add(keyword + " (" + sql + ")");
         }
 
         /// <summary>
@@ -592,18 +617,18 @@ namespace NekoLib.Data.Query
         /// </summary>
         private List<string> OrderedConditions()
         {
-            if (_subQueryConditions.Count == 0)
-                return _conditions;
+            if (SubQueryConditions.Count == 0)
+                return Conditions;
 
-            List<string> ordered = new List<string>(_conditions.Count);
+            List<string> ordered = new List<string>(Conditions.Count);
 
-            for (int index = 0; index < _conditions.Count; index++)
-                if (_subQueryConditions.Contains(index))
-                    ordered.Add(_conditions[index]);
+            for (int index = 0; index < Conditions.Count; index++)
+                if (SubQueryConditions.Contains(index))
+                    ordered.Add(Conditions[index]);
 
-            for (int index = 0; index < _conditions.Count; index++)
-                if (!_subQueryConditions.Contains(index))
-                    ordered.Add(_conditions[index]);
+            for (int index = 0; index < Conditions.Count; index++)
+                if (!SubQueryConditions.Contains(index))
+                    ordered.Add(Conditions[index]);
 
             return ordered;
         }
@@ -652,7 +677,7 @@ namespace NekoLib.Data.Query
         {
             RequireQueryType(QueryType.Select, nameof(GroupBy));
             if (Columns != null && Columns.Length > 0)
-                _groupByColumns.AddRange(Columns);
+                GroupByColumns.AddRange(Columns);
             return this;
         }
 
@@ -663,7 +688,7 @@ namespace NekoLib.Data.Query
         {
             RequireQueryType(QueryType.Select, nameof(OrderBy));
             if (Columns != null && Columns.Length > 0)
-                _orderByColumns.AddRange(Columns);
+                OrderByColumns.AddRange(Columns);
             return this;
         }
 
@@ -700,7 +725,7 @@ namespace NekoLib.Data.Query
         {
             RequireQueryType(QueryType.Insert, nameof(Value));
             RequireFragment(Column, nameof(Column), "An INSERT value requires a column fragment.");
-            _insertValues[Column] = new PendingLogicalValue(
+            InsertValues[Column] = new PendingLogicalValue(
                 Value,
                 CreateLogicalParameterOptions(Value, Configure));
             return this;
@@ -735,7 +760,7 @@ namespace NekoLib.Data.Query
         {
             RequireQueryType(QueryType.Update, nameof(Set));
             RequireFragment(Column, nameof(Column), "An UPDATE assignment requires a column fragment.");
-            _updateValues[Column] = new PendingLogicalValue(
+            UpdateValues[Column] = new PendingLogicalValue(
                 Value,
                 CreateLogicalParameterOptions(Value, Configure));
             return this;
@@ -797,9 +822,12 @@ namespace NekoLib.Data.Query
         public QueryModel Build()
         {
             string sql;
-            Dictionary<string, object?> parameters = new Dictionary<string, object?>(_parameters);
-            List<LogicalParameter> logicalParameters =
-                new List<LogicalParameter>(_logicalParameters.Values);
+            var parameters = _parameters == null
+                ? new Dictionary<string, object?>()
+                : new Dictionary<string, object?>(_parameters);
+            var logicalParameters = _logicalParameters == null
+                ? new List<LogicalParameter>()
+                : new List<LogicalParameter>(_logicalParameters.Values);
             int buildParamIndex = _paramIndex;
 
             switch (_queryType)
@@ -829,7 +857,8 @@ namespace NekoLib.Data.Query
                 parameters,
                 logicalParameters,
                 _top,
-                new DbCommandPolicy { TimeoutSeconds = _commandTimeoutSeconds });
+                new DbCommandPolicy { TimeoutSeconds = _commandTimeoutSeconds },
+                takeOwnership: true);
         }
 
         private string BuildSelect()
@@ -850,31 +879,31 @@ namespace NekoLib.Data.Query
             {
                 if (_isDistinctSelect)
                 {
-                    if (_columns.Count > 0)
-                        cols = "DISTINCT " + string.Join(", ", _columns);
+                    if (ColumnsList.Count > 0)
+                        cols = "DISTINCT " + string.Join(", ", ColumnsList);
                     else
                         cols = "DISTINCT *";
                 }
                 else
                 {
-                    cols = _columns.Count > 0 ? string.Join(", ", _columns) : "*";
+                    cols = ColumnsList.Count > 0 ? string.Join(", ", ColumnsList) : "*";
                 }
             }
 
             StringBuilder sb = new StringBuilder();
             sb.Append("SELECT ").Append(cols).Append(" FROM ").Append(_table);
 
-            if (_joins.Count > 0)
-                sb.Append(" ").Append(string.Join(" ", _joins));
+            if (Joins.Count > 0)
+                sb.Append(" ").Append(string.Join(" ", Joins));
 
-            if (_conditions.Count > 0)
+            if (Conditions.Count > 0)
                 sb.Append(" WHERE ").Append(string.Join(" AND ", OrderedConditions()));
 
-            if (_groupByColumns.Count > 0)
-                sb.Append(" GROUP BY ").Append(string.Join(", ", _groupByColumns));
+            if (GroupByColumns.Count > 0)
+                sb.Append(" GROUP BY ").Append(string.Join(", ", GroupByColumns));
 
-            if (_orderByColumns.Count > 0)
-                sb.Append(" ORDER BY ").Append(string.Join(", ", _orderByColumns));
+            if (OrderByColumns.Count > 0)
+                sb.Append(" ORDER BY ").Append(string.Join(", ", OrderByColumns));
 
             // The provider translator applies TOP/LIMIT.
             return sb.ToString();
@@ -888,32 +917,32 @@ namespace NekoLib.Data.Query
             if (string.IsNullOrEmpty(_table))
                 throw new InvalidOperationException("INSERT table not specified.");
 
-            if (_insertValues.Count == 0)
+            if (InsertValues.Count == 0)
                 throw new InvalidOperationException("No values specified for INSERT.");
 
-            List<string> cols = new List<string>(_insertValues.Keys);
-            List<string> paramNames = new List<string>();
-
-            for (int i = 0; i < cols.Count; i++)
+            var sql = new StringBuilder(64);
+            sql.Append("INSERT INTO ").Append(_table).Append(" (");
+            int start = logicalParameters.Count;
+            foreach (var entry in InsertValues)
             {
-                string column = cols[i];
-                string paramName = NewParamName(ref buildParamIndex);
-                PendingLogicalValue pending = _insertValues[column];
-                paramNames.Add(paramName);
-                parameters[paramName] = pending.Value;
+                if (logicalParameters.Count != start)
+                    sql.Append(", ");
+                sql.Append(entry.Key);
+                string name = NewParamName(ref buildParamIndex);
+                PendingLogicalValue pending = entry.Value;
+                parameters[name] = pending.Value;
                 logicalParameters.Add(CreateLogicalParameter(
-                    paramName,
-                    pending.Value,
-                    _table,
-                    column,
-                    pending.Options));
+                    name, pending.Value, _table, entry.Key, pending.Options));
+            }
+            sql.Append(") VALUES (");
+            for (int index = start; index < logicalParameters.Count; index++)
+            {
+                if (index != start)
+                    sql.Append(", ");
+                sql.Append(logicalParameters[index].Name);
             }
 
-            string sql = "INSERT INTO " + _table +
-                         " (" + string.Join(", ", cols) + ")" +
-                         " VALUES (" + string.Join(", ", paramNames) + ")";
-
-            return sql;
+            return sql.Append(')').ToString();
         }
 
         private string BuildUpdate(
@@ -924,10 +953,10 @@ namespace NekoLib.Data.Query
             if (string.IsNullOrEmpty(_table))
                 throw new InvalidOperationException("UPDATE table not specified.");
 
-            if (_updateValues.Count == 0)
+            if (UpdateValues.Count == 0)
                 throw new InvalidOperationException("No values specified for UPDATE.");
 
-            if (_conditions.Count == 0 && !_allowAllRowsUpdate)
+            if (Conditions.Count == 0 && !_allowAllRowsUpdate)
             {
                 throw new InvalidOperationException(
                     "UPDATE requires a predicate. Call AllowAllRowsUpdate to explicitly affect every row.");
@@ -935,7 +964,7 @@ namespace NekoLib.Data.Query
 
             List<string> sets = new List<string>();
 
-            foreach (KeyValuePair<string, PendingLogicalValue> kv in _updateValues)
+            foreach (KeyValuePair<string, PendingLogicalValue> kv in UpdateValues)
             {
                 string paramName = NewParamName(ref buildParamIndex);
                 sets.Add(kv.Key + " = " + paramName);
@@ -951,7 +980,7 @@ namespace NekoLib.Data.Query
             StringBuilder sb = new StringBuilder();
             sb.Append("UPDATE ").Append(_table).Append(" SET ").Append(string.Join(", ", sets));
 
-            if (_conditions.Count > 0)
+            if (Conditions.Count > 0)
                 sb.Append(" WHERE ").Append(string.Join(" AND ", OrderedConditions()));
 
             return sb.ToString();
@@ -962,7 +991,7 @@ namespace NekoLib.Data.Query
             if (string.IsNullOrEmpty(_table))
                 throw new InvalidOperationException("DELETE table not specified.");
 
-            if (_conditions.Count == 0 && !_allowAllRowsDelete)
+            if (Conditions.Count == 0 && !_allowAllRowsDelete)
             {
                 throw new InvalidOperationException(
                     "DELETE requires a predicate. Call AllowAllRowsDelete to explicitly affect every row.");
@@ -971,7 +1000,7 @@ namespace NekoLib.Data.Query
             StringBuilder sb = new StringBuilder();
             sb.Append("DELETE FROM ").Append(_table);
 
-            if (_conditions.Count > 0)
+            if (Conditions.Count > 0)
                 sb.Append(" WHERE ").Append(string.Join(" AND ", OrderedConditions()));
 
             return sb.ToString();
@@ -992,23 +1021,26 @@ namespace NekoLib.Data.Query
             string? column,
             Action<LogicalParameterOptions>? configure)
         {
-            LogicalParameterOptions options = CreateLogicalParameterOptions(value, configure);
+            LogicalParameterOptions? options = CreateLogicalParameterOptions(value, configure);
             LogicalParameter parameter = CreateLogicalParameter(
                 name,
                 value,
                 table,
                 column,
                 options);
-            _parameters[name] = value;
-            _logicalParameters[name] = parameter;
+            ParametersMap[name] = value;
+            LogicalParameters[name] = parameter;
         }
 
-        private static LogicalParameterOptions CreateLogicalParameterOptions(
+        private static LogicalParameterOptions? CreateLogicalParameterOptions(
             object? value,
             Action<LogicalParameterOptions>? configure)
         {
+            if (configure == null)
+                return null;
+
             LogicalParameterOptions options = new LogicalParameterOptions();
-            configure?.Invoke(options);
+            configure(options);
             options.Validate(value);
             return options.Copy();
         }
@@ -1018,16 +1050,16 @@ namespace NekoLib.Data.Query
             object? value,
             string? table,
             string? column,
-            LogicalParameterOptions options)
+            LogicalParameterOptions? options)
         {
             return new LogicalParameter(
                 name,
                 value,
                 table,
                 column,
-                options.SemanticTypeValue,
-                options.PromotionRuleValue,
-                options.DecayRulesValue);
+                options?.SemanticTypeValue,
+                options?.PromotionRuleValue,
+                options?.DecayRulesValue);
         }
 
         private static string GetSqlOperator(QueryOperator queryOperator)

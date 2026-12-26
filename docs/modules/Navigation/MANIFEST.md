@@ -20,15 +20,15 @@
 
 **Indexing:** include
 
-**Projects:** `src/Navigation/NekoLib.Navigation/NekoLib.Navigation.csproj`, `src/Navigation/NekoLib.Navigation.WinForms/NekoLib.Navigation.WinForms.csproj`, `src/Navigation/NekoLib.Navigation.Wpf/NekoLib.Navigation.Wpf.csproj`
+**Projects:** `src/Navigation/NekoLib.Navigation/NekoLib.Navigation.csproj`, `src/Navigation/NekoLib.Navigation.WinForms/NekoLib.Navigation.WinForms.csproj`, `src/Navigation/NekoLib.Navigation.Wpf/NekoLib.Navigation.Wpf.csproj`, `src/Navigation/NekoLib.Navigation.WinForms.Design/NekoLib.Navigation.WinForms.Design.csproj`, `src/Navigation/NekoLib.Navigation.Wpf.Design/NekoLib.Navigation.Wpf.Design.csproj`, `src/Navigation/NekoLib.Navigation.Generators/NekoLib.Navigation.Generators.csproj`
 
-**Packages:** `NekoLib.Navigation`, `NekoLib.Navigation.WinForms`, `NekoLib.Navigation.Wpf`
+**Packages:** `NekoLib.Navigation`, `NekoLib.Navigation.WinForms`, `NekoLib.Navigation.Wpf`, `NekoLib.Navigation.WinForms.Design`, `NekoLib.Navigation.Wpf.Design`, `NekoLib.Navigation.Generators`
 
-**Targets:** `net481`, `net9.0`, `net9.0-windows`
+**Targets:** `net481`, `net9.0`, `net9.0-windows`, `netstandard2.0`
 
-**Project dependencies:** `NekoLib.Core`, `NekoLib.Navigation`
+**Project dependencies:** `NekoLib.Core`, `NekoLib.Navigation`, `NekoLib.Navigation.WinForms`, `NekoLib.Navigation.Wpf`
 
-**Package dependencies:** `Microsoft.Bcl.AsyncInterfaces`
+**Package dependencies:** `Microsoft.Bcl.AsyncInterfaces`, `Microsoft.CodeAnalysis.CSharp`
 
 **Solution membership:** included
 
@@ -38,7 +38,7 @@
 
 **Experimental APIs:** none
 
-**API baselines:** `eng/public-api/NekoLib.Navigation/net481.approved.txt`, `eng/public-api/NekoLib.Navigation/net9.0.approved.txt`, `eng/public-api/NekoLib.Navigation.WinForms/net481.approved.txt`, `eng/public-api/NekoLib.Navigation.WinForms/net9.0-windows.approved.txt`, `eng/public-api/NekoLib.Navigation.Wpf/net481.approved.txt`, `eng/public-api/NekoLib.Navigation.Wpf/net9.0-windows.approved.txt`
+**API baselines:** `eng/public-api/NekoLib.Navigation/net481.approved.txt`, `eng/public-api/NekoLib.Navigation/net9.0.approved.txt`, `eng/public-api/NekoLib.Navigation.WinForms/net481.approved.txt`, `eng/public-api/NekoLib.Navigation.WinForms/net9.0-windows.approved.txt`, `eng/public-api/NekoLib.Navigation.Wpf/net481.approved.txt`, `eng/public-api/NekoLib.Navigation.Wpf/net9.0-windows.approved.txt`, `eng/public-api/NekoLib.Navigation.WinForms.Design/net481.approved.txt`, `eng/public-api/NekoLib.Navigation.WinForms.Design/net9.0-windows.approved.txt`, `eng/public-api/NekoLib.Navigation.Wpf.Design/net481.approved.txt`, `eng/public-api/NekoLib.Navigation.Wpf.Design/net9.0-windows.approved.txt`, `eng/public-api/NekoLib.Navigation.Generators/netstandard2.0.approved.txt`
 
 **Profiles:** `standard-library`, `stateful-runtime`, `ui-runtime`, `platform-adapter`
 
@@ -46,17 +46,23 @@
 
 **Related boundaries:** `core`, `inspection`, `logging`, `telemetry`
 
-**Source:** `src/Navigation/NekoLib.Navigation`, `src/Navigation/NekoLib.Navigation.WinForms`, `src/Navigation/NekoLib.Navigation.Wpf`
+**Source:** `src/Navigation/NekoLib.Navigation`, `src/Navigation/NekoLib.Navigation.WinForms`, `src/Navigation/NekoLib.Navigation.Wpf`, `src/Navigation/NekoLib.Navigation.WinForms.Design`, `src/Navigation/NekoLib.Navigation.Wpf.Design`, `src/Navigation/NekoLib.Navigation.Generators`
 
-**Tests:** `tests/NekoLib.Navigation.Tests`
+**Tests:** `tests/NekoLib.Navigation.Tests`, `tests/NekoLib.PackageConsumers/NavigationHosts`
 
-**Runtime scenarios:** `runtime_tests/Navigation/LongRunningRecovery/README.md`, `runtime_tests/Navigation/WinFormsSmoke/README.md`, `runtime_tests/Navigation/WpfSmoke/README.md`
+**Runtime scenarios:** `runtime_tests/Navigation/LongRunningRecovery/README.md`, `runtime_tests/Navigation/WinFormsSmoke/README.md`, `runtime_tests/Navigation/WpfSmoke/README.md`, `runtime_tests/Navigation/Prefabs/README.md`, `runtime_tests/Navigation/RegistryDiscovery/README.md`
 
 **Package evidence:** `docs/stable-release-1.0.0.md`, `docs/audit/public-api-documentation-extensibility-review-2026-08-27.md`
 
 This manifest routes the Navigation family boundary. Project files and compiled
 assemblies remain implementation and API truth; accepted manifests remain the
 stable public API oracle.
+
+The optional Design controls and generator join the local 3.0 candidate.
+The API baselines cover the core, desktop adapters, Design libraries, and
+analyzer. See [optional authoring packages](REFERENCE.md#optional-authoring-packages)
+for the consumer contracts and the [2.0 migration](migrations/host-binding.md)
+for changes to existing applications.
 
 ## Current surfaces
 

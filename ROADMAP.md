@@ -20,7 +20,7 @@
 
 **Indexing:** include
 
-**Direction decision date:** 2026-11-27
+**Direction decision date:** 2026-12-22
 
 ## Purpose
 
@@ -80,6 +80,12 @@ triggered, and Windows is required for full dual-target validation.
 
 ### Promoted horizon
 
+The 3.0 local candidate integrates independent Navigation hosts, discovery
+and design packages, Data batches, demand-driven diagnostics and a single
+stdio MCP package. The [family changelog](CHANGELOG.md#unreleased) and
+[API decision](docs/public-api-release-policy.md#30-local-api-decision) define
+the accepted scope. NuGet publication remains a separate decision.
+
 `NEKOMKT-F026` closes the four-overload QueryBuilder deprecation cycle in
 `2.0.0`, following owner authorization on 2026-11-27. Its warning-only window
 started with the published `1.1.0` family. The migration guide and
@@ -112,98 +118,124 @@ dated decision input rather than implementation authorization.
 
 ### Investigation horizon
 
-Three Navigation directions are admitted to this roadmap for further design.
-They are intentionally not implementation-ready: each still needs a concrete
-consumer workflow, an accepted public boundary, and separate admission to
-[`TODO.md`](TODO.md).
+The following directions are open for design. Each needs a representative
+consumer workflow, a reviewed public boundary, and separate admission to
+[`TODO.md`](TODO.md) before implementation. Candidate names below describe
+design choices. They carry no API, package, or release commitment.
 
 #### `NAV-DESIGN-PREFABS` — adapter-owned design-time prefabs
 
-Extend the WinForms and WPF adapter toolkits with optional, reusable prefabs
-that reduce the amount of application-owned host, page, and surface setup while
-remaining useful in the native Visual Studio designers. The intended outcome is
-faster composition of a conventional Navigation shell and common surfaces, not
-a cross-platform visual framework or a replacement for framework-native pages.
-
-`Prefab` is planning vocabulary, not an accepted type or packaging model. The
-design still needs to determine:
-
-- which recurring structures deserve a prefab, such as the layered host,
-  loading mask, and common toast, dialog, prompt, or popover arrangements;
-- whether each platform should ship editable base controls, composed controls,
-  item templates, designer metadata, or another native mechanism;
-- how consumer customization, accessibility, localization, theming, DPI/scale,
-  and design-time sample data remain application-owned;
-- which differences between WinForms and WPF should remain intentional; and
-- whether the assets belong in the existing adapter packages, beside their
-  `Hosting`/`Toolkit` areas, or in separate design-time packages.
-
-This direction does not imply expanding the runtime `INavigationToolkit`
-contract merely because it shares the toolkit name. It must remain additive and
-optional, keep custom adapters compiling, and avoid changes to the frozen
-Navigation core unless a later accepted design proves a narrow change is
-necessary. Promotion requires one designer-first prototype per shipped adapter,
-a concrete authoring walkthrough, and an explicit public API and package review.
+The two optional Design packages add `NavigationPanel` and `LoadingMask`
+to WinForms and WPF. Applications own visual customization and accessibility.
+Further controls for dialogs, prompts, popovers or other surfaces require a
+separate decision. See the [package consumers](runtime_tests/Navigation/Prefabs/README.md).
 
 #### `NAV-MULTI-HOST-2` — independently addressable Navigation hosts
 
-Explore more than one active Navigation host in the same application process.
-The owner selected `3.0` as the architecture window for multi-host Navigation.
-The `2.x` line retains the single-mounted-context contract. Overlays and visual
-regions remain within their owning host.
+The 3.0 candidate supports fixed references for independent hosts and explicit
+selection for static calls. The [migration guide](docs/modules/Navigation/migrations/host-binding.md)
+covers owner affinity, state, lifecycle events and shutdown. A failed or
+unfinished teardown keeps its surface reserved. Forced in-process recovery
+and automatic recreation remain outside this scope. The 2.x line retains
+one mounted context.
 
-The design must define:
+#### `NAV-CHILD-NAVIGATION` — nested pages within a mounted host
 
-- host identity, discovery, and the application-facing replacement or evolution
-  of the process-wide static `NavigationService` facade;
-- ownership and isolation of context, registry, page caches, history, session,
-  idle behavior, surfaces, services, and observation state per host;
-- whether any resources may be shared deliberately and how cross-host
-  navigation or coordination is requested without implicit global routing;
-- UI-thread and dispatcher rules when hosts belong to one or multiple windows
-  or UI threads;
-- reset, shutdown, failure containment, concurrent-operation admission, and
-  page-instance ownership across host lifetimes; and
-- a migration path that keeps the current single-host use case concise.
+Keep a parent page mounted while a child region navigates between pages.
+For example, an installation selected in a control center should retain its
+filters and edits while the user visits policies, configuration, and deployment.
+Each region would own its current page, history, and page lifetime.
 
-Promotion requires representative multi-window or multi-display consumer
-scenarios, a complete lifecycle/concurrency model, a reviewed single-host-to-multi-host API
-migration, and an explicit unfreeze of every affected stability-sensitive type.
+Define which region handles Back, how guards and session expiry apply, and
+when leaving the parent releases child pages and pending work. Demonstrate
+independent histories, denied navigation, and recovery after a failed child
+load. Keep this distinct from [transient surface regions](docs/proposals/navigation-surface-regions.md)
+and assess whether it fits the single mounted context retained in `2.x`.
 
 #### `NAV-REGISTRY-GENERATORS` — compile-time registry generation
 
-Explore an optional Roslyn source-generator path for deterministic page
-discovery and registry setup at compile time. The desired consumer outcome is a
-strongly typed, discoverable registration artifact with useful build diagnostics
-and less reliance on runtime assembly scanning, while retaining an explicit
-bootstrap choice and a supported non-generated path.
+The optional C# analyzer generates an assembly-local catalog of page types.
+The runtime merges those types with reflection and manual registrations.
+Attributes and explicit configuration still determine metadata. Descriptor
+and factory generation remain outside the candidate. See the
+[discovery consumers](runtime_tests/Navigation/RegistryDiscovery/README.md).
 
-The generator design still needs to determine:
+#### `NAV-WPF-SELECTION` — declarative navigation from XAML
 
-- the generated contract consumed by `PageNavBootstrap` and whether generation
-  covers discovery only or also validated descriptor construction;
-- exact parity with the current defaults -> attributes -> manual DSL precedence,
-  including explicit registrations, custom factories, idle selection, default
-  loading-mask discovery, duplicate names/types, and invalid metadata;
-- which conditions should become compiler diagnostics and which must remain
-  bootstrap-time validation;
-- incremental-build behavior, generated-code inspectability, package/MSBuild
-  delivery, and consumer compatibility across `net481` and `net9.0`; and
-- how applications that load page assemblies dynamically or cannot run the
-  generator retain a clear reflection/manual-registration fallback.
+Explore an optional attached behavior in `NekoLib.Navigation.Wpf` that maps
+a selector item to a page type. Let a shell declare its destinations in XAML
+and keep the selected item aligned with the page the runtime actually shows.
 
-This direction does not authorize runtime compilation, a plugin system, or a
-second registry with different semantics. It may be considered for 1.x only if
-the final design is opt-in and additive and does not require a breaking public
-surface or an unapproved change to frozen `PageRegistry`/`PageFactory` behavior;
-otherwise it moves to the 2.0 architecture window. Promotion requires a small
-consumer prototype, deterministic diagnostic and metadata-parity tests, startup
-and build-cost evidence, and a reviewed package/public API boundary.
+Use the existing `NavigationResult` to follow redirects and restore the
+previous selection on denial. Exercise Back, programmatic navigation, failed
+loads, and rapid selection changes. A late completion must never overwrite a
+newer selection or trigger another switch through the binding.
 
-The design-time prefab and registry-generator investigations may proceed
-independently of the multi-host work targeted for `3.0`.
+#### `NAV-REQUEST-POLICY` — competing navigation requests
 
-The following other ideas remain unpromoted:
+Explore a global policy with per-page overrides through attributes or explicit
+registration. Preserve the existing serialized behavior by default. Compare
+`Reject`, `Queue`, `LatestWins` (replace pending requests), and `CancelPrevious`
+(request cooperative cancellation of work already in progress).
+
+Define the outcome each caller receives and the last safe cancellation point.
+The [current runtime](docs/modules/Navigation/REFERENCE.md#cancellation-and-operation-admission)
+exposes no caller cancellation token. Demonstrate what happens when a guard
+or loader cannot stop, including rollback, late results, and shutdown.
+
+#### `NAV-TYPED-PAYLOADS` — typed page arguments
+
+Explore optional `PageView<T>` and `NavigationArgs<T>` contracts so callers
+and pages agree on a payload type without repeated casts. Keep the existing
+non-generic path available. Review missing values, redirects to pages with a
+different payload type, and history restoration before choosing the API.
+
+#### `DATA-BATCHES` — native batch execution
+
+The 3.0 candidate adds portable and provider-native batch dispatch and reusable
+templates. See the [Data reference](docs/modules/Data/REFERENCE.md) for
+transaction boundaries. Qualification on additional providers remains open.
+
+#### `CORE-OBSERVATION` — opt-in diagnostics across module boundaries
+
+Explore a reusable Core contract for checking whether a diagnostic has an
+interested consumer before preparing it. Account for instance subscribers,
+static event forwarding, and configured sinks. An internal forwarder alone
+should incur no event allocation when its destination has no subscribers.
+
+Keep module-specific events and isolate observer failures from the operation.
+Preserve Data's independence from Core and its default SQL and result
+redaction. The [Inspection rollout](#deferred-inspection-module-rollout)
+remains a separate decision.
+
+The 3.0 candidate checks demand locally before building Data diagnostic
+events and Navigation success log entries. No shared Core dependency is
+required for those checks.
+
+#### `MCP-INTEGRATION` — typed client and server wrappers
+
+The [MCP package](docs/modules/Mcp/README.md) combines typed client and server
+APIs over stdio. Tools support manual registration, attributes, reflection
+and explicit configuration. Timeout, cancellation and observation remain
+endpoint concerns. Additional transports, permission management, generated
+registration and separate client or server packages are outside 3.0.
+
+#### `CONSUMER-QUALIFICATION` — evidence from application workloads
+
+Use VAW as a candidate external consumer. Exercise competing selections and
+child pages in Control Center, atomic queue drains in its data layer, and
+request correlation in Bridge. Reproduce the workflows with synthetic inputs
+so qualification can run without an existing installation or private data.
+
+Extend the [resource budget investigation](docs/proposals/performance-resource-budgets.md)
+by comparing individual and batched writes in three configurations. Run each
+with diagnostics disabled, with internal forwarding only, and with active
+consumers. Measure allocated bytes per operation, garbage collection pressure
+under sustained load, and elapsed time separately. Record the target,
+provider, batch size, and storage mode so an in-memory result can be compared
+with a disk-backed workload.
+
+#### Other unpromoted directions
 
 - [automated release confidence](docs/proposals/automated-release-confidence.md);
 - [measured performance and resource budgets](docs/proposals/performance-resource-budgets.md);
@@ -246,14 +278,15 @@ after that scope closes. Data's `QueryExecutionContext` and Pipes'
 
 ### Navigation stability-sensitive core
 
-`NavigationContext`, `NavigationRuntime`, `PageRegistry`, and `PageFactory`
-remain frozen after the accepted lifecycle and trace correction. No adapter or
-planning intention authorizes changes to them.
+On 2026-12-22 the owner lifted the qualification freeze on `NavigationContext`,
+`NavigationRuntime`, `PageRegistry`, and `PageFactory`. Changes to these types
+now follow the ordinary [promotion process](TODO.md) and
+[public API policy](docs/public-api-release-policy.md). No separate unfreeze
+or automatic refreeze applies.
 
-A confirmed finding that requires one of these components must record evidence,
-receive explicit promotion and a narrow module-scoped unfreeze, preserve the
-canonical lifecycle invariants, and restore the freeze after the authorized
-scope.
+Preserve the [canonical lifecycle order](docs/modules/Navigation/REFERENCE.md#canonical-lifecycle-order-do-not-change)
+and qualify changes against the [Navigation validation requirements](docs/modules/Navigation/VALIDATION_REQUIREMENTS.md).
+The separate Inspection freeze remains in force.
 
 ## Explicit non-goals
 
@@ -268,6 +301,7 @@ Watchdog, or fleet-control plane.
 
 ## Completed direction milestones
 
+- NekoLib 3.0 pilot: [four workstream outcomes and Navigation architecture limits](docs/history/nekolib-3-pilot-closeout-2026-12-26.md).
 - Phases A, B, and D: [architecture roadmap through Phase D](docs/history/architecture-roadmap-through-phase-d-2026-08-01.md).
 - Phase C: [repository hygiene completion](docs/history/phase-c-repository-hygiene-2026-08-01.md).
 - Phase E: [confidence stabilization completion](docs/history/phase-e-confidence-stabilization-2026-08-12.md).

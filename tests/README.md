@@ -95,6 +95,30 @@ builds and tests the solution, publishes the Watchdog Host payloads, packs the
 family, validates package structure, and restores/builds/runs the consumer
 probes.
 
+## 3.0 package checks
+
+The standard package probes also run `NavigationHosts` on WinForms and WPF
+for both target families. Each process exercises two UI dispatchers, ten
+owners, global mask election, rejection and retry, plus reference release.
+The desktop recovery checks use a separate process and incident directory
+for each scenario.
+
+After packing a fresh candidate, run these additional checks in PowerShell 7.
+The Data probe uses a local SQL Server instance and session-local temporary
+tables. The other cases can run separately with `-Case WinForms,Wpf,Mcp`.
+Restore third-party dependencies in advance. The candidate gate compares
+the restored family package hashes with the local feed.
+
+```powershell
+.\eng\test-candidate-packages.ps1 -PackageVersion $packageVersion
+.\runtime_tests\Navigation\RegistryDiscovery\Verify.ps1 -Feed artifacts/local-feed -Version $packageVersion
+.\runtime_tests\Navigation\Prefabs\Verify.ps1 -Feed artifacts/local-feed -Version $packageVersion
+```
+
+The probes exercise catalog-only and mixed page discovery, manual and
+reflection-based MCP registration over stdio, and SQL commit and rollback.
+They do not establish designer behavior, endurance or external service coverage.
+
 ## 2.0 regression coverage
 
 The 2.0.0 release includes focused regressions for each changed contract:

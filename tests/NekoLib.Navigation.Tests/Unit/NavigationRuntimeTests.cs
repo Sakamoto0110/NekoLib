@@ -243,9 +243,9 @@ namespace NekoLib.Navigation.Tests.Unit
                 typeof(StubB),
                 "injected",
                 null);
-            fx.Runtime.Navigated += (_, _, args) =>
+            fx.Runtime.Navigated += change =>
             {
-                if (args.IsBackNavigation)
+                if (change.Arguments.IsBackNavigation)
                     fx.Context.History.Record(injected);
             };
 
@@ -447,7 +447,7 @@ namespace NekoLib.Navigation.Tests.Unit
             var fx = RuntimeTestFixture.Build<StubConditionalVisibility>(
                 typeof(StubThrowingEnter));
             var noVisible = 0;
-            fx.Runtime.OnNoPageVisible += () => noVisible++;
+            fx.Runtime.OnNoPageVisible += _ => noVisible++;
             await fx.Runtime.GoIdleAsync();
             var previous = Assert.IsType<StubConditionalVisibility>(
                 fx.Runtime.Current);
@@ -470,7 +470,7 @@ namespace NekoLib.Navigation.Tests.Unit
             var fx = RuntimeTestFixture.Build<StubConditionalVisibility>(
                 typeof(StubThrowingEnter));
             var noVisible = 0;
-            fx.Runtime.OnNoPageVisible += () => noVisible++;
+            fx.Runtime.OnNoPageVisible += _ => noVisible++;
             await fx.Runtime.GoIdleAsync();
             var previous = Assert.IsType<StubConditionalVisibility>(
                 fx.Runtime.Current);
@@ -615,18 +615,18 @@ namespace NekoLib.Navigation.Tests.Unit
             int noAttached = 0;
             int noVisible = 0;
 
-            fx.Runtime.Navigated += (_, _, _) => throw new InvalidOperationException();
-            fx.Runtime.Navigated += (_, _, _) => navigated++;
+            fx.Runtime.Navigated += _ => throw new InvalidOperationException();
+            fx.Runtime.Navigated += _ => navigated++;
             fx.Runtime.CurrentChanged += _ => throw new InvalidOperationException();
             fx.Runtime.CurrentChanged += _ => currentChanged++;
-            fx.Runtime.HistoryChanged += () => throw new InvalidOperationException();
-            fx.Runtime.HistoryChanged += () => historyChanged++;
+            fx.Runtime.HistoryChanged += _ => throw new InvalidOperationException();
+            fx.Runtime.HistoryChanged += _ => historyChanged++;
             fx.Runtime.OnFirstPageAttached += _ => throw new InvalidOperationException();
             fx.Runtime.OnFirstPageAttached += _ => firstAttached++;
-            fx.Runtime.OnNoPageAttached += () => throw new InvalidOperationException();
-            fx.Runtime.OnNoPageAttached += () => noAttached++;
-            fx.Runtime.OnNoPageVisible += () => throw new InvalidOperationException();
-            fx.Runtime.OnNoPageVisible += () => noVisible++;
+            fx.Runtime.OnNoPageAttached += _ => throw new InvalidOperationException();
+            fx.Runtime.OnNoPageAttached += _ => noAttached++;
+            fx.Runtime.OnNoPageVisible += _ => throw new InvalidOperationException();
+            fx.Runtime.OnNoPageVisible += _ => noVisible++;
 
             await fx.Runtime.GoIdleAsync();
             await fx.Runtime.NavigateAsync(typeof(StubA), NavigationArgs.Default());
@@ -646,8 +646,8 @@ namespace NekoLib.Navigation.Tests.Unit
             var fx = RuntimeTestFixture.Build<StubIdle>();
             int notified = 0;
 
-            fx.Runtime.NavigationFailed += (_, _, _) => throw new ApplicationException();
-            fx.Runtime.NavigationFailed += (_, _, _) => notified++;
+            fx.Runtime.NavigationFailed += _ => throw new ApplicationException();
+            fx.Runtime.NavigationFailed += _ => notified++;
 
             var failure = await Assert.ThrowsAsync<InvalidOperationException>(
                 () => fx.Runtime.NavigateAsync(typeof(StubA), NavigationArgs.Default()));

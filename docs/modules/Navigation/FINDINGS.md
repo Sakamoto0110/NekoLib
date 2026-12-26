@@ -32,7 +32,7 @@
 
 **Hypothesis:** A consumer may infer behavioral parity with built-in guard attributes from the public property and accidentally ship a deny-only custom attribute.
 
-**Disposition:** Keep the implemented asymmetry explicit in [`REFERENCE.md`](REFERENCE.md). Any helper or behavior change requires a separate public-API decision and a narrow unfreeze; none is scheduled.
+**Disposition:** Keep the implemented asymmetry explicit in [`REFERENCE.md`](REFERENCE.md). Any helper or behavior change still requires a separate public API decision. None is scheduled.
 
 **Outcome link:** [`REFERENCE.md#writing-a-custom-guard-attribute`](REFERENCE.md#writing-a-custom-guard-attribute)
 
@@ -83,3 +83,19 @@
 **Disposition:** Verify explicit sign-out with an open popover and both sign-out paths with an open dialog or toast. Use synthetic content, check visibility and input immediately after sign-out, and check whether a second account can settle the previous account's confirmation.
 
 **Outcome link:** [Idle system](REFERENCE.md#idle-system)
+
+## NAV-FINDING-005
+
+**Status:** confirmed
+
+**Confidence:** high for the demonstrated limitation
+
+**Observation:** In the 3.0 pilot, cross-host shutdown waits could stall navigation while both dispatchers remained responsive. Tracking a request's origin did not expose dependencies hidden by ordinary async tasks, and the last-resort heartbeat measured route availability without identifying the cause. Fault-injected teardown also showed that some cleanup failures can be absorbed before the shutdown result reaches the caller.
+
+**Evidence:** [Navigation shutdown and recovery limits](../../history/nekolib-3-pilot-closeout-2026-12-26.md#navigation-shutdown-and-recovery-limits) records the local prototypes, the fault-injection result, and the reviewed shutdown source paths.
+
+**Hypothesis:** A process-local supervisor with host resource ownership information could coordinate cooperative cleanup and report pending resources. Its behavior with a stalled disposer or dispatcher remains untested.
+
+**Disposition:** Record the architectural limit. Keep the request for shutdown separate from waiting for completion in the multi-host design. Require confirmed teardown before recreating a host and surface cleanup failure to the consumer.
+
+**Outcome link:** [NekoLib 3.0 pilot closeout](../../history/nekolib-3-pilot-closeout-2026-12-26.md)

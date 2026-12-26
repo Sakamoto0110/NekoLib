@@ -1,0 +1,25 @@
+[assembly: System.Reflection.AssemblyMetadata("RepositoryUrl", "https://github.com/Sakamoto0110/NekoLib")]
+[assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8.1", FrameworkDisplayName=".NET Framework 4.8.1")]
+namespace NekoLib.Navigation.Wpf.Design
+{
+    public class LoadingMask : System.Windows.Controls.UserControl, NekoLib.Navigation.Contracts.Pages.ILoadingMask, NekoLib.Navigation.Contracts.Pages.INavigationHostAware, NekoLib.Navigation.Contracts.Pages.IPageOverlay, NekoLib.Navigation.Contracts.Pages.IPageView, System.IDisposable
+    {
+        public LoadingMask() { }
+        public bool IsDisposed { get; }
+        [System.ComponentModel.Browsable(false)]
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+        public NekoLib.Navigation.INavigationHost? NavigationHost { get; }
+        public virtual void Dispose() { }
+        public virtual System.Threading.Tasks.Task OnOverlayClosingAsync() { }
+        public virtual System.Threading.Tasks.Task OnOverlayOpenedAsync(object? payload) { }
+    }
+    public class NavigationPanel : System.Windows.Controls.Grid
+    {
+        public static readonly System.Windows.DependencyProperty PreviewTextProperty;
+        public NavigationPanel() { }
+        [System.ComponentModel.Category("Design")]
+        public string PreviewText { get; set; }
+        protected override void OnRender(System.Windows.Media.DrawingContext dc) { }
+        protected override void OnVisualChildrenChanged(System.Windows.DependencyObject visualAdded, System.Windows.DependencyObject visualRemoved) { }
+    }
+}

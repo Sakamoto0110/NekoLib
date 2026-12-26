@@ -25,6 +25,45 @@ one provider-neutral query and lifecycle contract across `net481` and `net9.0`.
 It owns no global registry, connection string, credential, provider package, or
 retry policy. The consumer composes those boundaries explicitly.
 
+## Transactional batches and templates
+
+The local 3.0 candidate adds `IBatchGateway` as a separate capability.
+`DatabaseGateway.ExecuteBatchAsync` accepts ordered parameterized
+`DbBatchStatement` commands or INSERT, UPDATE and DELETE builders. The
+extension on `IDmlGateway` requires that capability. The result is the
+total affected-row count, `-1` when the provider reports no counts, or
+`0` for an empty batch. A gateway-owned transaction commits on success
+and rolls back on failure. If the caller already has a transaction, the
+caller must resolve it, including any partial writes after a failure.
+
+`DbBatchMode.Portable` is the default. `PreferNative` uses a provider batch
+on a compatible modern target with named parameters and a shared timeout.
+It falls back to individual commands before dispatch, including on `net481`.
+`RequireNative` rejects unsupported nonempty batches before writes. There is
+no replay after dispatch. Provider limits apply to the whole native batch.
+Use transactional DML with input parameters. Connection loss during commit
+can leave the outcome unknown.
+
+With a built-in translator, `CompileInsert`, `CompileUpdate`, `CompileDelete`
+and `CompileSelect` prepare a fixed shape for the originating context.
+Use trusted identifiers and side-effect-free selectors. Keep input values
+stable through each operation. Reuse write templates with `ExecuteBatchAsync`
+and read templates with `GetRaw` or `GetDto<T>`.
+
+```csharp
+var insert = gateway.CompileInsert<OrderLine>("Orders", map => map
+    .Value("Id", line => line.Id)
+    .Value("Quantity", line => line.Quantity));
+
+int affected = await gateway.ExecuteBatchAsync(insert, pendingLines,
+    mode: DbBatchMode.PreferNative, ct: cancellationToken);
+```
+
+The [SQL Server scenario](../../../runtime_tests/Data/BatchPilot/README.md)
+exercises transaction ownership and provider dispatch. The
+[synthetic queue scenario](../../../runtime_tests/Data/QueueQualification/README.md)
+compares individual and batched writes.
+
 ## Composition
 
 The supported entry point is `NekoLib.Data.Gateway.DatabaseGateway`, normally
@@ -560,7 +599,10 @@ stream disposal. Session-bound operations dispose commands/readers but leave
 the session connection open.
 
 Context events are synchronous, ordered, and subscriber-isolated. SQL is
-redacted by default. Builder operations raise `OnSqlGenerated` after translation
+redacted and success results are omitted by default. In the local 3.0 candidate,
+Data creates an event payload only when that event has a subscriber. Value-type
+results are boxed for an event only when result capture is enabled.
+Builder operations raise `OnSqlGenerated` after translation
 and before `OnSqlDispatch`; raw string operations begin at `OnSqlDispatch`.
 A stream raises exactly one `OnStreamTerminal` outcome after cleanup:
 `Completed`, `Failed`, `Cancelled`, or `DisposedBeforeCompletion`. Observer

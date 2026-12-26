@@ -12,10 +12,8 @@ namespace NekoLib.Navigation.Bootstrap
     /// scan. Recover the types that DID load instead (NEW-5).
     /// </summary>
     /// <remarks>
-    /// NAV-008(b): both the page scan and the custom-loading-mask probe go through
-    /// here. The probe used to call <c>GetTypes()</c> directly, so a partially
-    /// loadable assembly aborted <c>Start()</c> at the first line, before the
-    /// tolerance the rest of bootstrap advertises could ever apply.
+    /// NAV-008(b): global mask selection uses the descriptors produced by this
+    /// tolerant scan together with explicit registrations. No second scan is needed.
     /// </remarks>
     internal static class AssemblyTypeScanner
     {

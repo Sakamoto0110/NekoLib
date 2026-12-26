@@ -26,13 +26,12 @@ namespace NekoLib.Navigation.Bootstrap
 
     /// <summary>
     /// Fluent bootstrap for creating a navigation context, registering pages,
-    /// wiring platform services, and mounting the static <c>NavigationService</c>
-    /// facade.
+    /// wiring platform services, and activating a fixed navigation host.
     /// </summary>
     public sealed class PageNavBootstrap
     {
         private readonly object _nativeHost;
-        private readonly IPlatformAdapter _platform;
+        private readonly Func<IPlatformAdapter> _createPlatform;
         private PageRegistry? _registry;
         private Action<PageMetadataBuilder>? _pageConfig;
         private Action<ServiceLocator, IPlatformAdapter>? _serviceConfig;
@@ -47,13 +46,14 @@ namespace NekoLib.Navigation.Bootstrap
         private TimeSpan? _sessionTimeout;
 
         private Type? _idlePageType;
+        private Type? _globalLoadingMaskType;
 
          
-        private PageNavBootstrap(object nativeHost, IPlatformAdapter adapter)
+        private PageNavBootstrap(object nativeHost, Func<IPlatformAdapter> createPlatform)
         {
             if (nativeHost == null) throw new ArgumentNullException(nameof(nativeHost));
             _nativeHost = nativeHost;
-            _platform = adapter;
+            _createPlatform = createPlatform;
         }
         // --------------------------------------------------------------------
         // Entry points
@@ -67,8 +67,7 @@ namespace NekoLib.Navigation.Bootstrap
         /// </summary>
         public static PageNavBootstrap Use<TPlatform>(object nativeHost) where TPlatform : IPlatformAdapter, new()
         {
-            var adapter = new TPlatform();
-            return new PageNavBootstrap(nativeHost, adapter);
+            return new PageNavBootstrap(nativeHost, () => new TPlatform());
         }
       
 
@@ -130,7 +129,7 @@ namespace NekoLib.Navigation.Bootstrap
 
         /// <summary>
         /// Resolve the opt-in process-wide observability hub from
-        /// <see cref="InspectionProvider.Current"/> when <see cref="Start"/> runs.
+        /// <see cref="InspectionProvider.Current"/> when <see cref="Start()"/> runs.
         /// If the current hub is the no-op implementation, no observer is attached.
         /// </summary>
         public PageNavBootstrap UseInspection()
@@ -187,6 +186,23 @@ namespace NekoLib.Navigation.Bootstrap
                 throw new ArgumentOutOfRangeException(nameof(maximumLifetime));
 
             _sessionTimeout = maximumLifetime;
+            return this;
+        }
+
+        /// <summary>
+        /// Selects a registered global loading mask for this host. The adapter default can
+        /// also be selected explicitly, even when custom masks are registered.
+        /// </summary>
+        /// <typeparam name="TMask">A concrete global loading mask.</typeparam>
+        /// <returns>This bootstrap for chaining.</returns>
+        /// <remarks>
+        /// Selection does not register a custom mask. At startup, a missing or invalid choice
+        /// fails before the host is mounted. Without a choice, one custom mask wins automatically,
+        /// multiple custom masks are ambiguous, and zero uses the adapter default if available.
+        /// </remarks>
+        public PageNavBootstrap UseGlobalLoadingMask<TMask>() where TMask : class, IGlobalLoadingMask
+        {
+            _globalLoadingMaskType = typeof(TMask);
             return this;
         }
 
@@ -258,57 +274,120 @@ namespace NekoLib.Navigation.Bootstrap
         // Build
         // --------------------------------------------------------------------
         private readonly List<Assembly> _assemblies = new();
-         
-        /// <summary>
-        /// Build the registry and runtime services, lock the service locator, wire
-        /// optional idle timeout, mount <c>NavigationService</c>, and return the
-        /// created context.
-        /// </summary>
-        public NavigationContext Start()
+
+        /// <summary>Reserve this surface and return its fixed host. A successful start selects it for unqualified calls.</summary>
+        /// <exception cref="InvalidOperationException">The surface is reserved or its configuration is invalid.</exception>
+        public NavigationHost Start() => StartCore(entry => new NavigationHost(entry));
+
+        /// <summary>Mount the surface and return its fixed host and binding ID.</summary>
+        /// <param name="bindingId">The identity of the returned host, assigned only after successful startup.</param>
+        public NavigationHost Start(out Guid bindingId)
         {
-            // ------------------------------------------------------------
-            // 1) Page registration
-            // ------------------------------------------------------------
-            // 1) Registry (instance-scoped)
-             
-            PageRegistry registry;
-            // NAV-008(b): the tolerant scan, not raw GetTypes(). A single unloadable
-            // type in a scanned assembly used to abort Start() here, on its first
-            // line, before any of the tolerance the rest of bootstrap advertises.
-            bool hasCustomMask = _assemblies
-                .SelectMany(AssemblyTypeScanner.GetLoadableTypes)
-                .Any(t => typeof(IGlobalLoadingMask).IsAssignableFrom(t) && !t.IsAbstract && !t.IsInterface);
-            if (_registry != null)
+            var host = Start();
+            bindingId = host.BindingId;
+            return host;
+        }
+
+        /// <summary>Mount a surface and associate it with its strongly typed application owner.</summary>
+        /// <param name="owner">The shell or window that owns this mount.</param>
+        public NavigationHost<TOwner> Start<TOwner>(TOwner owner) where TOwner : class
+        {
+            if (owner == null) throw new ArgumentNullException(nameof(owner));
+            return (NavigationHost<TOwner>)StartCore(entry => new NavigationHost<TOwner>(entry, owner));
+        }
+
+        /// <summary>Mount the surface and return its fixed, strongly typed host and binding ID.</summary>
+        /// <param name="owner">The shell or window that owns this mount.</param>
+        /// <param name="bindingId">The identity of the returned host, assigned only after successful startup.</param>
+        public NavigationHost<TOwner> Start<TOwner>(TOwner owner, out Guid bindingId) where TOwner : class
+        {
+            var host = Start(owner);
+            bindingId = host.BindingId;
+            return host;
+        }
+
+        private NavigationHost StartCore(Func<NavigationEntry, NavigationHost> createHost)
+        {
+            // The native surface is known before adapter and page callbacks can reenter Start.
+            var mount = new Mount(NavigationService.TargetHost.Reserve(_nativeHost));
+            try { return Build(mount, createHost); }
+            catch (Exception error)
+            {
+                mount.Rollback(error);
+                throw;
+            }
+        }
+
+        private sealed class Mount
+        {
+            internal readonly NavigationTarget.Reservation Reservation;
+            internal IDisposable? Observer;
+            internal NavigationBootstrapLifetime? Bootstrap;
+            internal NavigationEntry? Entry;
+            internal IDisposable? Inspection;
+            internal IDisposable? Telemetry;
+
+            internal Mount(NavigationTarget.Reservation reservation) => Reservation = reservation;
+
+            internal void Rollback(Exception startupError)
+            {
+                var cleanup = new NavigationCleanup();
+                if (Bootstrap != null) cleanup.Attempt(Bootstrap.StopIdle);
+                if (Telemetry != null) cleanup.Attempt(Telemetry.Dispose);
+                if (Inspection != null) cleanup.Attempt(Inspection.Dispose);
+                if (Entry != null) cleanup.Attempt(Entry.AbortConstruction);
+                if (Bootstrap != null) cleanup.Attempt(Bootstrap.Dispose);
+                if (Observer != null) cleanup.Attempt(Observer.Dispose);
+                if (cleanup.Succeeded && !(startupError is NavigationRollbackException))
+                    cleanup.Attempt(Reservation.Release);
+                if (!cleanup.Succeeded || startupError is NavigationRollbackException)
+                    Reservation.Retain(this);
+                cleanup.ThrowIfRollbackFailed(startupError);
+            }
+        }
+
+        private PageRegistry BuildRegistry(IPlatformAdapter platform, out PageDescriptor? idleDescriptor,
+            out Type? globalLoadingMaskType)
+        {
+            var registry = _registry;
+            IEnumerable<PageDescriptor> pages;
+            if (registry != null)
             {
                 if (_assemblies.Count > 0 || _pageConfig != null || _idlePageType != null)
                     throw new InvalidOperationException(
                         "Cannot configure pages (RegisterPagesFromAssembly / ConfigurePages / SetIdle) " +
                         "when an external registry is supplied via UseRegistry.");
 
-                registry = _registry;
+                pages = registry.AllDescriptors();
             }
             else
             {
-                registry = PageRegistry.Create(builder =>
-                {
-                    foreach (var asm in _assemblies)
-                        builder.RegisterFromAssembly(asm);
+                var builder = new PageMetadataBuilder();
+                foreach (var asm in _assemblies)
+                    builder.RegisterFromAssembly(asm);
 
-                    // SetIdle<TPage>() lands here so the descriptor exists with
-                    // Role=Idle before _pageConfig runs. ConfigurePages may still
-                    // call .AsIdle() on the SAME page (redundant, allowed); a
-                    // call targeting a DIFFERENT page is caught after Build.
-                    if (_idlePageType != null)
-                        builder.RegisterType(_idlePageType, d => d.Role = PageRole.Idle);
+                if (_idlePageType != null)
+                    builder.RegisterType(_idlePageType, d => d.Role = PageRole.Idle);
 
-                    _pageConfig?.Invoke(builder);
-                    var defaultMaskType = _platform.GetDefaultLoadingMaskType();
-                    if (!hasCustomMask && defaultMaskType != null)
-                    {
-                        builder.RegisterType(defaultMaskType); // Clean, no reflection!
-                    }
-                });
+                _pageConfig?.Invoke(builder);
+                pages = builder.Build();
+            }
 
+            // Evaluate all registration sources together. Only add a missing adapter
+            // default if it wins, and never mutate an externally supplied registry.
+            var adapterDefault = platform.GetDefaultLoadingMaskType();
+            globalLoadingMaskType = GlobalLoadingMaskSelector.Select(pages, adapterDefault, _globalLoadingMaskType);
+            if (adapterDefault != null && globalLoadingMaskType == adapterDefault &&
+                !pages.Any(d => d.PageType == adapterDefault))
+            {
+                var fallback = new PageMetadataBuilder();
+                fallback.RegisterType(adapterDefault);
+                registry = PageRegistry.FromDescriptors(pages.Concat(fallback.Build()));
+            }
+
+            registry ??= PageRegistry.FromDescriptors(pages);
+            if (_registry == null)
+            {
                 // Enforce: at most one page can be tagged Role=Idle. Multiple
                 // declarations (e.g. SetIdle<X>() + ConfigurePages(cfg =>
                 // cfg.Page<Y>().AsIdle())) leave the runtime to pick one
@@ -336,7 +415,7 @@ namespace NekoLib.Navigation.Bootstrap
             // value is read below).
             // ------------------------------------------------------------
             var allDescriptors = registry.AllDescriptors().ToList();
-            var idleDescriptor = IdlePageRules.Resolve(allDescriptors);
+            idleDescriptor = IdlePageRules.Resolve(allDescriptors);
 
             if (_sessionTimeout.HasValue && idleDescriptor == null)
                 throw new InvalidOperationException(
@@ -351,19 +430,22 @@ namespace NekoLib.Navigation.Bootstrap
                         "timeout on the idle page (PageRole.Idle, an 'idle' tag, or a name " +
                         "containing 'Idle'), or use UseIdleTimeout for the global timeout.");
             }
+            return registry;
+        }
 
+        private NavigationHost Build(Mount mount, Func<NavigationEntry, NavigationHost> createHost)
+        {
+            // Validate the platform before allocating any native resources.
             // ------------------------------------------------------------
-            // 2) Validate platform
-            // ------------------------------------------------------------
-            if (_platform == null)
+            // A rejected duplicate must not even run the adapter constructor.
+            var platform = _createPlatform();
+            if (!platform.CanHandle(_nativeHost))
                 throw new InvalidOperationException(
-                    "No platform adapter registered. Call Use<TPlatform>(nativeHost).");
-
-            if (!_platform.CanHandle(_nativeHost))
-                throw new InvalidOperationException(
-                    $"Platform adapter '{_platform.GetType().Name}' cannot handle host of type '{_nativeHost?.GetType().FullName}'.");
+                    $"Platform adapter '{platform.GetType().Name}' cannot handle host of type '{_nativeHost?.GetType().FullName}'.");
 
             // ------------------------------------------------------------
+            var registry = BuildRegistry(platform, out var idleDescriptor, out var globalLoadingMaskType);
+
             // 3) Service locator (OPEN phase)
             // ------------------------------------------------------------
             var services = new ServiceLocator();
@@ -371,7 +453,7 @@ namespace NekoLib.Navigation.Bootstrap
             // ------------------------------------------------------------
             // 4) Create IPageHost from native host
             // ------------------------------------------------------------
-            var host = _platform.CreateHost(_nativeHost)
+            var host = platform.CreateHost(_nativeHost)
                 ?? throw new InvalidOperationException(
                     "Platform adapter returned null IPageHost.");
 
@@ -381,9 +463,9 @@ namespace NekoLib.Navigation.Bootstrap
             // 5) Register platform services (from native host)
             // ------------------------------------------------------------
             services.Register(typeof(IEventDispatcherAdapter),
-                _platform.CreateEventDispatcher(_nativeHost));
+                platform.CreateEventDispatcher(_nativeHost));
 
-            var platformBlocker = _platform.CreateInteractionBlocker(_nativeHost);
+            var platformBlocker = platform.CreateInteractionBlocker(_nativeHost);
             if (platformBlocker != null)
             {
                 services.Register(
@@ -393,37 +475,28 @@ namespace NekoLib.Navigation.Bootstrap
 
             var observer = _interactionObserverFactory != null
                 ? _interactionObserverFactory() ?? throw new InvalidOperationException("The interaction observer factory returned null.")
-                : _platform.CreateInteractionObserverAdapter(_nativeHost);
+                : platform.CreateInteractionObserverAdapter(_nativeHost);
             if (observer != null)
                 services.Register(typeof(IInteractionObserverService), observer);
 
-            ITimerAdapter timerAdapter;
-            try
-            {
-                timerAdapter = _platform.CreateTimerAdapter();
-            }
-            catch
-            {
-                if (observer is IDisposable disposableObserver)
-                    disposableObserver.Dispose();
-                throw;
-            }
-
+            mount.Observer = observer as IDisposable;
+            var timerAdapter = platform.CreateTimerAdapter()
+                ?? throw new InvalidOperationException("The platform did not create an idle timer.");
             var bootstrapLifetime = new NavigationBootstrapLifetime(
                 observer, timerAdapter,
                 dispatcher: services.Get<IEventDispatcherAdapter>());
+            mount.Bootstrap = bootstrapLifetime;
+            mount.Observer = null; // Ownership transferred to the bootstrap lifetime.
 
-            try
-            {
-                var subscriber = _platform.CreateEventSubscriber(_nativeHost);
-                if (subscriber != null)
-                    services.Register(typeof(IEventSubscriptionAdapter), subscriber);
+            var subscriber = platform.CreateEventSubscriber(_nativeHost);
+            if (subscriber != null)
+                services.Register(typeof(IEventSubscriptionAdapter), subscriber);
 
-                var focusObserver = _platform.CreateFocusObserver(_nativeHost);
-                if (focusObserver != null)
-                    services.Register(typeof(IFocusObserverAdapter), focusObserver);
+            var focusObserver = platform.CreateFocusObserver(_nativeHost);
+            if (focusObserver != null)
+                services.Register(typeof(IFocusObserverAdapter), focusObserver);
 
-                services.Register(typeof(ITimerAdapter), timerAdapter);
+            services.Register(typeof(ITimerAdapter), timerAdapter);
 
             // ------------------------------------------------------------
             // 6) Runtime services
@@ -491,14 +564,8 @@ namespace NekoLib.Navigation.Bootstrap
                 ((INavigationInteractionBlockerAware)popoverService)
                     .AttachInteractionBlocker(pageAwareBlocker);
             }
-            // --- SAFE FALLBACK INJECTION ---
-           
 
-           
-            // ------------------------------------------------------------     
-            // 8) Allow app-level service extensions
-            // ------------------------------------------------------------
-            _serviceConfig?.Invoke(services, _platform);
+            _serviceConfig?.Invoke(services, platform);
 
             // ------------------------------------------------------------
             // 9) Create NavigationContext
@@ -507,11 +574,12 @@ namespace NekoLib.Navigation.Bootstrap
                 host: host,
                 services: services,
                 registry: registry,
-                platform: _platform,
-                logger: _logger
+                platform: platform,
+                logger: _logger,
+                globalLoadingMaskType: globalLoadingMaskType
             );
             // ------------------------------------------------------------
-            // 7) Diagnostics bridge (optional)
+            // Diagnostics bridge (optional)
             // ------------------------------------------------------------
 
             // Opt-in observability: the observer projects the runtime's internal
@@ -551,57 +619,24 @@ namespace NekoLib.Navigation.Bootstrap
                 ? TimeSpan.FromSeconds(idleSeconds)
                 : _idleTimeout;
 
-            // Auto-mount on the facade so consumers don't need a second
-            // NavigationService.UseContext(ctx) step. Tests of the bootstrap
-            // itself MUST call NavigationService.Shutdown() in teardown so the
-            // next test starts clean (UseContext throws on double-mount).
-            var inspectionObserver = resolvedInspection != null && resolvedInspection.IsEnabled
+            var entry = new NavigationEntry(mount.Reservation, new NavigationRuntime(context),
+                createHost, bootstrapLifetime);
+            mount.Entry = entry;
+
+            // Observe initial timer configuration, but do not accept work until publication.
+            mount.Inspection = resolvedInspection != null && resolvedInspection.IsEnabled
                 ? InspectionNavigationObserver.Attach(context, resolvedInspection)
                 : NekoLib.Core.Disposable.Empty;
-            var telemetryObserver = _telemetry != null
+            mount.Telemetry = _telemetry != null
                 ? NavigationTelemetryObserver.Attach(context.Events, _telemetry)
                 : NekoLib.Core.Disposable.Empty;
-            var observationLifetime = NavigationObservationLifetime.Combine(
-                inspectionObserver,
-                telemetryObserver);
 
-            try
-            {
-                // Attach diagnostics before idle configuration so the initial
-                // Configured/Unavailable state is visible in the debug snapshot.
-                if (effectiveIdleTimeout.HasValue)
-                    bootstrapLifetime.ConfigureIdle(effectiveIdleTimeout.Value, context);
+            if (effectiveIdleTimeout.HasValue)
+                bootstrapLifetime.ConfigureIdle(effectiveIdleTimeout.Value, entry);
+            if (_sessionTimeout.HasValue)
+                bootstrapLifetime.ConfigureSessionTimeout(_sessionTimeout.Value, entry);
 
-                if (_sessionTimeout.HasValue)
-                    bootstrapLifetime.ConfigureSessionTimeout(_sessionTimeout.Value, context);
-
-                NavigationService.UseContext(
-                    context,
-                    observationLifetime,
-                    bootstrapLifetime);
-            }
-            catch
-            {
-                try { observationLifetime.Dispose(); }
-                catch { }
-                throw;
-            }
-
-            return context;
-            }
-            catch
-            {
-                // Also covers failures before ownership is transferred to the
-                // facade. Dispose is idempotent, so a rejected double-mount can
-                // safely clean up in UseContext and again here.
-                bootstrapLifetime.Dispose();
-                throw;
-            }
+            return entry.Activate(NavigationObservationLifetime.Combine(mount.Inspection, mount.Telemetry));
         }
-
-
-        
-
-       
     }
 }

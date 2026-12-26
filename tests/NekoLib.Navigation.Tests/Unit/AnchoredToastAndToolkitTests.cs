@@ -119,9 +119,9 @@ namespace NekoLib.Navigation.Tests.Unit
                         .Start();
                     try
                     {
-                        Assert.True(context.Services.CanResolve(typeof(INavigationToolkit)));
-                        var toolkit = (INavigationToolkit)context.Services.Get(typeof(INavigationToolkit));
-                        Assert.Same(context.Host, toolkit);
+                        Assert.True(context.Entry.Context.Services.CanResolve(typeof(INavigationToolkit)));
+                        var toolkit = (INavigationToolkit)context.Entry.Context.Services.Get(typeof(INavigationToolkit));
+                        Assert.Same(context.Entry.Context.Host, toolkit);
                         Assert.Equal(root.ClientRectangle, toolkit.Surface.ClientBounds);
                     }
                     finally

@@ -2,14 +2,13 @@ using System;
 using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
-using NekoLib.Navigation.Runtime.Core;
 
 namespace NekoLib.Navigation.Bootstrap
 {
     /// <summary>Schedules the absolute deadline of the current authenticated session.</summary>
     internal sealed class SessionTimeoutLifetime : IDisposable
     {
-        private readonly NavigationContext _context;
+        private readonly INavigationTimeoutOwner _owner;
         private readonly TimeSpan _timeout;
         private readonly Func<long> _getTimestamp;
         private readonly Func<int, CancellationToken, Task> _delay;
@@ -19,16 +18,16 @@ namespace NekoLib.Navigation.Bootstrap
         private bool _disposed;
 
         internal SessionTimeoutLifetime(
-            NavigationContext context,
+            INavigationTimeoutOwner owner,
             TimeSpan timeout,
             Func<long>? getTimestamp = null,
             Func<int, CancellationToken, Task>? delay = null)
         {
-            _context = context;
+            _owner = owner ?? throw new ArgumentNullException(nameof(owner));
             _timeout = timeout;
             _getTimestamp = getTimestamp ?? Stopwatch.GetTimestamp;
             _delay = delay ?? Task.Delay;
-            _context.Session.Changed += OnSessionChanged;
+            _owner.Session.Changed += OnSessionChanged;
             OnSessionChanged();
         }
 
@@ -42,7 +41,7 @@ namespace NekoLib.Navigation.Bootstrap
                 if (_disposed)
                     return;
 
-                var latest = _context.Session.GetAuthenticatedLifetime();
+                var latest = _owner.Session.GetAuthenticatedLifetime();
                 if (latest?.Generation == _scheduledGeneration)
                     return;
 
@@ -77,13 +76,13 @@ namespace NekoLib.Navigation.Bootstrap
                     await _delay(TimeoutTiming.GetTimerIntervalMilliseconds(remaining), cancellationToken);
                 }
 
-                if (NavigationService.IsCurrentContext(_context))
-                    await NavigationService.ExpireIdleAsync(_context, () => TryExpire(generation, pending)).ConfigureAwait(false);
+                if (_owner.IsActive)
+                    await _owner.ExpireIdleAsync(() => TryExpire(generation, pending)).ConfigureAwait(false);
             }
             catch (OperationCanceledException ex) when (ex.CancellationToken == cancellationToken) { }
             catch (Exception ex)
             {
-                if (NavigationService.IsCurrentContext(_context))
+                if (_owner.IsActive)
                     Debug.WriteLine("[PageNavBootstrap] Session timeout navigation failed: " + ex);
             }
             finally
@@ -101,13 +100,13 @@ namespace NekoLib.Navigation.Bootstrap
         {
             lock (_sync)
             {
-                if (_disposed || !ReferenceEquals(_pending, pending) || !NavigationService.IsCurrentContext(_context))
+                if (_disposed || !ReferenceEquals(_pending, pending) || !_owner.IsActive)
                     return false;
 
                 // Admission is serialized with navigation. The atomic generation
                 // check also protects sign-ins from worker threads.
-                return _context.Session.TrySignOut(generation) &&
-                    !_disposed && !_context.Session.IsAuthenticated && NavigationService.IsCurrentContext(_context);
+                return _owner.Session.TrySignOut(generation) &&
+                    !_disposed && !_owner.Session.IsAuthenticated && _owner.IsActive;
             }
         }
 
@@ -119,7 +118,7 @@ namespace NekoLib.Navigation.Bootstrap
                     return;
 
                 _disposed = true;
-                _context.Session.Changed -= OnSessionChanged;
+                _owner.Session.Changed -= OnSessionChanged;
                 _pending?.Cancel();
                 _pending = null;
             }

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using NekoLib.Core.Inspection;
 using NekoLib.RuntimeTests.Harness;
 using NekoLib.RuntimeTests.Harness.Faults;
 
@@ -23,7 +24,45 @@ namespace NekoLib.Navigation.RuntimeTests.LongRunningRecovery.Tests
             suite.Run("orchestrated instance id owns its schedule events", InstanceIdOwnsScheduleEvents);
             suite.Run("unsafe orchestrated instance id is rejected", UnsafeInstanceIdIsRejected);
             suite.Run("page fault oracle accepts the documented factory wrapper", PageFaultOracleAcceptsFactoryWrapper);
+            suite.Run("idle records can overlap a complete API request", InterleavedIdleRequest);
+            suite.Run("missing or mismatched API boundaries fail", InvalidRequestBoundaries);
             return suite.Report();
+        }
+
+        private static InspectionOperation Boundary(string name, string id, string trigger = "Navigate", string runtime = "r")
+            => new InspectionOperation(0, DateTime.UtcNow, "Navigation", name,
+                new { runtimeId = runtime, requestId = id, trigger });
+
+        private static void InterleavedIdleRequest(Assert assert)
+        {
+            var started = Boundary("NavigationStarted", "api", "Back");
+            var finished = Boundary("Navigated", "api", "Back");
+            var idleStarted = Boundary("NavigationStarted", "timer", "Idle");
+            var idleFinished = Boundary("Navigated", "timer", "Idle");
+            assert.That(NavigationRunContext.HasSingleApiRequest(new[] { started, idleFinished, finished }),
+                "a late idle terminal obscured the API terminal");
+            assert.That(NavigationRunContext.HasSingleApiRequest(new[] { started, idleStarted, finished }),
+                "a new idle request obscured the API start");
+        }
+
+        private static void InvalidRequestBoundaries(Assert assert)
+        {
+            var started = Boundary("NavigationStarted", "api");
+            var finished = Boundary("Navigated", "api");
+            foreach (var invalid in new[] {
+                new[] { started },
+                new[] { started, Boundary("Navigated", "timer", "Idle") },
+                new[] { finished, started },
+                new[] { started, started, finished },
+                new[] { started, finished, finished },
+                new[] { started, Boundary("Navigated", "another") },
+                new[] { started, Boundary("Navigated", "api", runtime: "another") },
+                new[] { started, Boundary("Navigated", "api", "Back") }
+            })
+            {
+                assert.That(!NavigationRunContext.HasSingleApiRequest(invalid),
+                    "invalid boundaries passed: " + string.Join(" | ", invalid.Select(item => item.ToString())));
+            }
         }
 
         private static void ScheduleIsStable(Assert assert)

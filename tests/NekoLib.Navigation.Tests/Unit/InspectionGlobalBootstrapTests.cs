@@ -27,14 +27,14 @@ namespace NekoLib.Navigation.Tests.Unit
             using var debug = InspectionRuntime.EnableGlobal();
             try
             {
-                bootstrap.Start();
+                var host = bootstrap.Start();
 
                 var mountedKeys = debug.StateKeys();
                 Assert.NotEmpty(mountedKeys);
-                Assert.Contains("Navigation::runtime", mountedKeys);
-                Assert.Contains("Navigation::currentPage", mountedKeys);
-                Assert.Contains("Navigation::history", mountedKeys);
-                Assert.Contains("Navigation::session", mountedKeys);
+                Assert.Contains($"Navigation::{host.BindingId:N}.runtime", mountedKeys);
+                Assert.Contains($"Navigation::{host.BindingId:N}.currentPage", mountedKeys);
+                Assert.Contains($"Navigation::{host.BindingId:N}.history", mountedKeys);
+                Assert.Contains($"Navigation::{host.BindingId:N}.session", mountedKeys);
 
                 await NavigationService.Shutdown();
 
@@ -77,7 +77,7 @@ namespace NekoLib.Navigation.Tests.Unit
 
             try
             {
-                PageNavBootstrap
+                var host = PageNavBootstrap
                     .Use<ObservedBootstrapPlatformAdapter>(new object())
                     .UseRegistry(registry)
                     .UseIdleTimeout(1_000)
@@ -85,7 +85,7 @@ namespace NekoLib.Navigation.Tests.Unit
                     .Start();
 
                 var idle =
-                    debug.CaptureState()["Navigation::idle"];
+                    debug.CaptureState()[$"Navigation::{host.BindingId:N}.idle"];
                 Assert.Equal("Armed", Prop(idle, "status"));
                 Assert.Equal("Configured", Prop(idle, "decision"));
                 Assert.Equal(1_000, Prop(idle, "intervalMs"));
@@ -106,7 +106,7 @@ namespace NekoLib.Navigation.Tests.Unit
 
             try
             {
-                PageNavBootstrap
+                var host = PageNavBootstrap
                     .Use<BootstrapPlatformAdapter>(new object())
                     .UseRegistry(registry)
                     .UseIdleTimeout(1_000)
@@ -114,7 +114,7 @@ namespace NekoLib.Navigation.Tests.Unit
                     .Start();
 
                 var idle =
-                    debug.CaptureState()["Navigation::idle"];
+                    debug.CaptureState()[$"Navigation::{host.BindingId:N}.idle"];
                 Assert.Equal("Unavailable", Prop(idle, "status"));
                 Assert.Equal(
                     "InteractionObserverUnavailable",

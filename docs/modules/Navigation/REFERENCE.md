@@ -20,6 +20,12 @@
 
 **Indexing:** include
 
+> **Version boundary.** The single-host examples describe the published 2.x
+> integration. Sections marked 3.0 cover the local candidate. For its bootstrap,
+> event, selection and shutdown contracts, see the
+> [host migration guide](migrations/host-binding.md).
+> Both versions follow the same canonical page lifecycle.
+
 A desktop navigation runtime for WinForms and WPF. It provides page
 registration, a deterministic navigation lifecycle, history, guards,
 idle/session behavior, overlays, and platform adapters, while keeping
@@ -35,13 +41,9 @@ It is **not** a general UI framework, a dependency injection container, or a web
 routing model. The runtime owns page attach/detach, lifecycle calls, caching,
 overlay teardown, and navigation diagnostics — nothing else.
 
-This file is the complete reference for the three projects under
-`src/Navigation/`. For the framework overview and the other modules, see the
-[root README](../../../README.md).
-
-**Module conventions:** Nullable **enabled**, ImplicitUsings **disabled** in all
-three projects — match these, do not flip them. The code carries pre-existing
-nullable warnings (CS86xx); do not add new ones.
+This reference covers the Navigation runtime, both desktop adapters and the
+3.0 authoring packages under `src/Navigation/`. See the
+[root README](../../../README.md) for the framework overview.
 
 ## Package and target boundary
 
@@ -54,16 +56,16 @@ nullable warnings (CS86xx); do not add new ones.
 The core package references `Microsoft.Bcl.AsyncInterfaces` only for its
 `net481` asset. The two platform packages do not reference each other; a
 consumer normally installs one adapter package and receives Navigation and Core
-transitively. All three projects are shipped libraries and members of
-`NekoLib.sln`. Their six accepted public API manifests are the stable compiled
-surface oracle and are semantically aligned across each package's two targets;
-target-framework attributes remain target-specific.
+transitively. The 3.0 candidate also includes the
+[optional authoring packages](#optional-authoring-packages).
+The [module manifest](MANIFEST.md) lists the compiled API baselines per target.
 
 ---
 
 ## Quick start
 
-WinForms — host navigation inside a `Control` such as a `Panel`:
+For the published 2.0 package, host WinForms navigation inside a `Control`
+such as a `Panel`:
 
 ```csharp
 PageNavBootstrap
@@ -99,8 +101,14 @@ registration, page creation, load, lifecycle, and teardown failures throw.
 `NavigationResult.FinalPage` is null for a terminal denial and identifies the
 redirect destination after a successful redirect.
 
-Call `NavigationService.Shutdown()` before a fresh `Start()` — double-mount
-throws.
+Call `NavigationService.Shutdown()` before a fresh `Start()`. An attempted
+double mount throws.
+
+For a 3.0 candidate application, keep each fixed `NavigationHost` returned by
+`Start()` and use it to navigate and shut down its surface. A page can use its
+`NavigationHost` property after the runtime supplies it. For selected-host
+routing, read `NavigationService.CurrentPage` or use `NavigationService.TargetHost`.
+[3.0 host examples](migrations/host-binding.md)
 
 ---
 
@@ -675,6 +683,42 @@ not scheduled. Do not apply `[DesignerCategory("Code")]` to a page or surface
 that should open visually; that attribute deliberately routes Visual Studio to
 the code editor.
 
+## Optional authoring packages
+
+These packages are available in the local 3.0 candidate. Use the same package
+version as the Navigation adapter.
+
+| Package | Targets | What the application gets |
+|---|---|---|
+| `NekoLib.Navigation.WinForms.Design` | `net481`, `net9.0-windows` | `NavigationPanel` derives from `Panel`. Set `PreviewText` in Properties. A derived `LoadingMask` can set `Message` or supply child controls. |
+| `NekoLib.Navigation.Wpf.Design` | `net481`, `net9.0-windows` | `NavigationPanel` derives from `Grid`. Set `d:PreviewText` in XAML. Customize `LoadingMask` with content or a template. |
+| `NekoLib.Navigation.Generators` | `netstandard2.0` analyzer | An opt-in C# page catalog for the current assembly. Use a compiler with Roslyn 4.12 or later and reference the analyzer directly with `PrivateAssets="all"`. |
+
+Use an empty `NavigationPanel` as the adapter's native surface. The panel and
+the associated `LoadingMask` can open in the respective Visual Studio designer.
+The application deploys the matching control assembly. The WPF Toolbox
+manifest stays in the NuGet package's tooling assets. Native panels are also
+supported. [Designer walkthrough](../../../runtime_tests/Navigation/Prefabs/README.md)
+
+`ILoadingMask` extends `IPageOverlay` and is for reusable loading controls.
+Implement `IGlobalLoadingMask` to enter per-host automatic selection. Select
+one registered custom type with `UseGlobalLoadingMask<TMask>()` when several
+qualify. The runtime assigns a custom mask's host before its first opening
+callback. A derived control can start and stop effects in
+`OnOverlayOpenedAsync` and `OnOverlayClosingAsync`.
+[Loading mask migration](migrations/host-binding.md#choose-a-loading-mask-per-host)
+
+The analyzer generates `NekoLib.Navigation.Generated.AppPages.Register`
+for discoverable concrete `IPageView` source types in the compiling assembly.
+Pass it to `ConfigurePages(AppPages.Register)`. The runtime still creates
+descriptors using defaults, attributes and manual overrides. Keep application
+factories in the bootstrap. Each library can forward its internal generated
+catalog through a public registration method. Use reflection or manual
+registration for dynamic assemblies. `[ExcludeFromNavigationCatalog]`
+applies only to the generator. The analyzer DLL stays out of the deployed
+application.
+[Page discovery walkthrough](../../../runtime_tests/Navigation/RegistryDiscovery/README.md)
+
 ## Bootstrap sequence
 
 `PageNavBootstrap.Start()`:
@@ -895,14 +939,11 @@ before exposing state-changing runtime actions.
 
 ## Stability-sensitive components
 
-The lifecycle/trace correction and bounded timing addition above are complete.
-Treat these types as
-frozen again unless a future task explicitly reopens them:
-
-- `NavigationContext.cs`
-- `NavigationRuntime.cs`
-- `PageRegistry.cs`
-- `PageFactory.cs`
+`NavigationContext`, `NavigationRuntime`, `PageRegistry`, and `PageFactory`
+share responsibility for the [canonical lifecycle order](#canonical-lifecycle-order-do-not-change).
+Review changes against the [validation requirements](VALIDATION_REQUIREMENTS.md).
+The [roadmap](../../../ROADMAP.md#navigation-stability-sensitive-core) records
+the end of the qualification freeze.
 
 ## Folder responsibilities
 

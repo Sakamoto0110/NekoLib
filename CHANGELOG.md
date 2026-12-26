@@ -14,7 +14,58 @@ remain under `docs/history/`.
 
 ## Unreleased
 
-No pending entries. The changes previously tracked here shipped in [2.0.0](#200).
+The 3.0 candidate is built for a local feed. The published family remains 2.0.0.
+
+### Navigation
+
+`NekoLib.Navigation`, `NekoLib.Navigation.WinForms` and `NekoLib.Navigation.Wpf`
+support independent navigation in multiple windows or panels. Each host keeps
+its own history, session, overlays and timers.
+
+- **Breaking API changes.** Rebuild consumers. Keep the `NavigationHost`
+  returned by `PageNavBootstrap.Start()`, replace `NavigationService.Current`
+  with `NavigationService.CurrentPage` and migrate all eight navigation
+  events to `(sender, e)` handlers.
+- **Routing.** Use a fixed host for a specific window. Static calls follow
+  the selected host. Indexing `NavigationService.TargetHost[id]` changes the
+  selection, while `TryGetHost` only looks up the host.
+- **Loading screens.** Startup selects one global mask per host after all
+  registrations. If multiple custom masks qualify, choose one with
+  `UseGlobalLoadingMask<TMask>()` before `Start()`.
+- **Shutdown.** Cleanup errors now reach the caller. The native surface
+  stays reserved until cleanup succeeds. Inside a navigation callback,
+  request shutdown and let the owner await completion.
+- **Success logs.** The runtime creates a `PageLogEntry` for a successful
+  navigation when that host has a subscriber or a diagnostics sink.
+- **Optional authoring packages.** The WinForms and WPF Design packages
+  provide `NavigationPanel` and `LoadingMask`. The opt-in C# analyzer
+  generates a page-discovery catalog. Runtime metadata, factories and
+  explicit registration continue to use the existing bootstrap.
+
+See the [Navigation changelog](docs/modules/Navigation/CHANGELOG.md#unreleased)
+and the [migration from 2.0](docs/modules/Navigation/migrations/host-binding.md)
+for event, ownership and shutdown examples.
+
+### Data
+
+- `IBatchGateway` executes ordered DML in a transaction. Portable batches
+  are the default. Native batching is an explicit choice and depends on the
+  target, provider and command shape. An existing transaction remains the
+  caller's responsibility.
+- Compile fixed INSERT, UPDATE, DELETE and SELECT shapes for reuse within
+  one gateway context. DTO reads reuse mapping plans.
+- Query events construct their payloads on demand. Data redacts SQL and
+  omits results by default.
+  [Data changelog](docs/modules/Data/CHANGELOG.md#unreleased)
+
+### MCP
+
+- The single `NekoLib.Mcp` package provides typed tools and standard-stream
+  client and server APIs on `net481` and `net9.0`. Configure tools
+  explicitly or discover marked methods before opening the transport.
+- Opt in to endpoint timing and request correlation. Execution deadlines are
+  cooperative. The client opens a fresh session to reconnect.
+  [MCP reference](docs/modules/Mcp/REFERENCE.md)
 
 ## 2.0.0
 

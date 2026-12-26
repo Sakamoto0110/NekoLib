@@ -62,7 +62,7 @@ namespace NekoLib.Navigation.Wpf.Adapters
 namespace NekoLib.Navigation.Wpf.Defaults
 {
     [NekoLib.Navigation.Metadata.Attributes.PageMetadata(Name="DefaultLoadingMask")]
-    public class DefaultLoadingMask : System.Windows.Controls.UserControl, NekoLib.Navigation.Contracts.Pages.IGlobalLoadingMask, NekoLib.Navigation.Contracts.Pages.IPageOverlay, NekoLib.Navigation.Contracts.Pages.IPageView, System.IDisposable
+    public class DefaultLoadingMask : System.Windows.Controls.UserControl, NekoLib.Navigation.Contracts.Pages.IGlobalLoadingMask, NekoLib.Navigation.Contracts.Pages.ILoadingMask, NekoLib.Navigation.Contracts.Pages.IPageOverlay, NekoLib.Navigation.Contracts.Pages.IPageView, System.IDisposable
     {
         public DefaultLoadingMask() { }
         public bool IsDisposed { get; }
@@ -90,13 +90,16 @@ namespace NekoLib.Navigation.Wpf.Hosting
         public virtual void Dispose() { }
         protected virtual System.Threading.Tasks.Task OnShownAsync(object? payload) { }
     }
-    public class PageView : System.Windows.Controls.UserControl, NekoLib.Navigation.Contracts.Pages.IPageLifecycle, NekoLib.Navigation.Contracts.Pages.IPageView, NekoLib.Navigation.Contracts.Pages.IPageVisibility, System.IDisposable
+    public class PageView : System.Windows.Controls.UserControl, NekoLib.Navigation.Contracts.Pages.INavigationHostAware, NekoLib.Navigation.Contracts.Pages.IPageLifecycle, NekoLib.Navigation.Contracts.Pages.IPageView, NekoLib.Navigation.Contracts.Pages.IPageVisibility, System.IDisposable
     {
         protected PageView() { }
         public virtual bool AllowBackNavigation { get; }
         public bool DesignMode { get; }
         public bool IsDisposed { get; }
         public object NativeView { get; }
+        [System.ComponentModel.Browsable(false)]
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+        public NekoLib.Navigation.INavigationHost? NavigationHost { get; }
         public virtual void Dispose() { }
         public virtual void HidePage() { }
         public virtual System.Threading.Tasks.Task OnNavigatedFromAsync() { }

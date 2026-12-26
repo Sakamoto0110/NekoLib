@@ -389,9 +389,23 @@ namespace NekoLib.Data.Tests.Unit.Gateway
         }
 
         public override bool NextResult() => false;
-        public override string GetName(int ordinal) => _names[ordinal];
+        public Action OnFirstGetName { get; set; }
+        public int GetNameCalls { get; private set; }
+        public int GetFieldTypeCalls { get; private set; }
+
+        public override string GetName(int ordinal)
+        {
+            GetNameCalls++;
+            if (GetNameCalls == 1 && ordinal == 0)
+                OnFirstGetName?.Invoke();
+            return _names[ordinal];
+        }
         public override string GetDataTypeName(int ordinal) => _types[ordinal].Name;
-        public override Type GetFieldType(int ordinal) => _types[ordinal];
+        public override Type GetFieldType(int ordinal)
+        {
+            GetFieldTypeCalls++;
+            return _types[ordinal];
+        }
         public override object GetValue(int ordinal)
         {
             if (_rowIndex < 0 || _rowIndex >= _rows.Length)

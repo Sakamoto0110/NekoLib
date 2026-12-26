@@ -1,0 +1,31 @@
+[assembly: System.Reflection.AssemblyMetadata("RepositoryUrl", "https://github.com/Sakamoto0110/NekoLib")]
+[assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8.1", FrameworkDisplayName=".NET Framework 4.8.1")]
+namespace NekoLib.Navigation.WinForms.Design
+{
+    [System.ComponentModel.DefaultProperty("Message")]
+    [System.ComponentModel.ToolboxItem(true)]
+    public class LoadingMask : System.Windows.Forms.UserControl, NekoLib.Navigation.Contracts.Pages.ILoadingMask, NekoLib.Navigation.Contracts.Pages.INavigationHostAware, NekoLib.Navigation.Contracts.Pages.IPageOverlay, NekoLib.Navigation.Contracts.Pages.IPageView, System.IDisposable
+    {
+        public LoadingMask() { }
+        [System.ComponentModel.Category("Appearance")]
+        [System.ComponentModel.DefaultValue("Loading...")]
+        [System.ComponentModel.Localizable(true)]
+        public string Message { get; set; }
+        [System.ComponentModel.Browsable(false)]
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+        public NekoLib.Navigation.INavigationHost? NavigationHost { get; }
+        public virtual System.Threading.Tasks.Task OnOverlayClosingAsync() { }
+        public virtual System.Threading.Tasks.Task OnOverlayOpenedAsync(object? payload) { }
+        protected override void OnPaint(System.Windows.Forms.PaintEventArgs e) { }
+    }
+    [System.ComponentModel.ToolboxItem(true)]
+    public class NavigationPanel : System.Windows.Forms.Panel
+    {
+        public NavigationPanel() { }
+        [System.ComponentModel.Category("Design")]
+        [System.ComponentModel.DefaultValue("Page preview")]
+        [System.ComponentModel.DesignOnly(true)]
+        public string PreviewText { get; set; }
+        protected override void OnPaint(System.Windows.Forms.PaintEventArgs e) { }
+    }
+}

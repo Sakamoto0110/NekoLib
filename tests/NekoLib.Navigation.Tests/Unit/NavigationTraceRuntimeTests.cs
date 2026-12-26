@@ -79,7 +79,7 @@ namespace NekoLib.Navigation.Tests.Unit
                     sequence.Add("guard");
                 }
             };
-            fixture.Runtime.Navigating += (_, __, ___) =>
+            fixture.Runtime.Navigating += _ =>
                 sequence.Add("navigating");
 
             await fixture.Runtime.NavigateAsync(
@@ -103,8 +103,8 @@ namespace NekoLib.Navigation.Tests.Unit
 
             fixture.Context.Events.NavigationTrace += traces.Enqueue;
             fixture.Context.Events.NavigationLogged += logs.Add;
-            fixture.Runtime.Navigating += (_, __, args) => navigatingArgs = args;
-            fixture.Runtime.Navigated += (_, __, args) => navigatedArgs = args;
+            fixture.Runtime.Navigating += change => navigatingArgs = change.Arguments;
+            fixture.Runtime.Navigated += change => navigatedArgs = change.Arguments;
 
             await fixture.Runtime.NavigateAsync(
                 typeof(StubConditionalLoadBefore),
@@ -944,8 +944,8 @@ namespace NekoLib.Navigation.Tests.Unit
             var noAttached = 0;
             var noVisible = 0;
             fixture.Runtime.OnFirstPageAttached += _ => first++;
-            fixture.Runtime.OnNoPageAttached += () => noAttached++;
-            fixture.Runtime.OnNoPageVisible += () => noVisible++;
+            fixture.Runtime.OnNoPageAttached += _ => noAttached++;
+            fixture.Runtime.OnNoPageVisible += _ => noVisible++;
 
             await fixture.Runtime.GoIdleAsync();
             await fixture.Runtime.NavigateAsync(
@@ -1058,10 +1058,12 @@ namespace NekoLib.Navigation.Tests.Unit
             var page = Assert.IsType<StubThrowingTeardown>(
                 fixture.Runtime.Current);
 
-            var error = await Assert.ThrowsAsync<InvalidOperationException>(
+            var error = await Assert.ThrowsAsync<AggregateException>(
                 () => fixture.Runtime.ResetAsync());
 
-            Assert.Equal("hide failed", error.Message);
+            Assert.Collection(error.InnerExceptions,
+                hide => Assert.Equal("hide failed", hide.Message),
+                leave => Assert.Equal("leave failed", leave.Message));
             Assert.Null(fixture.Runtime.Current);
             Assert.True(page.IsDisposed);
             Assert.Contains(page, fixture.Host.Detached);
