@@ -80,11 +80,11 @@ triggered, and Windows is required for full dual-target validation.
 
 ### Promoted horizon
 
-The 3.0 local candidate integrates independent Navigation hosts, discovery
+NekoLib 3.0 integrates independent Navigation hosts, discovery
 and design packages, Data batches, demand-driven diagnostics and a single
-stdio MCP package. The [family changelog](CHANGELOG.md#unreleased) and
+stdio MCP package. The [family changelog](CHANGELOG.md#300) and
 [API decision](docs/public-api-release-policy.md#30-local-api-decision) define
-the accepted scope. NuGet publication remains a separate decision.
+the accepted scope.
 
 `NEKOMKT-F026` closes the four-overload QueryBuilder deprecation cycle in
 `2.0.0`, following owner authorization on 2026-11-27. Its warning-only window
@@ -132,7 +132,7 @@ separate decision. See the [package consumers](runtime_tests/Navigation/Prefabs/
 
 #### `NAV-MULTI-HOST-2` — independently addressable Navigation hosts
 
-The 3.0 candidate supports fixed references for independent hosts and explicit
+NekoLib 3.0 supports fixed references for independent hosts and explicit
 selection for static calls. The [migration guide](docs/modules/Navigation/migrations/host-binding.md)
 covers owner affinity, state, lifecycle events and shutdown. A failed or
 unfinished teardown keeps its surface reserved. Forced in-process recovery
@@ -157,7 +157,7 @@ and assess whether it fits the single mounted context retained in `2.x`.
 The optional C# analyzer generates an assembly-local catalog of page types.
 The runtime merges those types with reflection and manual registrations.
 Attributes and explicit configuration still determine metadata. Descriptor
-and factory generation remain outside the candidate. See the
+and factory generation remain outside 3.0. See the
 [discovery consumers](runtime_tests/Navigation/RegistryDiscovery/README.md).
 
 #### `NAV-WPF-SELECTION` — declarative navigation from XAML
@@ -192,7 +192,7 @@ different payload type, and history restoration before choosing the API.
 
 #### `DATA-BATCHES` — native batch execution
 
-The 3.0 candidate adds portable and provider-native batch dispatch and reusable
+NekoLib 3.0 adds portable and provider-native batch dispatch and reusable
 templates. See the [Data reference](docs/modules/Data/REFERENCE.md) for
 transaction boundaries. Qualification on additional providers remains open.
 
@@ -208,7 +208,7 @@ Preserve Data's independence from Core and its default SQL and result
 redaction. The [Inspection rollout](#deferred-inspection-module-rollout)
 remains a separate decision.
 
-The 3.0 candidate checks demand locally before building Data diagnostic
+NekoLib 3.0 checks demand locally before building Data diagnostic
 events and Navigation success log entries. No shared Core dependency is
 required for those checks.
 

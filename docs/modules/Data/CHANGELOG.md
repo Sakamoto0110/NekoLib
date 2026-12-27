@@ -24,11 +24,11 @@ The [coordinated family changelog](../../../CHANGELOG.md) remains the release
 summary. This file records Data-specific consumer impact without duplicating
 package hashes or treating local candidates as public releases.
 
-## Unreleased
+## 3.0.0
 
 **Packages:** `NekoLib.Data`
 
-**Compatibility class:** additive batch capability and reusable templates in the local 3.0 candidate
+**Compatibility class:** additive batch capability and reusable templates in 3.0.0
 
 **Consumer impact:** Applications can execute a transaction of ordered writes, reuse compiled query shapes and benefit from bounded DTO binding-plan reuse. Query event payloads are prepared only for subscribed events. SQL stays redacted and results are omitted by default.
 

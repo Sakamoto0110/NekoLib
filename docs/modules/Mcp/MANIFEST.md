@@ -54,7 +54,7 @@
 
 **Package evidence:** `eng/test-candidate-packages.ps1`, `docs/modules/Mcp/VALIDATIONS.md`
 
-The baselines capture the compiled API of the local 3.0 candidate.
+The baselines capture the compiled API of NekoLib.Mcp 3.0.0.
 [Getting started](README.md) and the [technical reference](REFERENCE.md)
 cover the consumer API. [Requirements](VALIDATION_REQUIREMENTS.md) and
 [evidence](VALIDATIONS.md) distinguish the packaged consumer from the SDK lab.

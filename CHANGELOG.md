@@ -14,7 +14,13 @@ remain under `docs/history/`.
 
 ## Unreleased
 
-The 3.0 candidate is built for a local feed. The published family remains 2.0.0.
+## 3.0.0
+
+[GitHub release](https://github.com/Sakamoto0110/NekoLib/releases/tag/v3.0.0) · [NuGet](https://www.nuget.org/packages/NekoLib.Core/3.0.0)
+
+Upgrade the NekoLib packages together. Navigation consumers must rebuild.
+The four new packages are `NekoLib.Mcp`, `NekoLib.Navigation.WinForms.Design`,
+`NekoLib.Navigation.Wpf.Design` and `NekoLib.Navigation.Generators`.
 
 ### Navigation
 
@@ -42,7 +48,7 @@ its own history, session, overlays and timers.
   generates a page-discovery catalog. Runtime metadata, factories and
   explicit registration continue to use the existing bootstrap.
 
-See the [Navigation changelog](docs/modules/Navigation/CHANGELOG.md#unreleased)
+See the [Navigation changelog](docs/modules/Navigation/CHANGELOG.md#300)
 and the [migration from 2.0](docs/modules/Navigation/migrations/host-binding.md)
 for event, ownership and shutdown examples.
 
@@ -56,7 +62,7 @@ for event, ownership and shutdown examples.
   one gateway context. DTO reads reuse mapping plans.
 - Query events construct their payloads on demand. Data redacts SQL and
   omits results by default.
-  [Data changelog](docs/modules/Data/CHANGELOG.md#unreleased)
+  [Data changelog](docs/modules/Data/CHANGELOG.md#300)
 
 ### MCP
 

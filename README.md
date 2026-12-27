@@ -6,8 +6,8 @@ Runtime libraries support **.NET Framework 4.8.1** and **.NET 9**, with Windows-
 
 | Version | Start here |
 | --- | --- |
-| **2.0.0 · Published** | [WinForms quickstart](#quickstart-open-a-catalog-page-in-winforms) · [API reference](https://sakamoto0110.github.io/NekoLib/2.0.0/) · [Release notes and limits](docs/release-notes-2.0.0.md#known-issues-and-qualification-limits) |
-| **3.0 · Local candidate** | [Independent navigation hosts](#navigation-in-30) · [Data and MCP](#data-and-mcp-in-30) · [Family changelog](CHANGELOG.md#unreleased) |
+| **3.0.0** | [WinForms quickstart](#quickstart-open-a-catalog-page-in-winforms) · [Migration from 2.0](docs/modules/Navigation/migrations/host-binding.md) · [Data and MCP](#data-and-mcp-in-30) · [Changelog](CHANGELOG.md#300) |
+| **2.0.0** | [API reference](https://sakamoto0110.github.io/NekoLib/2.0.0/) · [Release notes and limits](docs/release-notes-2.0.0.md#known-issues-and-qualification-limits) |
 
 Already using 1.x? The [2.0 migration guide](https://github.com/Sakamoto0110/NekoLib/blob/master/docs/modules/Data/migrations/querybuilder-structured-api.md) maps each removed QueryBuilder call to its replacement.
 
@@ -15,7 +15,7 @@ Already using 1.x? The [2.0 migration guide](https://github.com/Sakamoto0110/Nek
 
 A checkout window and a customer display can now navigate independently in the same process. Each window or panel has its own current page, history, session, timers, overlays and page cache. Closing the display leaves the checkout running.
 
-In the **local 3.0 candidate**, run the following on the form's UI thread once both WinForms panels have handles. The panels display the pages. The form owns both hosts. Keep the returned references for as long as the panels are in use.
+Run the following on the form's UI thread once both WinForms panels have handles. The panels display the pages. The form owns both hosts. Keep the returned references for as long as the panels are in use.
 
 ```csharp
 var checkout = PageNavBootstrap.Use<WinFormsPlatformAdapter>(checkoutPanel)
@@ -72,12 +72,12 @@ The release includes a launcher for each emulator mode. Run `Start-Emulator-Tcp.
 
 ## Quickstart: open a catalog page in WinForms
 
-On Windows with the .NET 9 SDK, create a WinForms app and install the 2.0.0 adapter from NuGet.org. The example uses the native controls from the WinForms template.
+On Windows with the .NET 9 SDK, create a WinForms app and install the 3.0.0 adapter from NuGet.org. The example uses the native controls from the WinForms template.
 
 ```powershell
 dotnet new winforms -n TerminalQuickstart -f net9.0
 cd TerminalQuickstart
-dotnet add package NekoLib.Navigation.WinForms --version 2.0.0
+dotnet add package NekoLib.Navigation.WinForms --version 3.0.0
 ```
 
 Replace `Form1.cs` with the following code. Keep the generated `Program.cs` and `Form1.Designer.cs`.
@@ -101,23 +101,35 @@ public partial class Form1 : Form
 
         Shown += async (_, _) =>
         {
-            PageNavBootstrap.Use<WinFormsPlatformAdapter>(host)
+            var navigation = PageNavBootstrap.Use<WinFormsPlatformAdapter>(host)
                 .SetIdle<WelcomePage>()
                 .ConfigurePages(pages => pages.Page<CatalogPage>().Named("Catalog"))
-                .Start();
-            await NavigationService.GoIdleAsync();
+                .Start(this);
+
+            bool closing = false;
+            FormClosing += CloseNavigation;
+            await navigation.GoIdleAsync();
+
+            async void CloseNavigation(object? sender, FormClosingEventArgs e)
+            {
+                e.Cancel = true;
+                if (closing) return;
+                closing = true;
+                Enabled = false;
+                try
+                {
+                    await navigation.Shutdown();
+                    FormClosing -= CloseNavigation;
+                    BeginInvoke(new Action(Close));
+                }
+                catch (Exception error)
+                {
+                    Enabled = true;
+                    closing = false;
+                    MessageBox.Show(this, error.Message, "Navigation shutdown failed");
+                }
+            }
         };
-
-        FormClosing += CloseNavigation;
-    }
-
-    private async void CloseNavigation(object? sender, FormClosingEventArgs e)
-    {
-        e.Cancel = true;
-        Enabled = false;
-        await NavigationService.Shutdown();
-        FormClosing -= CloseNavigation;
-        BeginInvoke(new Action(Close));
     }
 }
 
@@ -126,7 +138,7 @@ public sealed class WelcomePage : PageView
     public WelcomePage()
     {
         var open = new Button { Text = "Open catalog", AutoSize = true };
-        open.Click += async (_, _) => await NavigationService.SwitchPage<CatalogPage>();
+        open.Click += async (_, _) => await NavigationHost!.SwitchPage<CatalogPage>();
         Controls.Add(open);
     }
 }
@@ -172,9 +184,9 @@ optional unless one of their documented dependents brings them transitively.
 | [`NekoLib.Diagnostics`](docs/modules/Diagnostics/REFERENCE.md) | Incident orchestration: records a fatal event, requests a bounded log flush, captures supplied recent evidence, and writes a partial crash bundle. Dump writing remains pluggable. |
 | [`NekoLib.Diagnostics.Windows`](docs/modules/Diagnostics/REFERENCE.md#nekolibdiagnosticswindows) | Windows minidumps via dbghelp, WER suppression, the WinForms `ThreadException` hook, and a scoped WPF dispatcher exception hook. |
 | [`NekoLib.Http`](docs/modules/Http/REFERENCE.md) | Typed, instance-scoped endpoint catalogs and bounded request execution through a consumer-owned `HttpClient`. |
-| [`NekoLib.Data`](docs/modules/Data/REFERENCE.md) | Provider-neutral SQL gateway with a fluent `QueryBuilder`, typed and dynamic reads, target-specific streaming, and transactions. The local 3.0 candidate adds batches and reusable templates. |
-| [`NekoLib.Mcp`](docs/modules/Mcp/REFERENCE.md) | Local 3.0 package for typed MCP tools, clients and servers over standard streams. |
-| [Navigation authoring](docs/modules/Navigation/REFERENCE.md#optional-authoring-packages) | Optional WinForms and WPF controls and a C# page-discovery analyzer in the local 3.0 candidate. |
+| [`NekoLib.Data`](docs/modules/Data/REFERENCE.md) | Provider-neutral SQL gateway with a fluent `QueryBuilder`, typed and dynamic reads, streaming on .NET 9, transactional batches and reusable templates. |
+| [`NekoLib.Mcp`](docs/modules/Mcp/REFERENCE.md) | Typed MCP tools, clients and servers over standard streams. |
+| [Navigation authoring](docs/modules/Navigation/REFERENCE.md#optional-authoring-packages) | Optional WinForms and WPF controls and a C# page-discovery analyzer. |
 | [`NekoLib.Mvvm`](docs/modules/Mvvm/REFERENCE.md) | `ViewModelBase` and `RelayCommand`/`RelayCommand<T>`. Deliberately tiny; works with WinForms and WPF binding alike. |
 | [`NekoLib.Pipes`](docs/modules/Pipes/REFERENCE.md) | Named-pipe IPC: request/response RPC plus bounded pub/sub events over framed JSON. |
 | [`NekoLib.Watchdog`](docs/modules/Watchdog/REFERENCE.md) | Process supervision — opt-in same-executable auto bootstrap, optional manual sidecar attach, restart on crash, crash bundling and an RPC control channel. |
@@ -211,16 +223,22 @@ dotnet test NekoLib.sln
 
 ## NuGet packages
 
-The local 3.0 candidate contains 20 main packages. It packs 18 managed libraries, the Navigation analyzer,
-and the Watchdog Host deployment package. The two Navigation Design libraries
-supply controls used at runtime. The Navigation analyzer runs at compile time.
+[NekoLib 3.0.0](https://github.com/Sakamoto0110/NekoLib/releases/tag/v3.0.0) includes 20 packages and 18 symbol archives.
+The set contains 18 managed libraries, the Navigation analyzer and the Watchdog Host deployment package.
+Install only the modules you use and keep them on the same family version.
 
-The [published 2.0.0 release](https://github.com/Sakamoto0110/NekoLib/releases/tag/v2.0.0)
-contains 16 main packages and 15 symbol packages. The 3.0 candidate uses
-a local feed and has no public release. Check [GitHub releases](https://github.com/Sakamoto0110/NekoLib/releases)
-for published versions and their validation scope.
+| Task | Package |
+| --- | --- |
+| Navigate in a Windows desktop application | [WinForms](https://www.nuget.org/packages/NekoLib.Navigation.WinForms/3.0.0) or [WPF](https://www.nuget.org/packages/NekoLib.Navigation.Wpf/3.0.0) |
+| Add a panel or loading mask in the designer | [WinForms.Design](https://www.nuget.org/packages/NekoLib.Navigation.WinForms.Design/3.0.0) or [Wpf.Design](https://www.nuget.org/packages/NekoLib.Navigation.Wpf.Design/3.0.0) |
+| Generate the C# page catalog at build time | [Navigation.Generators](https://www.nuget.org/packages/NekoLib.Navigation.Generators/3.0.0) with `PrivateAssets="all"` |
+| Run SQL commands and transactional batches | [Data](https://www.nuget.org/packages/NekoLib.Data/3.0.0) |
+| Expose or call typed tools over standard streams | [Mcp](https://www.nuget.org/packages/NekoLib.Mcp/3.0.0) |
 
-To try the published release, install version `2.0.0` from NuGet.org. Repository package tests use `tests/NekoLib.PackageConsumers/` to exercise restore and deployment independently of the source projects. [Build and verification](docs/development.md#build-and-verification) · [Package and runtime checks](tests/README.md)
+The Design libraries provide runtime controls. The generator runs during compilation.
+The generator and the Watchdog Host deployment package have no separate symbol archives.
+
+Repository package tests use `tests/NekoLib.PackageConsumers/` to exercise restore and deployment independently of the source projects. [Build and verification](docs/development.md#build-and-verification) · [Package and runtime checks](tests/README.md)
 
 ### Automatic Watchdog startup
 
@@ -230,7 +248,7 @@ project as shown below or centrally in `Directory.Build.props`.
 
 ```xml
 <PropertyGroup>
-  <NekoLibFamilyVersion>2.0.0</NekoLibFamilyVersion>
+  <NekoLibFamilyVersion>3.0.0</NekoLibFamilyVersion>
   <NekoLibWatchdogAutoBootstrap>true</NekoLibWatchdogAutoBootstrap>
   <NekoLibWatchdogHostingMode>SameExecutable</NekoLibWatchdogHostingMode>
 </PropertyGroup>

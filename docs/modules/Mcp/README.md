@@ -20,8 +20,7 @@
 
 **Indexing:** include
 
-The local 3.0 candidate contains one `NekoLib.Mcp` package. Reference the
-same candidate version in the client and server. Share the tool contract
+Install `NekoLib.Mcp` version `3.0.0` in the client and server. Share the tool contract
 and JSON object types between both applications. The package targets `net481`
 and `net9.0`.
 

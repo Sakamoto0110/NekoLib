@@ -370,6 +370,6 @@ previous references, 22 are unchanged. The seven new references cover
 | Navigation | `Start()` returns a host. The selected page property and eight static event signatures change. The global mask marker inherits the new neutral mask contract. | Rebuild consumers. Use the [host migration guide](modules/Navigation/migrations/host-binding.md) for routing, mask selection and shutdown. |
 | Navigation.WinForms and Navigation.Wpf | Page views receive their fixed host. Default masks retain the global marker and inherit the neutral contract. | Keep adapters and core on the same version. Review derived members named `NavigationHost`. |
 
-The [family changelog](../CHANGELOG.md#unreleased) covers the optional packages.
+The [family changelog](../CHANGELOG.md#300) covers the optional packages.
 This approval covers the local API references. Publishing requires a separate
 release decision and an immutable, verified package set.

@@ -21,7 +21,7 @@
 **Indexing:** include
 
 > **Version boundary.** The single-host examples describe the published 2.x
-> integration. Sections marked 3.0 cover the local candidate. For its bootstrap,
+> integration. Sections marked 3.0 cover version 3.0.0. For its bootstrap,
 > event, selection and shutdown contracts, see the
 > [host migration guide](migrations/host-binding.md).
 > Both versions follow the same canonical page lifecycle.
@@ -56,7 +56,7 @@ This reference covers the Navigation runtime, both desktop adapters and the
 The core package references `Microsoft.Bcl.AsyncInterfaces` only for its
 `net481` asset. The two platform packages do not reference each other; a
 consumer normally installs one adapter package and receives Navigation and Core
-transitively. The 3.0 candidate also includes the
+transitively. Version 3.0.0 also includes the
 [optional authoring packages](#optional-authoring-packages).
 The [module manifest](MANIFEST.md) lists the compiled API baselines per target.
 
@@ -104,7 +104,7 @@ redirect destination after a successful redirect.
 Call `NavigationService.Shutdown()` before a fresh `Start()`. An attempted
 double mount throws.
 
-For a 3.0 candidate application, keep each fixed `NavigationHost` returned by
+For a 3.0 application, keep each fixed `NavigationHost` returned by
 `Start()` and use it to navigate and shut down its surface. A page can use its
 `NavigationHost` property after the runtime supplies it. For selected-host
 routing, read `NavigationService.CurrentPage` or use `NavigationService.TargetHost`.
@@ -685,7 +685,7 @@ the code editor.
 
 ## Optional authoring packages
 
-These packages are available in the local 3.0 candidate. Use the same package
+These packages are available starting with 3.0.0. Use the same package
 version as the Navigation adapter.
 
 | Package | Targets | What the application gets |

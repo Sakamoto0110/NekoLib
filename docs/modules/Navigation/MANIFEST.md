@@ -58,7 +58,7 @@ This manifest routes the Navigation family boundary. Project files and compiled
 assemblies remain implementation and API truth; accepted manifests remain the
 stable public API oracle.
 
-The optional Design controls and generator join the local 3.0 candidate.
+The optional Design controls and generator are available starting with 3.0.0.
 The API baselines cover the core, desktop adapters, Design libraries, and
 analyzer. See [optional authoring packages](REFERENCE.md#optional-authoring-packages)
 for the consumer contracts and the [2.0 migration](migrations/host-binding.md)

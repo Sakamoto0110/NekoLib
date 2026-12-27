@@ -26,7 +26,7 @@ guards, session and idle behavior, overlays, and optional diagnostics. The
 WinForms and WPF packages supply native hosts, view bases, interaction adapters,
 and positioning helpers.
 
-## Local 3.0 candidate
+## Navigation in 3.0.0
 
 Keep the `NavigationHost` returned by `Start()` to address its window or panel.
 Each host owns its current page, history, page cache, session, timers and

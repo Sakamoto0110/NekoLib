@@ -20,7 +20,7 @@
 
 **Indexing:** include
 
-The local 3.0 package targets `net481` and `net9.0` with
+`NekoLib.Mcp` 3.0.0 targets `net481` and `net9.0` with
 `ModelContextProtocol.Core` pinned to `[2.4.1]`. It is the only NekoLib
 package required for the client and server. The consumer owns its tool
 definitions and process launch policy.

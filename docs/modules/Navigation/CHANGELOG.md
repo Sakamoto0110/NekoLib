@@ -24,11 +24,11 @@ The [coordinated family changelog](../../../CHANGELOG.md) remains the release
 summary. This file records Navigation-specific consumer impact without
 duplicating package hashes or release provenance.
 
-## Unreleased
+## 3.0.0
 
 **Packages:** `NekoLib.Navigation`, `NekoLib.Navigation.WinForms`, `NekoLib.Navigation.Wpf`, `NekoLib.Navigation.WinForms.Design`, `NekoLib.Navigation.Wpf.Design`, `NekoLib.Navigation.Generators`
 
-**Compatibility class:** Breaking source and binary changes in the local 3.0 candidate, plus optional authoring packages.
+**Compatibility class:** Breaking source and binary changes in 3.0.0, plus optional authoring packages.
 
 **Consumer impact:** A single process can run independent navigation hosts. Applications choose whether commands and events follow one host or the current selection. The owner can observe shutdown failures before reusing a surface.
 

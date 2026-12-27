@@ -1,4 +1,4 @@
-# Navigation host migration for the 3.0 candidate
+# Navigation host migration for 3.0.0
 
 **Document ID:** NAV-MIGRATION-HOST-BINDING
 
@@ -22,10 +22,10 @@
 
 **Indexing:** include
 
-This guide covers migration from the published 2.0.0 packages to the
-local 3.0 candidate. The [v2.0.0 API manifests](https://github.com/Sakamoto0110/NekoLib/tree/v2.0.0/eng/public-api)
+This guide covers migration from the published 2.0.0 packages to
+3.0.0. The [v2.0.0 API manifests](https://github.com/Sakamoto0110/NekoLib/tree/v2.0.0/eng/public-api)
 record the published contract. The [Navigation manifest](../MANIFEST.md) lists
-the repository's approved local 3.0 baselines. See the
+the approved 3.0 baselines. See the
 [execution record](../HOST_BINDING_PLAN.md) for validation evidence.
 
 ## Keep the result of Start
@@ -254,5 +254,4 @@ surface. Successful cleanup permits a new mount with a fresh ID.
 The compiled comparison spans core on `net481` and `net9.0` and both adapters
 on `net481` and `net9.0-windows`. The
 [3.0 API decision](../../../public-api-release-policy.md#30-local-api-decision)
-records approval of the local references. Publishing requires a separate
-release decision.
+records the contract changes and the references used for verification.

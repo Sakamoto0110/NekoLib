@@ -27,7 +27,7 @@ retry policy. The consumer composes those boundaries explicitly.
 
 ## Transactional batches and templates
 
-The local 3.0 candidate adds `IBatchGateway` as a separate capability.
+NekoLib.Data 3.0.0 adds `IBatchGateway` as a separate capability.
 `DatabaseGateway.ExecuteBatchAsync` accepts ordered parameterized
 `DbBatchStatement` commands or INSERT, UPDATE and DELETE builders. The
 extension on `IDmlGateway` requires that capability. The result is the
@@ -599,7 +599,7 @@ stream disposal. Session-bound operations dispose commands/readers but leave
 the session connection open.
 
 Context events are synchronous, ordered, and subscriber-isolated. SQL is
-redacted and success results are omitted by default. In the local 3.0 candidate,
+redacted and success results are omitted by default. In 3.0.0,
 Data creates an event payload only when that event has a subscriber. Value-type
 results are boxed for an event only when result capture is enabled.
 Builder operations raise `OnSqlGenerated` after translation
