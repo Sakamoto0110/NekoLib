@@ -8,6 +8,16 @@ namespace NekoLib.Watchdog.Tests.Unit
 {
     internal static class WatchdogTestUtil
     {
+#if NET481
+        static WatchdogTestUtil()
+        {
+            // The runtime, its blocking RPC and event accepts, and the test client
+            // share one pool. Reserve workers even if the bootstrap tests run last.
+            ThreadPool.GetMinThreads(out var workers, out var completions);
+            ThreadPool.SetMinThreads(Math.Max(workers, 64), completions);
+        }
+#endif
+
         public static string CmdPath =>
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "cmd.exe");
 

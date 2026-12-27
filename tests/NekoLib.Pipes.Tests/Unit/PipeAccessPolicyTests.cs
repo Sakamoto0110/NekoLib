@@ -43,6 +43,9 @@ namespace NekoLib.Pipes.Tests.Unit
             using (var server = new PipeServer(new PipeServerOptions
             {
                 PipeName = name,
+                // A single caller exercises access control. Each additional
+                // pending accept would occupy a worker on .NET Framework.
+                MaxClients = 1,
                 EnableEvents = false,
                 AccessPolicy = PipeAccessPolicy.CurrentUserOnly
             }))
@@ -74,6 +77,8 @@ namespace NekoLib.Pipes.Tests.Unit
             using (var server = new PipeServer(new PipeServerOptions
             {
                 PipeName = name,
+                MaxClients = 1,
+                MaxEventSubscribers = 1,
                 EnableEvents = true,
                 AccessPolicy = PipeAccessPolicy.CurrentUserOnly
             }))

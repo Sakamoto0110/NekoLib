@@ -13,6 +13,12 @@ using WpfPageView = NekoLib.Navigation.Wpf.Hosting.PageView;
 
 namespace NekoLib.Navigation.Tests.Unit
 {
+    // These tests move native focus. Another fixture showing a window can
+    // deactivate the form between Focus() and the next message pump.
+    [CollectionDefinition(nameof(NativeFocusCollection), DisableParallelization = true)]
+    public sealed class NativeFocusCollection { }
+
+    [Collection(nameof(NativeFocusCollection))]
     public class PlatformPageLifecycleTests
     {
         [Fact]
