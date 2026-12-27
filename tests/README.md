@@ -103,6 +103,14 @@ owners, global mask election, rejection and retry, plus reference release.
 The desktop recovery checks use a separate process and incident directory
 for each scenario.
 
+Before packing, run the isolated generator regression in PowerShell 7.
+It compares the packaged analyzer with the current build output for standard
+and custom paths, including a stale default DLL and separate `--no-build` packs.
+
+```powershell
+.\runtime_tests\Navigation\RegistryDiscovery\VerifyPackaging.ps1
+```
+
 After packing a fresh candidate, run these additional checks in PowerShell 7.
 The Data probe uses a local SQL Server instance and session-local temporary
 tables. The other cases can run separately with `-Case WinForms,Wpf,Mcp`.
@@ -115,8 +123,10 @@ the restored family package hashes with the local feed.
 .\runtime_tests\Navigation\Prefabs\Verify.ps1 -Feed artifacts/local-feed -Version $packageVersion
 ```
 
-The probes exercise catalog-only and mixed page discovery, manual and
-reflection-based MCP registration over stdio, and SQL commit and rollback.
+The probes exercise reflection, generated catalogs, mixed discovery, external
+registries, manual and reflection-based MCP registration over stdio, and SQL
+commit and rollback. Pass `-MeasureTimings` to the RegistryDiscovery verifier
+to record local build, startup and registration times.
 They do not establish designer behavior, endurance or external service coverage.
 
 ## 2.0 regression coverage

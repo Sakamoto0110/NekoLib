@@ -24,35 +24,34 @@ namespace NekoLib.Navigation.Tests.Unit
             Assert.Contains("SetIdle was already called", ex.Message);
         }
 
-        [Fact]
-        public void SetIdle_and_ConfigurePages_AsIdle_on_different_pages_throws_on_start()
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void SetIdle_and_ConfigurePages_AsIdle_on_different_pages_throws_on_start(bool explicitMask)
         {
             var bootstrap = PageNavBootstrap.Use<FakePlatformAdapter>(new object())
                 .RegisterPagesFromAssembly(typeof(StubIdle).Assembly)
                 .SetIdle<StubIdle>()
                 .ConfigurePages(cfg => cfg.Page<StubA>().AsIdle());
+            if (explicitMask) bootstrap.UseGlobalLoadingMask<StubLoadingMask>();
 
             var ex = Assert.Throws<InvalidOperationException>(() => bootstrap.Start());
             Assert.Contains("Multiple idle pages", ex.Message);
         }
 
-        [Fact]
-        public void SetIdle_and_ConfigurePages_AsIdle_on_same_page_does_not_conflict()
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void SetIdle_and_ConfigurePages_AsIdle_on_same_page_does_not_conflict(bool explicitMask)
         {
-            // Redundant but unambiguous — both target StubIdle, so only one
-            // descriptor ends up with Role=Idle and the collision check is silent.
-            // Start() will still fail later because FakePlatformAdapter throws on
-            // CreateHost — we just need to confirm the throw is NOT the "multiple
-            // idle pages" one our new check raises.
             var bootstrap = PageNavBootstrap.Use<FakePlatformAdapter>(new object())
                 .RegisterPagesFromAssembly(typeof(StubIdle).Assembly)
                 .SetIdle<StubIdle>()
                 .ConfigurePages(cfg => cfg.Page<StubIdle>().AsIdle());
+            if (explicitMask) bootstrap.UseGlobalLoadingMask<StubLoadingMask>();
 
-            var ex = Record.Exception(() => bootstrap.Start());
-
-            Assert.NotNull(ex);
-            Assert.DoesNotContain("Multiple idle pages", ex.Message);
+            // Idle validation must succeed and reach the fake adapter's unimplemented CreateHost.
+            Assert.Throws<NotImplementedException>(() => bootstrap.Start());
         }
     }
 }

@@ -5,6 +5,7 @@ using NekoLib.Navigation.Bootstrap;
 using NekoLib.Navigation.Contracts.Pages;
 using NekoLib.Navigation.Contracts.Platform;
 using NekoLib.Navigation.Metadata;
+using NekoLib.Navigation.Runtime.Registry;
 using NekoLib.Navigation.Tests.Unit.Fakes;
 using NekoLib.Navigation.WinForms.Adapters;
 using NekoLib.Navigation.Wpf.Adapters;
@@ -23,20 +24,22 @@ namespace NekoLib.Navigation.Tests.Unit
         }
 
         [Theory]
-        [InlineData(false)]
-        [InlineData(true)]
-        public void Start_OnlyScannedGlobalMask_ReplacesAdapterDefault(bool includeGlobal)
+        [InlineData(false, false)]
+        [InlineData(true, false)]
+        [InlineData(false, true)]
+        [InlineData(true, true)]
+        public void Start_ResolvesGlobalMaskForEachAdapter(bool includeGlobal, bool externalRegistry)
         {
             AdapterParityTests.RunSta(() =>
             {
                 using (var panel = new System.Windows.Forms.Panel())
                     VerifyDiscovery<WinFormsPlatformAdapter>(
-                        panel, typeof(WinForms.Defaults.DefaultLoadingMask), includeGlobal);
+                        panel, typeof(WinForms.Defaults.DefaultLoadingMask), includeGlobal, externalRegistry);
 
                 try
                 {
                     VerifyDiscovery<WpfPlatformAdapter>(
-                        new System.Windows.Controls.Grid(), typeof(Wpf.Defaults.DefaultLoadingMask), includeGlobal);
+                        new System.Windows.Controls.Grid(), typeof(Wpf.Defaults.DefaultLoadingMask), includeGlobal, externalRegistry);
                 }
                 finally
                 {
@@ -45,12 +48,21 @@ namespace NekoLib.Navigation.Tests.Unit
             });
         }
 
-        private static void VerifyDiscovery<TAdapter>(object host, Type defaultMask, bool includeGlobal)
+        private static void VerifyDiscovery<TAdapter>(object host, Type defaultMask, bool includeGlobal, bool externalRegistry)
             where TAdapter : IPlatformAdapter, new()
         {
-            var binding = PageNavBootstrap.Use<TAdapter>(host)
-                .RegisterPagesFromAssembly(new MaskAssembly(includeGlobal))
-                .Start();
+            var bootstrap = PageNavBootstrap.Use<TAdapter>(host);
+            var original = externalRegistry ? PageRegistry.Create(p =>
+            {
+                p.Register<LocalMask>();
+                if (includeGlobal) p.Register<StubLoadingMask>();
+            }) : null;
+            if (original != null)
+                bootstrap.UseRegistry(original);
+            else
+                bootstrap.RegisterPagesFromAssembly(new MaskAssembly(includeGlobal));
+
+            var binding = bootstrap.Start();
             try
             {
                 // The runtime test assembly can inspect the binding. Applications use the fixed host only.
@@ -59,6 +71,15 @@ namespace NekoLib.Navigation.Tests.Unit
                 var global = Assert.Single(registry.AllDescriptors(),
                     d => typeof(IGlobalLoadingMask).IsAssignableFrom(d.PageType));
                 Assert.Equal(includeGlobal ? typeof(StubLoadingMask) : defaultMask, global.PageType);
+                Assert.Equal(global.PageType, binding.Entry.Context.GlobalLoadingMaskType);
+                Assert.True(registry.TryGetDescriptor(global.PageType, out _));
+                if (original != null)
+                {
+                    Assert.True(original.TryGetDescriptor(typeof(LocalMask), out _));
+                    Assert.Equal(includeGlobal, original.TryGetDescriptor(typeof(StubLoadingMask), out _));
+                    if (!includeGlobal) Assert.Single(original.AllDescriptors());
+                    Assert.False(original.TryGetDescriptor(defaultMask, out _));
+                }
             }
             finally
             {

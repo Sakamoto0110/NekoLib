@@ -115,3 +115,22 @@ published applications must contain neither the analyzer nor Roslyn DLLs.
 [Checks](Checks/Program.cs) compiles a small source fixture in memory. It checks
 partial and nested types, diagnostics, exclusions, reuse on a method-body edit,
 addition of a global mask and removal without stale output.
+
+### Optional timings
+
+Add `-MeasureTimings` to the same verification command for a short local sample.
+
+```powershell
+pwsh -NoProfile -File runtime_tests/Navigation/RegistryDiscovery/Verify.ps1 -Feed $feed -Version $version -MeasureTimings
+```
+
+The console reports the elapsed milliseconds for each adapter project's rebuild
+including restore and a second build with no edits and no restore. Each consumer
+times one `Start` call after the metadata checks. After shutdown it times two
+batches of 100 warm registry creations per method, reversing the order for the
+second pair. The catalog path adds `ManualPage` explicitly so both paths create
+the same four descriptors. Each batch time covers all 100 creations.
+
+The per-target `out.log` files under the verification directory retain the
+startup and registry measurements. Timing values are local observations.
+The verifier checks that all samples were recorded and applies no speed threshold.

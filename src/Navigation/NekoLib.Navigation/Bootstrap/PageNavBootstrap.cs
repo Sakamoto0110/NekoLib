@@ -196,6 +196,7 @@ namespace NekoLib.Navigation.Bootstrap
         /// <typeparam name="TMask">A concrete global loading mask.</typeparam>
         /// <returns>This bootstrap for chaining.</returns>
         /// <remarks>
+        /// The last explicit selection applies to the next startup attempt, including retries.
         /// Selection does not register a custom mask. At startup, a missing or invalid choice
         /// fails before the host is mounted. Without a choice, one custom mask wins automatically,
         /// multiple custom masks are ambiguous, and zero uses the adapter default if available.

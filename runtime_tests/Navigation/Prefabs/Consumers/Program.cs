@@ -2,7 +2,9 @@ using System.Linq;
 using NekoLib.Navigation.Contracts.Pages;
 using NekoLib.Navigation.Metadata;
 using NekoLib.Navigation.Metadata.Attributes;
+using NekoLib.Navigation.Runtime.Core;
 using NekoLib.Navigation.Runtime.Factories;
+using NekoLib.Navigation.Runtime.Services;
 #if GENERATED_CATALOG
 using NekoLib.Navigation.Generated;
 using NekoLib.Navigation.Runtime.Registry;
@@ -28,6 +30,14 @@ namespace Pilot;
 
 internal static class Program
 {
+    private enum DiscoveryMode
+    {
+        Reflection,
+        Catalog,
+        Mixed,
+        ExternalRegistry
+    }
+
     [STAThread]
     private static int Main(string[] args)
     {
@@ -36,6 +46,22 @@ internal static class Program
         bool finished = false;
         Smoke = args.Contains("--smoke");
         bool mixed = args.Contains("--mixed");
+        bool external = args.Contains("--external-registry");
+#if GENERATED_CATALOG
+        if (mixed && external)
+        {
+            Console.Error.WriteLine("Choose either mixed discovery or an external registry.");
+            return 1;
+        }
+        var mode = external ? DiscoveryMode.ExternalRegistry : mixed ? DiscoveryMode.Mixed : DiscoveryMode.Catalog;
+#else
+        if (mixed || external)
+        {
+            Console.Error.WriteLine("This discovery mode requires the generated catalog.");
+            return 1;
+        }
+        var mode = DiscoveryMode.Reflection;
+#endif
 #if WINFORMS
         Application.EnableVisualStyles();
         using var shell = new Shell();
@@ -59,7 +85,7 @@ internal static class Program
             running = true;
             try
             {
-                await VerifyAsync(shell, mixed);
+                await VerifyAsync(shell, mode);
                 Console.WriteLine("PASS " + typeof(Adapter).Name + " CLR " + Environment.Version);
                 code = 0;
             }
@@ -83,41 +109,101 @@ internal static class Program
 
     public static bool Smoke { get; private set; }
 
-    private static PageNavBootstrap Configure(Shell shell, Action<StoreMask> observe, bool mixed = false)
+    private sealed class MountProbe
     {
-        var builder = PageNavBootstrap.Use<Adapter>(shell.Root);
+        private readonly DiscoveryMode _mode;
+        private ServiceLocator? _services;
 #if GENERATED_CATALOG
-        // Use the composed bootstrap so the catalog-only path exercises mask selection.
-        if (mixed)
-            builder.RegisterPagesFromAssembly(typeof(StoreMask).Assembly);
-        builder.ConfigurePages(AppPages.Register).ConfigurePages(ApplyManualMetadata);
-#else
-        builder.RegisterPagesFromAssembly(typeof(StoreMask).Assembly);
+        private PageRegistry? _externalRegistry;
 #endif
-        return builder.ConfigureServices((services, _) =>
+        private int _overrides;
+
+        internal MountProbe(DiscoveryMode mode) => _mode = mode;
+        internal StoreMask? Mask { get; private set; }
+        internal int MaskCreations { get; private set; }
+
+        internal PageNavBootstrap Configure(Shell shell)
         {
-            var factory = services.Get<PageFactory>();
-            factory.Register<OrdersPage>();
-            factory.Register(typeof(StoreMask), () =>
+            var builder = PageNavBootstrap.Use<Adapter>(shell.Root);
+            if (_mode == DiscoveryMode.Reflection || _mode == DiscoveryMode.Mixed)
+                builder.RegisterPagesFromAssembly(typeof(StoreMask).Assembly);
+#if GENERATED_CATALOG
+            if (_mode == DiscoveryMode.ExternalRegistry)
             {
-                var mask = new StoreMask();
-                Check(mask.NavigationHost == null, "Mask bound during construction.");
-                observe(mask);
-                return mask;
+                _externalRegistry = PageRegistry.Create(AppPages.Register);
+                builder.UseRegistry(_externalRegistry);
+            }
+            else
+            {
+                builder.ConfigurePages(AppPages.Register);
+            }
+#endif
+            if (_mode != DiscoveryMode.ExternalRegistry)
+                builder.ConfigurePages(ApplyManualMetadata);
+
+            return builder.ConfigureServices((services, _) =>
+            {
+                _services = services;
+                var factory = services.Get<PageFactory>();
+                factory.Register<OrdersPage>();
+                factory.Register(typeof(StoreMask), () =>
+                {
+                    var mask = new StoreMask();
+                    Check(mask.NavigationHost == null, "Mask bound during construction.");
+                    MaskCreations++;
+                    Mask = mask;
+                    return mask;
+                });
             });
-        });
+        }
+
+        private void ApplyManualMetadata(PageMetadataBuilder pages)
+        {
+            pages.Register<OrdersPage>(descriptor =>
+            {
+                _overrides++;
+                Check(descriptor.Name == "OrdersFromAttribute", "Metadata attributes must precede manual configuration.");
+                descriptor.Name = "OrdersManual";
+            });
+        }
+
+        internal void VerifyRegistry(INavigationHost host)
+        {
+            // Start registers the context after ConfigureServices returns.
+            var services = _services ?? throw new InvalidOperationException("Missing services from bootstrap.");
+            var context = services.Get<NavigationContext>();
+            Check(ReferenceEquals(context.Events, host.Events), "Resolved a context for another host.");
+            var registry = context.Registry;
+            var external = _mode == DiscoveryMode.ExternalRegistry;
+            var ordersName = external ? "OrdersFromAttribute" : "OrdersManual";
+            var orders = registry.GetDescriptor(ordersName);
+            var descriptors = registry.AllDescriptors().ToArray();
+            Check(_overrides == (external ? 0 : 1) &&
+                orders.PageType == typeof(OrdersPage) &&
+                orders.LoadMode == NavigationLoadMode.LoadBeforeShow &&
+                orders.Tags.SequenceEqual(new[] { "sales" }) &&
+                descriptors.Count(page => page.PageType == typeof(OrdersPage)) == 1,
+                "Unexpected effective metadata, descriptor count or manual override count.");
+            var globals = descriptors.Where(page => typeof(IGlobalLoadingMask).IsAssignableFrom(page.PageType)).ToArray();
+            Check(globals.Length == 1 && globals[0].PageType == typeof(StoreMask),
+                "Only the custom global mask should be registered on this host.");
+#if GENERATED_CATALOG
+            if (external)
+                Check(ReferenceEquals(registry, _externalRegistry), "Bootstrap replaced the external catalog.");
+            Check(registry.TryGetDescriptor(typeof(ScanOnlyPage), out _) == (_mode == DiscoveryMode.Mixed),
+                "Only mixed discovery should register the page that was excluded from the catalog.");
+#endif
+        }
     }
 
-    private static async Task VerifyAsync(Shell shell, bool mixed)
+    private static async Task VerifyAsync(Shell shell, DiscoveryMode mode)
     {
-#if GENERATED_CATALOG
-        VerifyGeneratedCatalog(mixed);
-#endif
-        StoreMask? firstMask = null;
-        var host = Configure(shell, mask => firstMask = mask, mixed).Start(shell, out var id);
+        var first = new MountProbe(mode);
+        var host = first.Configure(shell).Start(shell, out var id);
         var target = NavigationService.TargetHost;
         try
         {
+            first.VerifyRegistry(host);
             Check(id != Guid.Empty && id == host.BindingId && ReferenceEquals(shell, host.Owner),
                 "Incorrect binding identity or owner.");
             Check(shell.ChildCount == 0, "Preview content escaped the designer.");
@@ -127,12 +213,12 @@ internal static class Program
                     e.To is OrdersPage page && ReferenceEquals(page.NavigationHost, sender);
 
             if (Smoke)
-                await VerifyIsolationAsync(host, () => firstMask, !mixed);
+                await VerifyIsolationAsync(host, first, mode);
             else
                 await host.SwitchPage<OrdersPage>();
 
             Check(delivered, "The fixed host did not deliver its own typed event.");
-            VerifyViews(host, shell, firstMask);
+            VerifyViews(host, shell, first);
             if (!Smoke) await Task.Delay(3000);
         }
         finally { await host.Shutdown(); }
@@ -141,71 +227,58 @@ internal static class Program
             shell.ChildCount == 0 && !target.TryGetHost(id, out _), "Shutdown left a binding or native child.");
         if (!Smoke) return;
 
-        var replacement = Configure(shell, _ => { }, mixed).Start(out var replacementId);
+        var remount = new MountProbe(mode);
+        var replacement = remount.Configure(shell).Start(out var replacementId);
         try
         {
+            remount.VerifyRegistry(replacement);
             Check(id != replacementId && replacement.Current == null &&
                 ReferenceEquals(target.CurrentHost, replacement), "Remount reused a stopped binding.");
         }
         finally { await replacement.Shutdown(); }
+        Console.WriteLine("PASS effective host registry, metadata, override count and single mask");
+        if (mode == DiscoveryMode.Reflection)
+            Console.WriteLine("PASS reflection-only discovery");
+        else if (mode == DiscoveryMode.ExternalRegistry)
+            Console.WriteLine("PASS external registry with generated catalog");
+        else
+        {
+            if (mode == DiscoveryMode.Mixed)
+                Console.WriteLine("PASS reflection union, catalog exclusion and deduplicated registration");
+            Console.WriteLine("PASS Roslyn discovery, attribute metadata and manual rename");
+        }
         Console.WriteLine("PASS fixed hosts, mask owners, typed event, selection, cleanup and remount");
     }
 
-#if GENERATED_CATALOG
-    private static void ApplyManualMetadata(PageMetadataBuilder pages) =>
-        pages.Register<OrdersPage>(descriptor => descriptor.Name = "OrdersManual");
-
-    private static void VerifyGeneratedCatalog(bool mixed)
+    private static async Task VerifyIsolationAsync(NavigationHost<Shell> first, MountProbe firstProbe, DiscoveryMode mode)
     {
-        var catalog = PageRegistry.Create(AppPages.Register);
-        var orders = catalog.GetDescriptor(typeof(OrdersPage));
-        Check(!catalog.TryGetDescriptor(typeof(ScanOnlyPage), out _) &&
-            orders.Name == "OrdersFromAttribute" && orders.Tags.SequenceEqual(new[] { "sales" }),
-            "The generated catalog did not preserve exclusions or attribute metadata.");
-
-        var configured = PageRegistry.Create(pages =>
+        var secondMode = mode switch
         {
-            if (mixed)
-                pages.RegisterFromAssembly(typeof(StoreMask).Assembly);
-            AppPages.Register(pages);
-            ApplyManualMetadata(pages);
-        });
-        var updated = configured.GetDescriptor("OrdersManual");
-        Check(configured.TryGetDescriptor(typeof(ScanOnlyPage), out _) == mixed &&
-            configured.AllDescriptors().Count(page => page.PageType == typeof(StoreMask)) == 1 &&
-            configured.AllDescriptors().Count(page => page.PageType == typeof(OrdersPage)) == 1 &&
-            updated.PageType == typeof(OrdersPage) &&
-            updated.LoadMode == NavigationLoadMode.LoadBeforeShow &&
-            updated.Tags.SequenceEqual(new[] { "sales" }),
-            "Discovery composition or manual metadata precedence failed.");
-
-        if (mixed) Console.WriteLine("PASS reflection union, catalog exclusion and deduplicated registration");
-        Console.WriteLine("PASS Roslyn discovery, attribute metadata and manual rename");
-    }
-#endif
-
-    private static async Task VerifyIsolationAsync(NavigationHost<Shell> first, Func<StoreMask?> firstMask, bool mixed)
-    {
+            DiscoveryMode.Catalog => DiscoveryMode.Mixed,
+            DiscoveryMode.Mixed => DiscoveryMode.Catalog,
+            _ => mode
+        };
         var other = new Shell { ShowInTaskbar = false, Opacity = 0 };
         other.Show();
         try
         {
-            StoreMask? secondMask = null;
-            var second = Configure(other, mask => secondMask = mask, mixed).Start(out var secondId);
+            var secondProbe = new MountProbe(secondMode);
+            var second = secondProbe.Configure(other).Start(out var secondId);
             var target = NavigationService.TargetHost;
             try
             {
+                secondProbe.VerifyRegistry(second);
                 Check(secondId != first.BindingId && target.TryGetHost(first.BindingId, out var found) &&
                     ReferenceEquals(found, first) && ReferenceEquals(target.CurrentHost, second),
                     "Passive lookup changed selection.");
                 await first.SwitchPage<OrdersPage>();
-                Check(second.Current == null && secondMask == null && other.ChildCount == 0,
+                Check(second.Current == null && secondProbe.Mask == null && other.ChildCount == 0,
                     "A fixed operation reached the selected host.");
                 Check(ReferenceEquals(target[first.BindingId], first) && ReferenceEquals(target.CurrentHost, first),
                     "Explicit selection failed.");
                 await second.SwitchPage<OrdersPage>();
-                VerifyViews(second, other, secondMask);
-                Check(!ReferenceEquals(first.Current, second.Current) && !ReferenceEquals(firstMask(), secondMask),
+                VerifyViews(second, other, secondProbe);
+                Check(!ReferenceEquals(first.Current, second.Current) && !ReferenceEquals(firstProbe.Mask, secondProbe.Mask),
                     "Page or mask shared across hosts.");
                 _ = target[secondId];
             }
@@ -218,9 +291,10 @@ internal static class Program
         finally { other.Close(); }
     }
 
-    private static void VerifyViews(INavigationHost host, Shell shell, StoreMask? mask)
+    private static void VerifyViews(INavigationHost host, Shell shell, MountProbe probe)
     {
-        Check(mask != null && mask.Opened == 1 && mask.Closed == 1 &&
+        var mask = probe.Mask;
+        Check(probe.MaskCreations == 1 && mask != null && mask.Opened == 1 && mask.Closed == 1 &&
             ReferenceEquals(mask.NavigationHost, host) && mask.Parent == null && ((IPageView)mask).IsDisposed,
             "The custom mask did not complete its lifecycle on the fixed host.");
         Check(host.Current is OrdersPage page && page.Applied && ReferenceEquals(page.NavigationHost, host) &&
@@ -231,9 +305,8 @@ internal static class Program
 #if GENERATED_CATALOG
 [ExcludeFromNavigationCatalog]
 internal sealed class ScanOnlyPage : View { }
-
-[PageMetadata(Name = "OrdersFromAttribute", Tags = new[] { "sales" })]
 #endif
+[PageMetadata(Name = "OrdersFromAttribute", Tags = new[] { "sales" })]
 [PageLoad(NavigationLoadMode.LoadBeforeShow)]
 public sealed class OrdersPage : View, IBackgroundLoadable
 {

@@ -13,33 +13,34 @@ namespace NekoLib.Navigation.Tests.Unit
     /// </summary>
     public class PageNavBootstrapIdleTimeoutTests
     {
-        [Fact]
-        public void IdleTimeout_on_non_idle_page_throws_on_start()
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void IdleTimeout_on_non_idle_page_throws_on_start(bool explicitMask)
         {
             var bootstrap = PageNavBootstrap.Use<FakePlatformAdapter>(new object())
                 .RegisterPagesFromAssembly(typeof(StubIdle).Assembly)
                 .SetIdle<StubIdle>()
                 .ConfigurePages(cfg => cfg.Page<StubA>().IdleTimeout(30));
+            if (explicitMask) bootstrap.UseGlobalLoadingMask<StubLoadingMask>();
 
             var ex = Assert.Throws<InvalidOperationException>(() => bootstrap.Start());
             Assert.Contains("is not the idle page", ex.Message);
         }
 
-        [Fact]
-        public void IdleTimeout_on_idle_page_passes_placement_validation()
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void IdleTimeout_on_idle_page_passes_placement_validation(bool explicitMask)
         {
             var bootstrap = PageNavBootstrap.Use<FakePlatformAdapter>(new object())
                 .RegisterPagesFromAssembly(typeof(StubIdle).Assembly)
                 .SetIdle<StubIdle>()
                 .ConfigurePages(cfg => cfg.Page<StubIdle>().IdleTimeout(30));
+            if (explicitMask) bootstrap.UseGlobalLoadingMask<StubLoadingMask>();
 
-            // Placement is valid (the timeout sits on the idle page), so Start() gets
-            // past the placement check and only fails later when FakePlatformAdapter
-            // throws on CreateHost — i.e. NOT with our placement error.
-            var ex = Record.Exception(() => bootstrap.Start());
-
-            Assert.NotNull(ex);
-            Assert.DoesNotContain("is not the idle page", ex.Message);
+            // Idle validation must succeed and reach the fake adapter's unimplemented CreateHost.
+            Assert.Throws<NotImplementedException>(() => bootstrap.Start());
         }
 
         [Fact]

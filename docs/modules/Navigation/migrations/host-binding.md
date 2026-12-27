@@ -22,9 +22,11 @@
 
 **Indexing:** include
 
-This guide covers the working candidate. The [accepted 2.x reference](../REFERENCE.md)
-and the six approved API manifests remain the compatibility baseline. See the
-[execution record](../HOST_BINDING_PLAN.md) for test evidence and open qualification.
+This guide covers migration from the published 2.0.0 packages to the
+local 3.0 candidate. The [v2.0.0 API manifests](https://github.com/Sakamoto0110/NekoLib/tree/v2.0.0/eng/public-api)
+record the published contract. The [Navigation manifest](../MANIFEST.md) lists
+the repository's approved local 3.0 baselines. See the
+[execution record](../HOST_BINDING_PLAN.md) for validation evidence.
 
 ## Keep the result of Start
 
@@ -143,10 +145,13 @@ Sharing a registry of descriptors does not share a page cache.
 
 ## Choose a loading mask per host
 
-The bootstrap makes one choice after it has collected all page registrations.
-With no custom `IGlobalLoadingMask`, it uses the adapter default if available.
-One custom type wins automatically. If two or more qualify, select one before
-`Start()`. The error lists the competing types.
+The bootstrap makes one choice after collecting all page registrations.
+Only distinct, concrete `IGlobalLoadingMask` types qualify as custom
+candidates. With no explicit choice, one custom type wins automatically and
+zero uses the adapter default when available. If two or more custom types
+qualify without an explicit choice, `Start()` throws
+`InvalidOperationException` before mounting the host and lists the competing
+types. Use `UseGlobalLoadingMask<TMask>()` to resolve the conflict.
 
 For example, two panels can share a registry that contains both `ShopMask`
 and `DisplayMask`. Each panel keeps its own choice and mask instances.
@@ -163,10 +168,13 @@ var display = PageNavBootstrap.Use<WinFormsPlatformAdapter>(displayPanel)
     .Start(this);
 ```
 
-Register each custom mask in the registry first. Selecting an unregistered
-custom mask fails at startup. You may also explicitly choose the active
-adapter's default. Adding a missing default leaves the original registry
-unchanged. The selection applies to the whole host.
+Register each custom mask in the registry first. The last
+`UseGlobalLoadingMask<TMask>()` call on a bootstrap supplies the choice for its
+next `Start()`. If startup rejects an invalid choice, set a valid mask on the
+same bootstrap and retry. An unregistered custom choice fails at startup.
+You may also explicitly choose the active adapter's default. Adding a missing
+default leaves the original registry unchanged. Each mounted host keeps its
+own choice.
 
 With `UseRegistry`, configure the pages and idle role when building the
 registry. Combining it with `RegisterPagesFromAssembly`, `ConfigurePages`
@@ -244,5 +252,7 @@ surface. Successful cleanup permits a new mount with a fresh ID.
 | Inspection keys and multiple cleanup errors | Update provider lookups and exception handling. Reset may also surface several cleanup failures |
 
 The compiled comparison spans core on `net481` and `net9.0` and both adapters
-on `net481` and `net9.0-windows`. Public API acceptance and release approval
-remain separate decisions.
+on `net481` and `net9.0-windows`. The
+[3.0 API decision](../../../public-api-release-policy.md#30-local-api-decision)
+records approval of the local references. Publishing requires a separate
+release decision.

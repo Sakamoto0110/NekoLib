@@ -21,13 +21,13 @@ with the exact version already available in the candidate feed and cached
 third-party dependencies.
 
 ```powershell
-$version = '3.0.0-local.1'
+$version = '3.0.0'
 $feed = Join-Path $PWD 'artifacts/local-feed'
 pwsh -NoProfile -File runtime_tests/Navigation/Prefabs/Verify.ps1 -Feed $feed -Version $version
 ```
 
-[Verify.ps1](Verify.ps1) builds both package consumers once, publishes each
-target locally, inspects the output and runs both discovery modes on
+[Verify.ps1](Verify.ps1) builds the package consumers, publishes each
+target locally, inspects the output and runs the startup checks on
 `net481` and `net9.0-windows`. Logs and generated catalog files go under
 `artifacts/qualification/<version>/prefabs`. The
 [candidate gate](../../../eng/test-candidate-packages.ps1) also runs these
@@ -46,9 +46,11 @@ designer tooling and analyzers in the application output.
 | WinForms | `NekoLib.Navigation.WinForms.Design` | `NavigationPanel` extends `Panel`. Set `Dock = Fill` and edit `PreviewText` in Properties. | Derive a user control from `LoadingMask`. Edit `Message` or clear it and add child controls. |
 | WPF | `NekoLib.Navigation.Wpf.Design` | `NavigationPanel` extends `Grid`. Use `d:PreviewText` for design data. | Derive a XAML control from `LoadingMask`. Supply content, a template or a progress indicator. |
 
-Open [PrefabForms](Consumers/WinForms/PrefabForms.csproj) or
-[PrefabWpf](Consumers/Wpf/PrefabWpf.csproj) with `CandidateVersion` set to
-the version in the local feed. Use a disposable copy while exploring the
+Use Visual Studio with the .NET desktop development workload. In a disposable
+copy, set `CandidateVersion` in [PrefabForms](Consumers/WinForms/PrefabForms.csproj)
+or [PrefabWpf](Consumers/Wpf/PrefabWpf.csproj) to the exact version in the
+integrated feed. Set `RestoreSources` to the feed path if the copy is outside
+the original repository layout. Restore and build before opening the
 designer. Open Toolbox and expand
 `NekoLib.Navigation.WinForms.Design` for WinForms or `NekoLib Navigation`
 for WPF. Both groups offer `NavigationPanel` and `LoadingMask`. Select an item
@@ -68,10 +70,31 @@ the layout in a disposable designer test. Remove that instance before running
 navigation so the adapter can attach and remove the actual mask. Place
 persistent chrome outside the panel.
 
-These design-time instructions are separate from the automated candidate
-gate. The WinForms sample exposes its preview text and mask message through
-Properties. The WPF sample uses `d:PreviewText` and the sample
-[mask XAML](Consumers/Wpf/StoreMask.xaml) for its designer preview.
+## Verify designer persistence
+
+1. In the WinForms designer, open `Shell.cs` and change the panel's
+   `PreviewText` in Properties to `Orders sample`. Save, close and reopen
+   the designer. Check the centered label and the `navigationPanel.PreviewText`
+   design metadata in the generated `Shell.resx`. Open `StoreMask.cs` in the
+   designer, set `Message` to `Fetching orders...`, and repeat the save and
+   reopen. Confirm the visible message and the assignment in
+   `StoreMask.Designer.cs`.
+2. In the split WPF designer, change `d:PreviewText` in
+   [Shell.xaml](Consumers/Wpf/Shell.xaml) and the `TextBlock` text in
+   [StoreMask.xaml](Consumers/Wpf/StoreMask.xaml) to the same two values.
+   Save, close and reopen each designer. Confirm both texts and the mask's
+   60% preview progress. Keep the runtime bar indeterminate with
+   `IsIndeterminate="True"`.
+3. Inspect `AccessibleName` in WinForms and `AutomationProperties.Name` in
+   WPF after reopening. The samples name the panel `Orders workspace` and
+   the mask `Loading orders`. Preview text edits should preserve those
+   names. Use meaningful localized names in the application and check
+   contrast, scaling, focus order and screen-reader announcements on the
+   intended devices.
+4. Remove temporary Toolbox insertions, then rebuild and rerun the packaged
+   smokes on the edited copy. Check page and mask attachment, disposal,
+   independent shutdown and remount. The designer round trip supplies
+   interactive evidence alongside the runtime checks.
 
 ## Bind the window
 
@@ -106,11 +129,19 @@ The base mask implements `ILoadingMask`. Only `StoreMask` opts into
 own assembly. Verification enables the optional analyzer from the same
 candidate feed with `UseGeneratedCatalog=true`.
 
-The two-host [smoke](Consumers/Program.cs) uses
-`ConfigurePages(AppPages.Register)` alone on one host and combines the
-generated catalog with an assembly scan on the other. The `--mixed` flag
-reverses the roles. The bootstrap chooses the global mask after composing
-the full registry. Each factory creates and binds its own mask, regardless
-of which host is selected. The smoke checks metadata, deduplicated
-registration, event origin, page attachment, mask disposal, shutdown
-isolation and a remount with a new binding ID.
+The two-host [smoke](Consumers/Program.cs) runs four ways on each target.
+
+| Mode | Registration |
+| --- | --- |
+| Reflection | Build without the analyzer and scan the sample assembly on both hosts. |
+| Catalog | Use `ConfigurePages(AppPages.Register)` on the first host. Also scan the assembly on the second. |
+| Mixed | Pass `--mixed` to reverse the roles of the two hosts. |
+| External registry | Pass `--external-registry` to supply each host with `UseRegistry(PageRegistry.Create(AppPages.Register))`. |
+
+The smoke inspects the effective registry on each mounted host and again
+after remounting. The scan can add a page excluded from generation. Each
+shared type has a single descriptor. The manual rename runs once after
+attributes are applied and preserves the load mode and tags. The external
+registry keeps the name from the attribute. The bootstrap chooses the
+global mask after collecting registrations. The smoke also checks event
+origin, page attachment, mask disposal, shutdown isolation and binding IDs.

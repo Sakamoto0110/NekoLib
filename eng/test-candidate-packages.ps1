@@ -107,7 +107,8 @@ foreach ($item in $selectedCases) {
                 if ($mode -eq 'mixed') { $flags += '--mixed' }
                 $runLabel = if ($mode -eq 'mixed') { "$item-mixed" } else { $item }
                 $log = Invoke-BoundedProcess $exe $flags "$runLabel-$tfm" 30
-                if (!$log.Contains('PASS Roslyn discovery') -or !$log.Contains('PASS fixed hosts') -or
+                if (!$log.Contains('PASS Roslyn discovery') -or !$log.Contains('PASS effective host registry') -or
+                    !$log.Contains('PASS fixed hosts') -or
                     !$log.Contains('PlatformAdapter CLR') -or
                     ($mode -eq 'mixed' -and !$log.Contains('PASS reflection union'))) {
                     throw "Missing metadata, discovery or host isolation assertions in $runLabel $tfm."

@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using NekoLib.Navigation.Bootstrap;
 using NekoLib.Navigation.Contracts.Pages;
 using NekoLib.Navigation.Contracts.Platform;
+using NekoLib.Navigation.Metadata;
 using NekoLib.Navigation.Runtime.Registry;
 using NekoLib.Navigation.Tests.Unit.Fakes;
 using NekoLib.Navigation.WinForms.Adapters;
@@ -108,11 +109,17 @@ namespace NekoLib.Navigation.Tests.Unit
         [Fact]
         public async Task ReflectedAndExplicitRegistrations_ShareOneDescriptorAndScanOnce()
         {
-            var catalog = new Catalog(typeof(StubLoadingMask), typeof(LocalOverlay));
+            var catalog = new Catalog(typeof(StubLoadingMask), typeof(LocalOverlay), typeof(StubConditionalLoadBefore));
+            var overrides = 0;
             await using var host = PageNavBootstrap.Use<Adapter>(new object())
                 .RegisterPagesFromAssembly(catalog)
                 .ConfigurePages(RegisterPages)
                 .ConfigurePages(p => p.Register<StubLoadingMask>(d => d.Name = "store"))
+                .ConfigurePages(p => p.Register<StubConditionalLoadBefore>(d =>
+                {
+                    overrides++;
+                    d.Name = "orders";
+                }))
                 .Start();
 
             Assert.Equal(1, catalog.Scans);
@@ -120,9 +127,28 @@ namespace NekoLib.Navigation.Tests.Unit
             Assert.Equal(typeof(StubLoadingMask), context.GlobalLoadingMaskType);
             Assert.Equal(typeof(StubLoadingMask), context.Registry.GetDescriptor("store").PageType);
             Assert.Single(context.Registry.AllDescriptors(), d => d.PageType == typeof(StubLoadingMask));
+            Assert.True(context.Registry.TryGetDescriptor(typeof(LocalOverlay), out _));
+            Assert.Equal(1, overrides);
+            var page = Assert.Single(context.Registry.AllDescriptors(), d => d.PageType == typeof(StubConditionalLoadBefore));
+            Assert.Equal("orders", page.Name);
+            Assert.Equal(NavigationLoadMode.LoadBeforeShow, page.LoadMode);
+            Assert.Equal(PageReusePolicy.StrongSingleton, page.ReusePolicy);
             await host.SwitchPage<StubConditionalLoadBefore>();
             Assert.Single(((FakePageHost)context.Host).AddedViews.OfType<StubLoadingMask>());
             Assert.Equal(1, catalog.Scans);
+        }
+
+        [Fact]
+        public async Task LastExplicitChoiceBeforeStart_WinsForThisHost()
+        {
+            await using var host = PageNavBootstrap.Use<Adapter>(new object())
+                .ConfigurePages(RegisterPages)
+                .ConfigurePages(p => p.Register<DefaultMask>())
+                .UseGlobalLoadingMask<DefaultMask>()
+                .UseGlobalLoadingMask<StubLoadingMask>()
+                .Start();
+
+            Assert.Equal(typeof(StubLoadingMask), host.Entry.Context.GlobalLoadingMaskType);
         }
 
         [Fact]

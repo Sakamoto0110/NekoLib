@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Linq;
 using NekoLib.Navigation.Contracts.Pages;
 using NekoLib.Navigation.Generated;
@@ -29,7 +30,7 @@ namespace Pilot;
 internal static class Program
 {
     [STAThread]
-    private static int Main()
+    private static int Main(string[] args)
     {
         int code = 1;
 #if WINFORMS
@@ -49,7 +50,7 @@ internal static class Program
         {
             try
             {
-                await VerifyAsync(shell);
+                await VerifyAsync(shell, args.Contains("--measure-timings"));
                 Console.WriteLine("PASS " + typeof(Adapter).Name + " CLR " + Environment.Version);
                 code = 0;
             }
@@ -63,7 +64,7 @@ internal static class Program
         if (!condition) throw new InvalidOperationException(message);
     }
 
-    private static async Task VerifyAsync(Shell shell)
+    private static async Task VerifyAsync(Shell shell, bool measureTimings)
     {
         var assembly = typeof(Shell).Assembly;
         var reflected = PageRegistry.CreateFromAssembly(assembly);
@@ -125,7 +126,7 @@ internal static class Program
 
         var token = new object();
         DefaultMask? defaultMask = null;
-        var host = PageNavBootstrap.Use<Adapter>(shell.Root)
+        var bootstrap = PageNavBootstrap.Use<Adapter>(shell.Root)
             .ConfigurePages(AppPages.Register)
             .ConfigurePages(p => p.Register<ManualPage>())
             .SetIdle<WelcomePage>()
@@ -135,8 +136,10 @@ internal static class Program
                 var factory = services.Get<PageFactory>();
                 factory.Register(typeof(OrdersPage), () => new OrdersPage(token));
                 factory.Register(typeof(DefaultMask), () => defaultMask = new DefaultMask());
-            })
-            .Start(shell, out var id);
+            });
+        var startTimer = measureTimings ? Stopwatch.StartNew() : null;
+        var host = bootstrap.Start(shell, out var id);
+        startTimer?.Stop();
         try
         {
             Check(id != Guid.Empty && id == host.BindingId && ReferenceEquals(host.Owner, shell),
@@ -159,6 +162,33 @@ internal static class Program
         finally { await host.Shutdown(); }
         Check(!host.IsActive && host.Current == null && host.WhenStopped.IsCompleted &&
               !NavigationService.TargetHost.TryGetHost(id, out _), "Stopped binding is still addressable.");
+
+        if (startTimer == null) return;
+        Console.WriteLine(FormattableString.Invariant($"TIMING Start ms={startTimer.Elapsed.TotalMilliseconds:F3}"));
+
+        // Both paths build four descriptors. Reverse the order for the second pair.
+        for (int round = 0; round < 2; round++)
+        {
+            MeasureRegistries(round == 0);
+            MeasureRegistries(round != 0);
+        }
+
+        void MeasureRegistries(bool useCatalog)
+        {
+            const int count = 100;
+            var timer = Stopwatch.StartNew();
+            for (int i = 0; i < count; i++)
+            {
+                if (useCatalog)
+                    PageRegistry.Create(pages => { AppPages.Register(pages); pages.Register<ManualPage>(); });
+                else
+                    PageRegistry.CreateFromAssembly(assembly);
+            }
+            timer.Stop();
+            var source = useCatalog ? "catalog" : "scan";
+            Console.WriteLine(FormattableString.Invariant(
+                $"TIMING {source} registries={count} ms={timer.Elapsed.TotalMilliseconds:F3}"));
+        }
     }
 }
 
