@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <TargetFrameworks>net481;net9.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Library/Library.csproj" />
+    <PackageReference Include="NekoLib.Mcp" Version="[$(CandidateVersion)]" />
+    <PackageReference Include="NekoLib.Mcp.Generators" Version="[$(CandidateVersion)]" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

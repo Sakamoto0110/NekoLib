@@ -1,0 +1,7 @@
+### New Rules
+
+Rule ID | Category | Severity | Notes
+--------|----------|----------|--------------------
+NEKOMCP001 | Mcp | Error | Invalid marked tool signature
+NEKOMCP002 | Mcp | Warning | Tool signature contains a type unavailable to AppTools
+NEKOMCP003 | Mcp | Warning | Multiple methods declare the same initial wire name
