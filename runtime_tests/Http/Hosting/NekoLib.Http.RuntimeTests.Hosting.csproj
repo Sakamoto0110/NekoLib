@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework Condition="'$(HttpHostingTestFramework)' == ''">net9.0</TargetFramework>
+    <TargetFramework Condition="'$(HttpHostingTestFramework)' != ''">$(HttpHostingTestFramework)</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>NekoLib.Http.RuntimeTests.Hosting</RootNamespace>
+    <AssemblyName>NekoLib.Http.RuntimeTests.Hosting</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\Http\NekoLib.Http.AspNetCore\NekoLib.Http.AspNetCore.csproj" />
+    <ProjectReference Include="..\FrameworkClient\NekoLib.Http.RuntimeTests.FrameworkClient.csproj"
+                      ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" />
+    <Compile Include="..\FrameworkClient\RoundTrip.cs" Link="RoundTrip.cs" />
+  </ItemGroup>
+
+  <Target Name="CopyFrameworkClient" AfterTargets="Build">
+    <ItemGroup>
+      <FrameworkClientFiles Include="..\FrameworkClient\bin\$(Configuration)\net481\*.*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(FrameworkClientFiles)" DestinationFolder="$(OutDir)framework" />
+  </Target>
+</Project>
