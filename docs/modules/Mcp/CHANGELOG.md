@@ -26,14 +26,9 @@
 
 **Compatibility class:** additive, pending coordinated API approval
 
-**Consumer impact:** A registry can share service instances and execution
-slots across STDIO and authenticated HTTP. Add [build-time discovery](GENERATOR.md)
-per assembly or keep reflection. The HTTP client works on both client targets.
-The [optional .NET 10 host](HTTP.md) requires explicit access decisions.
+**Consumer impact:** A registry can share service instances and execution slots across STDIO and authenticated HTTP. Add [build-time discovery](GENERATOR.md) per assembly or keep reflection. The HTTP client works on both client targets. The [optional .NET 10 host](HTTP.md) requires explicit access decisions.
 
-**Migration:** Existing STDIO callers can keep their registration code.
-Applications that need shared execution can build one executor and pass it
-to each endpoint.
+**Migration:** Existing STDIO callers can keep their registration code. Applications that need shared execution can build one executor and pass it to each endpoint.
 
 ## 3.0.0
 

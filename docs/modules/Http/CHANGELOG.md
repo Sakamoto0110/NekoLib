@@ -30,15 +30,9 @@ package hashes or release provenance.
 
 **Compatibility class:** additive, pending coordinated API approval
 
-**Consumer impact:** Existing callers keep `SendAsync` unchanged. Consumers can opt into
-[`OpenStreamAsync` and `UploadAsync`](REFERENCE.md#streaming-and-lifetime)
-on either client target without migrating a catalog or adding a dependency.
-New response and event readers require disposal. No automatic retries are added.
-The [optional contracts and host](HOSTING.md) support typed routes and
-server-sent events in a .NET 10 application.
+**Consumer impact:** Existing callers keep `SendAsync` unchanged. Consumers can opt into [`OpenStreamAsync` and `UploadAsync`](REFERENCE.md#streaming-and-lifetime) on either client target without migrating a catalog or adding a dependency. New response and event readers require disposal. No automatic retries are added. The [optional contracts and host](HOSTING.md) support typed routes and server-sent events in a .NET 10 application.
 
-**Migration:** Existing endpoints keep their client callbacks. To share a
-route, declare its request bindings explicitly.
+**Migration:** Existing endpoints keep their client callbacks. To share a route, declare its request bindings explicitly.
 
 ## 1.1.0
 

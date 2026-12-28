@@ -42,7 +42,8 @@ internal static partial class Program
         };
         await ExpectAsync<InvalidOperationException>(() => server.StartAsync(bound));
 
-        using var key = ECDsa.Create();
+        // Use a predictable TLS test certificate across Windows runtimes.
+        using var key = ECDsa.Create(ECCurve.NamedCurves.nistP256);
         var csr = new CertificateRequest("CN=127.0.0.1", key, HashAlgorithmName.SHA256);
         var san = new SubjectAlternativeNameBuilder();
         san.AddIpAddress(IPAddress.Loopback);
