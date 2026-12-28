@@ -25,7 +25,8 @@ The version is a disposable local identifier. The first command packs
 revision, target assets and hashes consumed by the test projects. Find
 `manifest.json`, the generated catalog and logs beside the feed. The second
 command runs the [discovery matrix](../GeneratorDiscovery/README.md) against
-the same runtime and analyzer.
+the same runtime and analyzer. Use the [net481 upgrade check](../PackageUpgrade/README.md)
+to verify incremental publishing and stage the original 3.0.0 binaries.
 
 ## What the checks exercise
 
