@@ -25,11 +25,12 @@ requirements below specialize those profiles for a library that owns endpoint
 declaration and response materialization while deliberately owning no transport,
 no credential, and no resilience policy.
 
-Two evidence layers stay separate throughout and neither substitutes for the
-other. **Deterministic evidence** comes from tests using a controlled
+**Deterministic evidence** comes from tests using a controlled
 `HttpMessageHandler` and reaches no network. **Provider evidence** comes from the
 TheCatAPI scenario, requires a maintainer-owned key, mutates a real third-party
-account, and proves only the flow and the date it records.
+account, and proves only the flow and the date it records. The separate
+[loopback checks](../../../runtime_tests/Http/Hosting/README.md) exercise real
+sockets and local hosts without a provider. Each layer has its own scope.
 
 ## HTTP-VALREQ-001
 
@@ -47,7 +48,7 @@ account, and proves only the flow and the date it records.
 
 **Required evidence level:** build-only
 
-**Rationale:** The project carries no conditional compilation but does differ by target in how `System.Net.Http` is referenced, so a target-specific break would come from the reference model rather than from a visible branch in source.
+**Rationale:** The targets reference System.Net.Http differently. Streaming uses token-aware content overloads where the runtime exposes them. Both source paths need direct build evidence.
 
 ## HTTP-VALREQ-002
 

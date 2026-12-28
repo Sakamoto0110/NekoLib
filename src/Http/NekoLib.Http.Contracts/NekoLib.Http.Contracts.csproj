@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net481;net9.0</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NekoLib.Http\NekoLib.Http.csproj" />
+    <Reference Include="System.Net.Http" Condition="'$(TargetFramework)' == 'net481'" />
+  </ItemGroup>
+</Project>

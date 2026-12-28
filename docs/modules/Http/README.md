@@ -49,6 +49,10 @@ Deterministic tests use a controlled message handler and reach no network. The
 optional TheCatAPI scenario is the only provider evidence, needs a
 maintainer-owned key, and is recorded separately.
 
+The optional [local hosting and contracts prototypes](HOSTING.md) demonstrate
+shared request declarations, loopback publication and composition with existing
+ASP.NET Core routes. The base client has no hosting dependency.
+
 Start with the [technical reference](REFERENCE.md) for identity, URI, ownership,
 bound, encoding, and target contracts. Use the [module manifest](MANIFEST.md)
 for package, API, evidence, audit, and migration routes.
