@@ -1,0 +1,40 @@
+# Streamable HTTP package smoke
+
+**Kind:** guide
+
+**Lifecycle:** current
+
+**Subject:** Synthetic cross-runtime HTTP clients against the optional ASP.NET Core host
+
+Run on Windows with the .NET Framework 4.8.1 targeting pack and runtime,
+the .NET 9 ASP.NET Core runtime, and a compatible .NET SDK. Put both candidate
+packages in a local feed at the same unique version. Cache the dependencies
+of the pinned SDK beforehand. Run from the repository root.
+
+```powershell
+$lab = 'runtime_tests/Mcp/HttpPackageSmoke'
+dotnet build "$lab/HttpPackageSmoke.csproj" -c Release "-p:RestoreSources=$feed" "-p:CandidateVersion=$version"
+if ($LASTEXITCODE -ne 0) { throw 'HTTP qualification build failed' }
+& "$lab/bin/Release/net9.0/HttpPackageSmoke.exe"
+if ($LASTEXITCODE -ne 0) { throw 'HTTP qualification failed' }
+```
+
+The net9.0 driver starts ephemeral loopback listeners and launches its
+sibling net481 client. Build both targets together. Exit 0 covers both
+client runtimes, including a typed call, filtered discovery, a direct denial,
+reconnection and caller-owned HttpClient reuse. The driver has a 25-second
+deadline. It coordinates calls through handler and observer signals.
+
+The server cases cover denied credentials and grants, host and origin
+checks, metadata overrides, request and concurrency limits, credential
+changes, two hosts sharing an executor, independent tools, queued and active
+cancellation, a slow handler retaining its slot, timeout, connection loss
+without replay, isolated traces, a sibling HTTP route and host shutdown.
+The direct TLS case pins a short-lived self-signed test certificate and
+uses a synthetic ASP.NET Core scheme and a resource metadata route.
+It leaves the trust store unchanged. No external identity provider or
+non-loopback endpoint is contacted.
+
+This exercise does not certify a real OAuth flow, deployment behind a
+proxy, mixed STDIO/HTTP execution or source generation. See the
+[HTTP guide](../../../docs/modules/Mcp/HTTP.md) for the hosting contract.
