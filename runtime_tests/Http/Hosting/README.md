@@ -1,5 +1,11 @@
 # HTTP contract and hosting checks
 
+**Kind:** guide
+
+**Lifecycle:** current
+
+**Subject:** Loopback checks for shared contracts and the optional ASP.NET Core host
+
 Use Windows with the .NET Framework 4.8.1 targeting pack and runtime,
 .NET 9 runtime, .NET 10 SDK and ASP.NET Core 10 runtime. Run from the
 repository root. The hosting project builds the Framework client executable

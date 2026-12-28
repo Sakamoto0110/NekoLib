@@ -1,5 +1,11 @@
 # HTTP streaming loopback checks
 
+**Kind:** guide
+
+**Lifecycle:** current
+
+**Subject:** Incremental response and upload checks against a local HTTP peer
+
 From the repository root on Windows with .NET Framework 4.8.1 and .NET 9 installed, run
 
 ```powershell

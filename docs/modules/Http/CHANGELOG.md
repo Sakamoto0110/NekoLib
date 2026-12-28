@@ -24,14 +24,21 @@ The [coordinated family changelog](../../../CHANGELOG.md) remains the release
 summary. This file records HTTP-specific consumer impact without duplicating
 package hashes or release provenance.
 
-## Unreleased streaming additions
+## Unreleased
+
+**Packages:** `NekoLib.Http`, `NekoLib.Http.Contracts`, `NekoLib.Http.AspNetCore`
 
 **Compatibility class:** additive, pending coordinated API approval
 
-Existing callers keep `SendAsync` unchanged. Consumers can opt into
+**Consumer impact:** Existing callers keep `SendAsync` unchanged. Consumers can opt into
 [`OpenStreamAsync` and `UploadAsync`](REFERENCE.md#streaming-and-lifetime)
 on either client target without migrating a catalog or adding a dependency.
 New response and event readers require disposal. No automatic retries are added.
+The [optional contracts and host](HOSTING.md) support typed routes and
+server-sent events in a .NET 10 application.
+
+**Migration:** Existing endpoints keep their client callbacks. To share a
+route, declare its request bindings explicitly.
 
 ## 1.1.0
 

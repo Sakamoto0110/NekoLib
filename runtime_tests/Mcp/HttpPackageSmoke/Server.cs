@@ -102,11 +102,14 @@ internal static partial class Program
         Check(host.Endpoint.Host == "127.0.0.1" && host.Endpoint.Port > 0 &&
             host.Endpoint.AbsolutePath == "/mcp", "Bound loopback endpoint");
         await BoundaryAsync(host.Endpoint, executor, bound);
-        await ClientAsync(host.Endpoint, bound);
-        await RunClientAsync(host.Endpoint, "net481", bound);
-        await RunClientAsync(host.Endpoint, "net9.0", bound);
-        Check(fixture.RestrictedCalls == 0 && log.Events.Count(e => e.Stage == "queued") == 2,
-            "Denied direct calls never reached a slot");
+        foreach (string target in new[] { "net10.0", "net481", "net9.0" })
+        {
+            int before = log.Events.Count(e => e.Stage == "queued");
+            if (target == "net10.0") await ClientAsync(host.Endpoint, bound);
+            else await RunClientAsync(host.Endpoint, target, bound);
+            Check(fixture.RestrictedCalls == 0 && log.Events.Count(e => e.Stage == "queued") == before + 1,
+                $"Only the allowed call from {target} entered the queue");
+        }
         await ConcurrencyAsync(host, executor, fixture, log, bound);
         await CompositionAsync(executor, bound);
         await HttpsAsync(executor, bound);
