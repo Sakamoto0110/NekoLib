@@ -1,6 +1,6 @@
 namespace NekoLib.Mcp;
 
-/// <summary>Includes a method in reflection-based tool discovery.</summary>
+/// <summary>Marks a method for tool discovery by catalog or assembly scan.</summary>
 [AttributeUsage(AttributeTargets.Method, Inherited = false)]
 public sealed class McpToolAttribute : Attribute
 {

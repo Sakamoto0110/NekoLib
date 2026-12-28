@@ -18,7 +18,10 @@ dotnet build "$lab/DiscoveryPackageSmoke.csproj" -c Release "-p:RestoreSources=$
 & "$lab/bin/Release/net9.0/DiscoveryPackageSmoke.exe"
 ```
 
-The executable checks startup validation before launching its own stdio child.
+The executable checks startup validation, retry after failed validation, exact
+method inclusion, frozen configuration and mutually exclusive executor selection.
+It launches separate stdio children with reflection, explicit catalog entries and
+both combined. The fixture uses the catalog API directly, without an analyzer.
 It then checks the advertised tool registry, metadata precedence, coexistence
 with the standard component description attribute, typed calls, and
 cooperative deadlines. The driver closes the child's stdin and checks its

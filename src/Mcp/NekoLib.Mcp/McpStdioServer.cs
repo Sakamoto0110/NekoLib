@@ -1,14 +1,16 @@
-using ModelContextProtocol;
+using System.Reflection;
 using ModelContextProtocol.Protocol;
 using ModelContextProtocol.Server;
 
 namespace NekoLib.Mcp;
 
 /// <summary>Hosts typed tools on the current process's standard streams.</summary>
-public sealed partial class McpStdioServer
+public sealed class McpStdioServer
 {
     private readonly McpServerOptions options;
     private readonly McpTrace? trace;
+    private McpToolRegistry? registry;
+    private McpToolExecutor? executor;
     private bool started;
 
     /// <summary>Creates a single-use server. Reserve stdout for the protocol.</summary>
@@ -37,18 +39,47 @@ public sealed partial class McpStdioServer
         Func<TRequest, CancellationToken, Task<TReply>> handler, TimeSpan timeout, string? description = null)
         where TRequest : class where TReply : class
     {
-        EnsureConfigurable();
-        if (tool == null) throw new ArgumentNullException(nameof(tool));
-        if (handler == null) throw new ArgumentNullException(nameof(handler));
-        if (!IsValidTimeout(timeout))
-            throw new ArgumentOutOfRangeException(nameof(timeout));
-
-        var tools = options.ToolCollection!;
-        if (tools.Any(item => item.ProtocolTool.Name == tool.Name))
-            throw new InvalidOperationException($"Duplicate MCP tool name '{tool.Name}'.");
-
-        tools.Add(CreateTool(tool, handler, timeout, description));
+        Registration().AddTool(tool, handler, timeout, description);
         return this;
+    }
+
+    /// <summary>Queues an assembly for marked tool discovery before the server starts.</summary>
+    public McpStdioServer RegisterToolsFromAssembly(Assembly assembly)
+    {
+        Registration().RegisterToolsFromAssembly(assembly);
+        return this;
+    }
+
+    /// <summary>Queues the marker type's assembly for marked tool discovery.</summary>
+    public McpStdioServer RegisterToolsFromAssembly<TMarker>() =>
+        RegisterToolsFromAssembly(typeof(TMarker).Assembly);
+
+    /// <summary>Includes catalogs, overrides metadata and supplies consumer-owned targets.</summary>
+    public McpStdioServer ConfigureTools(Action<McpToolConfigurator> configure)
+    {
+        Registration().ConfigureTools(configure);
+        return this;
+    }
+
+    /// <summary>
+    /// Shares a built executor and its per-tool concurrency limits. Choose this once,
+    /// before startup, as an alternative to registrations on this server.
+    /// </summary>
+    public McpStdioServer UseExecutor(McpToolExecutor executor)
+    {
+        EnsureConfigurable();
+        if (registry != null || this.executor != null)
+            throw new InvalidOperationException("Choose one executor or configure tools on this server.");
+        this.executor = executor ?? throw new ArgumentNullException(nameof(executor));
+        return this;
+    }
+
+    private McpToolRegistry Registration()
+    {
+        EnsureConfigurable();
+        if (executor != null)
+            throw new InvalidOperationException("Cannot configure tools alongside a supplied executor.");
+        return registry ??= new McpToolRegistry();
     }
 
     private void EnsureConfigurable()
@@ -56,78 +87,12 @@ public sealed partial class McpStdioServer
         if (started) throw new InvalidOperationException("Configure tools before starting the server.");
     }
 
-    private static bool IsValidTimeout(TimeSpan timeout) =>
-        timeout.TotalMilliseconds >= 1 && timeout.TotalMilliseconds <= int.MaxValue;
-
-    private McpServerTool CreateTool<TRequest, TReply>(McpTool<TRequest, TReply> tool,
-        Func<TRequest, CancellationToken, Task<TReply>> handler, TimeSpan timeout, string? description)
-        where TRequest : class where TReply : class
-    {
-        var lane = new SemaphoreSlim(1, 1);
-        async Task<TReply> InvokeAsync(TRequest request, RequestContext<CallToolRequestParams> context,
-            CancellationToken cancellation)
-        {
-            var id = trace == null ? null : McpTrace.ReadId(context.Params?.Meta);
-            var queued = trace?.Record("queued", id);
-            try
-            {
-                await lane.WaitAsync(cancellation).ConfigureAwait(false);
-            }
-            catch (OperationCanceledException)
-            {
-                trace?.Record("queue_cancelled", id, queued);
-                throw;
-            }
-
-            try
-            {
-                var start = trace?.Record("execution_started", id, queued);
-                using var execution = CancellationTokenSource.CreateLinkedTokenSource(cancellation);
-                execution.CancelAfter(timeout);
-                try
-                {
-                    execution.Token.ThrowIfCancellationRequested();
-                    var reply = await handler(request, execution.Token).ConfigureAwait(false);
-                    execution.Token.ThrowIfCancellationRequested();
-                    trace?.Record("execution_completed", id, start);
-                    return reply;
-                }
-                catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
-                {
-                    trace?.Record("execution_cancelled", id, start);
-                    throw;
-                }
-                catch (OperationCanceledException) when (execution.IsCancellationRequested)
-                {
-                    trace?.Record("tool_timeout", id, start);
-                    throw new McpException("Tool execution deadline exceeded.");
-                }
-                catch
-                {
-                    trace?.Record("execution_failed", id, start);
-                    throw;
-                }
-            }
-            finally
-            {
-                lane.Release();
-            }
-        }
-
-        return McpServerTool.Create(InvokeAsync, new McpServerToolCreateOptions
-        {
-            Name = tool.Name,
-            Description = description,
-            UseStructuredContent = true
-        });
-    }
-
     /// <summary>Serves until EOF or cancellation. Configure and start from one thread.</summary>
     public async Task RunAsync(CancellationToken cancellationToken = default)
     {
         if (started) throw new InvalidOperationException("This server has already started.");
-        var discovered = BuildDiscoveredTools();
-        foreach (var tool in discovered)
+        var active = executor ?? Registration().Build();
+        foreach (var tool in active.BindTools(trace))
             options.ToolCollection!.Add(tool);
         started = true;
         await using var server = McpServer.Create(new StdioServerTransport(options), options);

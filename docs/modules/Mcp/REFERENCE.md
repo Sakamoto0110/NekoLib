@@ -102,6 +102,44 @@ validation, and instance binding finish before stdio opens. The registry is
 fixed for that server run. Both registration paths share the typed execution
 slot, cancellation, deadlines, and observation.
 
+## Shared registration and execution (local pilot)
+
+Existing 3.0 servers can still configure tools directly. To share a service
+and its per-tool execution slots across endpoints, configure one
+`McpToolRegistry` and pass the result of `Build()` to each endpoint.
+
+```csharp
+var executor = new McpToolRegistry()
+    .RegisterToolsFromAssembly<ProductService>()
+    .ConfigureTools(tools => tools.UseInstance(productService))
+    .Build();
+
+var stdio = new McpStdioServer("Products", "1.0").UseExecutor(executor);
+```
+
+Configure and build on one thread. A successful build binds targets and
+freezes registration, including captured configurators and metadata builders.
+A validation failure allows correction and another build. The registry
+validates discovery and binding before any transport opens. Each endpoint
+creates its own SDK wrappers and observer before it starts. Use either
+`UseExecutor` or the server's registration methods, never both.
+
+Each tool has one execution slot per executor. The slot covers the handler
+until it returns, including after cancellation. Queue order is unspecified.
+Different tools can run concurrently, including methods on the same object.
+Separate builds have independent slots. Passing the same service object to
+two builds does not synchronize access to it. Consumers retain ownership
+of supplied services and must keep them alive through all outstanding calls.
+Do not store caller identity or request-specific state on shared services.
+
+An assembly catalog can call
+`tools.Include<ProductRequest, ProductReply>(typeof(ProductService), nameof(ProductService.GetProductAsync))`
+to select an exact marked method without enumerating the assembly. The
+configurator combines these entries with explicit scans by method identity.
+Metadata overrides alone do not include methods. All paths share signature
+and final wire-name validation. Explicit inclusion still resolves a method
+at runtime and does not imply trimming support. Discovery grants no access.
+
 ## Opt-in observation
 
 Supply an `Action<McpObservation>` per endpoint. Both observers run inline,

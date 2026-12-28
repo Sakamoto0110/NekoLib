@@ -1,42 +1,92 @@
 using System.Reflection;
 using System.Runtime.ExceptionServices;
-using ModelContextProtocol.Server;
+using Binding = NekoLib.Mcp.McpToolExecutor.Binding;
 
 namespace NekoLib.Mcp;
 
-public sealed partial class McpStdioServer
+/// <summary>
+/// Collects manual and discovered tools on one thread. Build once to bind the tools
+/// to an executor before attaching any transport.
+/// </summary>
+public sealed class McpToolRegistry
 {
-    private static readonly MethodInfo BindTool = typeof(McpStdioServer)
-        .GetMethod(nameof(CreateDiscoveredTool), BindingFlags.Instance | BindingFlags.NonPublic)!;
+    private static readonly MethodInfo BindTool = typeof(McpToolRegistry)
+        .GetMethod(nameof(CreateDiscoveredTool), BindingFlags.Static | BindingFlags.NonPublic)!;
 
+    private readonly Dictionary<string, Binding> manual = new(StringComparer.Ordinal);
     private readonly HashSet<Assembly> toolAssemblies = new();
     private readonly McpToolConfigurator toolConfiguration = new();
 
     /// <summary>Queues an assembly for marked tool discovery before the server starts.</summary>
-    public McpStdioServer RegisterToolsFromAssembly(Assembly assembly)
+    public McpToolRegistry RegisterToolsFromAssembly(Assembly assembly)
     {
-        EnsureConfigurable();
+        toolConfiguration.EnsureMutable();
         if (assembly == null) throw new ArgumentNullException(nameof(assembly));
         toolAssemblies.Add(assembly);
         return this;
     }
 
     /// <summary>Queues the marker type's assembly for marked tool discovery.</summary>
-    public McpStdioServer RegisterToolsFromAssembly<TMarker>() =>
+    public McpToolRegistry RegisterToolsFromAssembly<TMarker>() =>
         RegisterToolsFromAssembly(typeof(TMarker).Assembly);
 
     /// <summary>Overrides discovered tool metadata and supplies consumer-owned instance targets.</summary>
-    public McpStdioServer ConfigureTools(Action<McpToolConfigurator> configure)
+    public McpToolRegistry ConfigureTools(Action<McpToolConfigurator> configure)
     {
-        EnsureConfigurable();
+        toolConfiguration.EnsureMutable();
         if (configure == null) throw new ArgumentNullException(nameof(configure));
         configure(toolConfiguration);
         return this;
     }
 
-    private IReadOnlyList<McpServerTool> BuildDiscoveredTools()
+    /// <summary>Registers a tool before startup. Calls to the same tool execute serially.</summary>
+    /// <param name="tool">Contract shared with the client.</param>
+    /// <param name="handler">Handler that observes caller cancellation and the execution deadline.</param>
+    /// <param name="timeout">Positive cooperative execution budget, excluding queue time.</param>
+    /// <param name="description">Optional public description for discovery.</param>
+    /// <returns>This server for chaining.</returns>
+    public McpToolRegistry AddTool<TRequest, TReply>(McpTool<TRequest, TReply> tool,
+        Func<TRequest, CancellationToken, Task<TReply>> handler, TimeSpan timeout, string? description = null)
+        where TRequest : class where TReply : class
     {
-        var methods = new HashSet<MethodInfo>();
+        toolConfiguration.EnsureMutable();
+        if (tool == null) throw new ArgumentNullException(nameof(tool));
+        if (handler == null) throw new ArgumentNullException(nameof(handler));
+        if (!IsValidTimeout(timeout))
+            throw new ArgumentOutOfRangeException(nameof(timeout));
+
+        if (manual.ContainsKey(tool.Name))
+            throw new InvalidOperationException($"Duplicate MCP tool name '{tool.Name}'.");
+
+        manual.Add(tool.Name, McpToolExecutor.CreateBinding(tool, handler, timeout, description));
+        return this;
+    }
+
+    private static bool IsValidTimeout(TimeSpan timeout) =>
+        timeout.TotalMilliseconds >= 1 && timeout.TotalMilliseconds <= int.MaxValue;
+
+    /// <summary>
+    /// Validates names, signatures, metadata and service bindings. A successful build
+    /// freezes this registry and its configuration. The caller owns supplied instances.
+    /// </summary>
+    public McpToolExecutor Build()
+    {
+        toolConfiguration.EnsureMutable();
+        toolConfiguration.IsFrozen = true;
+        try
+        {
+            return new McpToolExecutor(manual.Values.Concat(BuildDiscoveredTools()));
+        }
+        catch
+        {
+            toolConfiguration.IsFrozen = false;
+            throw;
+        }
+    }
+
+    private IReadOnlyList<Binding> BuildDiscoveredTools()
+    {
+        var methods = new HashSet<MethodInfo>(toolConfiguration.IncludedMethods);
         foreach (var assembly in toolAssemblies)
         {
             foreach (var type in ReadAssemblyTypes(assembly))
@@ -50,8 +100,8 @@ public sealed partial class McpStdioServer
         }
 
         var names = new Dictionary<string, string>(StringComparer.Ordinal);
-        foreach (var tool in options.ToolCollection!)
-            names.Add(tool.ProtocolTool.Name, "an AddTool registration");
+        foreach (var name in manual.Keys)
+            names.Add(name, "an AddTool registration");
 
         var registrations = new List<(MethodInfo Method, McpToolMetadataBuilder Metadata)>();
         foreach (var method in methods)
@@ -72,7 +122,7 @@ public sealed partial class McpStdioServer
         }
 
         var instances = new Dictionary<Type, object>();
-        var discovered = new List<McpServerTool>(registrations.Count);
+        var discovered = new List<Binding>(registrations.Count);
         foreach (var (method, metadata) in registrations)
         {
             var type = method.DeclaringType!;
@@ -92,8 +142,8 @@ public sealed partial class McpStdioServer
             var reply = method.ReturnType.GetGenericArguments()[0];
             try
             {
-                discovered.Add((McpServerTool)BindTool.MakeGenericMethod(request, reply)
-                    .Invoke(this, [method, target, metadata])!);
+                discovered.Add((Binding)BindTool.MakeGenericMethod(request, reply)
+                    .Invoke(null, [method, target, metadata])!);
             }
             catch (TargetInvocationException error) when (error.InnerException != null)
             {
@@ -105,7 +155,7 @@ public sealed partial class McpStdioServer
         return discovered;
     }
 
-    private McpServerTool CreateDiscoveredTool<TRequest, TReply>(
+    private static Binding CreateDiscoveredTool<TRequest, TReply>(
         MethodInfo method, object? target, McpToolMetadataBuilder metadata)
         where TRequest : class where TReply : class
     {
@@ -113,7 +163,7 @@ public sealed partial class McpStdioServer
         var handler = (Func<TRequest, CancellationToken, Task<TReply>>)(method.IsStatic
             ? method.CreateDelegate(signature)
             : method.CreateDelegate(signature, target));
-        return CreateTool(new McpTool<TRequest, TReply>(metadata.Name), handler, metadata.Timeout, metadata.Description);
+        return McpToolExecutor.CreateBinding(new McpTool<TRequest, TReply>(metadata.Name), handler, metadata.Timeout, metadata.Description);
     }
 
     private static void ValidateSignature(MethodInfo method)

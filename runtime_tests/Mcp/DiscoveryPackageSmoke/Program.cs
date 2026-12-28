@@ -15,14 +15,16 @@ internal static class Program
     public static async Task<int> Main(string[] args)
     {
         using var bound = new CancellationTokenSource(TimeSpan.FromSeconds(20));
-        if (args is ["--discovery-server"])
+        if (args is ["--discovery-server", var childMode])
         {
-            await ServeDiscoveryAsync(bound.Token);
+            await ServeDiscoveryAsync(childMode, bound.Token);
             return 0;
         }
 
         await ExerciseInvalidRegistrationsAsync();
-        await ExerciseDiscoveryAsync(bound.Token);
+        ExerciseRegistryGuards();
+        foreach (var mode in new[] { "reflection", "catalog", "mixed" })
+            await ExerciseDiscoveryAsync(mode, bound.Token);
         return 0;
     }
 
@@ -46,9 +48,70 @@ internal static class Program
             .AddTool(Tool, (request, _) => Task.FromResult(new PreviewReply { Accepted = request.Count }),
                 TimeSpan.FromSeconds(1), "Manual registration.");
 
-    private static async Task ServeDiscoveryAsync(CancellationToken bound)
+    // The same shape as a generated catalog. This fixture requires no analyzer.
+    private static void RegisterCatalog(McpToolConfigurator tools) => tools
+        .Include<PreviewRequest, PreviewReply>(typeof(ProductService), nameof(ProductService.GetProduct))
+        .Include<PreviewRequest, PreviewReply>(typeof(ProductService), nameof(ProductService.ManualDeadline))
+        .Include<PreviewRequest, PreviewReply>(typeof(ProductService), nameof(ProductService.AttributeDeadline))
+        .Include<PreviewRequest, PreviewReply>(typeof(AutomaticallyCreatedService), nameof(AutomaticallyCreatedService.DefaultName));
+
+    private static void ExerciseRegistryGuards()
     {
-        var server = CreateDiscoveryServer();
+        McpToolConfigurator? captured = null;
+        McpToolMetadataBuilder? metadata = null;
+        var registry = new McpToolRegistry().ConfigureTools(tools =>
+        {
+            captured = tools;
+            metadata = tools.Tool<ProductService>(nameof(ProductService.GetProduct));
+        });
+
+        ExpectFailure(() => registry.Build(), "was not discovered");
+        ExpectFailure(() => registry.ConfigureTools(tools =>
+            tools.Include<PreviewRequest, PreviewReply>(typeof(ProductService), nameof(ProductService.Unmarked))), "Expected one");
+        ExpectFailure(() => registry.ConfigureTools(tools =>
+            tools.Include<PreviewReply, PreviewRequest>(typeof(ProductService), nameof(ProductService.GetProduct))), "Expected one");
+        registry.ConfigureTools(RegisterCatalog);
+        ExpectFailure(() => registry.Build(), "needs an instance");
+        registry.ConfigureTools(tools => tools.UseInstance(new ProductService(7)));
+        metadata!.WithName("DefaultName");
+        ExpectFailure(() => registry.Build(), "Duplicate MCP tool name");
+        metadata.WithName("defaultname"); // Final names are ordinal.
+        var executor = registry.Build();
+        ExpectFailure(() => registry.Build(), "before building");
+        ExpectFailure(() => captured!.UseInstance(new ProductService(0)), "before building");
+        ExpectFailure(() => metadata.WithName("changed"), "before building");
+        ExpectFailure(() => registry.ConfigureTools(RegisterCatalog), "before building");
+        ExpectFailure(() => registry.RegisterToolsFromAssembly<ProductService>(), "before building");
+        var server = new McpStdioServer("Explicit", "1.0").UseExecutor(executor);
+        ExpectFailure(() => server.UseExecutor(executor), "one executor");
+        ExpectFailure(() => server.RegisterToolsFromAssembly<ProductService>(), "supplied executor");
+        ExpectFailure(() => server.ConfigureTools(RegisterCatalog), "supplied executor");
+        ExpectFailure(() => server.AddTool(Tool, (_, _) => Task.FromResult(new PreviewReply()),
+            TimeSpan.FromSeconds(2)), "supplied executor");
+        ExpectFailure(() => CreateDiscoveryServer().UseExecutor(executor), "one executor");
+        Console.WriteLine("PASS exact inclusion, retry after validation failure, frozen registry and exclusive executor");
+    }
+
+    private static McpStdioServer CreateCatalogServer(bool scan)
+    {
+        var registry = new McpToolRegistry().ConfigureTools(tools =>
+        {
+            tools.UseInstance(new ProductService(100));
+            tools.Tool<ProductService>(nameof(ProductService.ManualDeadline))
+                .WithTimeout(TimeSpan.FromMilliseconds(100));
+        });
+        if (scan) registry.RegisterToolsFromAssembly<ProductService>();
+        registry.ConfigureTools(RegisterCatalog).ConfigureTools(RegisterCatalog)
+            .ConfigureTools(tools => tools.Tool<ProductService>(nameof(ProductService.AttributeDeadline))
+                .WithName("renamed_deadline").WithDescription("Manual discovery description."))
+            .AddTool(Tool, (request, _) => Task.FromResult(new PreviewReply { Accepted = request.Count }),
+                TimeSpan.FromSeconds(1), "Manual registration.");
+        return new McpStdioServer("Catalog smoke", "1.0").UseExecutor(registry.Build());
+    }
+
+    private static async Task ServeDiscoveryAsync(string mode, CancellationToken bound)
+    {
+        var server = mode == "reflection" ? CreateDiscoveryServer() : CreateCatalogServer(mode == "mixed");
         var running = server.RunAsync(bound);
         ExpectFailure(() => server.ConfigureTools(_ => { }), "before starting");
         ExpectFailure(() => server.RegisterToolsFromAssembly<ProductService>(), "before starting");
@@ -57,9 +120,9 @@ internal static class Program
         await running;
     }
 
-    private static async Task ExerciseDiscoveryAsync(CancellationToken bound)
+    private static async Task ExerciseDiscoveryAsync(string mode, CancellationToken bound)
     {
-        using var process = StartChild("--discovery-server");
+        using var process = StartChild("--discovery-server " + mode);
         var stderr = process.StandardError.ReadToEndAsync();
         var input = process.StandardInput.BaseStream;
         try
@@ -123,7 +186,7 @@ internal static class Program
         }
 
         Console.WriteLine("PASS reflection discovery and stdio calls, static and instance targets, property precedence, " +
-                          "MCP-only description, overlapping scans, manual composition and startup guards");
+                          $"MCP-only description, overlapping scans, manual composition and startup guards ({mode})");
     }
 
     private static async Task ExerciseInvalidRegistrationsAsync()

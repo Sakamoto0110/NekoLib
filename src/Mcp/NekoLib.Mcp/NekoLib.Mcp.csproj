@@ -12,5 +12,6 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="ModelContextProtocol.Core" Version="[2.4.1]" />
+    <InternalsVisibleTo Include="NekoLib.Mcp.AspNetCore" />
   </ItemGroup>
 </Project>
