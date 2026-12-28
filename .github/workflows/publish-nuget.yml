@@ -21,7 +21,7 @@ on:
         required: true
         type: string
       package_set_sha256:
-        description: SHA256 of the sorted filename=SHA256 manifest for all 38 assets (20 packages and 18 symbols)
+        description: SHA256 of the sorted filename=SHA256 manifest for all 45 assets (24 packages and 21 symbols)
         required: true
         type: string
 
@@ -89,7 +89,9 @@ jobs:
           $expectedIds = @(
               'NekoLib.Core', 'NekoLib.Data', 'NekoLib.Inspection', 'NekoLib.Devices',
               'NekoLib.Diagnostics', 'NekoLib.Diagnostics.Windows', 'NekoLib.Http',
-              'NekoLib.Logging', 'NekoLib.Mcp', 'NekoLib.Mvvm', 'NekoLib.Navigation',
+              'NekoLib.Http.Contracts', 'NekoLib.Http.AspNetCore', 'NekoLib.Logging',
+              'NekoLib.Mcp', 'NekoLib.Mcp.AspNetCore', 'NekoLib.Mcp.Generators',
+              'NekoLib.Mvvm', 'NekoLib.Navigation',
               'NekoLib.Navigation.WinForms', 'NekoLib.Navigation.Wpf',
               'NekoLib.Navigation.WinForms.Design', 'NekoLib.Navigation.Wpf.Design',
               'NekoLib.Navigation.Generators', 'NekoLib.Pipes', 'NekoLib.Telemetry',
@@ -97,7 +99,7 @@ jobs:
           )
           $expectedNames = foreach ($id in $expectedIds) {
               "$id.$env:NEKOLIB_RELEASE_VERSION.nupkg"
-              if ($id -notin @('NekoLib.Watchdog.Host', 'NekoLib.Navigation.Generators')) {
+              if ($id -notin @('NekoLib.Watchdog.Host', 'NekoLib.Navigation.Generators', 'NekoLib.Mcp.Generators')) {
                   "$id.$env:NEKOLIB_RELEASE_VERSION.snupkg"
               }
           }
@@ -141,8 +143,8 @@ jobs:
           $mainPackages = @($files | Where-Object { $_.Extension -eq ".nupkg" })
           $symbolPackages = @($files | Where-Object { $_.Extension -eq ".snupkg" })
 
-          if ($files.Count -ne 38 -or $mainPackages.Count -ne 20 -or $symbolPackages.Count -ne 18) {
-              throw "Expected 20 main packages and 18 symbol packages; found $($mainPackages.Count) and $($symbolPackages.Count)."
+          if ($files.Count -ne 45 -or $mainPackages.Count -ne 24 -or $symbolPackages.Count -ne 21) {
+              throw "Expected 24 main packages and 21 symbol packages. Found $($mainPackages.Count) and $($symbolPackages.Count)."
           }
 
           $manifestLines = foreach ($file in $files) {
@@ -186,7 +188,7 @@ jobs:
               finally { $archive.Dispose() }
           }
 
-          Write-Output "Verified 38 immutable package assets: $actualAggregate"
+          Write-Output "Verified 45 immutable package assets: $actualAggregate"
 
       - name: Obtain a short-lived NuGet.org credential
         id: login

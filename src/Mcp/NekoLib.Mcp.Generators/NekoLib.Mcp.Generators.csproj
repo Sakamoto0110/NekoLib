@@ -8,7 +8,6 @@
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
     <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
     <IsPackable>true</IsPackable>
-    <NekoLibPilotPackage>true</NekoLibPilotPackage>
     <PackageId>NekoLib.Mcp.Generators</PackageId>
     <Title>NekoLib MCP tool discovery</Title>
     <PackageTags>nekolib;mcp;roslyn;generator</PackageTags>

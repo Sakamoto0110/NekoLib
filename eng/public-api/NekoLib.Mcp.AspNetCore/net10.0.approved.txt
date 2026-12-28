@@ -1,0 +1,25 @@
+[assembly: System.Reflection.AssemblyMetadata("RepositoryUrl", "https://github.com/Sakamoto0110/NekoLib")]
+[assembly: System.Runtime.Versioning.TargetFramework(".NETCoreApp,Version=v10.0", FrameworkDisplayName=".NET 10.0")]
+namespace NekoLib.Mcp.AspNetCore
+{
+    public sealed class McpHttpHost : System.IAsyncDisposable
+    {
+        public System.Uri Endpoint { get; }
+        public System.Threading.Tasks.ValueTask DisposeAsync() { }
+    }
+    public sealed class McpHttpServer
+    {
+        public McpHttpServer(string name, string version, NekoLib.Mcp.McpToolExecutor executor, System.Action<NekoLib.Mcp.McpObservation>? observe = null) { }
+        public System.Func<System.Security.Claims.ClaimsPrincipal, bool>? AllowEndpoint { get; init; }
+        public System.Func<System.Security.Claims.ClaimsPrincipal, string, bool>? AllowTool { get; init; }
+        public System.Collections.Generic.IReadOnlyCollection<string> AllowedOrigins { get; init; }
+        public System.Func<string, System.Security.Claims.ClaimsPrincipal?>? AuthenticateBearer { get; init; }
+        public string? AuthenticationScheme { get; init; }
+        public System.Uri? HttpsResource { get; init; }
+        public int MaxConcurrentRequests { get; init; }
+        public int MaxRequestBodyBytes { get; init; }
+        public void AddTo(Microsoft.Extensions.DependencyInjection.IServiceCollection services) { }
+        public Microsoft.AspNetCore.Builder.IEndpointConventionBuilder Map(Microsoft.AspNetCore.Routing.IEndpointRouteBuilder routes) { }
+        public System.Threading.Tasks.Task<NekoLib.Mcp.AspNetCore.McpHttpHost> StartAsync(System.Threading.CancellationToken cancellationToken = default) { }
+    }
+}

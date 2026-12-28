@@ -16,8 +16,9 @@ pwsh -NoProfile -File runtime_tests/Mcp/GeneratorDiscovery/Verify.ps1
 ```
 
 By default the script packs the runtime and generator with a fresh local
-candidate version. To verify an existing pair, supply both `-Feed` (a local
-folder containing the two .nupkg files) and `-Version` (their exact version).
+test version. To verify the coordinated 3.1.0 candidate or a composition
+test build, supply both `-Feed` (a local folder containing both .nupkg files)
+and `-Version` (their exact version).
 The script checks NuGet restore hashes against the archives, verifies the
 analyzer-only package layout and inspects both fixture output directories.
 Each executable has a 30-second limit. Per-target logs, hashes and generated

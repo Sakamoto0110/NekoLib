@@ -8,7 +8,7 @@
 
 **Lifecycle:** current
 
-**Subject:** optional contract and ASP.NET Core prototypes
+**Subject:** Shared HTTP contracts and optional ASP.NET Core hosting in the 3.1.0 release candidate
 
 **Surface:** guide
 
@@ -20,10 +20,14 @@
 
 **Indexing:** include
 
-These two optional projects build with the solution. The local pilot packs them
-separately from the release pipeline. Reference only the packages you use.
+The coordinated 3.1.0 candidate includes both contracts and ASP.NET Core
+hosting. Restore the exact same version from the candidate feed in the client,
+shared route declarations and host. A client using shared routes references
+`NekoLib.Http.Contracts`. A .NET 10 Web application serving those routes
+references `NekoLib.Http.AspNetCore` and receives the contracts transitively.
+The published 3.0.0 family contains the base HTTP client.
 
-| Project | Targets | Dependencies |
+| Package | Targets | Dependencies |
 |---|---|---|
 | `NekoLib.Http` | `net481`, `net9.0` | Existing Newtonsoft.Json 13.0.3 dependency and System.Net.Http |
 | `NekoLib.Http.Contracts` | `net481`, `net9.0` | Project reference to NekoLib.Http |
@@ -44,9 +48,8 @@ boundary. There is no in-process Kestrel adapter for Framework in this design.
 This result applies to the shared framework reference. Other server stacks
 have different hosting requirements. In particular, Windows
 [HttpListener](https://learn.microsoft.com/en-us/dotnet/api/system.net.httplistener?view=netframework-4.8.1)
-uses HTTP.sys and receives limited servicing. The prototype avoids a second
-listener stack, machine URL registration, legacy ASP.NET packages and a
-hand-written production HTTP parser.
+uses HTTP.sys and receives limited servicing. The hosting package uses
+ASP.NET Core and Kestrel for listener and HTTP protocol handling.
 
 The .NET 10 host consumes the same contract library as the executable
 client. The client can stay on .NET Framework 4.8.1 or .NET 9. See the

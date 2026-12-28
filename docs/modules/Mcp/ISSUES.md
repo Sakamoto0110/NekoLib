@@ -20,4 +20,4 @@
 
 **Indexing:** include
 
-No confirmed product defect is recorded for this local candidate. Coverage limits are in [validation evidence](VALIDATIONS.md).
+No confirmed product defect is recorded for the 3.1.0 candidate in preparation. Coverage limits are in [validation evidence](VALIDATIONS.md).

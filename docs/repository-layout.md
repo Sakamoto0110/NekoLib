@@ -126,13 +126,13 @@ commit/tree state, project hash, and executable hash. An ignored
 versioned source's behavior.
 
 The packaging workflow remains separate:
-[`eng/pack-local.ps1`](../eng/pack-local.ps1) produces 18 library packages,
-the Navigation analyzer and the Watchdog Host deployment package in `artifacts/`.
+[`eng/pack-local.ps1`](../eng/pack-local.ps1) produces 21 library packages,
+the Navigation and MCP analyzers and the Watchdog Host deployment package in `artifacts/`.
 
 Remote NuGet.org publication is deliberately narrower than packaging.
 `.github/workflows/publish-nuget.yml` runs only through an explicit manual
 dispatch from `master`. It downloads the approved assets attached to the GitHub
-draft release. It verifies all 20 packages and 18 symbol archives against the
+draft release. It verifies all 24 packages and 21 symbol archives against the
 expected IDs, version, source commit and aggregate SHA-256 before using NuGet.org
 trusted publishing to obtain a short-lived OIDC credential. It does not rebuild,
 retest, or silently replace the canonical local package evidence.
@@ -140,14 +140,14 @@ retest, or silently replace the canonical local package evidence.
 ## Public API tool
 
 [`src/Tools/NekoLib.PublicApiTool/`](../src/Tools/NekoLib.PublicApiTool/) is the
-source authority for the small dual-target assembly reflector used by F1. It is
+source authority for the assembly reflector used by F1. It is
 deliberately outside `NekoLib.sln` and is built and invoked through:
 
 ```powershell
 .\eng\verify-public-api.ps1
 ```
 
-The script discovers 18 libraries and one analyzer, builds the source tree,
+The script discovers 21 libraries and two analyzers, builds the source tree,
 runs the tool on each target-specific DLL, and compares the received manifests
 under `artifacts/public-api/` with the versioned snapshots under
 `eng/public-api/`. `-UpdateBaseline` changes those snapshots and therefore

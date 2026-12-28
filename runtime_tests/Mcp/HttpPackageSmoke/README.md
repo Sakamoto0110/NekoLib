@@ -7,9 +7,12 @@
 **Subject:** Synthetic cross-runtime HTTP clients against the optional ASP.NET Core host
 
 Run on Windows with the .NET Framework 4.8.1 targeting pack and runtime,
-the .NET 9 runtime, ASP.NET Core 10 and the .NET 10 SDK. Put both candidate
-packages in a local feed at the same unique version. Cache the dependencies
-of the pinned SDK beforehand. Run from the repository root.
+the .NET 9 runtime, ASP.NET Core 10 and the .NET 10 SDK. Set `$feed` to a
+local feed containing `NekoLib.Mcp` and `NekoLib.Mcp.AspNetCore` and `$version`
+to their exact matching version. Use the coordinated 3.1.0 candidate or the
+isolated feed built by the [composition test](../TransportComposition/README.md).
+Cache the dependencies of the pinned SDK beforehand. Run from the repository
+root.
 
 ```powershell
 $lab = 'runtime_tests/Mcp/HttpPackageSmoke'

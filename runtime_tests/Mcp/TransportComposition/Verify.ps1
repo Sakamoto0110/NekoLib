@@ -1,21 +1,30 @@
 #Requires -Version 7.2
 [CmdletBinding()]
 param(
-    [ValidatePattern('^\d+\.\d+\.\d+-[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*$')]
-    [string]$Version = "3.0.1-pilot.$([DateTime]::UtcNow.ToString('yyyyMMddHHmmssfff'))"
+    [ValidatePattern('^\d+\.\d+\.\d+(-[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*)?$')]
+    [string]$Version = "3.1.0-local.$([DateTime]::UtcNow.ToString('yyyyMMddHHmmssfff'))",
+    [string]$Feed
 )
 
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '../../..')).Path
+$existingFeed = ![string]::IsNullOrWhiteSpace($Feed)
 $run = Join-Path $root "artifacts/transport-composition/$Version"
-$feed = Join-Path $run 'feed'
+if ($existingFeed) {
+    $feed = (Resolve-Path -LiteralPath $Feed).Path
+    $run += "-$([DateTime]::UtcNow.ToString('yyyyMMddHHmmssfff'))"
+} else {
+    if ($Version -notmatch '-') { throw 'Use -Feed to verify an existing stable package set.' }
+    $feed = Join-Path $run 'feed'
+}
 $cache = if ($env:NUGET_PACKAGES) { $env:NUGET_PACKAGES } else { Join-Path $HOME '.nuget/packages' }
 if (Test-Path -LiteralPath $run) { throw "Choose an unused local prerelease version. Already present: $run" }
 $revision = git -C $root rev-parse HEAD
 if ($LASTEXITCODE) { throw 'Missing local source revision.' }
 $dirty = @(git -C $root status --porcelain --untracked-files=all)
 if ($LASTEXITCODE -or $dirty.Count) { throw 'Use a clean worktree to identify the exact package sources.' }
-$null = New-Item -ItemType Directory -Path $feed
+$null = New-Item -ItemType Directory -Path $run
+if (!$existingFeed) { $null = New-Item -ItemType Directory -Path $feed }
 $ids = @('NekoLib.Http', 'NekoLib.Http.Contracts', 'NekoLib.Http.AspNetCore',
     'NekoLib.Mcp', 'NekoLib.Mcp.AspNetCore', 'NekoLib.Mcp.Generators')
 $hashes = @{}
@@ -73,10 +82,12 @@ function Test-Consumer([string]$Name, [string]$Framework, [string[]]$Expected) {
 }
 
 foreach ($id in $ids) {
-    $family = $id.Split('.')[1]
-    $project = Join-Path $root "src/$family/$id/$id.csproj"
-    Invoke-CompositionBuild "$id-pack" @('pack', $project, "-p:NekoLibPackageVersion=$Version",
-        "-p:RestoreSources=$cache", "-p:RepositoryCommit=$revision", '-o', $feed)
+    if (!$existingFeed) {
+        $family = $id.Split('.')[1]
+        $project = Join-Path $root "src/$family/$id/$id.csproj"
+        Invoke-CompositionBuild "$id-pack" @('pack', $project, "-p:NekoLibPackageVersion=$Version",
+            "-p:RestoreSources=$cache", "-p:RepositoryCommit=$revision", '-o', $feed)
+    }
     $package = Join-Path $feed "$id.$Version.nupkg"
     $hashes[$id] = [Convert]::ToBase64String([Security.Cryptography.SHA512]::HashData([IO.File]::ReadAllBytes($package)))
     $zip = [IO.Compression.ZipFile]::OpenRead($package)
@@ -84,7 +95,7 @@ foreach ($id in $ids) {
         $reader = [IO.StreamReader]::new($zip.GetEntry("$id.nuspec").Open())
         try { $metadata = ([xml]$reader.ReadToEnd()).package.metadata }
         finally { $reader.Dispose() }
-        if ($metadata.repository.commit -cne $revision -or $metadata.version -cne $Version) {
+        if ($metadata.id -cne $id -or $metadata.repository.commit -cne $revision -or $metadata.version -cne $Version) {
             throw "Wrong provenance for $id."
         }
         $managed = @($zip.Entries.FullName | Where-Object { $_ -match '^lib/.+\.dll$' })

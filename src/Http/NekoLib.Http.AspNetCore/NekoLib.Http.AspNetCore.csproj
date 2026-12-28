@@ -4,7 +4,6 @@
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <IsPackable>true</IsPackable>
-    <NekoLibPilotPackage>true</NekoLibPilotPackage>
     <PackageId>NekoLib.Http.AspNetCore</PackageId>
     <Title>NekoLib HTTP for ASP.NET Core</Title>
     <Description>Host typed HTTP routes and server-sent events with ASP.NET Core.</Description>

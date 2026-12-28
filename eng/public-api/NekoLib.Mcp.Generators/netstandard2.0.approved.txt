@@ -1,0 +1,11 @@
+[assembly: System.Reflection.AssemblyMetadata("RepositoryUrl", "https://github.com/Sakamoto0110/NekoLib")]
+[assembly: System.Runtime.Versioning.TargetFramework(".NETStandard,Version=v2.0", FrameworkDisplayName=".NET Standard 2.0")]
+namespace NekoLib.Mcp.Generators
+{
+    [Microsoft.CodeAnalysis.Generator("C#", new string[0])]
+    public sealed class ToolCatalogGenerator : Microsoft.CodeAnalysis.IIncrementalGenerator
+    {
+        public ToolCatalogGenerator() { }
+        public void Initialize(Microsoft.CodeAnalysis.IncrementalGeneratorInitializationContext context) { }
+    }
+}

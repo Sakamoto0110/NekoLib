@@ -15,8 +15,11 @@ namespace NekoLib.Http
     public sealed class HttpApiClient
     {
         public HttpApiClient(System.Net.Http.HttpClient httpClient, NekoLib.Http.HttpApiCatalog catalog, NekoLib.Http.HttpApiClientOptions? options = null) { }
+        public System.Threading.Tasks.Task<NekoLib.Http.HttpStreamResponse> OpenStreamAsync<TResponse>(NekoLib.Http.HttpEndpoint<TResponse> endpoint, long? maximumBytes = default, System.Threading.CancellationToken cancellationToken = default) { }
+        public System.Threading.Tasks.Task<NekoLib.Http.HttpStreamResponse> OpenStreamAsync<TRequest, TResponse>(NekoLib.Http.HttpEndpoint<TRequest, TResponse> endpoint, TRequest request, long? maximumBytes = default, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<NekoLib.Http.HttpApiResponse<TResponse>> SendAsync<TResponse>(NekoLib.Http.HttpEndpoint<TResponse> endpoint, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<NekoLib.Http.HttpApiResponse<TResponse>> SendAsync<TRequest, TResponse>(NekoLib.Http.HttpEndpoint<TRequest, TResponse> endpoint, TRequest request, System.Threading.CancellationToken cancellationToken = default) { }
+        public System.Threading.Tasks.Task<NekoLib.Http.HttpApiResponse<TResponse>> UploadAsync<TRequest, TResponse>(NekoLib.Http.HttpEndpoint<TRequest, TResponse> endpoint, TRequest request, System.IO.Stream source, long maximumBytes, string mediaType = "application/octet-stream", System.IProgress<long>? progress = null, System.Threading.CancellationToken cancellationToken = default) { }
     }
     public sealed class HttpApiClientOptions
     {
@@ -54,6 +57,13 @@ namespace NekoLib.Http
     }
     public sealed class HttpEndpoint<TResponse> : NekoLib.Http.HttpEndpoint { }
     public sealed class HttpEndpoint<TRequest, TResponse> : NekoLib.Http.HttpEndpoint { }
+    public sealed class HttpEventStream : System.IDisposable
+    {
+        public string LastEventId { get; }
+        public long? RetryMilliseconds { get; }
+        public void Dispose() { }
+        public System.Threading.Tasks.Task<NekoLib.Http.HttpServerEvent?> ReadAsync(System.Threading.CancellationToken cancellationToken = default) { }
+    }
     public sealed class HttpNoContent
     {
         public static NekoLib.Http.HttpNoContent Value { get; }
@@ -72,6 +82,24 @@ namespace NekoLib.Http
         public string EndpointName { get; }
         public System.Type ResponseType { get; }
         public System.Net.HttpStatusCode StatusCode { get; }
+    }
+    public sealed class HttpServerEvent
+    {
+        public string Data { get; }
+        public string LastEventId { get; }
+        public string Type { get; }
+    }
+    public sealed class HttpStreamResponse : System.IDisposable
+    {
+        public System.Collections.Generic.IReadOnlyDictionary<string, System.Collections.Generic.IReadOnlyList<string>> Headers { get; }
+        public bool IsSuccessStatusCode { get; }
+        public string? ReasonPhrase { get; }
+        public System.Net.HttpStatusCode StatusCode { get; }
+        public System.Version Version { get; }
+        public void Dispose() { }
+        public System.Threading.Tasks.Task<long> DownloadToAsync(System.IO.Stream destination, System.IProgress<long>? progress = null, System.Threading.CancellationToken cancellationToken = default) { }
+        public NekoLib.Http.HttpEventStream OpenEventStream(int maximumEventBytes = 65536) { }
+        public System.Threading.Tasks.Task<int> ReadAsync(byte[] buffer, int offset, int count, System.Threading.CancellationToken cancellationToken = default) { }
     }
     public sealed class RelativeUri
     {

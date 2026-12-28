@@ -2,11 +2,12 @@
 
 **Kind:** guide
 
-**Lifecycle:** current
+**Lifecycle:** historical
 
 **Subject:** Synthetic SDK stdio investigation with process-owned client and server
 
-This Windows lab uses one executable in two processes. The driver discovers
+This Windows lab records the SDK-only prototype behind the 3.0.0 STDIO
+package. It uses one executable in two processes. The driver discovers
 and calls `queue_preview`, a typed tool that returns the count it would
 accept. A single server-side execution slot gives overlapping requests a
 synthetic queue. The lab owns the child and uses redirected standard streams.

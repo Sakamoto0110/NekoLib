@@ -21,4 +21,6 @@ before the test releases the source or cancels it. Each exchange has a deadline.
 
 These are synthetic HTTP/1.1 checks. They use no external provider, credentials,
 TLS, or application host. Run the deterministic suite separately with
-`dotnet test tests/NekoLib.Http.Tests/Unit -c Release`.
+`dotnet test tests/NekoLib.Http.Tests/Unit -c Release`. The
+[hosting checks](../Hosting/README.md#local-qualification) cover HTTP/2
+uploads against Kestrel.

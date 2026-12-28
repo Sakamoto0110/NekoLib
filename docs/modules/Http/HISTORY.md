@@ -122,3 +122,12 @@
   current technical reference may not carry.
 
 **Evidence:** [`MANIFEST.md`](MANIFEST.md), [`../../governance/agent-documentation-contract.md`](../../governance/agent-documentation-contract.md)
+
+## 2026-12-26 — HTTP-HISTORY-009 — Buffered client included in 3.0.0
+
+**Release:** 3.0.0
+
+The coordinated family shipped `NekoLib.Http` on `net481` and `net9.0`
+with the established buffered client API.
+
+**Evidence:** [3.0.0 release](../../../CHANGELOG.md#300)

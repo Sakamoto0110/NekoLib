@@ -49,13 +49,21 @@ Deterministic tests use a controlled message handler and reach no network. The
 optional TheCatAPI scenario is the only provider evidence, needs a
 maintainer-owned key, and is recorded separately.
 
-In the local pilot, use [streaming](REFERENCE.md#streaming-and-lifetime) for
-incremental responses, uploads and server-sent events. These additions and
-the two optional server-side packages are outside the 3.0.0 release.
+## Choose HTTP packages
 
-The optional [local hosting and contracts prototypes](HOSTING.md) demonstrate
-shared request declarations, loopback publication and composition with existing
-ASP.NET Core routes. The base client has no hosting dependency.
+The 3.1.0 release candidate is in preparation. Configure its feed before
+restoring. Use the same exact candidate version, including any prerelease suffix,
+for every NekoLib package in the application.
+
+| Package | Target | When to reference it |
+| --- | --- | --- |
+| `NekoLib.Http` | `net481` or `net9.0` | An application that sends typed requests. The 3.1.0 candidate adds [incremental reads, uploads and SSE](REFERENCE.md#streaming-and-lifetime). |
+| `NekoLib.Http.Contracts` | `net481` or `net9.0` | A project that declares or consumes shared typed routes. It brings in the matching HTTP client. |
+| `NekoLib.Http.AspNetCore` | `net10.0` | An application [hosting shared routes or SSE](HOSTING.md). It brings in the matching contracts package. |
+
+For a client on the published 3.0.0 package, run
+`dotnet add package NekoLib.Http --version 3.0.0`. That family includes the
+buffered client. Choose the 3.1.0 candidate feed for the newer APIs.
 
 Start with the [technical reference](REFERENCE.md) for identity, URI, ownership,
 bound, encoding, and target contracts. Use the [module manifest](MANIFEST.md)

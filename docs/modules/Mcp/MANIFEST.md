@@ -34,11 +34,11 @@
 
 **Distribution:** shipped-library
 
-**Stability:** preview
+**Stability:** stable
 
 **Experimental APIs:** none
 
-**API baselines:** `eng/public-api/NekoLib.Mcp/net481.approved.txt`, `eng/public-api/NekoLib.Mcp/net9.0.approved.txt`
+**API baselines:** `eng/public-api/NekoLib.Mcp/net481.approved.txt`, `eng/public-api/NekoLib.Mcp/net9.0.approved.txt`, `eng/public-api/NekoLib.Mcp.AspNetCore/net10.0.approved.txt`, `eng/public-api/NekoLib.Mcp.Generators/netstandard2.0.approved.txt`
 
 **Profiles:** `standard-library`, `transport`
 
@@ -54,11 +54,12 @@
 
 **Package evidence:** `eng/test-candidate-packages.ps1`, `docs/modules/Mcp/VALIDATIONS.md`
 
-The [generator](GENERATOR.md) and [ASP.NET Core host](HTTP.md) are local
-pilot packages. The [composition check](../../../runtime_tests/Mcp/TransportComposition/README.md)
-uses both with the local runtime. The 3.0.0 release omits these extensions.
+The 3.1.0 candidate includes the MCP runtime, the optional
+[generator](GENERATOR.md) and the optional [ASP.NET Core host](HTTP.md).
+The [composition check](../../../runtime_tests/Mcp/TransportComposition/README.md)
+exercises all three together. The 3.0.0 release contains the STDIO runtime.
 
-The baselines capture the compiled API of NekoLib.Mcp 3.0.0.
+The listed baselines capture the accepted 3.1.0 candidate API.
 [Getting started](README.md) and the [technical reference](REFERENCE.md)
 cover the consumer API. [Requirements](VALIDATION_REQUIREMENTS.md) and
 [evidence](VALIDATIONS.md) distinguish the packaged consumer from the SDK lab.

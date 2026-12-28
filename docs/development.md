@@ -42,7 +42,8 @@ safely. It does not replace the sources that own technical truth.
 
 The [CI workflow](../.github/workflows/ci.yml) runs on pushes and pull requests.
 It restores the solution on Windows, builds Release and runs the solution test
-suites for .NET Framework 4.8.1 and .NET 9, including Windows desktop targets.
+suites for .NET Framework 4.8.1, .NET 9 and .NET 10, including Windows desktop targets.
+Install the .NET 10 SDK to build the solution and keep the .NET 9 runtime for client tests.
 The [NuGet publication workflow](../.github/workflows/publish-nuget.yml) is
 manually dispatched with the approved commit and package hashes.
 

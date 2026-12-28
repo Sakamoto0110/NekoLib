@@ -21,8 +21,9 @@
 **Indexing:** include
 
 The [manifest](MANIFEST.md) identifies the library and transport profiles.
-The following short gate qualifies the local candidate. Public release
-requires separate API acceptance and broader transport qualification.
+The following short gate covers the STDIO package boundary. The 3.1.0
+candidate also has generator, HTTP and composition checks. Publication
+follows the coordinated release decision and its own evidence.
 
 ## MCP-VALREQ-001
 

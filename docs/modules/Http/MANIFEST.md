@@ -38,7 +38,7 @@
 
 **Experimental APIs:** none
 
-**API baselines:** `eng/public-api/NekoLib.Http/net481.approved.txt`, `eng/public-api/NekoLib.Http/net9.0.approved.txt`
+**API baselines:** `eng/public-api/NekoLib.Http/net481.approved.txt`, `eng/public-api/NekoLib.Http/net9.0.approved.txt`, `eng/public-api/NekoLib.Http.Contracts/net481.approved.txt`, `eng/public-api/NekoLib.Http.Contracts/net9.0.approved.txt`, `eng/public-api/NekoLib.Http.AspNetCore/net10.0.approved.txt`
 
 **Profiles:** `standard-library`, `external-provider`
 
@@ -56,10 +56,10 @@
 
 The base client uses a consumer-owned `HttpClient` and exposes an overload
 that accepts Newtonsoft.Json settings. It has no NekoLib project dependencies.
-The optional contracts project references that client, and the ASP.NET Core
-host references the contracts. Both extensions are local pilot packages.
-The 3.0.0 release includes only the original client. Its approved manifests
-remain the compatibility baseline.
+The 3.1.0 candidate includes the client, the optional contracts and ASP.NET
+Core hosting packages. The contracts reference the client, and the host
+references the contracts. The listed baselines capture the accepted candidate
+API. The 3.0.0 release includes the original buffered client.
 
 The [hosting guide](HOSTING.md) covers contracts and server-sent events.
 [Loopback tests](../../../runtime_tests/Http/Hosting/README.md) exercise the host.

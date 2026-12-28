@@ -28,10 +28,10 @@ Start with a module's introduction for installation and typical use. Its technic
 | Data | [Build queries and manage database sessions](Data/README.md) | [Reference](Data/REFERENCE.md) | [Manifest](Data/MANIFEST.md) |
 | Devices | [Communicate with devices over serial, TCP or named pipes](Devices/README.md) | [Reference](Devices/REFERENCE.md) | [Manifest](Devices/MANIFEST.md) |
 | Diagnostics | [Collect crash evidence and configure Windows exception hooks](Diagnostics/README.md) | [Reference](Diagnostics/REFERENCE.md) | [Manifest](Diagnostics/MANIFEST.md) |
-| Http | [Call HTTP endpoints through an application-owned client](Http/README.md) | [Reference](Http/REFERENCE.md) | [Manifest](Http/MANIFEST.md) |
+| Http | [Call HTTP endpoints, stream responses and host typed routes](Http/README.md) | [Reference](Http/REFERENCE.md) | [Manifest](Http/MANIFEST.md) |
 | Inspection | [Capture in-process operations and provider state](Inspection/README.md) | [Reference](Inspection/REFERENCE.md) | [Manifest](Inspection/MANIFEST.md) |
 | Logging | [Write application logs and retain recent entries](Logging/README.md) | [Reference](Logging/REFERENCE.md) | [Manifest](Logging/MANIFEST.md) |
-| Mcp | [Host or call typed tools over standard streams](Mcp/README.md) | [Reference](Mcp/REFERENCE.md) | [Manifest](Mcp/MANIFEST.md) |
+| Mcp | [Host or call typed tools over STDIO or authenticated HTTP](Mcp/README.md) | [Reference](Mcp/REFERENCE.md) | [Manifest](Mcp/MANIFEST.md) |
 | Mvvm | [Bind view-model properties and commands](Mvvm/README.md) | [Reference](Mvvm/REFERENCE.md) | [Manifest](Mvvm/MANIFEST.md) |
 | Navigation | [Host pages, guards, sessions and overlays in WinForms or WPF](Navigation/README.md) | [Reference](Navigation/REFERENCE.md) | [Manifest](Navigation/MANIFEST.md) |
 | Pipes | [Exchange requests and events between local processes](Pipes/README.md) | [Reference](Pipes/REFERENCE.md) | [Manifest](Pipes/MANIFEST.md) |

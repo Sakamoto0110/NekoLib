@@ -20,10 +20,12 @@
 
 **Indexing:** include
 
-`NekoLib.Mcp` 3.0.0 targets `net481` and `net9.0` with
+`NekoLib.Mcp` targets `net481` and `net9.0` with
 `ModelContextProtocol.Core` pinned to `[2.4.1]`. It is the only NekoLib
-package required for the client and server. The consumer owns its tool
-definitions and process launch policy.
+package required for both STDIO endpoints. The published 3.0.0 package
+provides the STDIO contracts below. The 3.1.0 release candidate adds shared
+execution and Streamable HTTP. See the [package selection](README.md#choose-mcp-packages)
+for the optional server and analyzer.
 
 ## Contracts and lifecycle
 
@@ -102,9 +104,9 @@ validation, and instance binding finish before stdio opens. The registry is
 fixed for that server run. Both registration paths share the typed execution
 slot, cancellation, deadlines, and observation.
 
-## Shared registration and execution (local pilot)
+## Shared registration and execution
 
-Use [AppTools.Register](GENERATOR.md) for compile-time discovery and
+In the 3.1.0 candidate, use [AppTools.Register](GENERATOR.md) for compile-time discovery and
 [Streamable HTTP](HTTP.md) for authenticated clients. See the
 [combined package example](../../../runtime_tests/Mcp/TransportComposition/README.md)
 for one registry shared between transports.
@@ -113,9 +115,10 @@ The runtime requires System.Text.Json 10.0.16 or a compatible later version.
 Update the package in both applications and deploy each complete publish
 directory. For SDK-style net481 desktop executables with default settings,
 MSBuild generates the matching `.exe.config` during publish and preserves
-the source App.config. Existing 3.0.0 deployments can use the
-[local upgrade kit](../../../runtime_tests/Mcp/PackageUpgrade/README.md)
-to stage the tested dependency changes without rebuilding the executable.
+the source `App.config`. The
+[upgrade verification](../../../runtime_tests/Mcp/PackageUpgrade/README.md)
+documents incremental publish and a separate binary-staging test pilot. For
+application deployment, publish from the project's NuGet references.
 
 A disposed client rejects new calls and tool listings with `ObjectDisposedException`.
 Concurrent disposal requests share the same completion.

@@ -1137,14 +1137,17 @@ try {
         if ('NekoLib.Watchdog.Host' -notin $packageIds) {
             Add-VerificationError 'Packaging list does not contain NekoLib.Watchdog.Host.'
         }
-        if ('NekoLib.Navigation.Generators' -notin $packageIds) {
-            Add-VerificationError 'Packaging list does not contain the Navigation analyzer.'
+        $analyzerIds = @('NekoLib.Navigation.Generators', 'NekoLib.Mcp.Generators')
+        foreach ($analyzer in $analyzerIds) {
+            if ($analyzer -notin $packageIds) {
+                Add-VerificationError "Packaging list does not contain $analyzer."
+            }
         }
-        if ($readme -notmatch '(?<count>\d+) managed libraries, the Navigation analyzer') {
+        if ($readme -notmatch '(?<count>\d+) managed libraries, two analyzers') {
             Add-VerificationError 'Unable to parse the README library-package count.'
         } else {
             $documentedLibraryCount = [int]$matches['count']
-            $actualLibraryCount = @($packageIds | Where-Object { $_ -notin @('NekoLib.Watchdog.Host', 'NekoLib.Navigation.Generators') }).Count
+            $actualLibraryCount = @($packageIds | Where-Object { $_ -ne 'NekoLib.Watchdog.Host' -and $_ -notin $analyzerIds }).Count
             if ($documentedLibraryCount -ne $actualLibraryCount) {
                 Add-VerificationError "README says $documentedLibraryCount library packages; packaging lists $actualLibraryCount."
             }

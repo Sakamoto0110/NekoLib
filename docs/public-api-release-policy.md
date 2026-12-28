@@ -17,9 +17,10 @@ assemblies remain authoritative for the API that actually exists.
 
 ## Scope
 
-The 3.0 candidate has 20 packages. The 18 managed libraries each supply two
-runtime targets and a symbol package. The Navigation generator supplies one
-`netstandard2.0` analyzer, with no runtime assembly or separate symbols. `NekoLib.Watchdog.Host` shares the family version but
+The 3.1 family has 24 packages. Nineteen libraries supply two runtime targets
+each. The HTTP and MCP ASP.NET Core hosts each supply a .NET 10 target.
+All 21 libraries have symbol packages. The Navigation and MCP generators
+each supply a `netstandard2.0` analyzer without a runtime assembly or separate symbols. `NekoLib.Watchdog.Host` shares the family version but
 is a deployment package: its supported surface is its payload layout, build
 targets, bootstrap arguments, and Host/application protocol rather than a
 compile-time library API.
@@ -373,3 +374,16 @@ previous references, 22 are unchanged. The seven new references cover
 The [family changelog](../CHANGELOG.md#300) covers the optional packages.
 This approval covers the local API references. Publishing requires a separate
 release decision and an immutable, verified package set.
+
+## 3.1 local API decision
+
+The owner approved nine reviewed references on 2026-12-28. The four
+existing HTTP and MCP client references gain members on net481 and net9.0
+without removing any 3.0 signatures. Five new references cover the two
+targets of `NekoLib.Http.Contracts`, the two .NET 10 server adapters and
+the MCP analyzer. The other 33 references remain unchanged.
+
+The [3.1 migration notes](../CHANGELOG.md#310) explain the dependency update,
+deployment on .NET Framework and opt-in hosting. The 42 references cover
+40 managed runtime targets and two analyzers. Approval of these references
+is independent of publishing the 24 packages.

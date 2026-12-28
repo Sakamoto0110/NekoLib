@@ -1,9 +1,4 @@
 <Project>
-  <!-- Keep optional pilot adapters out of the coordinated release feed. -->
-  <PropertyGroup Condition="'$(NekoLibPilotPackage)' == 'true' and '$(NekoLibReleasePackagesOnly)' == 'true'">
-    <IsPackable>false</IsPackable>
-  </PropertyGroup>
-
   <PropertyGroup Condition="'$(IsPackable)' == 'true' and '$(EnablePackageValidation)' == ''">
     <EnablePackageValidation>true</EnablePackageValidation>
   </PropertyGroup>

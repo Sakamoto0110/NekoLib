@@ -181,10 +181,11 @@ a null or default value.
 
 The bound is **inclusive at the limit**: a body of exactly
 `MaxResponseContentBytes` succeeds and one byte more throws. It is applied to the
-`Content-Length` header when present and again while streaming, so a lying or
-absent header cannot bypass it. `HttpCompletionOption.ResponseHeadersRead` keeps
-`HttpClient` from buffering the body first, which is what makes the bound real
-rather than advisory.
+`Content-Length` header when it describes the body and to the actual bytes
+read. For `HEAD` and `304 Not Modified`, the header can describe the selected
+representation, so the 3.1.0 candidate checks only the bytes read.
+`HttpCompletionOption.ResponseHeadersRead` allows the client to check the
+response before the normal transport buffers the body.
 
 `HttpResponseContentTooLargeException` carries `StatusCode`, `ReasonPhrase`, and
 `Headers`, captured before the body was read — so a `502` with `Retry-After`
@@ -288,8 +289,9 @@ Pix, webhooks, idempotency, pagination or provider error envelopes.
 
 ## Streaming and lifetime
 
-The following APIs belong to the local pilot. See [contracts and hosting](HOSTING.md)
-for a .NET 10 server that accepts the same typed routes and publishes events.
+The following APIs are included in the 3.1.0 release candidate on both
+client targets. See [contracts and hosting](HOSTING.md) for a .NET 10 server
+that accepts shared typed routes and publishes events.
 
 `OpenStreamAsync` accepts the same registered fixed or typed endpoint instance.
 Request construction, callbacks and header capture remain the same. No success
@@ -311,7 +313,8 @@ if (response.IsSuccessStatusCode)
   `IProgress<long>`. Destination and source streams remain caller-owned.
 - The default total is the client's captured `MaxResponseContentBytes`.
   A positive `long` override applies only to this response. The first positive
-  read checks the declared length (except HEAD). Real bytes are always bounded.
+  read checks the declared body length. For `HEAD` and `304 Not Modified`,
+  it checks the actual bytes read. Both paths enforce the same byte limit.
   After the exact limit a further read probes for EOF. Excess raises
   `InvalidDataException` and closes the response. Status and headers remain
   available. A destination may contain a prefix on any failure.
@@ -341,9 +344,10 @@ bounded, typed reply. Each block is flushed before reporting cumulative bytes.
 Progress measures local writes, without guaranteeing remote acceptance. Failure
 can leave a partial request on the server. The library never replays an upload.
 An early response can arrive while the transport still reads the source.
-UploadAsync waits for an active serializer before returning. Rejection or a
-transport failure signals cancellation to the producer. A custom stream that
-ignores its token can delay completion. The caller owns the source.
+`UploadAsync` waits for an active serializer before returning. It reads an
+HTTP rejection body before requesting that the producer stop. Transport
+failure or caller cancellation also stops a cooperative producer. A custom
+stream that ignores its token can delay completion. The caller owns the source.
 Configure transport redirect, authentication and retry behavior accordingly.
 
 ### Server-sent events

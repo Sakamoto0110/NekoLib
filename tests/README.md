@@ -95,6 +95,16 @@ builds and tests the solution, publishes the Watchdog Host payloads, packs the
 family, validates package structure, and restores/builds/runs the consumer
 probes.
 
+## 3.1 package checks
+
+Use the [transport composition tests](../runtime_tests/Mcp/TransportComposition/README.md)
+with `-Version 3.1.0 -Feed <directory>` to exercise the six HTTP and MCP packages
+from the coordinated build without rebuilding them. Run the
+[upgrade matrix](../runtime_tests/Mcp/PackageUpgrade/README.md) against the
+original 3.0.0 package and that same directory. See the
+[HTTP hosting tests](../runtime_tests/Http/Hosting/README.md) for the
+net481 client and .NET 10 server checks.
+
 ## 3.0 package checks
 
 The standard package probes also run `NavigationHosts` on WinForms and WPF

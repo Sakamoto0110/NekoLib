@@ -17,6 +17,7 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.IO.Compression.FileSystem
+. (Join-Path $PSScriptRoot 'tests/package-family.ps1')
 
 function Invoke-DotNet {
     param(
@@ -364,6 +365,12 @@ $packageTfms = [ordered]@{
     "NekoLib.Telemetry" = "net9.0"
     "NekoLib.Watchdog" = "net9.0-windows7.0"
 }
+$hasTransportPackages = Test-NekoLibTransportPackageVersion $PackageVersion -IncludeDefaultLocal
+if ($hasTransportPackages) {
+    foreach ($entry in (Get-NekoLibTransportPackageTargets).GetEnumerator()) {
+        $packageTfms.Add($entry.Key, $entry.Value)
+    }
+}
 
 foreach ($entry in $packageTfms.GetEnumerator()) {
     $packagePath = Join-Path $FeedPath "$($entry.Key).$PackageVersion.nupkg"
@@ -372,15 +379,21 @@ foreach ($entry in $packageTfms.GetEnumerator()) {
     }
 
     $entries = Get-PackageEntries -PackagePath $packagePath
-    $net481Assembly = "lib/net481/$($entry.Key).dll"
-    $net9Assembly = "lib/$($entry.Value)/$($entry.Key).dll"
-
-    if ($entries -notcontains $net481Assembly) {
-        throw "$($entry.Key) is missing $net481Assembly."
+    $frameworks = if ($entry.Value -is [string]) { 'net481'; $entry.Value } else { $entry.Value }
+    $expectedAssemblies = @($frameworks | ForEach-Object { "lib/$_/$($entry.Key).dll" })
+    foreach ($assembly in $expectedAssemblies) {
+        if ($entries -cnotcontains $assembly) { throw "$($entry.Key) is missing $assembly." }
     }
 
-    if ($entries -notcontains $net9Assembly) {
-        throw "$($entry.Key) is missing $net9Assembly."
+    if ($entry.Value -isnot [string]) {
+        $assemblies = @($entries -match '^lib/.+\.dll$')
+        if (Compare-Object $expectedAssemblies $assemblies -CaseSensitive) {
+            throw "$($entry.Key) has unexpected managed package assets."
+        }
+        foreach ($assembly in $assemblies) {
+            $xmlPath = [IO.Path]::ChangeExtension($assembly, '.xml')
+            if ($entries -cnotcontains $xmlPath) { throw "$($entry.Key) is missing $xmlPath." }
+        }
     }
 }
 
@@ -388,6 +401,45 @@ $generatorEntries = Get-PackageEntries -PackagePath (Join-Path $FeedPath "NekoLi
 if ($generatorEntries -notcontains 'analyzers/dotnet/cs/NekoLib.Navigation.Generators.dll' -or
     $generatorEntries -match '^(lib|ref|runtimes)/') {
     throw 'Navigation discovery must ship as a C# analyzer only.'
+}
+
+if ($hasTransportPackages) {
+    $generatorId = 'NekoLib.Mcp.Generators'
+    $generatorPath = Join-Path $FeedPath "$generatorId.$PackageVersion.nupkg"
+    $archive = [IO.Compression.ZipFile]::OpenRead($generatorPath)
+    try {
+        $entries = @($archive.Entries.FullName)
+        $dlls = @($entries -match '\.dll$')
+        if ($dlls.Count -ne 1 -or $dlls[0] -cne "analyzers/dotnet/cs/$generatorId.dll" -or
+            $entries -match '^(lib|ref|runtimes|build|buildTransitive|buildMultiTargeting)/') {
+            throw 'MCP discovery must ship as a C# analyzer only.'
+        }
+        $reader = [IO.StreamReader]::new($archive.GetEntry("$generatorId.nuspec").Open())
+        try { [xml]$nuspec = $reader.ReadToEnd() } finally { $reader.Dispose() }
+        $metadata = $nuspec.package.metadata
+        $developmentDependency = $metadata.SelectSingleNode("*[local-name()='developmentDependency']")
+        if (!$developmentDependency -or $developmentDependency.InnerText -ne 'true' -or
+            $metadata.SelectSingleNode(".//*[local-name()='dependency']")) {
+            throw 'MCP discovery must be a development dependency without package dependencies.'
+        }
+    }
+    finally { $archive.Dispose() }
+
+    $packageIds = @($packageTfms.Keys) + @('NekoLib.Watchdog.Host', 'NekoLib.Navigation.Generators', $generatorId)
+    $mainNames = @($packageIds | ForEach-Object { "$_.$PackageVersion.nupkg" })
+    $mainFiles = @(Get-ChildItem -LiteralPath $FeedPath -Filter "NekoLib.*.$PackageVersion.nupkg" -File)
+    if ($mainFiles.Count -ne $mainNames.Count -or (Compare-Object $mainNames $mainFiles.Name -CaseSensitive)) {
+        throw "Expected the exact set of $($mainNames.Count) main packages for $PackageVersion."
+    }
+
+    # Public NuGet feeds used by this smoke test contain only the signed main packages.
+    $symbolFiles = @(Get-ChildItem -LiteralPath $FeedPath -Filter "NekoLib.*.$PackageVersion.snupkg" -File)
+    if ($symbolFiles.Count) {
+        $symbolNames = @($packageTfms.Keys | ForEach-Object { "$_.$PackageVersion.snupkg" })
+        if ($symbolFiles.Count -ne $symbolNames.Count -or (Compare-Object $symbolNames $symbolFiles.Name -CaseSensitive)) {
+            throw "Expected the exact set of $($symbolNames.Count) symbol packages for $PackageVersion."
+        }
+    }
 }
 
 $hostPackagePath = Join-Path $FeedPath "NekoLib.Watchdog.Host.$PackageVersion.nupkg"

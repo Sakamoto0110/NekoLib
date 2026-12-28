@@ -1,4 +1,5 @@
 [assembly: System.Reflection.AssemblyMetadata("RepositoryUrl", "https://github.com/Sakamoto0110/NekoLib")]
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("NekoLib.Mcp.AspNetCore")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETCoreApp,Version=v9.0", FrameworkDisplayName=".NET 9.0")]
 namespace NekoLib.Mcp
 {
@@ -7,6 +8,15 @@ namespace NekoLib.Mcp
     {
         public McpDescriptionAttribute(string description) { }
         public string Description { get; }
+    }
+    public sealed class McpHttpClient : System.IAsyncDisposable
+    {
+        public System.Threading.Tasks.Task<TReply> CallAsync<TRequest, TReply>(NekoLib.Mcp.McpTool<TRequest, TReply> tool, TRequest request, System.Threading.CancellationToken cancellationToken = default)
+            where TRequest :  class
+            where TReply :  class { }
+        public System.Threading.Tasks.ValueTask DisposeAsync() { }
+        public System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<string>> ListToolsAsync(System.Threading.CancellationToken cancellationToken = default) { }
+        public static System.Threading.Tasks.Task<NekoLib.Mcp.McpHttpClient> ConnectAsync(System.Uri endpoint, System.Net.Http.HttpClient httpClient, System.Action<NekoLib.Mcp.McpObservation>? observe = null, System.Threading.CancellationToken cancellationToken = default) { }
     }
     public sealed class McpObservation
     {
@@ -33,6 +43,7 @@ namespace NekoLib.Mcp
         public NekoLib.Mcp.McpStdioServer RegisterToolsFromAssembly(System.Reflection.Assembly assembly) { }
         public NekoLib.Mcp.McpStdioServer RegisterToolsFromAssembly<TMarker>() { }
         public System.Threading.Tasks.Task RunAsync(System.Threading.CancellationToken cancellationToken = default) { }
+        public NekoLib.Mcp.McpStdioServer UseExecutor(NekoLib.Mcp.McpToolExecutor executor) { }
     }
     [System.AttributeUsage(System.AttributeTargets.Method, Inherited=false)]
     public sealed class McpTimeoutAttribute : System.Attribute
@@ -49,16 +60,31 @@ namespace NekoLib.Mcp
     }
     public sealed class McpToolConfigurator
     {
+        public NekoLib.Mcp.McpToolConfigurator Include<TRequest, TReply>(System.Type declaringType, string methodName)
+            where TRequest :  class
+            where TReply :  class { }
         public NekoLib.Mcp.McpToolMetadataBuilder Tool(System.Reflection.MethodInfo method) { }
         public NekoLib.Mcp.McpToolMetadataBuilder Tool<TService>(string methodName) { }
         public NekoLib.Mcp.McpToolConfigurator UseInstance<TService>(TService instance)
             where TService :  class { }
     }
+    public sealed class McpToolExecutor { }
     public sealed class McpToolMetadataBuilder
     {
         public NekoLib.Mcp.McpToolMetadataBuilder WithDescription(string? description) { }
         public NekoLib.Mcp.McpToolMetadataBuilder WithName(string name) { }
         public NekoLib.Mcp.McpToolMetadataBuilder WithTimeout(System.TimeSpan timeout) { }
+    }
+    public sealed class McpToolRegistry
+    {
+        public McpToolRegistry() { }
+        public NekoLib.Mcp.McpToolRegistry AddTool<TRequest, TReply>(NekoLib.Mcp.McpTool<TRequest, TReply> tool, System.Func<TRequest, System.Threading.CancellationToken, System.Threading.Tasks.Task<TReply>> handler, System.TimeSpan timeout, string? description = null)
+            where TRequest :  class
+            where TReply :  class { }
+        public NekoLib.Mcp.McpToolExecutor Build() { }
+        public NekoLib.Mcp.McpToolRegistry ConfigureTools(System.Action<NekoLib.Mcp.McpToolConfigurator> configure) { }
+        public NekoLib.Mcp.McpToolRegistry RegisterToolsFromAssembly(System.Reflection.Assembly assembly) { }
+        public NekoLib.Mcp.McpToolRegistry RegisterToolsFromAssembly<TMarker>() { }
     }
     public sealed class McpTool<TRequest, TReply>
         where TRequest :  class

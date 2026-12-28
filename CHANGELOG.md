@@ -14,6 +14,42 @@ remain under `docs/history/`.
 
 ## Unreleased
 
+## 3.1.0
+
+Upgrade the NekoLib packages together. The four new packages are
+`NekoLib.Mcp.Generators`, `NekoLib.Mcp.AspNetCore`, `NekoLib.Http.Contracts`
+and `NekoLib.Http.AspNetCore`. The two hosting packages require .NET 10.
+Both client libraries continue to target .NET Framework 4.8.1 and .NET 9.
+
+### MCP
+
+| Area | What changes for you |
+| --- | --- |
+| Registration | Build one `McpToolRegistry` and share the executor between STDIO and HTTP when calls must use the same instance and concurrency limits. Independent executors keep their own queues. |
+| Discovery | Add the [optional C# analyzer](docs/modules/Mcp/GENERATOR.md) per assembly and register its catalog explicitly. Combine it with reflection, manual tools and supplied instances. Explicit settings override individual attribute values. |
+| Access | The [HTTP adapter](docs/modules/Mcp/HTTP.md) authenticates each request through your application. Its endpoint and tool policies limit discovery and calls independently. Existing STDIO registration remains available. |
+| Cancellation | A call can be cancelled while queued. The execution timeout starts after admission. A running handler holds its slot until it finishes. A lost response has an unknown outcome and calls are never automatically replayed. |
+| Reliability | The registry checks required service instances before invoking constructors. Inherited methods use one configuration. Closed clients reject new requests and concurrent disposal shares completion. |
+
+### HTTP
+
+| Area | What changes for you |
+| --- | --- |
+| Streaming | [Read responses incrementally or upload a stream](docs/modules/Http/REFERENCE.md#streaming-and-lifetime). Dispose open responses and event readers. Existing buffered calls remain available. |
+| Typed routes | [Share an explicit request contract](docs/modules/Http/HOSTING.md) between clients and a .NET 10 server. Ordinary routes, server-sent events and MCP can use the same listener. A tool registration creates no REST route. |
+| Validation | The server rejects duplicate JSON properties, repeated charset parameters and malformed numeric input. SSE headers are sent before the publisher runs. Apply access checks and custom headers first. |
+| Response handling | HEAD and 304 respect actual body size. Cancelled uploads release pending response reads. An early HTTP rejection preserves its response body. |
+
+### Upgrade from 3.0
+
+- Keep `System.Text.Json` at 10.0.16 or a compatible later version when pinning
+  dependencies. Republish the application and deploy the complete output.
+  On net481, default desktop builds generate the binding redirects.
+- The [net481 upgrade check](runtime_tests/Mcp/PackageUpgrade/README.md)
+  also supports staging a standard 3.0.0 MCP deployment without recompiling.
+- Keep analyzer packages private to the projects that generate catalogs.
+  Install the ASP.NET Core adapters only in applications that host endpoints.
+
 ## 3.0.0
 
 [GitHub release](https://github.com/Sakamoto0110/NekoLib/releases/tag/v3.0.0) · [NuGet](https://www.nuget.org/packages/NekoLib.Core/3.0.0)

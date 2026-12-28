@@ -9,10 +9,10 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
+. (Join-Path $PSScriptRoot 'tests/package-family.ps1')
 $root = [IO.Path]::GetFullPath($EvidenceRoot)
 if (Test-Path -LiteralPath $root) { throw 'Published-package verification requires a new evidence directory.' }
 $feed = Join-Path $root 'feed'
-New-Item -ItemType Directory -Path $feed -Force | Out-Null
 $candidate = (Resolve-Path -LiteralPath $CandidateFeed).Path
 $packages = @(Get-ChildItem -LiteralPath $candidate -Filter "NekoLib.*.$PackageVersion.nupkg" -File | Sort-Object Name)
 $ids = @(
@@ -26,11 +26,63 @@ if ($PackageVersion -notmatch '^[12]\.') {
     $ids += @('NekoLib.Mcp', 'NekoLib.Navigation.WinForms.Design',
         'NekoLib.Navigation.Wpf.Design', 'NekoLib.Navigation.Generators')
 }
+$hasTransportPackages = Test-NekoLibTransportPackageVersion $PackageVersion
+if ($hasTransportPackages) {
+    $ids += @((Get-NekoLibTransportPackageTargets).Keys) + @('NekoLib.Mcp.Generators')
+}
 $expected = @($ids | ForEach-Object { "$_.$PackageVersion.nupkg" })
 if ($packages.Count -ne $expected.Count -or
     (Compare-Object $expected @($packages.Name) -CaseSensitive)) {
     throw "Expected the exact set of $($expected.Count) qualified main packages for $PackageVersion."
 }
+
+function Read-PackageMetadata([IO.Compression.ZipArchive]$Archive, [string]$Id) {
+    $nuspec = @($Archive.Entries | Where-Object { $_.FullName -like '*.nuspec' })
+    if ($nuspec.Count -ne 1) { throw "Invalid nuspec count: $Id" }
+    $reader = [IO.StreamReader]::new($nuspec[0].Open())
+    try { [xml]$document = $reader.ReadToEnd() } finally { $reader.Dispose() }
+    return $document.package.metadata
+}
+
+function Assert-PackageProvenance($Metadata, [string]$Id, [string]$Kind) {
+    if ($Metadata.id -ne $Id -or $Metadata.version -ne $PackageVersion -or
+        $Metadata.repository.commit -ne $SourceCommit) {
+        throw "$Kind provenance mismatch: $Id"
+    }
+}
+
+if ($hasTransportPackages) {
+    $symbolIds = @($ids | Where-Object {
+        $_ -notin 'NekoLib.Watchdog.Host', 'NekoLib.Navigation.Generators', 'NekoLib.Mcp.Generators'
+    })
+    $symbolNames = @($symbolIds | ForEach-Object { "$_.$PackageVersion.snupkg" })
+    $symbols = @(Get-ChildItem -LiteralPath $candidate -Filter "NekoLib.*.$PackageVersion.snupkg" -File)
+    if ($symbols.Count -ne $symbolNames.Count -or (Compare-Object $symbolNames @($symbols.Name) -CaseSensitive)) {
+        throw "Expected the exact set of $($symbolNames.Count) qualified symbol packages for $PackageVersion."
+    }
+    $transportTargets = Get-NekoLibTransportPackageTargets
+    foreach ($symbol in $symbols) {
+        $id = $symbol.Name.Substring(0, $symbol.Name.Length - ".$PackageVersion.snupkg".Length)
+        $archive = [IO.Compression.ZipFile]::OpenRead($symbol.FullName)
+        try {
+            Assert-PackageProvenance (Read-PackageMetadata $archive $id) $id 'Candidate symbols'
+            $pdbs = @($archive.Entries.FullName -match '\.pdb$')
+            if (!$pdbs.Count -or $pdbs -cnotmatch "/$([regex]::Escape($id))\.pdb$") {
+                throw "Missing candidate PDB payload: $id"
+            }
+            if ($transportTargets.Contains($id)) {
+                $expectedPdbs = @($transportTargets[$id] | ForEach-Object { "lib/$_/$id.pdb" })
+                if (Compare-Object $expectedPdbs $pdbs -CaseSensitive) {
+                    throw "Unexpected candidate PDB targets: $id"
+                }
+            }
+        }
+        finally { $archive.Dispose() }
+    }
+    Write-Host "Verified $($symbols.Count) qualified candidate symbol packages."
+}
+
+New-Item -ItemType Directory -Path $feed -Force | Out-Null
 $results = [Collections.Generic.List[object]]::new()
 $availabilityDeadline = [DateTime]::UtcNow.AddMinutes(10)
 
@@ -73,11 +125,7 @@ foreach ($package in $packages) {
     $archive = [IO.Compression.ZipFile]::OpenRead($destination)
     try {
         if (-not $archive.GetEntry('.signature.p7s')) { throw "NuGet repository signature is missing: $id" }
-        $nuspec = @($archive.Entries | Where-Object { $_.FullName -like '*.nuspec' })
-        if ($nuspec.Count -ne 1) { throw "Invalid nuspec count: $id" }
-        $reader = [IO.StreamReader]::new($nuspec[0].Open())
-        try { [xml]$metadata = $reader.ReadToEnd() } finally { $reader.Dispose() }
-        if ($metadata.package.metadata.id -ne $id -or $metadata.package.metadata.version -ne $PackageVersion -or $metadata.package.metadata.repository.commit -ne $SourceCommit) { throw "Published provenance mismatch: $id" }
+        Assert-PackageProvenance (Read-PackageMetadata $archive $id) $id 'Published package'
     }
     finally { $archive.Dispose() }
     & dotnet nuget verify $destination --all *> (Join-Path $root "$id.signature.txt")

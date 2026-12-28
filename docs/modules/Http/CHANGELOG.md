@@ -24,15 +24,29 @@ The [coordinated family changelog](../../../CHANGELOG.md) remains the release
 summary. This file records HTTP-specific consumer impact without duplicating
 package hashes or release provenance.
 
-## Unreleased
+## 3.1.0
+
+This version is in preparation for release.
 
 **Packages:** `NekoLib.Http`, `NekoLib.Http.Contracts`, `NekoLib.Http.AspNetCore`
 
-**Compatibility class:** additive, pending coordinated API approval
+**Compatibility class:** additive API changes and runtime corrections
 
-**Consumer impact:** Buffered HEAD and 304 responses ignore the advertised representation size while enforcing the limit on bytes read. Upload cancellation also covers opening the response stream. The host rejects duplicate JSON properties and repeated charset parameters. Consumers can opt into [`OpenStreamAsync` and `UploadAsync`](REFERENCE.md#streaming-and-lifetime) on either client target without migrating a catalog or adding a dependency. New response and event readers require disposal. No automatic retries are added. The [optional contracts and host](HOSTING.md) support typed routes and server-sent events in a .NET 10 application.
+**Consumer impact:** Buffered HEAD and 304 responses ignore the advertised representation size while enforcing the limit on bytes read. Upload cancellation also covers opening the response stream. If request configuration fails, the client disposes the message and its assigned content. The host rejects duplicate JSON properties and repeated charset parameters. Consumers can opt into [`OpenStreamAsync` and `UploadAsync`](REFERENCE.md#streaming-and-lifetime) on either client target without migrating a catalog or adding a dependency. New response and event readers require disposal. No automatic retries are added. The [optional contracts and host](HOSTING.md) support typed routes and server-sent events in a .NET 10 application.
 
 **Migration:** Existing endpoints keep their client callbacks. To share a route, declare its request bindings explicitly. Set SSE response headers before the publisher runs.
+
+## 3.0.0
+
+**Packages:** `NekoLib.Http`
+
+**Compatibility class:** coordinated release with the existing buffered client
+
+**Consumer impact:** The family ships the typed catalog and bounded buffered client on `net481` and `net9.0`. The shared contracts, ASP.NET Core host and streaming APIs are later additions.
+
+**Migration:** none
+
+See the [coordinated 3.0.0 release](../../../CHANGELOG.md#300).
 
 ## 1.1.0
 

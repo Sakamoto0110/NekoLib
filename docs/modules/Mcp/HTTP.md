@@ -8,7 +8,7 @@
 
 **Lifecycle:** current
 
-**Subject:** Local Streamable HTTP pilot and optional consumer-hosted HTTPS integration
+**Subject:** Streamable HTTP clients, optional ASP.NET Core hosting and consumer-owned HTTPS integration
 
 **Surface:** guide
 
@@ -22,6 +22,11 @@
 
 ## Choose the host
 
+Use the coordinated 3.1.0 candidate packages from the same feed and at the
+same version. Reference `NekoLib.Mcp` in a client application and
+`NekoLib.Mcp.AspNetCore` in the server project. The published 3.0.0 MCP
+package provides STDIO.
+
 | Package | Targets | Use |
 | --- | --- | --- |
 | `NekoLib.Mcp` | `net481`, `net9.0` | STDIO and `McpHttpClient` over ModelContextProtocol.Core 2.4.1 |
@@ -34,7 +39,7 @@ application to serve requests. Clients may stay on .NET Framework 4.8.1 or
 
 ## Embedded loopback server
 
-Build the [registry](REFERENCE.md#shared-registration-and-execution-local-pilot)
+Build the [registry](REFERENCE.md#shared-registration-and-execution)
 before listening. The sample assumes a consumer-provided credential verifier
 that returns an authenticated `ClaimsPrincipal` or `null`.
 
@@ -172,8 +177,9 @@ issued to other resources. The 401 challenge advertises the consumer's
 Serve the document and authorize clients through the consumer's identity
 provider. Token issuance, client registration, authorization flows, token
 refresh, incremental scope challenges and reverse-proxy termination are
-outside this pilot. A named synthetic scheme tests the integration boundary
-without certifying an OAuth deployment.
+remain with the host and its identity provider. The package smoke uses a
+named synthetic scheme to check the integration boundary. Production OAuth
+deployment requires its own qualification.
 
 See the [SDK transport guide](https://github.com/modelcontextprotocol/csharp-sdk/blob/v2.4.1/docs/concepts/transports/transports.md),
 [stateless lifecycle](https://github.com/modelcontextprotocol/csharp-sdk/blob/v2.4.1/docs/concepts/stateless/stateless.md),

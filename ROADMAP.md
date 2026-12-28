@@ -217,8 +217,13 @@ required for those checks.
 The [MCP package](docs/modules/Mcp/README.md) combines typed client and server
 APIs over stdio. Tools support manual registration, attributes, reflection
 and explicit configuration. Timeout, cancellation and observation remain
-endpoint concerns. Additional transports, permission management, generated
-registration and separate client or server packages are outside 3.0.
+endpoint concerns.
+
+The 3.1.0 candidate adds optional per-assembly discovery, a shared executor
+and authenticated Streamable HTTP. The MCP host and the independent typed
+HTTP host target .NET 10. Both client libraries keep their original targets.
+See the [MCP transport guide](docs/modules/Mcp/HTTP.md) and
+[HTTP hosting guide](docs/modules/Http/HOSTING.md).
 
 #### `CONSUMER-QUALIFICATION` — evidence from application workloads
 

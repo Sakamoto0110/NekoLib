@@ -20,13 +20,28 @@
 
 **Indexing:** include
 
-For the local pilot, see the [shared executor](REFERENCE.md#shared-registration-and-execution-local-pilot),
-[per-assembly tool catalog](GENERATOR.md) and [authenticated HTTP adapter](HTTP.md).
-The example below uses the published STDIO API.
+## Choose MCP packages
 
-Install `NekoLib.Mcp` version `3.0.0` in the client and server. Share the tool contract
-and JSON object types between both applications. The package targets `net481`
-and `net9.0`.
+The 3.1.0 release candidate is in preparation. Use the exact version from the
+candidate feed in every NekoLib package reference, including any prerelease
+suffix. The published 3.0.0 family contains only the base MCP package and
+provides the STDIO API shown below.
+
+| Package | Target | When to reference it |
+| --- | --- | --- |
+| `NekoLib.Mcp` | `net481` or `net9.0` | STDIO clients and servers. The 3.1.0 candidate adds the [shared executor](REFERENCE.md#shared-registration-and-execution) and the Streamable HTTP client. |
+| `NekoLib.Mcp.AspNetCore` | `net10.0` | An application serving [authenticated Streamable HTTP](HTTP.md). The package brings in the matching MCP runtime. |
+| `NekoLib.Mcp.Generators` | `netstandard2.0` analyzer | A C# project that declares tools and uses the [per-assembly catalog](GENERATOR.md). Reference it with `PrivateAssets="all"`. |
+
+Use your approved third-party NuGet sources and configure the candidate feed
+before restoring the 3.1.0 packages. Match the runtime package version across
+the client, server and any library that shares tool contracts.
+
+## STDIO quickstart
+
+Install `NekoLib.Mcp` in both projects. For the published example, use
+`dotnet add package NekoLib.Mcp --version 3.0.0`. Share the tool contract and
+JSON object types between the applications.
 
 ```csharp
 using NekoLib.Mcp;

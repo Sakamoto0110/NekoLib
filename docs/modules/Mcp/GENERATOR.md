@@ -20,13 +20,14 @@
 
 **Indexing:** include
 
-## Install the local candidate
+## Install the analyzer
 
-Use a C# compiler with Roslyn 4.12 or later. In each project that declares
-tools, reference the analyzer directly and set `CandidateVersion` to the
-matching local package version. The runtime must provide
-`McpToolConfigurator.Include<TRequest, TReply>`. The original 3.0.0 package
-predates that API.
+The analyzer joins the coordinated 3.1.0 release candidate. Use a C# compiler
+with Roslyn 4.12 or later. In each project that declares tools, reference the
+analyzer directly. Set `CandidateVersion` to the exact package version in
+the configured candidate feed. The matching runtime supplies
+`McpToolConfigurator.Include<TRequest, TReply>`, which was introduced after
+3.0.0.
 
 ```xml
 <ItemGroup>

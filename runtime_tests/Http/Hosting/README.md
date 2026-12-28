@@ -9,7 +9,9 @@
 Use Windows with the .NET Framework 4.8.1 targeting pack and runtime,
 .NET 9 runtime, .NET 10 SDK and ASP.NET Core 10 runtime. Run from the
 repository root. The hosting project builds the Framework client executable
-itself. No application needs to be launched manually.
+itself. It starts the server and client processes for the checks. See the
+[HTTP package introduction](../../../docs/modules/Http/README.md) to choose
+references for the 3.1.0 release candidate.
 
 ```powershell
 & .\runtime_tests\Http\Hosting\Test-FrameworkReference.ps1

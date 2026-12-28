@@ -1,0 +1,21 @@
+[assembly: System.Reflection.AssemblyMetadata("RepositoryUrl", "https://github.com/Sakamoto0110/NekoLib")]
+[assembly: System.Runtime.Versioning.TargetFramework(".NETCoreApp,Version=v10.0", FrameworkDisplayName=".NET 10.0")]
+namespace NekoLib.Http.AspNetCore
+{
+    public sealed class HttpEventWriter
+    {
+        public System.Threading.Tasks.Task WriteAsync(string data, string? eventType = null, string? id = null, long? retryMilliseconds = default) { }
+    }
+    public static class HttpRoutes
+    {
+        public static Microsoft.AspNetCore.Builder.IEndpointConventionBuilder MapContract<TRequest, TResponse>(this Microsoft.AspNetCore.Routing.IEndpointRouteBuilder routes, NekoLib.Http.Contracts.HttpContract<TRequest, TResponse> contract, System.Func<Microsoft.AspNetCore.Http.HttpContext, TRequest, System.Threading.CancellationToken, System.Threading.Tasks.Task<TResponse>> handle, int maximumRequestBytes = 1048576, int maximumResponseBytes = 1048576)
+            where TRequest :  class, new () { }
+        public static Microsoft.AspNetCore.Builder.IEndpointConventionBuilder MapEventStream(this Microsoft.AspNetCore.Routing.IEndpointRouteBuilder routes, string pattern, System.Func<Microsoft.AspNetCore.Http.HttpContext, NekoLib.Http.AspNetCore.HttpEventWriter, System.Threading.CancellationToken, System.Threading.Tasks.Task> publish, int maximumEventBytes = 65536) { }
+    }
+    public sealed class LoopbackHttpHost : System.IAsyncDisposable
+    {
+        public System.Uri BaseAddress { get; }
+        public System.Threading.Tasks.ValueTask DisposeAsync() { }
+        public static System.Threading.Tasks.Task<NekoLib.Http.AspNetCore.LoopbackHttpHost> StartAsync(System.Func<Microsoft.AspNetCore.Http.HttpContext, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<bool>> authorize, System.Action<Microsoft.AspNetCore.Routing.IEndpointRouteBuilder> map, int maximumRequestBytes = 1048576, int maximumConcurrentRequests = 16, System.Threading.CancellationToken cancellationToken = default) { }
+    }
+}

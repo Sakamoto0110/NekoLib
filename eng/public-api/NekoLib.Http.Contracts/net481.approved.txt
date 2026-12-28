@@ -1,0 +1,20 @@
+[assembly: System.Reflection.AssemblyMetadata("RepositoryUrl", "https://github.com/Sakamoto0110/NekoLib")]
+[assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8.1", FrameworkDisplayName=".NET Framework 4.8.1")]
+namespace NekoLib.Http.Contracts
+{
+    public sealed class HttpBinding
+    {
+        public static NekoLib.Http.Contracts.HttpBinding Body(string property) { }
+        public static NekoLib.Http.Contracts.HttpBinding Query(string property, string name) { }
+        public static NekoLib.Http.Contracts.HttpBinding Route(string property, string name) { }
+    }
+    public sealed class HttpContract<TRequest, TResponse>
+        where TRequest :  class, new ()
+    {
+        public HttpContract(string name, System.Net.Http.HttpMethod method, string template, params NekoLib.Http.Contracts.HttpBinding[] bindings) { }
+        public System.Type? BodyType { get; }
+        public NekoLib.Http.HttpEndpoint<TRequest, TResponse> Endpoint { get; }
+        public string Template { get; }
+        public TRequest Bind(System.Func<string, string?> route, System.Func<string, string?> query, object? body) { }
+    }
+}

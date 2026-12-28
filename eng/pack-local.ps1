@@ -107,6 +107,75 @@ function Assert-ManagedPackageDocumentation {
     }
 }
 
+function Assert-AnalyzerPackage([string]$PackagePath, [string]$PackageId) {
+    $archive = [IO.Compression.ZipFile]::OpenRead($PackagePath)
+    try {
+        $dlls = @($archive.Entries | Where-Object { $_.FullName -like '*.dll' })
+        if ($dlls.Count -ne 1 -or $dlls[0].FullName -cne "analyzers/dotnet/cs/$PackageId.dll" -or
+            $archive.Entries.FullName -match '^(lib|ref|runtimes)/') {
+            throw "$PackageId must ship only its C# analyzer without runtime assets."
+        }
+        $reader = [IO.StreamReader]::new($archive.GetEntry("$PackageId.nuspec").Open())
+        try { [xml]$spec = $reader.ReadToEnd() } finally { $reader.Dispose() }
+        if ($spec.package.metadata.developmentDependency -ne 'true' -or
+            $spec.SelectSingleNode("//*[local-name()='dependency' or local-name()='frameworkReference']")) {
+            throw "$PackageId must remain a development dependency with no runtime dependencies."
+        }
+    }
+    finally { $archive.Dispose() }
+}
+
+function Assert-TransportPackage([string]$PackagePath, [string]$ProjectPath, [string]$Version) {
+    # These projects use the same direct references on every declared target.
+    # Check each packed group independently so a server dependency cannot leak into a client.
+    [xml]$project = Get-Content -LiteralPath $ProjectPath -Raw
+    $id = $project.SelectSingleNode('/Project/PropertyGroup/PackageId').InnerText
+    $isServer = $id -like '*.AspNetCore'
+    $targets = if ($isServer) { 'net10.0' } else { 'net481', 'net9.0' }
+    $dependencies = @(
+        foreach ($item in $project.SelectNodes('/Project/ItemGroup/PackageReference')) {
+            "$($item.Include)=$($item.Version)"
+        }
+        foreach ($item in $project.SelectNodes('/Project/ItemGroup/ProjectReference')) {
+            "$([IO.Path]::GetFileNameWithoutExtension($item.Include.Replace('\', '/')))=$Version"
+        }
+    )
+
+    $archive = [IO.Compression.ZipFile]::OpenRead($PackagePath)
+    try {
+        $reader = [IO.StreamReader]::new($archive.GetEntry("$id.nuspec").Open())
+        try { [xml]$spec = $reader.ReadToEnd() } finally { $reader.Dispose() }
+        $dlls = @($archive.Entries.FullName | Where-Object { $_ -like '*.dll' })
+        $expectedDlls = @($targets | ForEach-Object { "lib/$_/$id.dll" })
+        if (Compare-Object $expectedDlls $dlls -CaseSensitive) {
+            throw "Unexpected assembly targets in $id. Expected: $($expectedDlls -join ', ')."
+        }
+
+        $groups = @($spec.SelectNodes("//*[local-name()='dependencies']/*[local-name()='group']"))
+        if ($groups.Count -ne @($targets).Count) { throw "Unexpected dependency groups in $id." }
+        foreach ($target in $targets) {
+            $tfm = if ($target -eq 'net481') { '.NETFramework4.8.1' } else { $target }
+            $group = @($groups | Where-Object { $_.targetFramework -eq $tfm })
+            if ($group.Count -ne 1) { throw "Missing or duplicate dependency group for $id $target." }
+            $actual = @($group[0].SelectNodes("*[local-name()='dependency']") |
+                ForEach-Object { "$($_.id)=$($_.version)" })
+            if (Compare-Object $dependencies $actual -CaseSensitive) {
+                throw "Dependency mismatch for $id $target. Expected: $dependencies. Found: $actual."
+            }
+        }
+
+        $references = @($spec.SelectNodes("//*[local-name()='frameworkReference']"))
+        if ($isServer) {
+            if ($references.Count -ne 1 -or $references[0].ParentNode.targetFramework -ne 'net10.0' -or
+                $references[0].name -cne 'Microsoft.AspNetCore.App') {
+                throw "$id must declare Microsoft.AspNetCore.App for net10.0."
+            }
+        }
+        elseif ($references.Count) { throw "Unexpected framework reference in $id." }
+    }
+    finally { $archive.Dispose() }
+}
+
 $repoRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot ".."))
 $solution = Join-Path $repoRoot "NekoLib.sln"
 $hostProject = Join-Path $repoRoot "src\Watchdog\NekoLib.Watchdog.Host\NekoLib.Watchdog.Host.csproj"
@@ -122,8 +191,12 @@ $packageIds = @(
     "NekoLib.Diagnostics",
     "NekoLib.Diagnostics.Windows",
     "NekoLib.Http",
+    "NekoLib.Http.Contracts",
+    "NekoLib.Http.AspNetCore",
     "NekoLib.Logging",
     "NekoLib.Mcp",
+    "NekoLib.Mcp.AspNetCore",
+    "NekoLib.Mcp.Generators",
     "NekoLib.Mvvm",
     "NekoLib.Navigation",
     "NekoLib.Navigation.WinForms",
@@ -136,7 +209,10 @@ $packageIds = @(
     "NekoLib.Watchdog",
     "NekoLib.Watchdog.Host"
 )
-$managedPackageIds = @($packageIds | Where-Object { $_ -notin @("NekoLib.Watchdog.Host", "NekoLib.Navigation.Generators") })
+$analyzerIds = @("NekoLib.Navigation.Generators", "NekoLib.Mcp.Generators")
+$managedPackageIds = @($packageIds | Where-Object {
+    $_ -ne "NekoLib.Watchdog.Host" -and $_ -notin $analyzerIds
+})
 
 if ([string]::IsNullOrWhiteSpace($PackageVersion)) {
     throw "PackageVersion cannot be empty."
@@ -260,34 +336,33 @@ Invoke-DotNet (@(
     $Configuration,
     "--no-build",
     "--no-restore",
-    "-p:NekoLibReleasePackagesOnly=true",
     "-p:NekoLibWatchdogHostPayloadRoot=$hostPayloadRoot",
     "-p:PackageOutputPath=$packageOutput"
 ) + $commonProperties)
-
-foreach ($artifactName in $expectedArtifactNames) {
-    $artifactPath = Join-Path $packageOutput $artifactName
-    if (-not (Test-Path -LiteralPath $artifactPath)) {
-        throw "Expected package artifact was not generated: $artifactPath"
-    }
-}
 
 $actualArtifactNames = @(
     Get-ChildItem -LiteralPath $packageOutput -File |
         Where-Object { $_.Extension -eq ".nupkg" -or $_.Extension -eq ".snupkg" } |
         Select-Object -ExpandProperty Name
 )
-$unexpectedArtifacts = @(
-    $actualArtifactNames | Where-Object { $_ -notin $expectedArtifactNames }
-)
-if ($unexpectedArtifacts.Count -gt 0) {
-    throw "Unexpected package artifacts were generated: $($unexpectedArtifacts -join ', ')"
+$differences = Compare-Object -ReferenceObject $expectedArtifactNames -DifferenceObject $actualArtifactNames -CaseSensitive
+if ($differences) {
+    throw "Missing or unexpected package artifacts: $($differences.InputObject -join ', ')"
 }
 
 foreach ($packageId in $managedPackageIds) {
     Assert-ManagedPackageDocumentation `
         -PackagePath (Join-Path $packageOutput "$packageId.$PackageVersion.nupkg") `
         -PackageId $packageId
+}
+
+foreach ($id in $analyzerIds) {
+    Assert-AnalyzerPackage -PackagePath (Join-Path $packageOutput "$id.$PackageVersion.nupkg") -PackageId $id
+}
+foreach ($id in $managedPackageIds | Where-Object { $_ -match '^NekoLib\.(Http|Mcp)(\.|$)' }) {
+    $family = $id.Split('.')[1]
+    Assert-TransportPackage -PackagePath (Join-Path $packageOutput "$id.$PackageVersion.nupkg") `
+        -ProjectPath (Join-Path $repoRoot "src/$family/$id/$id.csproj") -Version $PackageVersion
 }
 
 if (-not $SkipPackageSmokeTests) {

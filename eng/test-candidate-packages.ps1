@@ -3,13 +3,17 @@
 param(
     [Parameter(Mandatory)][ValidatePattern('^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$')][string]$PackageVersion,
     [switch]$MixedDiscovery,
-    [ValidateSet('WinForms','Wpf','Mcp','Data')][string[]]$Case = @('WinForms','Wpf','Mcp','Data')
+    [ValidateSet('WinForms','Wpf','Mcp','Data')][string[]]$Case = @('WinForms','Wpf','Mcp','Data'),
+    [string]$FeedPath
 )
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'tests/package-family.ps1')
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
-$feed = (Resolve-Path (Join-Path $root 'artifacts/local-feed')).Path
+if (!$FeedPath) { $FeedPath = Join-Path $root 'artifacts/local-feed' }
+$feed = (Resolve-Path -LiteralPath $FeedPath).Path
 $results = Join-Path $root "artifacts/qualification/$PackageVersion"
 New-Item -ItemType Directory -Path $results -Force | Out-Null
+$hasTransportPackages = Test-NekoLibTransportPackageVersion $PackageVersion -IncludeDefaultLocal
 
 function Invoke-BoundedProcess([string]$File, [string[]]$Arguments, [string]$Label, [int]$Seconds) {
     $start = [Diagnostics.ProcessStartInfo]::new()
@@ -38,7 +42,10 @@ function Invoke-BoundedProcess([string]$File, [string[]]$Arguments, [string]$Lab
 
 $selectedCases = foreach ($item in $Case) {
     $item
-    if ($item -eq 'Mcp') { 'McpDiscovery' }
+    if ($item -eq 'Mcp') {
+        'McpDiscovery'
+        if ($hasTransportPackages) { 'McpHttp'; 'TransportComposition' }
+    }
 }
 
 foreach ($item in $selectedCases) {
@@ -48,6 +55,8 @@ foreach ($item in $selectedCases) {
     $folder = switch ($item) {
         'Mcp' { 'runtime_tests/Mcp/PackageSmoke' }
         'McpDiscovery' { 'runtime_tests/Mcp/DiscoveryPackageSmoke' }
+        'McpHttp' { 'runtime_tests/Mcp/HttpPackageSmoke' }
+        'TransportComposition' { 'runtime_tests/Mcp/TransportComposition' }
         'Data' { 'runtime_tests/Data/BatchPilot' }
         default { "runtime_tests/Navigation/Prefabs/Consumers/$item" }
     }
@@ -66,7 +75,11 @@ foreach ($item in $selectedCases) {
     }
     $expected = switch ($item) {
         'Data' { 'NekoLib.Data' }
-        { $_ -in 'Mcp','McpDiscovery' } { 'NekoLib.Mcp' }
+        { $_ -in 'Mcp','McpDiscovery','McpHttp' } { 'NekoLib.Mcp' }
+        'TransportComposition' {
+            'NekoLib.Mcp'; 'NekoLib.Mcp.Generators'; 'NekoLib.Http'
+            (Get-NekoLibTransportPackageTargets).Keys
+        }
         default { "NekoLib.Navigation.$item.Design"; 'NekoLib.Navigation.Generators' }
     }
     foreach ($id in $expected) {
@@ -80,10 +93,46 @@ foreach ($item in $selectedCases) {
         if ($assets.libraries[$package].sha512 -cne $hash) { throw "Mismatched restore for $package." }
     }
     Write-Output "$item verified $($packages -join ', ')"
-    $modern = if ($ui) { 'net9.0-windows' } else { 'net9.0' }
-    foreach ($tfm in 'net481',$modern) {
+    $frameworks = switch ($item) {
+        'McpHttp' { 'net481'; 'net9.0'; 'net10.0' }
+        'TransportComposition' { 'net10.0' }
+        { $ui } { 'net481'; 'net9.0-windows' }
+        default { 'net481'; 'net9.0' }
+    }
+    foreach ($tfm in $frameworks) {
         $output = Join-Path $project.DirectoryName "bin/Release/$tfm"
         $exe = Join-Path $output "$($project.BaseName).exe"
+        if ($item -in 'McpHttp','TransportComposition') {
+            $targetPackages = @($assets.targets[$tfm].Keys | Where-Object { $_ -like 'NekoLib.*' })
+            $expectedTargets = @($expected | ForEach-Object { "$_/$PackageVersion" })
+            if ($item -eq 'McpHttp' -and $tfm -eq 'net10.0') {
+                $expectedTargets += "NekoLib.Mcp.AspNetCore/$PackageVersion"
+            }
+            if ($targetPackages.Count -ne $expectedTargets.Count -or
+                (Compare-Object $expectedTargets $targetPackages)) {
+                throw "Unexpected NekoLib package graph in $item $tfm`: $targetPackages"
+            }
+            $files = @(Get-ChildItem -LiteralPath $output -Recurse -File)
+            $compiler = 'Microsoft\.CodeAnalysis|NekoLib\.Mcp\.Generators'
+            $dependencies = $files | Where-Object Name -like '*.deps.json'
+            if ($files.Name -match $compiler -or ($dependencies | Select-String -Pattern $compiler -Quiet)) {
+                throw "Compiler tooling leaked into $item $tfm."
+            }
+            if ($item -eq 'McpHttp' -and $tfm -ne 'net10.0') {
+                if ($files.Name -match '^NekoLib\..*\.AspNetCore\.dll$') {
+                    throw "ASP.NET Core host assemblies leaked into $item $tfm."
+                }
+                # The .NET 10 fixture launches both desktop clients on its loopback endpoint.
+                continue
+            }
+            if ($item -eq 'TransportComposition') {
+                $generated = @(Get-ChildItem (Join-Path $project.DirectoryName "obj/Release/$tfm") -Filter AppTools.g.cs -Recurse -File)
+                if ($generated.Count -ne 1 -or @(Select-String -LiteralPath $generated[0].FullName -SimpleMatch 'tools.Include<').Count -ne 2) {
+                    throw "Expected two generated tool registrations in $item $tfm."
+                }
+                Copy-Item -LiteralPath $generated[0].FullName -Destination (Join-Path $results "$label-$tfm.g.cs")
+            }
+        }
         if ($ui) {
             $generated = @(Get-ChildItem (Join-Path $project.DirectoryName "obj/Release/$tfm") -Filter AppPages.g.cs -Recurse)
             if ($generated.Count -ne 1) { throw "Missing or duplicate generated catalog in $item $tfm." }
@@ -125,6 +174,14 @@ foreach ($item in $selectedCases) {
         if ($item -eq 'McpDiscovery' -and (!$log.Contains('PASS reflection discovery and stdio calls') -or
             !$log.Contains('PASS pre-transport validation'))) {
             throw "Missing MCP reflection discovery or validation evidence in $tfm."
+        }
+        if ($item -eq 'McpHttp' -and !$log.Contains('PASS net10.0 HTTP client and server')) {
+            throw "Missing MCP HTTP client and server evidence in $tfm."
+        }
+        if ($item -eq 'TransportComposition' -and (!$log.Contains('PASS shared HTTP contract and SSE') -or
+            !$log.Contains('PASS ordinary HTTP and MCP share a host') -or
+            !$log.Contains('PASS cross-transport exclusion'))) {
+            throw "Missing transport composition evidence in $tfm."
         }
         if ($item -eq 'Data') {
             $path = if ($tfm -eq 'net481') { 'individual commands' } else { 'native DbBatch' }

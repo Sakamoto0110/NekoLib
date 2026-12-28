@@ -2,14 +2,30 @@
 
 NekoLib is a family of C# libraries for Windows kiosks, point-of-sale systems and dispensing terminals. A WinForms or WPF application can navigate between pages, return to an idle screen when an operator walks away, and use Watchdog to recover an unattended terminal. Data, Devices and Pipes also work independently.
 
-Runtime libraries support **.NET Framework 4.8.1** and **.NET 9**, with Windows-specific targets for desktop integrations. Choose `NekoLib.Navigation.WinForms` or `NekoLib.Navigation.Wpf` for your UI. Both adapters bring in Navigation and Core. Keep all NekoLib packages on the same family version.
+Client libraries support **.NET Framework 4.8.1** and **.NET 9**, with Windows-specific targets for desktop integrations. The optional HTTP and MCP server adapters use **ASP.NET Core on .NET 10**. Choose `NekoLib.Navigation.WinForms` or `NekoLib.Navigation.Wpf` for your UI. Both adapters bring in Navigation and Core. Keep all NekoLib packages on the same family version.
 
 | Version | Start here |
 | --- | --- |
+| **3.1.0** | [MCP and HTTP](#mcp-and-http-in-31) · [Package map](#module-map) · [Upgrade from 3.0](CHANGELOG.md#310) |
 | **3.0.0** | [WinForms quickstart](#quickstart-open-a-catalog-page-in-winforms) · [Migration from 2.0](docs/modules/Navigation/migrations/host-binding.md) · [Data and MCP](#data-and-mcp-in-30) · [Changelog](CHANGELOG.md#300) |
 | **2.0.0** | [API reference](https://sakamoto0110.github.io/NekoLib/2.0.0/) · [Release notes and limits](docs/release-notes-2.0.0.md#known-issues-and-qualification-limits) |
 
 Already using 1.x? The [2.0 migration guide](https://github.com/Sakamoto0110/NekoLib/blob/master/docs/modules/Data/migrations/querybuilder-structured-api.md) maps each removed QueryBuilder call to its replacement.
+
+## MCP and HTTP in 3.1
+
+Use the same tool handlers in a child process and an authenticated web endpoint.
+Pass a shared executor to both transports when they need to coordinate access
+to the same service. Each endpoint decides which tools a client may see and call.
+
+| Goal | Add to your application |
+| --- | --- |
+| Call tools over STDIO or Streamable HTTP | [NekoLib.Mcp](docs/modules/Mcp/REFERENCE.md) |
+| Discover tools at compile time | [NekoLib.Mcp.Generators](docs/modules/Mcp/GENERATOR.md) with `PrivateAssets="all"` |
+| Serve tools with per-request authentication | [NekoLib.Mcp.AspNetCore](docs/modules/Mcp/HTTP.md) on .NET 10 |
+| Stream uploads, downloads or server-sent events | [NekoLib.Http](docs/modules/Http/REFERENCE.md#streaming-and-lifetime) |
+| Share typed routes between clients and servers | [NekoLib.Http.Contracts](docs/modules/Http/HOSTING.md) |
+| Host ordinary HTTP routes and event streams | [NekoLib.Http.AspNetCore](docs/modules/Http/HOSTING.md) on .NET 10 |
 
 ## Navigation in 3.0
 
@@ -72,12 +88,12 @@ The release includes a launcher for each emulator mode. Run `Start-Emulator-Tcp.
 
 ## Quickstart: open a catalog page in WinForms
 
-On Windows with the .NET 9 SDK, create a WinForms app and install the 3.0.0 adapter from NuGet.org. The example uses the native controls from the WinForms template.
+On Windows with the .NET 9 SDK, create a WinForms app and install the adapter from a feed containing the selected family version. The example uses the native controls from the WinForms template.
 
 ```powershell
 dotnet new winforms -n TerminalQuickstart -f net9.0
 cd TerminalQuickstart
-dotnet add package NekoLib.Navigation.WinForms --version 3.0.0
+dotnet add package NekoLib.Navigation.WinForms --version 3.1.0
 ```
 
 Replace `Form1.cs` with the following code. Keep the generated `Program.cs` and `Form1.Designer.cs`.
@@ -183,9 +199,9 @@ optional unless one of their documented dependents brings them transitively.
 | [`NekoLib.Telemetry`](docs/modules/Telemetry/REFERENCE.md) | Bounded in-process operation timings with correlation IDs, checkpoints, outcomes, dimensions, and read-only snapshots. |
 | [`NekoLib.Diagnostics`](docs/modules/Diagnostics/REFERENCE.md) | Incident orchestration: records a fatal event, requests a bounded log flush, captures supplied recent evidence, and writes a partial crash bundle. Dump writing remains pluggable. |
 | [`NekoLib.Diagnostics.Windows`](docs/modules/Diagnostics/REFERENCE.md#nekolibdiagnosticswindows) | Windows minidumps via dbghelp, WER suppression, the WinForms `ThreadException` hook, and a scoped WPF dispatcher exception hook. |
-| [`NekoLib.Http`](docs/modules/Http/REFERENCE.md) | Typed, instance-scoped endpoint catalogs and bounded request execution through a consumer-owned `HttpClient`. |
+| [`NekoLib.Http`](docs/modules/Http/REFERENCE.md) | Typed catalogs, bounded requests, streaming uploads, downloads and server-sent events through a caller-owned `HttpClient`. |
 | [`NekoLib.Data`](docs/modules/Data/REFERENCE.md) | Provider-neutral SQL gateway with a fluent `QueryBuilder`, typed and dynamic reads, streaming on .NET 9, transactional batches and reusable templates. |
-| [`NekoLib.Mcp`](docs/modules/Mcp/REFERENCE.md) | Typed MCP tools, clients and servers over standard streams. |
+| [`NekoLib.Mcp`](docs/modules/Mcp/REFERENCE.md) | Typed tools, a shared executor, standard streams and a Streamable HTTP client. |
 | [Navigation authoring](docs/modules/Navigation/REFERENCE.md#optional-authoring-packages) | Optional WinForms and WPF controls and a C# page-discovery analyzer. |
 | [`NekoLib.Mvvm`](docs/modules/Mvvm/REFERENCE.md) | `ViewModelBase` and `RelayCommand`/`RelayCommand<T>`. Deliberately tiny; works with WinForms and WPF binding alike. |
 | [`NekoLib.Pipes`](docs/modules/Pipes/REFERENCE.md) | Named-pipe IPC: request/response RPC plus bounded pub/sub events over framed JSON. |
@@ -204,7 +220,7 @@ optional unless one of their documented dependents brings them transitively.
 
 | | |
 |---|---|
-| Targets | `net481` and `net9.0` (`net9.0-windows` for the UI and Win32 modules) |
+| Targets | `net481` and `net9.0` for clients, `net9.0-windows` for modern desktop integrations, `net10.0` for ASP.NET Core hosts, `netstandard2.0` for analyzers |
 | Language | C# `latest`; **no `record`** in types shared across targets — net481 lacks `IsExternalInit` |
 | Nullable | Configured per project; preserve the setting declared by the affected `*.csproj` |
 | Tooling | Build locally with Visual Studio or the .NET CLI. Windows CI builds and tests the solution on pushes and pull requests. NuGet publication requires a separate manual dispatch. |
@@ -223,20 +239,20 @@ dotnet test NekoLib.sln
 
 ## NuGet packages
 
-[NekoLib 3.0.0](https://github.com/Sakamoto0110/NekoLib/releases/tag/v3.0.0) includes 20 packages and 18 symbol archives.
-The set contains 18 managed libraries, the Navigation analyzer and the Watchdog Host deployment package.
+The 3.1.0 family contains 24 packages and 21 symbol archives.
+It includes 21 managed libraries, two analyzers and the Watchdog Host deployment package.
 Install only the modules you use and keep them on the same family version.
 
 | Task | Package |
 | --- | --- |
-| Navigate in a Windows desktop application | [WinForms](https://www.nuget.org/packages/NekoLib.Navigation.WinForms/3.0.0) or [WPF](https://www.nuget.org/packages/NekoLib.Navigation.Wpf/3.0.0) |
-| Add a panel or loading mask in the designer | [WinForms.Design](https://www.nuget.org/packages/NekoLib.Navigation.WinForms.Design/3.0.0) or [Wpf.Design](https://www.nuget.org/packages/NekoLib.Navigation.Wpf.Design/3.0.0) |
-| Generate the C# page catalog at build time | [Navigation.Generators](https://www.nuget.org/packages/NekoLib.Navigation.Generators/3.0.0) with `PrivateAssets="all"` |
-| Run SQL commands and transactional batches | [Data](https://www.nuget.org/packages/NekoLib.Data/3.0.0) |
-| Expose or call typed tools over standard streams | [Mcp](https://www.nuget.org/packages/NekoLib.Mcp/3.0.0) |
+| Navigate in a Windows desktop application | [WinForms](https://www.nuget.org/packages/NekoLib.Navigation.WinForms) or [WPF](https://www.nuget.org/packages/NekoLib.Navigation.Wpf) |
+| Add a panel or loading mask in the designer | [WinForms.Design](https://www.nuget.org/packages/NekoLib.Navigation.WinForms.Design) or [Wpf.Design](https://www.nuget.org/packages/NekoLib.Navigation.Wpf.Design) |
+| Generate the C# page catalog at build time | [Navigation.Generators](https://www.nuget.org/packages/NekoLib.Navigation.Generators) with `PrivateAssets="all"` |
+| Run SQL commands and transactional batches | [Data](https://www.nuget.org/packages/NekoLib.Data) |
+| Expose or call typed tools over standard streams | [Mcp](https://www.nuget.org/packages/NekoLib.Mcp) |
 
-The Design libraries provide runtime controls. The generator runs during compilation.
-The generator and the Watchdog Host deployment package have no separate symbol archives.
+The Design libraries provide runtime controls. The Navigation and MCP generators run during compilation.
+Neither generator nor the Watchdog Host deployment package has a separate symbol archive.
 
 Repository package tests use `tests/NekoLib.PackageConsumers/` to exercise restore and deployment independently of the source projects. [Build and verification](docs/development.md#build-and-verification) · [Package and runtime checks](tests/README.md)
 
@@ -248,7 +264,7 @@ project as shown below or centrally in `Directory.Build.props`.
 
 ```xml
 <PropertyGroup>
-  <NekoLibFamilyVersion>3.0.0</NekoLibFamilyVersion>
+  <NekoLibFamilyVersion>3.1.0</NekoLibFamilyVersion>
   <NekoLibWatchdogAutoBootstrap>true</NekoLibWatchdogAutoBootstrap>
   <NekoLibWatchdogHostingMode>SameExecutable</NekoLibWatchdogHostingMode>
 </PropertyGroup>
@@ -285,15 +301,14 @@ entry point in either hosting mode.
 
 ## Module map
 
-The table includes four local pilots outside the 3.0.0 release. Build this
-checkout with the .NET 10 SDK. The two new ASP.NET Core hosts run on .NET 10.
+Build this checkout with the .NET 10 SDK. The two new ASP.NET Core hosts run on .NET 10.
 Client projects keep their existing target frameworks.
 
 - [Generate an MCP catalog per assembly](docs/modules/Mcp/GENERATOR.md) and
   [share one executor across STDIO and authenticated HTTP](docs/modules/Mcp/HTTP.md).
 - [Stream an HTTP response or upload](docs/modules/Http/REFERENCE.md#streaming-and-lifetime)
   and [share typed routes with an optional server](docs/modules/Http/HOSTING.md).
-- [Test the six local packages together](runtime_tests/Mcp/TransportComposition/README.md).
+- [Test the six MCP and HTTP packages together](runtime_tests/Mcp/TransportComposition/README.md).
 
 | Module | Path | Targets | References |
 |---|---|---|---|
