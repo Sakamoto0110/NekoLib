@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFrameworks>net481;net9.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="NekoLib.Mcp" Version="[$(CandidateVersion)]" />
+    <PackageReference Include="NekoLib.Mcp.AspNetCore" Version="[$(CandidateVersion)]" Condition="'$(TargetFramework)' == 'net9.0'" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net481'">
+    <Compile Remove="Server*.cs" />
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+</Project>
