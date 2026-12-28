@@ -293,11 +293,7 @@ namespace NekoLib.Http
                     nameof(request));
             }
 
-            var uri = _createUri(typedRequest)
-                ?? throw new InvalidOperationException(
-                    $"Endpoint '{Name}' produced no relative URI.");
-            var message = new HttpRequestMessage(Method, uri.Value);
-
+            var message = CreateMessage(typedRequest);
             if (_selectBody != null)
             {
                 var body = _selectBody(typedRequest)
@@ -308,6 +304,40 @@ namespace NekoLib.Http
 
             _configureRequest?.Invoke(message, typedRequest);
             return message;
+        }
+
+        private HttpRequestMessage CreateMessage(TRequest request)
+        {
+            var uri = _createUri(request)
+                ?? throw new InvalidOperationException(
+                    $"Endpoint '{Name}' produced no relative URI.");
+            return new HttpRequestMessage(Method, uri.Value);
+        }
+
+        internal HttpRequestMessage CreateUploadRequest(TRequest request, HttpContent upload)
+        {
+            if (_selectBody != null)
+                throw new InvalidOperationException("Use an endpoint without a body selector for streaming uploads.");
+
+            var message = CreateMessage(request);
+            try
+            {
+                message.Content = upload;
+                var length = upload.Headers.ContentLength;
+                if (!length.HasValue)
+                    message.Headers.TransferEncodingChunked = true;
+
+                _configureRequest?.Invoke(message, request);
+                if (message.Content != upload || upload.Headers.ContentLength != length ||
+                    (!length.HasValue && message.Headers.TransferEncodingChunked != true))
+                    throw new InvalidOperationException("The streaming body and framing cannot be replaced.");
+                return message;
+            }
+            catch
+            {
+                message.Dispose();
+                throw;
+            }
         }
     }
 

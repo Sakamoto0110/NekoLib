@@ -24,6 +24,15 @@ The [coordinated family changelog](../../../CHANGELOG.md) remains the release
 summary. This file records HTTP-specific consumer impact without duplicating
 package hashes or release provenance.
 
+## Unreleased streaming additions
+
+**Compatibility class:** additive, pending coordinated API approval
+
+Existing callers keep `SendAsync` unchanged. Consumers can opt into
+[`OpenStreamAsync` and `UploadAsync`](REFERENCE.md#streaming-and-lifetime)
+on either client target without migrating a catalog or adding a dependency.
+New response and event readers require disposal. No automatic retries are added.
+
 ## 1.1.0
 
 **Packages:** `NekoLib.Http`

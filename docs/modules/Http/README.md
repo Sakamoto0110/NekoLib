@@ -36,8 +36,9 @@ transport**: the `HttpClient`, its base address, authentication, certificates,
 proxy, timeout, and any retry policy. The client never disposes it, never adds
 credentials, and never retries. **Non-success is not an exception**: a `404` or
 `502` is returned with its body intact so you keep the protocol evidence.
-**Responses are buffered under a bound**, 1 MiB by default — this is not a
-streaming-download client, and exceeding the bound throws rather than truncating.
+**SendAsync buffers under a bound**, 1 MiB by default. For incremental response
+reads, uploads, downloads and server-sent events, see
+[streaming and lifetime](REFERENCE.md#streaming-and-lifetime).
 
 The one thing worth knowing before writing the first catalog: registration
 matches endpoints by **name**, but sending matches by **object identity**. A
