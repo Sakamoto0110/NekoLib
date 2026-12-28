@@ -110,6 +110,12 @@ Use [AppTools.Register](GENERATOR.md) for compile-time discovery and
 for one registry shared between transports.
 
 The runtime requires System.Text.Json 10.0.16 or a compatible later version.
+Upgrade through NuGet and deploy the complete restored dependency set. On
+.NET Framework 4.8.1, regenerate the application's binding redirects and ship
+the updated executable configuration with each client and server. Retaining
+3.0.0 redirects can prevent `Microsoft.Bcl.AsyncInterfaces` from loading even
+when all the new DLLs are present.
+
 A disposed client rejects new calls and tool listings with `ObjectDisposedException`.
 Concurrent disposal requests share the same completion.
 
