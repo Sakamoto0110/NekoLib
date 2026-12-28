@@ -3,7 +3,12 @@
     <TargetFrameworks>net481;net9.0</TargetFrameworks>
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
-    <IsPackable>false</IsPackable>
+    <IsPackable>true</IsPackable>
+    <NekoLibPilotPackage>true</NekoLibPilotPackage>
+    <PackageId>NekoLib.Http.Contracts</PackageId>
+    <Title>NekoLib HTTP contracts</Title>
+    <Description>Share explicit HTTP routes and typed request bindings between clients and servers.</Description>
+    <PackageTags>nekolib;http;contracts</PackageTags>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\NekoLib.Http\NekoLib.Http.csproj" />

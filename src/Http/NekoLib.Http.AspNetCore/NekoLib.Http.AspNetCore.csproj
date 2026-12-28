@@ -1,8 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
-    <IsPackable>false</IsPackable>
+    <IsPackable>true</IsPackable>
+    <NekoLibPilotPackage>true</NekoLibPilotPackage>
+    <PackageId>NekoLib.Http.AspNetCore</PackageId>
+    <Title>NekoLib HTTP for ASP.NET Core</Title>
+    <Description>Host typed HTTP routes and server-sent events with ASP.NET Core.</Description>
+    <PackageTags>nekolib;http;aspnetcore;sse</PackageTags>
   </PropertyGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />

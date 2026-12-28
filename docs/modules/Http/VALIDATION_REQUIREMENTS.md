@@ -318,4 +318,4 @@ sockets and local hosts without a provider. Each layer has its own scope.
 
 **Required evidence level:** automated-runtime
 
-**Rationale:** HTTP has no NekoLib project dependency and no repository consumer, so it cannot break another module through code — but it does participate in the coordinated package family, where its third-party dependency is the shared risk.
+**Rationale:** The base client has no NekoLib dependencies. Its optional contract and hosting layers consume its API. Run their checks alongside the coordinated family regression.

@@ -10,11 +10,11 @@
 
 **Subject:** Local Streamable HTTP pilot and optional consumer-hosted HTTPS integration
 
-**Surface:** technical-reference
+**Surface:** guide
 
 **Boundary:** mcp
 
-**Authority role:** informative
+**Authority role:** non-normative
 
 **Mutation:** authored
 
@@ -25,12 +25,12 @@
 | Package | Targets | Use |
 | --- | --- | --- |
 | `NekoLib.Mcp` | `net481`, `net9.0` | STDIO and `McpHttpClient` over ModelContextProtocol.Core 2.4.1 |
-| `NekoLib.Mcp.AspNetCore` | `net9.0` | Optional server over ModelContextProtocol.AspNetCore 2.4.1 and Microsoft.AspNetCore.App |
+| `NekoLib.Mcp.AspNetCore` | `net10.0` | Optional server over ModelContextProtocol.AspNetCore 2.4.1 and Microsoft.AspNetCore.App |
 
 A running application can accept multiple clients. Neither package depends on
-`NekoLib.Http`. The base package requires no ASP.NET runtime. This pilot uses
-the requested .NET 9 target. [Microsoft ended .NET 9 support on November 10, 2026](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core).
-Qualify a supported runtime before deploying an Internet-facing service.
+`NekoLib.Http`. The base package requires no ASP.NET runtime. Use a .NET 10
+application to serve requests. Clients may stay on .NET Framework 4.8.1 or
+.NET 9. The loopback fixtures exercise both clients and a .NET 10 consumer.
 
 ## Embedded loopback server
 

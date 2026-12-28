@@ -49,6 +49,10 @@ Deterministic tests use a controlled message handler and reach no network. The
 optional TheCatAPI scenario is the only provider evidence, needs a
 maintainer-owned key, and is recorded separately.
 
+In the local pilot, use [streaming](REFERENCE.md#streaming-and-lifetime) for
+incremental responses, uploads and server-sent events. These additions and
+the two optional server-side packages are outside the 3.0.0 release.
+
 The optional [local hosting and contracts prototypes](HOSTING.md) demonstrate
 shared request declarations, loopback publication and composition with existing
 ASP.NET Core routes. The base client has no hosting dependency.

@@ -285,6 +285,16 @@ entry point in either hosting mode.
 
 ## Module map
 
+The table includes four local pilots outside the 3.0.0 release. Build this
+checkout with the .NET 10 SDK. The two new ASP.NET Core hosts run on .NET 10.
+Client projects keep their existing target frameworks.
+
+- [Generate an MCP catalog per assembly](docs/modules/Mcp/GENERATOR.md) and
+  [share one executor across STDIO and authenticated HTTP](docs/modules/Mcp/HTTP.md).
+- [Stream an HTTP response or upload](docs/modules/Http/REFERENCE.md#streaming-and-lifetime)
+  and [share typed routes with an optional server](docs/modules/Http/HOSTING.md).
+- [Test the six local packages together](runtime_tests/Mcp/TransportComposition/README.md).
+
 | Module | Path | Targets | References |
 |---|---|---|---|
 | `NekoLib.Core` | `src/Core/NekoLib.Core/` | net481, net9.0 | — |
@@ -294,6 +304,8 @@ entry point in either hosting mode.
 | `NekoLib.Diagnostics` | `src/Diagnostics/NekoLib.Diagnostics/` | net481, net9.0 | Core |
 | `NekoLib.Diagnostics.Windows` | `src/Diagnostics/NekoLib.Diagnostics.Windows/` | net481, net9.0-windows | Diagnostics |
 | `NekoLib.Http` | `src/Http/NekoLib.Http/` | net481, net9.0 | — |
+| `NekoLib.Http.Contracts` | `src/Http/NekoLib.Http.Contracts/` | net481, net9.0 | Http |
+| `NekoLib.Http.AspNetCore` | `src/Http/NekoLib.Http.AspNetCore/` | net10.0 | Http.Contracts |
 | `NekoLib.Navigation` | `src/Navigation/NekoLib.Navigation/` | net481, net9.0 | Core |
 | `NekoLib.Navigation.WinForms` | `src/Navigation/NekoLib.Navigation.WinForms/` | net481, net9.0-windows | Navigation |
 | `NekoLib.Navigation.Wpf` | `src/Navigation/NekoLib.Navigation.Wpf/` | net481, net9.0-windows | Navigation |
@@ -302,6 +314,8 @@ entry point in either hosting mode.
 | `NekoLib.Navigation.Generators` | `src/Navigation/NekoLib.Navigation.Generators/` | netstandard2.0 | — |
 | `NekoLib.Data` | `src/Data/NekoLib.Data/` | net481, net9.0 | — |
 | `NekoLib.Mcp` | `src/Mcp/NekoLib.Mcp/` | net481, net9.0 | — |
+| `NekoLib.Mcp.AspNetCore` | `src/Mcp/NekoLib.Mcp.AspNetCore/` | net10.0 | Mcp |
+| `NekoLib.Mcp.Generators` | `src/Mcp/NekoLib.Mcp.Generators/` | netstandard2.0 | — |
 | `NekoLib.Mvvm` | `src/Mvvm/NekoLib.Mvvm/` | net481, net9.0 | — |
 | `NekoLib.Devices` | `src/Devices/NekoLib.Devices/` | net481, net9.0 | — |
 | `NekoLib.Pipes` | `src/Pipes/NekoLib.Pipes/` | net481, net9.0 | — |
@@ -314,8 +328,8 @@ Inside Navigation, dependencies flow one way:
 `Adapters` → `Runtime` → `Contracts`. Across packages, dependencies follow the
 `References` column above: platform adapters depend on Navigation,
 Diagnostics.Windows depends on Diagnostics; Logging, Telemetry, Inspection, and
-Diagnostics depend only on Core. HTTP, Data, MCP, Mvvm, Devices, and Pipes
-have no NekoLib project dependency. MCP uses `ModelContextProtocol.Core`.
+Diagnostics depend only on Core. The base HTTP and MCP clients, Data, Mvvm,
+Devices and Pipes have no NekoLib project dependency. MCP uses `ModelContextProtocol.Core`.
 Watchdog depends on Core and Pipes.
 
 `src/Tools/BundlerTool/` is a standalone dev utility and is not part of

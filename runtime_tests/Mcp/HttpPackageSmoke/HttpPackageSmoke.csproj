@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFrameworks>net481;net9.0</TargetFrameworks>
+    <TargetFrameworks>net481;net9.0;net10.0</TargetFrameworks>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -9,10 +9,10 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="NekoLib.Mcp" Version="[$(CandidateVersion)]" />
-    <PackageReference Include="NekoLib.Mcp.AspNetCore" Version="[$(CandidateVersion)]" Condition="'$(TargetFramework)' == 'net9.0'" />
+    <PackageReference Include="NekoLib.Mcp.AspNetCore" Version="[$(CandidateVersion)]" Condition="'$(TargetFramework)' == 'net10.0'" />
   </ItemGroup>
-  <ItemGroup Condition="'$(TargetFramework)' == 'net481'">
+  <ItemGroup Condition="'$(TargetFramework)' != 'net10.0'">
     <Compile Remove="Server*.cs" />
-    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Net.Http" Condition="'$(TargetFramework)' == 'net481'" />
   </ItemGroup>
 </Project>

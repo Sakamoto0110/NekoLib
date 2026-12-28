@@ -20,6 +20,10 @@
 
 **Indexing:** include
 
+For the local pilot, see the [shared executor](REFERENCE.md#shared-registration-and-execution-local-pilot),
+[per-assembly tool catalog](GENERATOR.md) and [authenticated HTTP adapter](HTTP.md).
+The example below uses the published STDIO API.
+
 Install `NekoLib.Mcp` version `3.0.0` in the client and server. Share the tool contract
 and JSON object types between both applications. The package targets `net481`
 and `net9.0`.

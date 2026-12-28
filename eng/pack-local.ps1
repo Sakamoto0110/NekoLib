@@ -260,6 +260,7 @@ Invoke-DotNet (@(
     $Configuration,
     "--no-build",
     "--no-restore",
+    "-p:NekoLibReleasePackagesOnly=true",
     "-p:NekoLibWatchdogHostPayloadRoot=$hostPayloadRoot",
     "-p:PackageOutputPath=$packageOutput"
 ) + $commonProperties)

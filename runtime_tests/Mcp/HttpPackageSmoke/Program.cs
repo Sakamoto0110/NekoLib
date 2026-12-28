@@ -23,14 +23,14 @@ internal static partial class Program
         using var bound = new CancellationTokenSource(TimeSpan.FromSeconds(25));
         try
         {
-#if NETFRAMEWORK
+#if !NET10_0_OR_GREATER
             var endpoint = new Uri(args.Single());
             Check(endpoint.Host == "127.0.0.1", "Loopback driver");
             await ClientAsync(endpoint, bound.Token);
-            Console.WriteLine("PASS net481 HTTP client");
+            Console.WriteLine($"PASS {AppContext.TargetFrameworkName} HTTP client");
 #else
             await ServerAsync(bound.Token).WaitAsync(bound.Token);
-            Console.WriteLine("PASS net9.0 HTTP client and server");
+            Console.WriteLine("PASS net10.0 HTTP client and server");
 #endif
             return 0;
         }

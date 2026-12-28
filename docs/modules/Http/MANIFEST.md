@@ -20,13 +20,13 @@
 
 **Indexing:** include
 
-**Projects:** `src/Http/NekoLib.Http/NekoLib.Http.csproj`
+**Projects:** `src/Http/NekoLib.Http/NekoLib.Http.csproj`, `src/Http/NekoLib.Http.Contracts/NekoLib.Http.Contracts.csproj`, `src/Http/NekoLib.Http.AspNetCore/NekoLib.Http.AspNetCore.csproj`
 
-**Packages:** `NekoLib.Http`
+**Packages:** `NekoLib.Http`, `NekoLib.Http.Contracts`, `NekoLib.Http.AspNetCore`
 
-**Targets:** `net481`, `net9.0`
+**Targets:** `net481`, `net9.0`, `net10.0`
 
-**Project dependencies:** none
+**Project dependencies:** `NekoLib.Http`, `NekoLib.Http.Contracts`
 
 **Package dependencies:** `Newtonsoft.Json`
 
@@ -46,27 +46,26 @@
 
 **Related boundaries:** none
 
-**Source:** `src/Http/NekoLib.Http`
+**Source:** `src/Http/NekoLib.Http`, `src/Http/NekoLib.Http.Contracts`, `src/Http/NekoLib.Http.AspNetCore`
 
 **Tests:** `tests/NekoLib.Http.Tests`
 
-**Runtime scenarios:** `runtime_tests/Http/TheCatApi`
+**Runtime scenarios:** `runtime_tests/Http/TheCatApi`, `runtime_tests/Http/Streaming`, `runtime_tests/Http/Hosting`, `runtime_tests/Http/FrameworkClient`
 
 **Package evidence:** `docs/stable-release-1.0.0.md`, `docs/audit/public-api-documentation-extensibility-review-2026-08-27.md`
 
-This manifest routes one HTTP boundary: an opt-in typed endpoint catalog and a
-client that executes it through a consumer-owned `HttpClient`. Project files and
-compiled assemblies remain implementation and API truth, and the accepted
-manifests remain the stable public API oracle.
+The base client uses a consumer-owned `HttpClient` and exposes an overload
+that accepts Newtonsoft.Json settings. It has no NekoLib project dependencies.
+The optional contracts project references that client, and the ASP.NET Core
+host references the contracts. Both extensions are local pilot packages.
+The 3.0.0 release includes only the original client. Its approved manifests
+remain the compatibility baseline.
 
-Two identity facts are unusual for this family and are deliberate. `Project
-dependencies` is `none`: HTTP references no NekoLib project, not even
-`NekoLib.Core`. `Related boundaries` is also `none`: no repository module
-consumes HTTP, so it has no adapter, producer, or consumer relationship to
-document. Its only in-repository consumers are its own deterministic tests, its
-own provider scenario, and the package-consumer probes. `Newtonsoft.Json` is a
-real package dependency that reaches the compiled public surface through one
-`JsonHttpBodySerializer` constructor overload.
+The [hosting guide](HOSTING.md) covers contracts and server-sent events.
+[Loopback tests](../../../runtime_tests/Http/Hosting/README.md) exercise the host.
+The [composition check](../../../runtime_tests/Mcp/TransportComposition/README.md)
+runs HTTP routes and MCP endpoints together without a package dependency
+between the two families.
 
 ## Current surfaces
 

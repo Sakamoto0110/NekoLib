@@ -156,6 +156,9 @@ foreach ($project in $projects) {
         $runnerFramework = if ($targetFramework -eq "net481") {
             "net481"
         }
+        elseif ($targetFramework -eq "net10.0") {
+            "net10.0"
+        }
         else {
             "net9.0-windows"
         }

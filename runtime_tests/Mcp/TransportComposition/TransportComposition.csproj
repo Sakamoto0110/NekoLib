@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="NekoLib.Mcp" Version="[$(CandidateVersion)]" />
+    <PackageReference Include="NekoLib.Mcp.Generators" Version="[$(CandidateVersion)]" PrivateAssets="all" />
+    <PackageReference Include="NekoLib.Mcp.AspNetCore" Version="[$(CandidateVersion)]" />
+    <PackageReference Include="NekoLib.Http" Version="[$(CandidateVersion)]" />
+    <PackageReference Include="NekoLib.Http.Contracts" Version="[$(CandidateVersion)]" />
+    <PackageReference Include="NekoLib.Http.AspNetCore" Version="[$(CandidateVersion)]" />
+  </ItemGroup>
+</Project>

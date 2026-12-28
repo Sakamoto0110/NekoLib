@@ -7,7 +7,7 @@ $project = Join-Path $probe 'Probe.csproj'
 'public class Probe { public Microsoft.AspNetCore.Builder.WebApplication Host; }' |
     Set-Content -LiteralPath (Join-Path $probe 'Probe.cs') -Encoding utf8
 
-foreach ($target in 'net481', 'net9.0') {
+foreach ($target in 'net481', 'net10.0') {
     @"
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><TargetFramework>$target</TargetFramework></PropertyGroup>
@@ -26,6 +26,6 @@ foreach ($target in 'net481', 'net9.0') {
     } elseif ($code -ne 0) {
         throw "ASP.NET Core reference failed on $target. $output"
     } else {
-        Write-Output 'PASS net9.0 compiled WebApplication with Microsoft.AspNetCore.App.'
+        Write-Output 'PASS net10.0 compiled WebApplication with Microsoft.AspNetCore.App.'
     }
 }

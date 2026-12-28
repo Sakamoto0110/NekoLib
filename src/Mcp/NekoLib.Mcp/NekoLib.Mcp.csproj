@@ -7,8 +7,8 @@
     <IsPackable>true</IsPackable>
     <PackageId>NekoLib.Mcp</PackageId>
     <Title>NekoLib MCP</Title>
-    <Description>Typed Model Context Protocol tools, clients and servers over standard streams with opt-in request observations.</Description>
-    <PackageTags>nekolib;mcp;stdio;tools</PackageTags>
+    <Description>Typed Model Context Protocol tools, a shared executor, STDIO clients and servers, and a Streamable HTTP client with opt-in observations.</Description>
+    <PackageTags>nekolib;mcp;stdio;http;tools</PackageTags>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="ModelContextProtocol.Core" Version="[2.4.1]" />

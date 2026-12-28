@@ -288,6 +288,9 @@ Pix, webhooks, idempotency, pagination or provider error envelopes.
 
 ## Streaming and lifetime
 
+The following APIs belong to the local pilot. See [contracts and hosting](HOSTING.md)
+for a .NET 10 server that accepts the same typed routes and publishes events.
+
 `OpenStreamAsync` accepts the same registered fixed or typed endpoint instance.
 Request construction, callbacks and header capture remain the same. No success
 serializer runs. The caller owns the returned `HttpStreamResponse`, which owns

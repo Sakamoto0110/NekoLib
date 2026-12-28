@@ -44,7 +44,7 @@ public sealed class McpToolRegistry
     /// <param name="handler">Handler that observes caller cancellation and the execution deadline.</param>
     /// <param name="timeout">Positive cooperative execution budget, excluding queue time.</param>
     /// <param name="description">Optional public description for discovery.</param>
-    /// <returns>This server for chaining.</returns>
+    /// <returns>This registry for chaining.</returns>
     public McpToolRegistry AddTool<TRequest, TReply>(McpTool<TRequest, TReply> tool,
         Func<TRequest, CancellationToken, Task<TReply>> handler, TimeSpan timeout, string? description = null)
         where TRequest : class where TReply : class

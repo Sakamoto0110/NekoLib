@@ -1,8 +1,7 @@
 # HTTP contract and hosting checks
 
-Use Windows with the .NET Framework 4.8.1 targeting pack and runtime, the .NET
-SDK and the ASP.NET Core 9 shared framework. The last command also needs the
-.NET 10 targeting pack and ASP.NET Core 10 runtime. Run each command from the
+Use Windows with the .NET Framework 4.8.1 targeting pack and runtime,
+.NET 9 runtime, .NET 10 SDK and ASP.NET Core 10 runtime. Run from the
 repository root. The hosting project builds the Framework client executable
 itself. No application needs to be launched manually.
 
@@ -12,7 +11,6 @@ dotnet test tests/NekoLib.Http.Tests/Unit -c Release --blame-hang-timeout 18s
 dotnet test tests/NekoLib.Http.Tests/Contracts -c Release --blame-hang-timeout 18s
 dotnet test runtime_tests/Http/Streaming -c Release --blame-hang-timeout 18s
 dotnet test runtime_tests/Http/Hosting -c Release --blame-hang-timeout 20s
-dotnet test runtime_tests/Http/Hosting -c Release -p:HttpHostingTestFramework=net10.0 --blame-hang-timeout 20s
 ```
 
 The reference probe uses installed packs and an isolated local restore source.
@@ -24,16 +22,15 @@ disabled. No external provider is contacted.
 ## Local qualification
 
 The Release run on Windows used SDK 11.0.101, .NET Framework 4.8.1,
-ASP.NET Core 9.0.23 and ASP.NET Core 10.0.16. NuGet auditing was disabled
+.NET 9.0.23 and ASP.NET Core 10.0.16. NuGet auditing was disabled
 for local restore. These results cover the project references in this branch.
 
 | Check | Result |
 |---|---|
-| Shared framework reference | Expected NETSDK1073 on net481 and successful compilation on net9.0 |
-| Existing client and streaming unit suite | 45 passed on each of net481 and net9.0, including 29 existing tests |
+| Shared framework reference | Expected NETSDK1073 on net481 and successful compilation on net10.0 |
+| Existing client and streaming unit suite | 49 passed on each of net481 and net9.0, including 29 existing tests |
 | Contract unit suite | 17 passed on each client target |
 | Scripted HTTP/1.1 socket checks | 6 passed on each client target |
-| Hosting suite with net9.0 application | 9 passed, including the net481 client process |
 | Hosting suite with net10.0 application | 9 passed, including the net481 client process |
 
 The host supplies the assigned port to the child process. The executable only
@@ -45,9 +42,8 @@ requires the publisher to observe the disconnect before the host shuts down.
 The remaining cases cover malformed and duplicate input, byte limits,
 authorization, virtual host rejection, frame validation, host isolation,
 admission and teardown, plus a consumer-owned WebApplication with a native
-authorization policy on a route group. The .NET 10 run loads the same net9.0
-library assets in a newer application. Neither run hosts ASP.NET Core inside
-.NET Framework. These tests do not qualify public deployment, TLS, an external
+authorization policy on a route group. The .NET 10 application hosts ASP.NET Core.
+The Framework executable consumes its endpoints as a separate process. These tests do not qualify public deployment, TLS, an external
 provider, release packages or approved API manifests.
 
 See [the hosting reference](../../../docs/modules/Http/HOSTING.md) for the

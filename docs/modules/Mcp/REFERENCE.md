@@ -104,6 +104,11 @@ slot, cancellation, deadlines, and observation.
 
 ## Shared registration and execution (local pilot)
 
+Use [AppTools.Register](GENERATOR.md) for compile-time discovery and
+[Streamable HTTP](HTTP.md) for authenticated clients. See the
+[combined package example](../../../runtime_tests/Mcp/TransportComposition/README.md)
+for one registry shared between transports.
+
 Existing 3.0 servers can still configure tools directly. To share a service
 and its per-tool execution slots across endpoints, configure one
 `McpToolRegistry` and pass the result of `Build()` to each endpoint.

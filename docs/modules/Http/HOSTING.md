@@ -4,13 +4,13 @@
 
 **Schema version:** 1
 
-**Kind:** reference
+**Kind:** guide
 
 **Lifecycle:** current
 
 **Subject:** optional contract and ASP.NET Core prototypes
 
-**Surface:** hosting
+**Surface:** guide
 
 **Boundary:** http
 
@@ -20,14 +20,14 @@
 
 **Indexing:** include
 
-These two prototypes are source projects outside the solution and release
-pipeline. Reference only the projects you use. No generator is involved.
+These two optional projects build with the solution. The local pilot packs them
+separately from the release pipeline. Reference only the packages you use.
 
 | Project | Targets | Dependencies |
 |---|---|---|
 | `NekoLib.Http` | `net481`, `net9.0` | Existing Newtonsoft.Json 13.0.3 dependency and System.Net.Http |
 | `NekoLib.Http.Contracts` | `net481`, `net9.0` | Project reference to NekoLib.Http |
-| `NekoLib.Http.AspNetCore` | `net9.0` | Project reference to Contracts and framework reference to Microsoft.AspNetCore.App |
+| `NekoLib.Http.AspNetCore` | `net10.0` | Project reference to Contracts and framework reference to Microsoft.AspNetCore.App |
 
 ## Hosting decision
 
@@ -38,7 +38,7 @@ default logging provider or credential. Plain loopback HTTP offers no identity
 or confidentiality guarantee. Every route requires a consumer decision.
 
 The [framework reference probe](../../../runtime_tests/Http/Hosting/Test-FrameworkReference.ps1)
-compiles `WebApplication` on `net9.0`. The same reference on `net481` fails
+compiles `WebApplication` on `net10.0`. The same reference on `net481` fails
 with NETSDK1073. Framework clients can call the modern host across a process
 boundary. There is no in-process Kestrel adapter for Framework in this design.
 This result applies to the shared framework reference. Other server stacks
@@ -48,12 +48,9 @@ uses HTTP.sys and receives limited servicing. The prototype avoids a second
 listener stack, machine URL registration, legacy ASP.NET packages and a
 hand-written production HTTP parser.
 
-The repository's `net9.0` target is a compatibility check.
-[Microsoft's lifecycle table](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core)
-lists November 10, 2026 as the end of .NET 9 servicing. Use a supported runtime
-for deployment. The tests also load the same library binaries in a .NET 10 LTS
-application. This verifies that consumer configuration without adding another
-library target or changing global settings.
+The .NET 10 host consumes the same contract library as the executable
+client. The client can stay on .NET Framework 4.8.1 or .NET 9. See the
+[loopback test procedure](../../../runtime_tests/Http/Hosting/README.md).
 
 ## Share explicit request shapes
 

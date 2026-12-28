@@ -20,15 +20,15 @@
 
 **Indexing:** include
 
-**Projects:** `src/Mcp/NekoLib.Mcp/NekoLib.Mcp.csproj`
+**Projects:** `src/Mcp/NekoLib.Mcp/NekoLib.Mcp.csproj`, `src/Mcp/NekoLib.Mcp.AspNetCore/NekoLib.Mcp.AspNetCore.csproj`, `src/Mcp/NekoLib.Mcp.Generators/NekoLib.Mcp.Generators.csproj`
 
-**Packages:** `NekoLib.Mcp`
+**Packages:** `NekoLib.Mcp`, `NekoLib.Mcp.AspNetCore`, `NekoLib.Mcp.Generators`
 
-**Targets:** `net481`, `net9.0`
+**Targets:** `net481`, `net9.0`, `net10.0`, `netstandard2.0`
 
-**Project dependencies:** none
+**Project dependencies:** `NekoLib.Mcp`
 
-**Package dependencies:** `ModelContextProtocol.Core`
+**Package dependencies:** `ModelContextProtocol.Core`, `ModelContextProtocol.AspNetCore`, `Microsoft.CodeAnalysis.CSharp`
 
 **Solution membership:** included
 
@@ -46,13 +46,17 @@
 
 **Related boundaries:** none
 
-**Source:** `src/Mcp/NekoLib.Mcp`
+**Source:** `src/Mcp/NekoLib.Mcp`, `src/Mcp/NekoLib.Mcp.AspNetCore`, `src/Mcp/NekoLib.Mcp.Generators`
 
-**Tests:** `runtime_tests/Mcp/PackageSmoke`, `runtime_tests/Mcp/DiscoveryPackageSmoke`
+**Tests:** `runtime_tests/Mcp/PackageSmoke`, `runtime_tests/Mcp/DiscoveryPackageSmoke`, `runtime_tests/Mcp/GeneratorDiscovery`, `runtime_tests/Mcp/HttpPackageSmoke`, `runtime_tests/Mcp/TransportComposition`
 
-**Runtime scenarios:** `runtime_tests/Mcp/BridgeQualification`, `runtime_tests/Mcp/PackageSmoke`, `runtime_tests/Mcp/DiscoveryPackageSmoke`
+**Runtime scenarios:** `runtime_tests/Mcp/BridgeQualification`, `runtime_tests/Mcp/PackageSmoke`, `runtime_tests/Mcp/DiscoveryPackageSmoke`, `runtime_tests/Mcp/GeneratorDiscovery`, `runtime_tests/Mcp/HttpPackageSmoke`, `runtime_tests/Mcp/TransportComposition`
 
 **Package evidence:** `eng/test-candidate-packages.ps1`, `docs/modules/Mcp/VALIDATIONS.md`
+
+The [generator](GENERATOR.md) and [ASP.NET Core host](HTTP.md) are local
+pilot packages. The [composition check](../../../runtime_tests/Mcp/TransportComposition/README.md)
+uses both with the local runtime. The 3.0.0 release omits these extensions.
 
 The baselines capture the compiled API of NekoLib.Mcp 3.0.0.
 [Getting started](README.md) and the [technical reference](REFERENCE.md)

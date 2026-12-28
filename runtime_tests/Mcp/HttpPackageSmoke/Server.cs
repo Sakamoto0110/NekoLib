@@ -103,7 +103,8 @@ internal static partial class Program
             host.Endpoint.AbsolutePath == "/mcp", "Bound loopback endpoint");
         await BoundaryAsync(host.Endpoint, executor, bound);
         await ClientAsync(host.Endpoint, bound);
-        await FrameworkAsync(host.Endpoint, bound);
+        await RunClientAsync(host.Endpoint, "net481", bound);
+        await RunClientAsync(host.Endpoint, "net9.0", bound);
         Check(fixture.RestrictedCalls == 0 && log.Events.Count(e => e.Stage == "queued") == 2,
             "Denied direct calls never reached a slot");
         await ConcurrencyAsync(host, executor, fixture, log, bound);
@@ -224,9 +225,9 @@ internal static partial class Program
         Console.WriteLine("PASS host shutdown during invocation and idempotent disposal");
     }
 
-    private static async Task FrameworkAsync(Uri endpoint, CancellationToken bound)
+    private static async Task RunClientAsync(Uri endpoint, string target, CancellationToken bound)
     {
-        var path = Path.Combine(AppContext.BaseDirectory, "..", "net481", "HttpPackageSmoke.exe");
+        var path = Path.Combine(AppContext.BaseDirectory, "..", target, "HttpPackageSmoke.exe");
         using var process = Process.Start(new ProcessStartInfo(Path.GetFullPath(path))
         {
             UseShellExecute = false,
@@ -242,7 +243,7 @@ internal static partial class Program
             await process.WaitForExitAsync(bound);
             Console.Write(await output);
             Console.Error.Write(await error);
-            Check(process.ExitCode == 0, "Framework child");
+            Check(process.ExitCode == 0, $"{target} child");
         }
         finally
         {

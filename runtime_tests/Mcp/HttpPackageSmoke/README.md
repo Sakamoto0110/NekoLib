@@ -7,7 +7,7 @@
 **Subject:** Synthetic cross-runtime HTTP clients against the optional ASP.NET Core host
 
 Run on Windows with the .NET Framework 4.8.1 targeting pack and runtime,
-the .NET 9 ASP.NET Core runtime, and a compatible .NET SDK. Put both candidate
+the .NET 9 runtime, ASP.NET Core 10 and the .NET 10 SDK. Put both candidate
 packages in a local feed at the same unique version. Cache the dependencies
 of the pinned SDK beforehand. Run from the repository root.
 
@@ -15,13 +15,13 @@ of the pinned SDK beforehand. Run from the repository root.
 $lab = 'runtime_tests/Mcp/HttpPackageSmoke'
 dotnet build "$lab/HttpPackageSmoke.csproj" -c Release "-p:RestoreSources=$feed" "-p:CandidateVersion=$version"
 if ($LASTEXITCODE -ne 0) { throw 'HTTP qualification build failed' }
-& "$lab/bin/Release/net9.0/HttpPackageSmoke.exe"
+& "$lab/bin/Release/net10.0/HttpPackageSmoke.exe"
 if ($LASTEXITCODE -ne 0) { throw 'HTTP qualification failed' }
 ```
 
-The net9.0 driver starts ephemeral loopback listeners and launches its
-sibling net481 client. Build both targets together. Exit 0 covers both
-client runtimes, including a typed call, filtered discovery, a direct denial,
+The net10.0 driver starts ephemeral loopback listeners and launches its
+net481 and net9.0 clients. Build all three targets together. Exit 0 covers all
+three client runtimes, including a typed call, filtered discovery, a direct denial,
 reconnection and caller-owned HttpClient reuse. The driver has a 25-second
 deadline. It coordinates calls through handler and observer signals.
 
