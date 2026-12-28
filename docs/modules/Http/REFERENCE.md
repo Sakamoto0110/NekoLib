@@ -165,11 +165,10 @@ factory accepts a body selector when route/query values and the wire DTO differ.
 GET and DELETE send no body through their dedicated factories. `Create` remains
 available for an explicit custom method/body combination.
 
-Responses are buffered because callers receive both the raw and typed forms.
+`SendAsync` buffers responses because callers receive both the raw and typed forms.
 The default maximum is 1 MiB and can be changed through
 `HttpApiClientOptions.MaxResponseContentBytes`. Exceeding it throws
-`HttpResponseContentTooLargeException` before deserialization. This module is
-not a streaming-download client.
+`HttpResponseContentTooLargeException` before deserialization.
 
 `HttpNoContent` is the typed success value for operations whose body is not
 part of the contract. `string` response endpoints return the bounded raw body
@@ -191,7 +190,7 @@ rather than advisory.
 `Headers`, captured before the body was read — so a `502` with `Retry-After`
 remains actionable even though its body was discarded.
 
-## Request and response ownership
+## Buffered request and response ownership
 
 `HttpApiClient` disposes the request message it builds — and therefore its
 content — and the response message, after materializing the body into a string.
@@ -287,15 +286,95 @@ dependency-injection wrapper, authentication framework, secret store, logging
 pipeline, cache or automatic resilience layer. It does not interpret OAuth,
 Pix, webhooks, idempotency, pagination or provider error envelopes.
 
+## Streaming and lifetime
+
+`OpenStreamAsync` accepts the same registered fixed or typed endpoint instance.
+Request construction, callbacks and header capture remain the same. No success
+serializer runs. The caller owns the returned `HttpStreamResponse`, which owns
+the HTTP messages. Inspect status before choosing a destination. Non-success
+bodies remain readable. The transport must support streaming. A custom handler
+can still choose to buffer content.
+
+```csharp
+using var response = await api.OpenStreamAsync(
+    report, maximumBytes: 64L * 1024 * 1024, cancellationToken: token);
+if (response.IsSuccessStatusCode)
+    await response.DownloadToAsync(output, progress, token);
+```
+
+- Use `ReadAsync(buffer, offset, count, token)` for individual chunks, or
+  `DownloadToAsync` for the remaining bytes. Only one operation can run at a
+  time. Each copy reports cumulative bytes written by that call through
+  `IProgress<long>`. Destination and source streams remain caller-owned.
+- The default total is the client's captured `MaxResponseContentBytes`.
+  A positive `long` override applies only to this response. The first positive
+  read checks the declared length (except HEAD). Real bytes are always bounded.
+  After the exact limit a further read probes for EOF. Excess raises
+  `InvalidDataException` and closes the response. Status and headers remain
+  available. A destination may contain a prefix on any failure.
+- Use a lifetime token with a deadline. `HttpClient.Timeout` only covers the
+  send through headers with `ResponseHeadersRead`. Canceling the opening token
+  also closes an idle response. Canceling a read or copy terminates the entire
+  response. A caller-supplied stream must honor cancellation for pending I/O.
+  Dispose readers and responses at EOF or on early exit. Disposal is idempotent.
+
+### Uploads
+
+```csharp
+var put = HttpEndpoint.Create<int, string>(
+    "files.put", HttpMethod.Put,
+    id => RelativeUri.FromPathSegments("files", id.ToString(CultureInfo.InvariantCulture)));
+// Register put once when building the client's catalog.
+var reply = await api.UploadAsync(put, 42, source, 8L * 1024 * 1024,
+    "application/octet-stream", progress, token);
+```
+
+Use a typed endpoint without a body selector. The callback sees the assigned
+content and must preserve its identity and framing. A seekable stream contributes
+its remaining length at call time. For a non-seekable stream the HTTP/1.1
+request uses chunked transfer. A single extra byte may be consumed to detect
+overflow but never written. The inclusive upload bound is independent of the
+bounded, typed reply. Each block is flushed before reporting cumulative bytes.
+Progress measures local writes, without guaranteeing remote acceptance. Failure
+can leave a partial request on the server. The library never replays an upload.
+Configure transport redirect, authentication and retry behavior accordingly.
+
+### Server-sent events
+
+```csharp
+using var response = await api.OpenStreamAsync(
+    feed, maximumBytes: long.MaxValue, cancellationToken: lifetime);
+if (response.StatusCode == HttpStatusCode.OK)
+{
+    using var events = response.OpenEventStream(maximumEventBytes: 65536);
+    while (await events.ReadAsync(lifetime) is HttpServerEvent item)
+        Handle(item.Type, item.Data, item.LastEventId);
+}
+```
+
+The reader exclusively claims an unread HTTP 200 `text/event-stream` response.
+The [HTML event stream rules](https://html.spec.whatwg.org/multipage/server-sent-events.html#event-stream-interpretation)
+apply to UTF-8, one initial BOM, CR, LF, CRLF, comments, field names, the first
+colon, a single optional space, multiline data, empty data, type reset, persistent
+IDs and NUL rejection in IDs. A blank line commits the ID even without data.
+An incomplete block at EOF produces no event. ASCII digit retry hints are
+retained in milliseconds, saturated at `long.MaxValue`. The consumer owns any
+reconnect policy and Last-Event-ID header.
+
+Both limits apply. The positive per-block budget defaults to 65,536 bytes.
+It counts UTF-8 bytes before decoding, including unknown fields and comments,
+plus one byte per nonempty line ending. It excludes the initial BOM and the
+blank separator. It resets on every blank line. An oversized line or aggregate
+block fails with `InvalidDataException`. The separate total counts all response
+bytes including separators and read-ahead. Choose an explicit total and lifetime
+for long-lived feeds.
+
 ## Targets and thread safety
 
-Both targets compile from one source set with no conditional compilation, and
-the two accepted manifests are identical apart from the per-target framework
-attribute. The only build-level difference is that `net481` reaches
-`System.Net.Http` through a framework reference while `net9.0` gets it from the
-shared framework. Two observable behaviors still differ by target, and both are
-described above: legacy code-page availability during charset resolution, and
-the inner exception on a `HttpClient.Timeout` cancellation.
+The two targets expose the same client API. Framework uses the System.Net.Http
+assembly reference. Modern .NET also passes transport cancellation to the
+token-aware content overrides. Legacy code pages and timeout exceptions differ
+as described above. The new client APIs add no package dependency.
 
 `HttpApiCatalog`, `HttpEndpoint` and its generic subclasses, `RelativeUri`, and
 `HttpApiResponse<T>` are immutable once constructed. `HttpApiClient` holds only
@@ -328,6 +407,10 @@ the internet:
 dotnet test tests\NekoLib.Http.Tests\Unit\NekoLib.Http.Tests.Unit.csproj
 .\eng\verify-public-api.ps1 -PackageId NekoLib.Http
 ```
+
+The [streaming probes](../../../runtime_tests/Http/Streaming/README.md)
+use a scripted, local TCP peer to observe first bytes and socket release on
+each target. They require no provider credentials.
 
 The optional external provider scenario is documented in
 [`runtime_tests/Http/TheCatApi/README.md`](../../../runtime_tests/Http/TheCatApi/README.md).

@@ -16,7 +16,7 @@ namespace NekoLib.Http
     /// <see cref="System.Net.Http.HttpClient"/>. This type does not dispose the
     /// client and does not add authentication, retries, logging or global state.
     /// </summary>
-    public sealed class HttpApiClient
+    public sealed partial class HttpApiClient
     {
         private readonly System.Net.Http.HttpClient _httpClient;
         private readonly HttpApiCatalog _catalog;
@@ -109,10 +109,7 @@ namespace NekoLib.Http
             return SendCoreAsync<TResponse>(endpoint, request, cancellationToken);
         }
 
-        private async Task<HttpApiResponse<TResponse>> SendCoreAsync<TResponse>(
-            HttpEndpoint endpoint,
-            object? request,
-            CancellationToken cancellationToken)
+        private void EnsureRegistered(HttpEndpoint endpoint)
         {
             if (!_catalog.Contains(endpoint))
             {
@@ -126,15 +123,34 @@ namespace NekoLib.Http
                           "the instance that was registered."
                         : $"Endpoint '{endpoint.Name}' is not registered in this HTTP API catalog.");
             }
+        }
 
+        private async Task<HttpApiResponse<TResponse>> SendCoreAsync<TResponse>(
+            HttpEndpoint endpoint,
+            object? request,
+            CancellationToken cancellationToken)
+        {
+            EnsureRegistered(endpoint);
             cancellationToken.ThrowIfCancellationRequested();
 
             using (var requestMessage = endpoint.CreateRequest(request, _serializer))
+                return await SendBufferedAsync<TResponse>(endpoint, requestMessage, cancellationToken).ConfigureAwait(false);
+        }
+
+        private async Task<HttpApiResponse<TResponse>> SendBufferedAsync<TResponse>(
+            HttpEndpoint endpoint,
+            HttpRequestMessage requestMessage,
+            CancellationToken cancellationToken,
+            bool abortReplyOnCancellation = false)
+        {
             using (var responseMessage = await _httpClient.SendAsync(
                 requestMessage,
                 HttpCompletionOption.ResponseHeadersRead,
                 cancellationToken).ConfigureAwait(false))
             {
+                using var registration = abortReplyOnCancellation
+                    ? cancellationToken.Register(responseMessage.Dispose)
+                    : default;
                 // Headers are captured before the body is read so that a response
                 // exceeding the bound can still carry its protocol evidence out
                 // through HttpResponseContentTooLargeException.
