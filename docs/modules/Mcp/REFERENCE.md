@@ -109,6 +109,14 @@ Use [AppTools.Register](GENERATOR.md) for compile-time discovery and
 [combined package example](../../../runtime_tests/Mcp/TransportComposition/README.md)
 for one registry shared between transports.
 
+The runtime requires System.Text.Json 10.0.16 or a compatible later version.
+A disposed client rejects new calls and tool listings with `ObjectDisposedException`.
+Concurrent disposal requests share the same completion.
+
+A reflected inherited method and its declaration share one configuration.
+The registry checks that each required service has a supplied instance or a
+usable public parameterless constructor before it invokes any constructor.
+
 Existing 3.0 servers can still configure tools directly. To share a service
 and its per-tool execution slots across endpoints, configure one
 `McpToolRegistry` and pass the result of `Build()` to each endpoint.

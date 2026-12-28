@@ -113,6 +113,8 @@ internal static partial class Program
         await ConcurrencyAsync(host, executor, fixture, log, bound);
         await CompositionAsync(executor, bound);
         await HttpsAsync(executor, bound);
+        await CheckParallelClientsAsync(bound);
+        await CheckReentrantShutdownAsync(bound);
         await ShutdownAsync(host, fixture, log, bound);
     }
 

@@ -9,13 +9,9 @@ namespace NekoLib.Mcp;
 public sealed class McpHttpClient : IAsyncDisposable
 {
     private readonly McpClientSession session;
-    private readonly HttpClientTransport transport;
 
     private McpHttpClient(McpClient client, HttpClientTransport transport, Action<McpObservation>? observe)
-    {
-        this.transport = transport;
-        session = new McpClientSession(client, observe);
-    }
+        => session = new McpClientSession(client, observe, transport);
 
     /// <summary>Connects without legacy SSE fallback, a standalone GET stream or automatic stream resumption.</summary>
     /// <param name="endpoint">Absolute HTTPS URL, or HTTP on a literal loopback address. No credentials, query or fragment.</param>
@@ -68,15 +64,5 @@ public sealed class McpHttpClient : IAsyncDisposable
         session.CallAsync(tool, request, cancellationToken);
 
     /// <summary>Ends the protocol session and leaves the supplied HTTP client open.</summary>
-    public async ValueTask DisposeAsync()
-    {
-        try
-        {
-            await session.DisposeAsync().ConfigureAwait(false);
-        }
-        finally
-        {
-            await transport.DisposeAsync().ConfigureAwait(false);
-        }
-    }
+    public ValueTask DisposeAsync() => session.DisposeAsync();
 }

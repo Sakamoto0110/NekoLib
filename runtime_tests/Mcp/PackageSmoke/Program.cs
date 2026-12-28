@@ -99,6 +99,26 @@ internal static class Program
                         Check(failure.RequestId.HasValue && failure.RequestId != id, "Timeout ID");
                         await WaitAsync($"tool_timeout {failure.RequestId:N}");
                     }
+
+                    // The application owns the child process and signals EOF before session disposal.
+                    input.Dispose();
+                    await Task.WhenAll(client.DisposeAsync().AsTask(), client.DisposeAsync().AsTask());
+                    int closed = clientEvents.Count;
+                    try
+                    {
+                        await client.CallAsync(Tool, new PreviewRequest(), bound);
+                        throw new InvalidOperationException("Call accepted after disposal.");
+                    }
+                    catch (ObjectDisposedException) { }
+                    try
+                    {
+                        await client.ListToolsAsync(bound);
+                        throw new InvalidOperationException("Discovery accepted after disposal.");
+                    }
+                    catch (ObjectDisposedException) { }
+                    Check(clientEvents.Count == closed && clientEvents.Last().Stage == "transport_closed" &&
+                        clientEvents.Count(item => item.Stage == "transport_closed") == 1,
+                        "No calls or observations after client disposal");
                 }
             }
             finally { input.Dispose(); }

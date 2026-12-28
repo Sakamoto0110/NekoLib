@@ -28,7 +28,7 @@
 
 **Project dependencies:** `NekoLib.Mcp`
 
-**Package dependencies:** `ModelContextProtocol.Core`, `ModelContextProtocol.AspNetCore`, `Microsoft.CodeAnalysis.CSharp`
+**Package dependencies:** `ModelContextProtocol.Core`, `System.Text.Json`, `ModelContextProtocol.AspNetCore`, `Microsoft.CodeAnalysis.CSharp`
 
 **Solution membership:** included
 

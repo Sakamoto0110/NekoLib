@@ -10,5 +10,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="ModelContextProtocol.Core" Version="[2.4.1]" />
+    <!-- Override the older JSON dependency selected by the SDK on both client targets. -->
+    <PackageReference Include="System.Text.Json" Version="10.0.16" />
   </ItemGroup>
 </Project>

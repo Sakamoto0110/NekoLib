@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
+using System.Net;
 using System.Net.Http;
 using System.Text;
 using System.Threading;
@@ -157,6 +158,7 @@ namespace NekoLib.Http
                 var headers = CaptureHeaders(responseMessage);
                 var body = await ReadBodyAsync(
                     endpoint.Name,
+                    responseMessage.RequestMessage?.Method ?? requestMessage.Method,
                     responseMessage,
                     headers,
                     cancellationToken).ConfigureAwait(false);
@@ -222,6 +224,7 @@ namespace NekoLib.Http
 
         private async Task<string> ReadBodyAsync(
             string endpointName,
+            HttpMethod requestMethod,
             HttpResponseMessage response,
             IReadOnlyDictionary<string, IReadOnlyList<string>> headers,
             CancellationToken cancellationToken)
@@ -230,8 +233,9 @@ namespace NekoLib.Http
             if (content == null)
                 return string.Empty;
 
-            if (content.Headers.ContentLength.HasValue &&
-                content.Headers.ContentLength.Value > _maxResponseContentBytes)
+            // HEAD and 304 may describe the selected representation without sending a body.
+            if (requestMethod != HttpMethod.Head && response.StatusCode != HttpStatusCode.NotModified &&
+                content.Headers.ContentLength > _maxResponseContentBytes)
             {
                 throw new HttpResponseContentTooLargeException(
                     endpointName,
@@ -242,7 +246,7 @@ namespace NekoLib.Http
             }
 
             cancellationToken.ThrowIfCancellationRequested();
-            using (var source = await content.ReadAsStreamAsync().ConfigureAwait(false))
+            using (var source = await OpenBodyAsync(content, cancellationToken).ConfigureAwait(false))
             using (var buffer = new MemoryStream())
             {
                 var chunk = new byte[8192];

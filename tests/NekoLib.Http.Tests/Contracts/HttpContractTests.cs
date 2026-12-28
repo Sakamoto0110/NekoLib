@@ -68,6 +68,13 @@ public sealed class HttpContractTests
     }
 
     [Fact]
+    public void NumericQueryCannotContainANullTerminator()
+    {
+        Assert.Throws<FormatException>(() => Contract().Bind(_ => "tea",
+            name => name == "q" ? "tea" : "123\0", new Body()));
+    }
+
+    [Fact]
     public void BindingRejectsMissingOrMalformedValues()
     {
         var contract = Contract();

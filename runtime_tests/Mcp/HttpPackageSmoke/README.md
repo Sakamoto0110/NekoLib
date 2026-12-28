@@ -30,6 +30,9 @@ checks, metadata overrides, request and concurrency limits, credential
 changes, two hosts sharing an executor, independent tools, queued and active
 cancellation, a slow handler retaining its slot, timeout, connection loss
 without replay, isolated traces, a sibling HTTP route and host shutdown.
+Four concurrent clients exercise case-sensitive grants for tool names. A
+cancellation callback also requests disposal again and shares completion
+with the original shutdown. Disposed clients must reject further operations.
 The direct TLS case pins a short-lived self-signed test certificate and
 uses a synthetic ASP.NET Core scheme and a resource metadata route.
 It leaves the trust store unchanged. No external identity provider or

@@ -23,9 +23,24 @@ internal static class Program
 
         await ExerciseInvalidRegistrationsAsync();
         ExerciseRegistryGuards();
+        ExerciseInheritedRegistration();
+        ExerciseBindingValidation();
         foreach (var mode in new[] { "reflection", "catalog", "mixed" })
             await ExerciseDiscoveryAsync(mode, bound.Token);
         return 0;
+    }
+
+    private static void ExerciseInheritedRegistration()
+    {
+        var inherited = typeof(InheritedService).GetMethod(nameof(InheritedService.DefaultName))!;
+        new McpToolRegistry().ConfigureTools(tools =>
+        {
+            tools.Include<PreviewRequest, PreviewReply>(typeof(AutomaticallyCreatedService), inherited.Name);
+            var first = tools.Tool(inherited).WithDescription("Inherited reflection handle");
+            Check(ReferenceEquals(first, tools.Tool<AutomaticallyCreatedService>(inherited.Name)),
+                "One metadata builder for an inherited MethodInfo and its declaration");
+        }).Build();
+        Console.WriteLine("PASS inherited reflection handles use the declared method");
     }
 
     private static void Check(bool passed, string check)
@@ -90,6 +105,20 @@ internal static class Program
             TimeSpan.FromSeconds(2)), "supplied executor");
         ExpectFailure(() => CreateDiscoveryServer().UseExecutor(executor), "one executor");
         Console.WriteLine("PASS exact inclusion, retry after validation failure, frozen registry and exclusive executor");
+    }
+
+    private static void ExerciseBindingValidation()
+    {
+        // A failed validation must not acquire an unrelated service on a discarded build.
+        int before = AutomaticallyCreatedService.Created;
+        var registry = new McpToolRegistry().ConfigureTools(tools => tools
+            .Include<PreviewRequest, PreviewReply>(typeof(AutomaticallyCreatedService), nameof(AutomaticallyCreatedService.DefaultName))
+            .Include<PreviewRequest, PreviewReply>(typeof(ProductService), nameof(ProductService.GetProduct)));
+        ExpectFailure(() => registry.Build(), "needs an instance");
+        Check(AutomaticallyCreatedService.Created == before, "No activation before validating all instance requirements");
+        registry.ConfigureTools(tools => tools.UseInstance(new ProductService(1))).Build();
+        Check(AutomaticallyCreatedService.Created == before + 1, "Single activation after fixing the registry");
+        Console.WriteLine("PASS instance requirements checked before service activation");
     }
 
     private static McpStdioServer CreateCatalogServer(bool scan)
@@ -314,8 +343,13 @@ internal sealed class ProductService(int offset)
     }
 }
 
-internal sealed class AutomaticallyCreatedService
+internal sealed class InheritedService : AutomaticallyCreatedService { }
+
+internal class AutomaticallyCreatedService
 {
+    public static int Created { get; private set; }
+
+    public AutomaticallyCreatedService() => Created++;
     private int calls;
 
     [McpTool]

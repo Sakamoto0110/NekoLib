@@ -120,7 +120,8 @@ The resulting requests are `GET /products/42?label=a%2Bb%20%26%20tea` and
   Unbound properties keep constructor defaults. Body binding selects a single
   non-null DTO. GET and HEAD reject a body declaration.
 - Use plain JSON DTOs. The adapter uses System.Text.Json with case-insensitive
-  property matching and depth 32. The client keeps its own serializer. Custom
+  property matching and depth 32. Duplicate JSON properties produce 400 and
+  repeated charset parameters produce 415. The client keeps its own serializer. Custom
   naming, converters, polymorphism and trimming require separate qualification.
   Validate business fields in the handler. No DTO validation framework is added.
 - The adapter rejects invalid input with 400, unsupported JSON media or charset
@@ -196,6 +197,9 @@ completion or failure with repeat callers. Cancellation cannot forcibly stop
 arbitrary consumer code.
 
 Each subscription receives an independent writer and publisher invocation.
+The server flushes response headers before calling the publisher, even when
+no events are ready. Complete authorization and set custom headers in the
+route or middleware before the publisher runs.
 Await each write to apply transport backpressure. A validated UTF-8 frame is
 flushed immediately. The default 65,536-byte wire limit includes all framing,
 including the blank line. Data newlines are normalized to LF. Metadata cannot

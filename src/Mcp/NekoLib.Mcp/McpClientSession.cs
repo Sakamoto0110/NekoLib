@@ -11,18 +11,24 @@ internal sealed class McpClientSession : IAsyncDisposable
 {
     private readonly McpClient client;
     private readonly McpTrace? trace;
+    private readonly IAsyncDisposable? transport;
+    private readonly TaskCompletionSource<Task> shutdown = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private readonly Task closed;
     private int disposed;
 
-    internal McpClientSession(McpClient client, Action<McpObservation>? observe)
+    internal McpClientSession(McpClient client, Action<McpObservation>? observe, IAsyncDisposable? transport = null)
     {
         this.client = client;
         trace = observe == null ? null : new McpTrace(observe);
+        this.transport = transport;
+        closed = shutdown.Task.Unwrap();
         trace?.Record("transport_open");
     }
 
     /// <summary>Lists the tool names advertised by the connected server.</summary>
     public async Task<IReadOnlyList<string>> ListToolsAsync(CancellationToken cancellationToken = default)
     {
+        ThrowIfDisposed();
         var tools = await client.ListToolsAsync(cancellationToken: cancellationToken).ConfigureAwait(false);
         return tools.Select(tool => tool.Name).ToArray();
     }
@@ -36,6 +42,7 @@ internal sealed class McpClientSession : IAsyncDisposable
         TRequest request, CancellationToken cancellationToken = default)
         where TRequest : class where TReply : class
     {
+        ThrowIfDisposed();
         if (tool == null) throw new ArgumentNullException(nameof(tool));
         if (request == null) throw new ArgumentNullException(nameof(request));
         var id = trace == null ? (Guid?)null : Guid.NewGuid();
@@ -73,10 +80,31 @@ internal sealed class McpClientSession : IAsyncDisposable
     }
 
     /// <summary>Ends the protocol session.</summary>
-    public async ValueTask DisposeAsync()
+    public ValueTask DisposeAsync()
     {
-        if (Interlocked.Exchange(ref disposed, 1) != 0) return;
-        await client.DisposeAsync().ConfigureAwait(false);
+        // An inline close observer may call DisposeAsync again, even when the
+        // transport completes synchronously. Publish one shared task up front.
+        if (Interlocked.Exchange(ref disposed, 1) == 0)
+            shutdown.SetResult(CloseAsync());
+        return new ValueTask(closed);
+    }
+
+    private void ThrowIfDisposed()
+    {
+        if (Volatile.Read(ref disposed) != 0)
+            throw new ObjectDisposedException(nameof(McpClientSession));
+    }
+
+    private async Task CloseAsync()
+    {
+        try
+        {
+            await client.DisposeAsync().ConfigureAwait(false);
+        }
+        finally
+        {
+            if (transport != null) await transport.DisposeAsync().ConfigureAwait(false);
+        }
         trace?.Record("transport_closed");
     }
 }

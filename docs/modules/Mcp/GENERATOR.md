@@ -84,7 +84,8 @@ Only methods declared in source with `[McpTool]` participate. The generator
 skips unmarked public helpers. Static methods need no instance. The runtime
 reuses one target per declaring type within a build, supplied through
 `UseInstance` or a public parameterless constructor.
-The compiler never instantiates a service.
+The compiler never instantiates a service. Without a reference to the MCP runtime,
+the generator emits no catalog.
 
 ## Combine assemblies and overrides
 
@@ -134,7 +135,7 @@ registry.ConfigureTools(tools => tools.Tool(method).WithName("get_product"));
 | ID | Severity | Action |
 | --- | --- | --- |
 | NEKOMCP001 | Error | Use a public, non-abstract, closed method with two by-value parameters `(TRequest, CancellationToken)` returning `Task<TReply>`. Use concrete reference-type DTOs. Open generic owners and methods are unsupported. |
-| NEKOMCP002 | Warning | A type is private, file-local or otherwise inaccessible from the catalog, including DTOs available only through `extern alias`. Make it accessible or use reflection for that assembly. The affected method is omitted. |
+| NEKOMCP002 | Warning | A type is private, file-local or otherwise inaccessible from the catalog, including DTOs available only through `extern alias` or types whose global names are ambiguous or shadowed. Make it accessible or use reflection for that assembly. The affected method is omitted. |
 | NEKOMCP003 | Warning | Distinct methods in this assembly share an initial wire name. Both remain in the catalog. Set unique names with `[McpTool]` or a bootstrap override. |
 
 The runtime checks final names with ordinal comparison across all sources

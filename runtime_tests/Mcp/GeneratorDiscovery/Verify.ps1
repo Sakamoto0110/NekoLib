@@ -94,6 +94,12 @@ foreach ($project in "$PSScriptRoot/Consumer", "$PSScriptRoot/../PackageSmoke", 
     if ($name -eq 'Consumer') { $projects += "$PSScriptRoot/Library" }
     foreach ($path in $projects) {
         $assets = Get-Content "$path/obj/project.assets.json" -Raw | ConvertFrom-Json -AsHashtable
+        foreach ($framework in $assets.targets.Keys) {
+            $json = @($assets.targets[$framework].Keys | Where-Object { $_ -like 'System.Text.Json/*' })
+            if ($json.Count -ne 1 -or [version]$json[0].Split('/')[1] -lt [version]'10.0.16') {
+                throw "Unexpected System.Text.Json dependency in $path for $framework."
+            }
+        }
         $expected = @($runtime)
         if ($name -eq 'Consumer') { $expected += $generator }
         foreach ($id in $expected) {

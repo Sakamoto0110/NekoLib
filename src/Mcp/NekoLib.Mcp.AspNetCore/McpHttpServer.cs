@@ -138,6 +138,8 @@ public sealed class McpHttpHost : IAsyncDisposable
 
     private static async Task StopAsync(WebApplication app)
     {
+        // Publish the lazy completion before stopping can invoke user callbacks.
+        await Task.CompletedTask.ConfigureAwait(ConfigureAwaitOptions.ForceYielding);
         try
         {
             await app.StopAsync().ConfigureAwait(false);

@@ -28,16 +28,20 @@ disabled. No external provider is contacted.
 ## Local qualification
 
 The Release run on Windows used SDK 11.0.101, .NET Framework 4.8.1,
-.NET 9.0.23 and ASP.NET Core 10.0.16. NuGet auditing was disabled
-for local restore. These results cover the project references in this branch.
+.NET 9.0.23 and ASP.NET Core 10.0.16. The focused suites ran with NuGet auditing enabled
+for direct and transitive dependencies. These results cover the project references in this branch.
 
 | Check | Result |
 |---|---|
 | Shared framework reference | Expected NETSDK1073 on net481 and successful compilation on net10.0 |
-| Existing client and streaming unit suite | 49 passed on each of net481 and net9.0, including 29 existing tests |
-| Contract unit suite | 17 passed on each client target |
+| Existing client and streaming unit suite | 55 passed on each of net481 and net9.0, including 29 existing tests |
+| Contract unit suite | 18 passed on each client target |
 | Scripted HTTP/1.1 socket checks | 6 passed on each client target |
-| Hosting suite with net10.0 application | 9 passed, including the net481 client process |
+| Hosting suite with net10.0 application | 16 passed, including the net481 client process and three HTTP/2 checks |
+
+The HTTP/2 checks use Kestrel on cleartext loopback. An early 409 must preserve
+the rejection body and stop the producer. A 200 response that starts or finishes
+early must still allow the producer to send the remaining bytes.
 
 The host supplies the assigned port to the child process. The executable only
 builds a numeric loopback URI. The same client code also runs in process. Both

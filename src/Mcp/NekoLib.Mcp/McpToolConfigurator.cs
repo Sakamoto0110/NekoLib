@@ -81,6 +81,11 @@ public sealed class McpToolConfigurator
         if (!IsMarked(method))
             throw new ArgumentException($"Method '{method}' requires [McpTool].", nameof(method));
 
+        // Reflection through a derived type produces a different ReflectedType.
+        // Scans and generated catalogs both use the handle on the declaring type.
+        if (method.DeclaringType is { } declaring && method.ReflectedType != declaring)
+            method = (MethodInfo)MethodBase.GetMethodFromHandle(method.MethodHandle, declaring.TypeHandle)!;
+
         if (!tools.TryGetValue(method, out var builder))
         {
             builder = new McpToolMetadataBuilder(this, method);

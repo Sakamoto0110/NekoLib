@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using ModelContextProtocol;
@@ -57,12 +58,26 @@ internal static partial class Program
     private static async Task ClientAsync(Uri endpoint, CancellationToken bound)
     {
         using var http = CreateHttp("reader");
-        await using var client = await McpHttpClient.ConnectAsync(endpoint, http, cancellationToken: bound);
+        var observations = new ConcurrentQueue<McpObservation>();
+        McpHttpClient? current = null;
+        Task? nested = null;
+        await using var client = await McpHttpClient.ConnectAsync(endpoint, http, entry =>
+        {
+            observations.Enqueue(entry);
+            if (entry.Stage == "transport_closed") nested = current!.DisposeAsync().AsTask();
+        }, bound);
+        current = client;
         await ExpectAsync<McpException>(() => client.CallAsync(Restricted, new Input(), bound));
         Check((await client.ListToolsAsync(bound)).SequenceEqual(new[] { "echo" }), "Filtered discovery");
         Check((await client.CallAsync(Echo, new Input { Value = 7 }, bound)).Sum == 8, "Typed reply");
-        await client.DisposeAsync();
-        await client.DisposeAsync();
+        var closing = client.DisposeAsync().AsTask();
+        await Task.WhenAll(closing, client.DisposeAsync().AsTask());
+        Check(ReferenceEquals(nested, closing), "Reentrant client close observer");
+        int closed = observations.Count;
+        await ExpectAsync<ObjectDisposedException>(() => client.CallAsync(Echo, new Input(), bound));
+        await ExpectAsync<ObjectDisposedException>(() => client.ListToolsAsync(bound));
+        Check(observations.Count == closed && observations.Last().Stage == "transport_closed" &&
+            observations.Count(e => e.Stage == "transport_closed") == 1, "Disposal ends client observations");
         await using var fresh = await McpHttpClient.ConnectAsync(endpoint, http, cancellationToken: bound);
         Check((await fresh.ListToolsAsync(bound)).Count == 1, "Caller-owned HTTP client");
     }

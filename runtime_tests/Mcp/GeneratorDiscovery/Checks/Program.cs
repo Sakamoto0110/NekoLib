@@ -97,6 +97,12 @@ const string collisions = """
         [McpTool("find")] public static Task<Reply> DifferentCase(Request r, CancellationToken t) => throw null!;
     }
     """;
+const string aliasTool = """
+    internal static class AliasTools
+    {
+        [McpTool] public static Task<Reply> UseAlias(Box<Plugin::External.Dto> request, CancellationToken token) => throw null!;
+    }
+    """;
 
 var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!)
     .Split(Path.PathSeparator).Select(path => MetadataReference.CreateFromFile(path)).ToArray();
@@ -110,10 +116,11 @@ GeneratorDriver driver = CSharpGeneratorDriver.Create(
     [new ToolCatalogGenerator().AsSourceGenerator()],
     driverOptions: new GeneratorDriverOptions(IncrementalGeneratorOutputKind.None, trackIncrementalGeneratorSteps: true));
 
-string Run(string source, bool cached = false, bool namesCached = false, string errors = "", string hidden = "", string duplicate = "")
+string Run(string source, bool cached = false, bool namesCached = false, string errors = "", string hidden = "",
+    string duplicate = "", CSharpCompilation? input = null)
 {
     var tree = CSharpSyntaxTree.ParseText(header + source, path: "Consumer.cs");
-    driver = driver.RunGeneratorsAndUpdateCompilation(compilation.AddSyntaxTrees(tree), out var updated, out var diagnostics);
+    driver = driver.RunGeneratorsAndUpdateCompilation((input ?? compilation).AddSyntaxTrees(tree), out var updated, out var diagnostics);
     var compilerErrors = updated.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
     Check(compilerErrors.Length == 0, string.Join(Environment.NewLine, compilerErrors.Select(d => d.ToString())));
     var expected = Expected("NEKOMCP001", DiagnosticSeverity.Error, errors)
@@ -163,7 +170,43 @@ Check(Run(valid.Replace("Box<Request>", "Box<Reply>") + partial).Contains("Inclu
     "A signature edit left the old request type in the catalog.");
 Check(Run(valid + partial) == first, "Removal left a stale registration.");
 Check(!Run("").Contains("tools.Include<"), "Empty catalog retained methods.");
-Console.WriteLine("PASS Roslyn diagnostics, exact symbols, overloads, deterministic output, cached edits, addition and removal");
+
+var otherPlugin = CSharpCompilation.Create("OtherPlugin",
+    [CSharpSyntaxTree.ParseText("namespace External { public class Dto { } }")], references,
+    new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
+var hiddenPlugin = otherPlugin.ReplaceSyntaxTree(otherPlugin.SyntaxTrees.Single(),
+    CSharpSyntaxTree.ParseText("namespace External { internal class Dto { } }"));
+var sharedAlias = compilation.RemoveAllReferences().AddReferences(references)
+    .AddReferences(plugin.ToMetadataReference(aliases: ["global", "Plugin"]));
+Check(Run(aliasTool, input: sharedAlias).Contains("global::External.Dto"),
+    "A globally visible type referenced through an alias was ignored.");
+Check(Run(aliasTool, input: sharedAlias.AddReferences(hiddenPlugin.ToMetadataReference()))
+    .Contains("global::External.Dto"), "An inaccessible duplicate suppressed the accessible registration.");
+Check(!Run(aliasTool, hidden: "UseAlias", input: sharedAlias.AddReferences(otherPlugin.ToMetadataReference()))
+    .Contains("tools.Include<"), "Ambiguous global name entered the catalog.");
+Check(!Run(aliasTool, hidden: "UseAlias", input: sharedAlias.AddSyntaxTrees(
+    CSharpSyntaxTree.ParseText("namespace External { public class Dto { } }", path: "Shadow.cs")))
+    .Contains("tools.Include<"), "A source type shadowed a referenced signature.");
+Check(!Run(aliasTool, hidden: "UseAlias", input: sharedAlias.AddSyntaxTrees(
+    CSharpSyntaxTree.ParseText("public static class External { }", path: "NamespaceShadow.cs")))
+    .Contains("tools.Include<"), "A source type shadowed a namespace in a referenced signature.");
+var importedShadow = otherPlugin.ReplaceSyntaxTree(otherPlugin.SyntaxTrees.Single(),
+    CSharpSyntaxTree.ParseText("public static class External { }"));
+Check(Run(aliasTool, input: sharedAlias.AddReferences(importedShadow.ToMetadataReference()).AddSyntaxTrees(
+    CSharpSyntaxTree.ParseText("namespace External { internal class Local { } }", path: "SourceNamespace.cs")))
+    .Contains("global::External.Dto"), "An imported type incorrectly shadowed a local namespace.");
+
+var withoutMcp = CSharpCompilation.Create("UnrelatedConsumer",
+    [CSharpSyntaxTree.ParseText("internal static class NoTools { }")],
+    references.Where(reference => !string.Equals(Path.GetFileName(reference.FilePath), "NekoLib.Mcp.dll",
+        StringComparison.OrdinalIgnoreCase)),
+    new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
+driver = driver.RunGeneratorsAndUpdateCompilation(withoutMcp, out var noCatalog, out var noCatalogDiagnostics);
+Check(noCatalogDiagnostics.IsEmpty && noCatalog.GetDiagnostics().All(d => d.Severity != DiagnosticSeverity.Error) &&
+    driver.GetRunResult().Results.Single().GeneratedSources.IsEmpty,
+    "An analyzer-only project without MCP should have no catalog or errors.");
+
+Console.WriteLine("PASS Roslyn diagnostics, exact symbols, aliases, overloads, deterministic output, cached edits, addition and removal, analyzer-only projects");
 
 static void Check(bool condition, string message)
 {

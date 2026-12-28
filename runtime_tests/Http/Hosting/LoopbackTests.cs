@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 using NekoLib.Http.AspNetCore;
+using NekoLib.Http.Contracts;
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -26,6 +27,7 @@ public sealed class LoopbackTests
     private static void MapProducts(IEndpointRouteBuilder routes)
     {
         routes.MapGet("/ordinary", () => "plain");
+        routes.MapContract(Echo, (_, input, _) => Task.FromResult(input));
         routes.MapContract(Get, (context, input, token) =>
             Task.FromResult(new Product { Id = input.Id, Name = input.Label }));
         routes.MapContract(Post, (context, input, token) =>
@@ -140,6 +142,11 @@ public sealed class LoopbackTests
         using var wrongEncoding = await http.PostAsync("products/1",
             new StringContent("{}", Encoding.Unicode, "application/json"));
         Assert.Equal(HttpStatusCode.UnsupportedMediaType, wrongEncoding.StatusCode);
+        using var ambiguousType = new StringContent("{}");
+        ambiguousType.Headers.Remove("Content-Type");
+        ambiguousType.Headers.TryAddWithoutValidation("Content-Type", "application/json; charset=utf-8; charset=utf-16");
+        using var duplicateEncoding = await http.PostAsync("products/1", ambiguousType);
+        Assert.Equal(HttpStatusCode.UnsupportedMediaType, duplicateEncoding.StatusCode);
         foreach (var json in new[] { "null", "{", "[]", "{} {}" })
         {
             using var result = await http.PostAsync("products/1", new StringContent(json, Encoding.UTF8, "application/json"));
@@ -170,6 +177,24 @@ public sealed class LoopbackTests
     }
 
     [Theory]
+    [InlineData("{\"Name\":\"a\",\"Name\":\"b\"}")]
+    [InlineData("{\"Name\":\"a\",\"name\":\"b\"}")]
+    public async Task AmbiguousJsonIsRejectedBeforeDispatch(string json)
+    {
+        int calls = 0;
+        await using var host = await LoopbackHttpHost.StartAsync(Allowed, routes =>
+            routes.MapContract(Post, (_, _, _) =>
+            {
+                Interlocked.Increment(ref calls);
+                return Task.FromResult(new Product());
+            }));
+        using var http = CreateClient(host.BaseAddress.Port);
+        using var result = await http.PostAsync("products/1", new StringContent(json, Encoding.UTF8, "application/json"));
+        Assert.Equal(HttpStatusCode.BadRequest, result.StatusCode);
+        Assert.Equal(0, calls);
+    }
+
+    [Theory]
     [InlineData(false)]
     [InlineData(true)]
     public async Task HostLimitsApplyToOrdinaryRoutesAndChunkedRequests(bool chunked)
@@ -194,6 +219,33 @@ public sealed class LoopbackTests
     }
 
     [Fact]
+    public async Task TextResponseBudgetIncludesEveryUtf8ByteAndEmptyResponsesStayEmpty()
+    {
+        var text = new HttpContract<Lookup, string>("echo", HttpMethod.Get, "/echo",
+            HttpBinding.Query(nameof(Lookup.Label), "q"));
+        var empty = new HttpContract<Lookup, HttpNoContent>("empty", HttpMethod.Post, "/empty");
+        await using var host = await LoopbackHttpHost.StartAsync(Allowed, routes =>
+        {
+            routes.MapContract(text, (_, input, _) => Task.FromResult(input.Label), maximumResponseBytes: 2);
+            routes.MapContract(empty, (_, _, _) => Task.FromResult(HttpNoContent.Value));
+        });
+
+        using var http = CreateClient(host.BaseAddress.Port);
+        using var exact = await http.GetAsync("echo?q=λ");
+        Assert.Equal(HttpStatusCode.OK, exact.StatusCode);
+        Assert.Equal("text/plain", exact.Content.Headers.ContentType.MediaType);
+        Assert.Equal("λ", await exact.Content.ReadAsStringAsync());
+        using var over = await http.GetAsync("echo?q=λx");
+        Assert.Equal(HttpStatusCode.InternalServerError, over.StatusCode);
+        Assert.Empty(await over.Content.ReadAsByteArrayAsync());
+        using var noContent = await http.PostAsync("empty", null);
+        Assert.Equal(HttpStatusCode.NoContent, noContent.StatusCode);
+        Assert.Empty(await noContent.Content.ReadAsByteArrayAsync());
+        using var unexpected = await http.PostAsync("empty", new StringContent("x"));
+        Assert.Equal(HttpStatusCode.BadRequest, unexpected.StatusCode);
+    }
+
+    [Fact]
     public async Task WriterValidatesMetadataAndWholeUtf8FrameBeforeSending()
     {
         HttpEventWriter completed = null;
@@ -211,6 +263,31 @@ public sealed class LoopbackTests
         using var http = CreateClient(host.BaseAddress.Port);
         Assert.Equal("data: a\n\n", await http.GetStringAsync("events"));
         await Assert.ThrowsAsync<InvalidOperationException>(() => completed.WriteAsync(""));
+    }
+
+    [Fact]
+    public async Task QuietSubscriptionReturnsHeadersAndShutdownIsSharedEvenFromCancellationCallback()
+    {
+        var ready = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var callback = new TaskCompletionSource<Task>(TaskCreationOptions.RunContinuationsAsynchronously);
+        LoopbackHttpHost current = null;
+        await using var host = await LoopbackHttpHost.StartAsync(Allowed, routes =>
+            routes.MapEventStream("/events", async (_, _, token) =>
+            {
+                var wait = Task.Delay(Deadline, token);
+                using var subscription = token.Register(() => callback.TrySetResult(current.DisposeAsync().AsTask()));
+                ready.SetResult();
+                await wait;
+            }));
+        current = host;
+        using var http = CreateClient(host.BaseAddress.Port);
+        var request = http.GetAsync("events", HttpCompletionOption.ResponseHeadersRead);
+        await ready.Task.WaitAsync(Deadline);
+        using var response = await request.WaitAsync(TimeSpan.FromSeconds(2));
+        Assert.Equal("text/event-stream", response.Content.Headers.ContentType.MediaType);
+        var stop = host.DisposeAsync().AsTask();
+        Assert.Same(stop, await callback.Task.WaitAsync(Deadline));
+        await stop.WaitAsync(Deadline);
     }
 
     [Fact]

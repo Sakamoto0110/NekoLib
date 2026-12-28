@@ -132,8 +132,8 @@ public sealed class LoopbackHttpHost : IAsyncDisposable
         }
         catch
         {
-            await app.DisposeAsync().ConfigureAwait(false);
-            slots.Dispose();
+            try { await app.DisposeAsync().ConfigureAwait(false); }
+            finally { slots.Dispose(); }
             throw;
         }
     }
@@ -150,6 +150,9 @@ public sealed class LoopbackHttpHost : IAsyncDisposable
 
     private async Task ShutdownAsync()
     {
+        // Publish the shared task under the gate before StopAsync can synchronously
+        // invoke a request callback that calls DisposeAsync again.
+        await Task.CompletedTask.ConfigureAwait(ConfigureAwaitOptions.ForceYielding);
         using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(5));
         try
         {
@@ -158,8 +161,8 @@ public sealed class LoopbackHttpHost : IAsyncDisposable
         }
         finally
         {
-            await _app.DisposeAsync().ConfigureAwait(false);
-            _slots.Dispose();
+            try { await _app.DisposeAsync().ConfigureAwait(false); }
+            finally { _slots.Dispose(); }
         }
     }
 }

@@ -25,8 +25,9 @@ source snapshots stay under `artifacts/mcp-gen/<run>/`.
 
 - `Checks` runs a Roslyn 4.12 driver on .NET 9 with project references.
   It compiles synthetic declarations without running them. It checks exact
-  symbols, diagnostics, deterministic output, additions and removals, and
-  cache reuse for body and metadata edits.
+  symbols, aliases, diagnostics, deterministic output, additions and removals,
+  cache reuse for body and metadata edits, and analyzer-only projects without
+  the MCP runtime reference.
 - `Library` and `Consumer` use the two candidate packages. The library
   forwards its internal catalog. The executable compares full advertised
   tool metadata and typed results from fresh STDIO children using reflection,

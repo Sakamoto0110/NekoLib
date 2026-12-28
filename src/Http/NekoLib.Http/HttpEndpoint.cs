@@ -255,8 +255,16 @@ namespace NekoLib.Http
             IHttpBodySerializer serializer)
         {
             var message = new HttpRequestMessage(Method, _uri.Value);
-            _configureRequest?.Invoke(message);
-            return message;
+            try
+            {
+                _configureRequest?.Invoke(message);
+                return message;
+            }
+            catch
+            {
+                message.Dispose();
+                throw;
+            }
         }
     }
 
@@ -294,16 +302,24 @@ namespace NekoLib.Http
             }
 
             var message = CreateMessage(typedRequest);
-            if (_selectBody != null)
+            try
             {
-                var body = _selectBody(typedRequest)
-                    ?? throw new InvalidOperationException(
-                        $"Endpoint '{Name}' produced a null request body.");
-                message.Content = SerializeBody(body, serializer);
-            }
+                if (_selectBody != null)
+                {
+                    var body = _selectBody(typedRequest)
+                        ?? throw new InvalidOperationException(
+                            $"Endpoint '{Name}' produced a null request body.");
+                    message.Content = SerializeBody(body, serializer);
+                }
 
-            _configureRequest?.Invoke(message, typedRequest);
-            return message;
+                _configureRequest?.Invoke(message, typedRequest);
+                return message;
+            }
+            catch
+            {
+                message.Dispose();
+                throw;
+            }
         }
 
         private HttpRequestMessage CreateMessage(TRequest request)

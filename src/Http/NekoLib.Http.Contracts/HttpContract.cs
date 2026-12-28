@@ -192,6 +192,9 @@ namespace NekoLib.Http.Contracts
                 throw new FormatException("A unique scalar value is required.");
             if (type == typeof(string))
                 return value;
+            // Numeric and Boolean parsers can silently ignore trailing NULs.
+            if (value.IndexOf('\0') >= 0)
+                throw new FormatException("Invalid scalar value.");
             if (type == typeof(int) && int.TryParse(value, NumberStyles.AllowLeadingSign,
                 CultureInfo.InvariantCulture, out var i))
                 return i;

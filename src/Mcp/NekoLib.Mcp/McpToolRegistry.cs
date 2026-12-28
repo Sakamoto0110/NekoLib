@@ -121,6 +121,17 @@ public sealed class McpToolRegistry
             registrations.Add((method, metadata));
         }
 
+        // Validate all required targets before running any consumer constructor.
+        // A missing instance can then be supplied and the same registry retried.
+        foreach (var (method, _) in registrations)
+        {
+            var type = method.DeclaringType!;
+            if (!method.IsStatic && !toolConfiguration.TryGetInstance(type, out _) &&
+                (type.IsAbstract || type.GetConstructor(Type.EmptyTypes) == null))
+                throw new InvalidOperationException(
+                    $"MCP tool '{MethodLabel(method)}' needs an instance. Supply one with ConfigureTools(tools => tools.UseInstance(instance)).");
+        }
+
         var instances = new Dictionary<Type, object>();
         var discovered = new List<Binding>(registrations.Count);
         foreach (var (method, metadata) in registrations)
@@ -130,10 +141,6 @@ public sealed class McpToolRegistry
             if (!method.IsStatic && !toolConfiguration.TryGetInstance(type, out target) &&
                 !instances.TryGetValue(type, out target))
             {
-                if (type.IsAbstract || type.GetConstructor(Type.EmptyTypes) == null)
-                    throw new InvalidOperationException(
-                        $"MCP tool '{MethodLabel(method)}' needs an instance. Supply one with ConfigureTools(tools => tools.UseInstance(instance)).");
-
                 target = Activator.CreateInstance(type)!;
                 instances.Add(type, target);
             }

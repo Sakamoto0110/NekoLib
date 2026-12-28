@@ -19,7 +19,8 @@ public static class HttpRoutes
     private static readonly JsonSerializerOptions Json = new()
     {
         MaxDepth = 32,
-        PropertyNameCaseInsensitive = true
+        PropertyNameCaseInsensitive = true,
+        AllowDuplicateProperties = false
     };
 
     /// <summary>
@@ -48,10 +49,7 @@ public static class HttpRoutes
                 object? body = null;
                 if (contract.BodyType != null)
                 {
-                    if (!request.HasJsonContentType() ||
-                        !MediaTypeHeaderValue.TryParse(request.ContentType, out var contentType) ||
-                        (contentType.CharSet != null && !string.Equals(contentType.CharSet.Trim('"'),
-                            "utf-8", StringComparison.OrdinalIgnoreCase)))
+                    if (!IsUtf8Json(request))
                     {
                         context.Response.StatusCode = StatusCodes.Status415UnsupportedMediaType;
                         return;
@@ -111,6 +109,25 @@ public static class HttpRoutes
         return routes.MapMethods(contract.Template, new[] { contract.Endpoint.Method.Method }, Dispatch);
     }
 
+    private static bool IsUtf8Json(HttpRequest request)
+    {
+        if (!request.HasJsonContentType() ||
+            !MediaTypeHeaderValue.TryParse(request.ContentType, out var contentType))
+            return false;
+
+        // CharSet alone only reports the first parameter, even when another conflicts.
+        bool declared = false;
+        foreach (var parameter in contentType.Parameters)
+        {
+            if (!parameter.Name.Equals("charset", StringComparison.OrdinalIgnoreCase))
+                continue;
+            if (declared || !string.Equals(parameter.Value?.Trim('"'), "utf-8", StringComparison.OrdinalIgnoreCase))
+                return false;
+            declared = true;
+        }
+        return true;
+    }
+
     private static async Task<object?> ReadJsonAsync(HttpRequest request, Type type, int maximum,
         CancellationToken token)
     {
@@ -134,7 +151,8 @@ public static class HttpRoutes
 
     /// <summary>
     /// Maps a GET subscription. The publisher owns the subscription's work and
-    /// must await writes and observe cancellation. Apply authorization on the host or route.
+    /// must await writes and observe cancellation. Headers are flushed before the publisher
+    /// runs, so apply authorization and custom response headers on the host or route.
     /// </summary>
     public static IEndpointConventionBuilder MapEventStream(this IEndpointRouteBuilder routes,
         string pattern, Func<HttpContext, HttpEventWriter, CancellationToken, Task> publish,
@@ -153,6 +171,8 @@ public static class HttpRoutes
             var writer = new HttpEventWriter(response.Body, maximumEventBytes, context.RequestAborted);
             try
             {
+                // A quiet subscription must complete the HTTP handshake before its first event.
+                await response.Body.FlushAsync(context.RequestAborted).ConfigureAwait(false);
                 await publish(context, writer, context.RequestAborted).ConfigureAwait(false);
             }
             finally

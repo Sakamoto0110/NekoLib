@@ -243,17 +243,38 @@ namespace NekoLib.Http.Tests.Unit
             Assert.Null(await events.ReadAsync());
         }
 
-        [Fact]
-        public async Task NotModifiedLengthDescribesTheRepresentationInsteadOfTheWireBody()
+        [Theory]
+        [InlineData(false, false)]
+        [InlineData(false, true)]
+        [InlineData(true, false)]
+        [InlineData(true, true)]
+        public async Task BodylessResponseLengthDescribesTheRepresentation(bool buffered, bool head)
         {
+            var endpoint = HttpEndpoint.Create<int, string>("feed", head ? HttpMethod.Head : HttpMethod.Get,
+                id => RelativeUri.FromPathSegments("feed"));
+            var status = head ? HttpStatusCode.OK : HttpStatusCode.NotModified;
             using var http = Client(_ =>
             {
                 var content = new ByteArrayContent(Array.Empty<byte>());
                 content.Headers.ContentLength = 4096;
-                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotModified) { Content = content });
+                return Task.FromResult(new HttpResponseMessage(status) { Content = content });
             });
-            using var response = await Api(http, Feed, 8).OpenStreamAsync(Feed);
-            Assert.Equal(0, await response.ReadAsync(new byte[1], 0, 1));
+            var api = Api(http, endpoint, 8);
+
+            if (buffered)
+            {
+                var reply = await api.SendAsync(endpoint, 1);
+                Assert.Equal(status, reply.StatusCode);
+                Assert.Equal("4096", Assert.Single(reply.Headers["Content-Length"]));
+                Assert.Equal("", reply.Body);
+            }
+            else
+            {
+                using var response = await api.OpenStreamAsync(endpoint, 1);
+                Assert.Equal(status, response.StatusCode);
+                Assert.Equal("4096", Assert.Single(response.Headers["Content-Length"]));
+                Assert.Equal(0, await response.ReadAsync(new byte[1], 0, 1));
+            }
         }
 
         [Fact]
@@ -265,13 +286,20 @@ namespace NekoLib.Http.Tests.Unit
             await Assert.ThrowsAsync<InvalidDataException>(() => events.ReadAsync());
         }
 
-        [Fact]
-        public async Task CancellationWhileOpeningReleasesLateBody()
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public async Task CancellationWhileOpeningReleasesLateBody(bool upload)
         {
             var delayed = new DeferredContent();
             using var lifetime = new CancellationTokenSource();
+            using var sourceStream = new MemoryStream();
             using var http = Client(_ => Task.FromResult(new HttpResponseMessage { Content = delayed }));
-            var open = Api(http, Feed).OpenStreamAsync(Feed, cancellationToken: lifetime.Token);
+            var endpoint = HttpEndpoint.Create<int, string>("put", HttpMethod.Put,
+                id => RelativeUri.FromPathSegments("put"));
+            Task open = upload
+                ? Api(http, endpoint).UploadAsync(endpoint, 1, sourceStream, 1024, cancellationToken: lifetime.Token)
+                : Api(http, Feed).OpenStreamAsync(Feed, cancellationToken: lifetime.Token);
             await delayed.Started.Task;
             lifetime.Cancel();
             var source = new NotifyingStream();
@@ -302,6 +330,32 @@ namespace NekoLib.Http.Tests.Unit
             Assert.Equal("ok", (await reply).Body);
             await pending;
             Assert.True(source.CanRead);
+        }
+
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public async Task FailedRequestConfigurationDisposesAssignedContent(bool typed)
+        {
+            using var source = new MemoryStream();
+            using var http = Client(_ => throw new InvalidOperationException("Unexpected transport."));
+            var uri = RelativeUri.FromPathSegments("feed");
+            var failure = new FormatException("Invalid request configuration.");
+
+            void Configure(HttpRequestMessage message)
+            {
+                message.Content = new StreamContent(source);
+                throw failure;
+            }
+
+            var fixedEndpoint = HttpEndpoint.Get<string>("fixed", uri, Configure);
+            var typedEndpoint = HttpEndpoint.Get<int, string>("typed", _ => uri, (message, _) => Configure(message));
+            Task open = typed
+                ? Api(http, typedEndpoint).OpenStreamAsync(typedEndpoint, 1)
+                : Api(http, fixedEndpoint).OpenStreamAsync(fixedEndpoint);
+
+            Assert.Same(failure, await Assert.ThrowsAsync<FormatException>(() => open));
+            Assert.False(source.CanRead);
         }
 
         private sealed class PausedStream : MemoryStream
