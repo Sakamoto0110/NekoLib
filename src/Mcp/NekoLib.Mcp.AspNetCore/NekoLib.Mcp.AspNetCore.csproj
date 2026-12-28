@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>true</IsPackable>
+    <PackageId>NekoLib.Mcp.AspNetCore</PackageId>
+    <Title>NekoLib MCP for ASP.NET Core</Title>
+    <Description>Host NekoLib tools over Streamable HTTP with request authentication and per-tool authorization.</Description>
+    <PackageTags>nekolib;mcp;http;aspnetcore</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="ModelContextProtocol.AspNetCore" Version="[2.4.1]" />
+    <ProjectReference Include="../NekoLib.Mcp/NekoLib.Mcp.csproj" />
+  </ItemGroup>
+</Project>
