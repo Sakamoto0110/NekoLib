@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net481;net9.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="NekoLib.Mcp" Version="[$(CandidateVersion)]" />
+    <PackageReference Include="NekoLib.Mcp.Generators" Version="[$(CandidateVersion)]" PrivateAssets="all" />
+  </ItemGroup>
+</Project>
