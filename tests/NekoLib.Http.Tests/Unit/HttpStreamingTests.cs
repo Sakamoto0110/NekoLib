@@ -243,6 +243,112 @@ namespace NekoLib.Http.Tests.Unit
             Assert.Null(await events.ReadAsync());
         }
 
+        [Fact]
+        public async Task NotModifiedLengthDescribesTheRepresentationInsteadOfTheWireBody()
+        {
+            using var http = Client(_ =>
+            {
+                var content = new ByteArrayContent(Array.Empty<byte>());
+                content.Headers.ContentLength = 4096;
+                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotModified) { Content = content });
+            });
+            using var response = await Api(http, Feed, 8).OpenStreamAsync(Feed);
+            Assert.Equal(0, await response.ReadAsync(new byte[1], 0, 1));
+        }
+
+        [Fact]
+        public async Task IncompleteBomAtEofStillConsumesTheEventBudget()
+        {
+            using var http = Events(new MemoryStream(new byte[] { 0xef, 0xbb }));
+            using var response = await Api(http, Feed).OpenStreamAsync(Feed);
+            using var events = response.OpenEventStream(1);
+            await Assert.ThrowsAsync<InvalidDataException>(() => events.ReadAsync());
+        }
+
+        [Fact]
+        public async Task CancellationWhileOpeningReleasesLateBody()
+        {
+            var delayed = new DeferredContent();
+            using var lifetime = new CancellationTokenSource();
+            using var http = Client(_ => Task.FromResult(new HttpResponseMessage { Content = delayed }));
+            var open = Api(http, Feed).OpenStreamAsync(Feed, cancellationToken: lifetime.Token);
+            await delayed.Started.Task;
+            lifetime.Cancel();
+            var source = new NotifyingStream();
+            try
+            {
+                Assert.Same(open, await Task.WhenAny(open, Task.Delay(1500)));
+                await Assert.ThrowsAnyAsync<OperationCanceledException>(() => open);
+            }
+            finally { delayed.Available.TrySetResult(source); }
+            Assert.Same(source.Closed.Task, await Task.WhenAny(source.Closed.Task, Task.Delay(1500)));
+        }
+
+        [Fact]
+        public async Task EarlyReplyDoesNotReturnAnActiveUploadSourceToItsCaller()
+        {
+            var endpoint = HttpEndpoint.Create<int, string>("put", HttpMethod.Put, id => RelativeUri.FromPathSegments("put"));
+            using var source = new PausedStream();
+            Task pending = null;
+            using var http = Client(message =>
+            {
+                pending = message.Content.CopyToAsync(Stream.Null);
+                return Task.FromResult(new HttpResponseMessage { Content = new StringContent("ok") });
+            });
+            var reply = Api(http, endpoint).UploadAsync(endpoint, 1, source, 1024);
+            await source.Started.Task;
+            try { Assert.False(reply.IsCompleted); }
+            finally { source.End.TrySetResult(0); }
+            Assert.Equal("ok", (await reply).Body);
+            await pending;
+            Assert.True(source.CanRead);
+        }
+
+        private sealed class PausedStream : MemoryStream
+        {
+            public override bool CanSeek => false;
+            public readonly TaskCompletionSource<bool> Started = new(TaskCreationOptions.RunContinuationsAsynchronously);
+            public readonly TaskCompletionSource<int> End = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+            public override Task<int> ReadAsync(byte[] buffer, int offset, int count, CancellationToken token)
+            {
+                Started.TrySetResult(true);
+                return End.Task;
+            }
+        }
+
+        private sealed class NotifyingStream : MemoryStream
+        {
+            public readonly TaskCompletionSource<bool> Closed = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+            protected override void Dispose(bool disposing)
+            {
+                base.Dispose(disposing);
+                if (disposing) Closed.TrySetResult(true);
+            }
+        }
+
+        private sealed class DeferredContent : HttpContent
+        {
+            public readonly TaskCompletionSource<bool> Started = new(TaskCreationOptions.RunContinuationsAsynchronously);
+            public readonly TaskCompletionSource<Stream> Available = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+            protected override Task<Stream> CreateContentReadStreamAsync()
+            {
+                Started.TrySetResult(true);
+                return Available.Task;
+            }
+
+            protected override Task SerializeToStreamAsync(Stream stream, TransportContext context) =>
+                throw new InvalidOperationException("The content must be streamed.");
+
+            protected override bool TryComputeLength(out long length)
+            {
+                length = 0;
+                return false;
+            }
+        }
+
         private static HttpClient Events(Stream source) => Client(_ =>
         {
             var content = new StreamContent(source);

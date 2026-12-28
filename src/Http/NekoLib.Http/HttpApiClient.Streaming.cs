@@ -57,13 +57,8 @@ namespace NekoLib.Http
                 using (cancellationToken.Register(response.Dispose))
                 {
                     cancellationToken.ThrowIfCancellationRequested();
-                    stream = response.Content == null
-                        ? Stream.Null
-#if NET9_0_OR_GREATER
-                        : await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
-#else
-                        : await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-#endif
+                    stream = response.Content == null ? Stream.Null
+                        : await OpenBodyAsync(response.Content, cancellationToken).ConfigureAwait(false);
                 }
 
                 cancellationToken.ThrowIfCancellationRequested();
@@ -77,6 +72,40 @@ namespace NekoLib.Http
                 cancellationToken.ThrowIfCancellationRequested();
                 throw;
             }
+        }
+
+        private static async Task<Stream> OpenBodyAsync(HttpContent content, CancellationToken token)
+        {
+#if NET9_0_OR_GREATER
+            var pending = content.ReadAsStreamAsync(token);
+#else
+            var pending = content.ReadAsStreamAsync();
+#endif
+            if (!pending.IsCompleted && token.CanBeCanceled)
+            {
+                // A custom content implementation may ignore cancellation. HttpContent.Dispose
+                // cannot always close a stream that has not been produced yet.
+                var cancelled = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+                using var registration = token.Register(() => cancelled.TrySetResult(true));
+                if (await Task.WhenAny(pending, cancelled.Task).ConfigureAwait(false) != pending)
+                {
+                    _ = CloseLateBodyAsync(pending);
+                    throw new OperationCanceledException(token);
+                }
+            }
+            var stream = await pending.ConfigureAwait(false);
+            if (token.IsCancellationRequested)
+            {
+                stream.Dispose();
+                throw new OperationCanceledException(token);
+            }
+            return stream;
+        }
+
+        private static async Task CloseLateBodyAsync(Task<Stream> pending)
+        {
+            try { (await pending.ConfigureAwait(false)).Dispose(); }
+            catch (Exception) { /* Observe completion after the caller has already received cancellation. */ }
         }
 
         /// <summary>
@@ -108,21 +137,32 @@ namespace NekoLib.Http
 
             EnsureRegistered(endpoint);
             cancellationToken.ThrowIfCancellationRequested();
-            using (var upload = new UploadContent(source, maximumBytes, mediaType, progress, cancellationToken))
+            using (var lifetime = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken))
+            using (var upload = new UploadContent(source, maximumBytes, mediaType, progress, lifetime.Token))
             using (var message = endpoint.CreateUploadRequest(request, upload))
             {
+                HttpApiResponse<TResponse> reply;
                 try
                 {
-                    return await SendBufferedAsync<TResponse>(endpoint, message, cancellationToken,
+                    reply = await SendBufferedAsync<TResponse>(endpoint, message, cancellationToken,
                         abortReplyOnCancellation: true).ConfigureAwait(false);
                 }
                 catch
                 {
+                    lifetime.Cancel();
+                    var failure = await upload.FinishAsync().ConfigureAwait(false);
                     cancellationToken.ThrowIfCancellationRequested();
                     // Some handlers wrap serialization failures in transport exceptions.
-                    upload.LimitFailure?.Throw();
+                    if (failure?.SourceException is InvalidDataException) failure.Throw();
                     throw;
                 }
+
+                if (!reply.IsSuccessStatusCode) lifetime.Cancel();
+                var error = await upload.FinishAsync().ConfigureAwait(false);
+                cancellationToken.ThrowIfCancellationRequested();
+                if (reply.IsSuccessStatusCode || error?.SourceException is InvalidDataException)
+                    error?.Throw();
+                return reply;
             }
         }
     }

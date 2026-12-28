@@ -76,6 +76,9 @@ namespace NekoLib.Http
                     _offset = 0;
                     if (_count == 0)
                     {
+                        // A truncated UTF-8 BOM is ordinary input, not an exempt prefix.
+                        if (_line.Length > _maximum - _blockBytes)
+                            throw TooLarge();
                         _ended = true;
                         break;
                     }

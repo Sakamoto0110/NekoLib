@@ -18,7 +18,17 @@ namespace NekoLib.Http
         private readonly CancellationToken _token;
         private int _started;
 
-        internal ExceptionDispatchInfo? LimitFailure { get; private set; }
+        private readonly TaskCompletionSource<ExceptionDispatchInfo?> _finished =
+            new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        // Seal against a late send and join an in-flight serializer before the caller
+        // can reuse or dispose its source. A transport can reply before reading any body.
+        internal Task<ExceptionDispatchInfo?> FinishAsync()
+        {
+            if (Interlocked.Exchange(ref _started, 1) == 0)
+                _finished.TrySetResult(null);
+            return _finished.Task;
+        }
 
         internal UploadContent(Stream source, long maximum, string mediaType,
             IProgress<long>? progress, CancellationToken token)
@@ -59,6 +69,21 @@ namespace NekoLib.Http
             if (Interlocked.Exchange(ref _started, 1) != 0)
                 throw new InvalidOperationException("A streaming upload cannot be replayed.");
 
+            ExceptionDispatchInfo? failure = null;
+            try
+            {
+                await CopySourceAsync(destination, token).ConfigureAwait(false);
+            }
+            catch (Exception error)
+            {
+                failure = ExceptionDispatchInfo.Capture(error);
+                throw;
+            }
+            finally { _finished.TrySetResult(failure); }
+        }
+
+        private async Task CopySourceAsync(Stream destination, CancellationToken token)
+        {
             var buffer = new byte[16384];
             long written = 0;
             while (written != _length)
@@ -75,11 +100,7 @@ namespace NekoLib.Http
                     break;
                 }
                 if (read > remaining)
-                {
-                    var error = new InvalidDataException($"The upload exceeds {_maximum} bytes.");
-                    LimitFailure = ExceptionDispatchInfo.Capture(error);
-                    throw error;
-                }
+                    throw new InvalidDataException($"The upload exceeds {_maximum} bytes.");
 
                 await destination.WriteAsync(buffer, 0, read, token).ConfigureAwait(false);
                 // A producer may wait for the peer before supplying another block.

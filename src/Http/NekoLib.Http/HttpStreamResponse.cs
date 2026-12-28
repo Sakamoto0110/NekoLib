@@ -170,7 +170,10 @@ namespace NekoLib.Http
             token.ThrowIfCancellationRequested();
             if (count == 0)
                 return 0;
-            if (_request.Method != HttpMethod.Head && _response.Content?.Headers.ContentLength > _maximum)
+            // For HEAD and 304 the declared size can describe the selected representation.
+            // Count any bytes actually received against the same limit in all cases.
+            if (_request.Method != HttpMethod.Head && StatusCode != HttpStatusCode.NotModified &&
+                _response.Content?.Headers.ContentLength > _maximum)
                 throw new InvalidDataException($"The declared response exceeds {_maximum} bytes.");
 
             long remaining = _maximum - _received;

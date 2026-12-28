@@ -337,6 +337,10 @@ overflow but never written. The inclusive upload bound is independent of the
 bounded, typed reply. Each block is flushed before reporting cumulative bytes.
 Progress measures local writes, without guaranteeing remote acceptance. Failure
 can leave a partial request on the server. The library never replays an upload.
+An early response can arrive while the transport still reads the source.
+UploadAsync waits for an active serializer before returning. Rejection or a
+transport failure signals cancellation to the producer. A custom stream that
+ignores its token can delay completion. The caller owns the source.
 Configure transport redirect, authentication and retry behavior accordingly.
 
 ### Server-sent events
